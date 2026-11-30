@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <title>MINI MOLLA — 한줄점괘</title>
+    <meta
+      name="description"
+      content="질문 하나를 떠올리고 꺼내는 한 줄의 문장과 1080px 고화질 이미지 카드. 미니몰라(Mini MOLLA) 첫 번째 모듈, 한줄점괘."
+    />
+
+    <!-- Fonts: Pretendard (Toss/Apple Korean Sans) + Noto Serif KR (Editorial Myeongjo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap"
+    />
+
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <div class="app-shell" id="app-shell">
+      <!-- Ambient Darkroom Blur Veil during card developing -->
+      <div class="darkroom-veil" aria-hidden="true"></div>
+
+      <!-- Top Navigation Bar -->
+      <header class="top-bar">
+        <a href="./" class="brand-mark" aria-label="미니몰라 홈">
+          <span class="brand-name">MINI MOLLA</span>
+          <span class="brand-tag">pilot</span>
+        </a>
+
+        <button
+          type="button"
+          class="archive-trigger"
+          id="archive-trigger-btn"
+          aria-haspopup="dialog"
+          aria-controls="archive-sheet"
+        >
+          <span>보관함</span>
+          <span class="archive-count" id="archive-count" data-empty="true">0</span>
+        </button>
+      </header>
+
+      <!-- Multi-Module Platform Switcher -->
+      <nav
+        class="module-nav"
+        id="module-nav"
+        role="tablist"
+        aria-label="미니몰라 모듈 선택"
+      ></nav>
+
+      <!-- Active Module Stage -->
+      <main class="main-stage" id="main-stage"></main>
+
+      <!-- Subtle Mini MOLLA Main Builder Bridge -->
+      <footer class="app-footer">
+        <button
+          type="button"
+          class="builder-bridge"
+          id="builder-bridge-btn"
+          aria-haspopup="dialog"
+          aria-controls="builder-sheet"
+        >
+          <div>
+            <div class="builder-bridge-title">미니몰라(Mini MOLLA) 페이지 빌더</div>
+            <div class="builder-bridge-sub">
+              모아둔 카드와 스티커로 나만의 미니 페이지를 꾸며보세요
+            </div>
+          </div>
+          <span class="builder-bridge-arrow" aria-hidden="true">→</span>
+        </button>
+      </footer>
+    </div>
+
+    <!-- Bottom Sheet 1: ₩300 Micro-Payment Pilot Sheet -->
+    <div
+      class="sheet-backdrop"
+      id="payment-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="payment-sheet-title"
+      aria-hidden="true"
+    >
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="payment-sheet-title">이미지 카드 인화 결제</h2>
+          <button
+            type="button"
+            class="sheet-close"
+            id="pay-close-btn"
+            aria-label="결제 창 닫기"
+          >
+            ×
+          </button>
+        </div>
+
+        <div class="sheet-body">
+          <div class="pay-summary">
+            <div>
+              <div class="pay-item-name" id="pay-item-name">한줄점괘 이미지 카드 인화</div>
+              <div class="pay-item-sub" id="pay-item-sub">1080px 고화질 PNG · 보관함 소장</div>
+            </div>
+            <div class="pay-price" id="pay-item-price">₩300</div>
+          </div>
+
+          <div
+            class="pay-methods"
+            id="pay-methods-list"
+            role="radiogroup"
+            aria-label="결제 수단 선택"
+          ></div>
+
+          <p class="pay-pilot-note">
+            시범 운영 테스트 모드 · 실제 금액은 청구되지 않습니다
+          </p>
+
+          <button type="button" class="btn-primary" id="pay-confirm-btn">
+            ₩300 결제하고 인화하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet 2: Unified Archive Drawer -->
+    <div
+      class="sheet-backdrop"
+      id="archive-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="archive-sheet-title"
+      aria-hidden="true"
+    >
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="archive-sheet-title">내 보관함</h2>
+          <button
+            type="button"
+            class="sheet-close"
+            aria-label="보관함 닫기"
+          >
+            ×
+          </button>
+        </div>
+        <div class="sheet-body" id="archive-sheet-body"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Sheet 3: Mini MOLLA Builder Preview -->
+    <div
+      class="sheet-backdrop"
+      id="builder-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="builder-sheet-title"
+      aria-hidden="true"
+    >
+      <div class="sheet-panel">
+        <div class="sheet-handle" aria-hidden="true"></div>
+        <div class="sheet-header">
+          <h2 class="sheet-title" id="builder-sheet-title">미니몰라 페이지 빌더</h2>
+          <button
+            type="button"
+            class="sheet-close"
+            aria-label="빌더 안내 닫기"
+          >
+            ×
+          </button>
+        </div>
+        <div class="sheet-body" id="builder-sheet-body"></div>
+      </div>
+    </div>
+
+    <!-- Quiet Monochrome Toast -->
+    <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

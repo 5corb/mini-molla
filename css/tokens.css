@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Mini MOLLA — Design Tokens
+   Toss / Apple Minimal Monochrome System (iPhone Safari First)
+   ========================================================================== */
+
+:root {
+  /* Monochrome Surfaces */
+  --bg-page: #ffffff;
+  --bg-shell: #ffffff;
+  --bg-subtle: #f6f6f7;
+  --bg-muted: #efeff1;
+  --bg-darkroom: #0e0e10;
+  --bg-darkroom-elevated: #17171a;
+
+  /* Ink / Typography Colors */
+  --ink-primary: #111113;
+  --ink-secondary: #525258;
+  --ink-tertiary: #8c8c94;
+  --ink-disabled: #b8b8bf;
+  --ink-inverse: #f7f7f8;
+  --ink-inverse-muted: rgba(247, 247, 248, 0.62);
+
+  /* Hairlines & Dividers */
+  --line-subtle: rgba(17, 17, 19, 0.08);
+  --line-default: rgba(17, 17, 19, 0.14);
+  --line-strong: rgba(17, 17, 19, 0.28);
+  --line-inverse: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --font-serif: "Noto Serif KR", "AppleMyungjo", "Batang", Georgia, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, monospace;
+
+  /* Type Scale */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-md: 15px;
+  --text-base: 16px;
+  --text-lg: 19px;
+  --text-xl: 23px;
+  --text-2xl: 27px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* Safe Area & Layout */
+  --shell-max-width: 440px;
+  --header-height: 52px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Motion — Calm, Editorial, Physical */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 180ms;
+  --dur-base: 300ms;
+  --dur-develop: 1350ms;
+
+  /* Subtle Elevation (No heavy colored shadows) */
+  --shadow-card: 0 18px 42px rgba(17, 17, 19, 0.12), 0 2px 8px rgba(17, 17, 19, 0.06);
+  --shadow-sheet: 0 -12px 40px rgba(17, 17, 19, 0.14);
+}
