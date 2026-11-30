@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>MOLLA. — 한줄점괘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --ink: #171717;
+    --muted: #787570;
+    --line: #E6E3DC;
+    --accent: #171717;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; min-height: 100dvh;
+    background: var(--bg); color: var(--ink);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 430px; min-height: 100dvh; margin: 0 auto;
+    display: flex; flex-direction: column; padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex; justify-content: space-between; align-items: center; padding: 4px 0 20px;
+  }
+  .brand { font-size: 15px; font-weight: 700; letter-spacing: 0.14em; }
+  .shelf-btn {
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+    padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 6px;
+  }
+  .shelf-count {
+    background: var(--ink); color: #fff; font-size: 10px; padding: 1px 6px; border-radius: 999px;
+  }
+
+  .hero { text-align: center; margin: 8px 0 24px; }
+  .mode-badge {
+    display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 5px 12px; border-radius: 999px; background: #EAE7DF; color: #3A3834; margin-bottom: 14px;
+  }
+  .mode-badge.paid { background: var(--ink); color: #fff; }
+  .hero h1 { font-size: 22px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .hero p { font-size: 13px; color: var(--muted); margin: 0; line-height: 1.5; }
+
+  /* 가챠 본체 */
+  .machine-wrap {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  }
+  .machine {
+    width: 260px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: 32px; padding: 26px 22px 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; align-items: center; gap: 22px;
+  }
+  .window {
+    width: 100%; height: 112px; border-radius: 20px; background: #F1EFEA;
+    border: 1px solid var(--line); position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .capsule-group { display: flex; gap: 10px; opacity: 0.9; transition: transform 0.4s ease; }
+  .cap {
+    width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08);
+    background: linear-gradient(180deg, #FFFFFF 50%, #D9D5CC 50%);
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.05);
+  }
+  .cap:nth-child(2) { background: linear-gradient(180deg, #FFFFFF 50%, #262626 50%); transform: translateY(6px); }
+  .cap:nth-child(3) { background: linear-gradient(180deg, #FFFFFF 50%, #B8B2A6 50%); transform: translateY(-4px); }
+  .shaking .capsule-group { animation: shake 0.45s ease-in-out infinite; }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(-4px, -3px) rotate(-6deg); }
+    50% { transform: translate(4px, 2px) rotate(6deg); }
+    75% { transform: translate(-3px, 3px) rotate(-4deg); }
+  }
+
+  /* 360도 다이얼 */
+  .dial-plate {
+    width: 108px; height: 108px; border-radius: 50%; background: #F7F6F3;
+    border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; position: relative; transition: transform 0.15s ease;
+  }
+  .dial-plate:active { transform: scale(0.96); }
+  .dial-knob {
+    width: 78px; height: 78px; border-radius: 50%; background: var(--surface);
+    border: 1px solid #D8D4CB; box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dial-bar { width: 52px; height: 10px; border-radius: 999px; background: var(--ink); }
+  .dial-hint { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+  .price-note { font-size: 12px; color: var(--muted); text-align: center; }
+
+  /* 모달 오버레이 */
+  .modal {
+    position: fixed; inset: 0; background: rgba(15, 15, 15, 0.72);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px;
+  }
+  .modal.open { display: flex; animation: fadeIn 0.22s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .sheet {
+    width: 100%; max-width: 390px; max-height: 90dvh; overflow-y: auto;
+    background: var(--surface); border-radius: 24px; padding: 22px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+
+  /* 무료 텍스트 카드 */
+  .free-card {
+    background: #111111; color: #F5F4F0; border-radius: 16px; padding: 48px 26px;
+    text-align: center; font-family: 'Noto Serif KR', serif;
+  }
+  .free-tag { font-family: 'Pretendard', sans-serif; font-size: 11px; color: #8A8A8A; letter-spacing: 0.1em; margin-bottom: 22px; }
+  .free-quote { font-size: 18px; line-height: 1.75; font-weight: 400; word-break: keep-all; }
+
+  /* 유료 이미지 카드 프리뷰 */
+  .card-preview-wrap {
+    width: 100%; border-radius: 12px; overflow: hidden; background: #0E0E0E;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-preview-wrap img { width: 100%; height: auto; display: block; }
+
+  .actions { display: flex; flex-direction: column; gap: 8px; }
+  .btn {
+    width: 100%; padding: 14px; border-radius: 14px; border: none;
+    font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-ghost { background: #F1EFEA; color: var(--ink); }
+
+  /* 보관함 */
+  .shelf-head { display: flex; justify-content: space-between; align-items: center; }
+  .shelf-head h2 { font-size: 16px; margin: 0; }
+  .close-x { background: none; border: none; font-size: 20px; cursor: pointer; color: var(--muted); padding: 4px; }
+  .shelf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .shelf-item {
+    border-radius: 10px; overflow: hidden; background: #141414; cursor: pointer;
+    border: 1px solid var(--line); aspect-ratio: 3/4; position: relative;
+  }
+  .shelf-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .shelf-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">MOLLA.</div>
+    <button class="shelf-btn" id="openShelf">보관함 <span class="shelf-count" id="shelfCount">0</span></button>
+  </header>
+
+  <section class="hero">
+    <div class="mode-badge" id="modeBadge">1회 무료 맛보기</div>
+    <h1>지금 머릿속 질문 하나,<br>떠올리고 돌려봐.</h1>
+    <p>타로 한 장 뽑듯 오늘의 한 줄이 떨어져.</p>
+  </section>
+
+  <main class="machine-wrap">
+    <div class="machine" id="machine">
+      <div class="window">
+        <div class="capsule-group">
+          <div class="cap"></div>
+          <div class="cap"></div>
+          <div class="cap"></div>
+        </div>
+      </div>
+      <div class="dial-plate" id="dialBtn" role="button" aria-label="가챠 돌리기">
+        <div class="dial-knob" id="dialKnob"><div class="dial-bar"></div></div>
+      </div>
+      <div class="dial-hint" id="dialHint">다이얼을 눌러 돌려줘</div>
+    </div>
+    <div class="price-note" id="priceNote">첫 뽑기는 텍스트 무료 · 다음부터 이미지 카드 ₩300</div>
+  </main>
+</div>
+
+<!-- 결과 모달 -->
+<div class="modal" id="resultModal">
+  <div class="sheet" id="resultSheet"></div>
+</div>
+
+<!-- 보관함 모달 -->
+<div class="modal" id="shelfModal">
+  <div class="sheet">
+    <div class="shelf-head">
+      <h2>내 보관함</h2>
+      <button class="close-x" id="closeShelf">✕</button>
+    </div>
+    <div id="shelfBody"></div>
+  </div>
+</div>
+
+<canvas id="renderCanvas" style="display:none;"></canvas>
+
+<script>
+// =========================================================
+// [핵심] 서버 폴더(./assets/cards/) 이미지와 문장 1:1 매칭
+// style: 'cinema' (16:9 영화자막) | 'anime' (4:3 셀애니) | 'deepblack' (9:16 딥블랙 명조)
+// =========================================================
+const ORACLE_DECK = [
+  // 촌철살인 (~어? 담백 톤 12종)
+  { id: 1, style: 'cinema', img: './assets/cards/01.jpg', text: '이미 답 알고 있으면서\n점괘 핑계 대려는 거 아니어?' },
+  { id: 2, style: 'anime', img: './assets/cards/02.jpg', text: '지금 고민하는 그 사람,\n네 생각만큼 너한테 진심은 아니야.' },
+  { id: 3, style: 'cinema', img: './assets/cards/03.jpg', text: '버티는 게 미덕인 줄 알았는데\n그냥 미련인 경우도 많아.' },
+  { id: 4, style: 'deepblack', img: '', text: '다 잘될 거라는 말보다\n지금 당장 손절할 거 하나 정하는 게 빨라.' },
+  { id: 5, style: 'anime', img: './assets/cards/04.jpg', text: '괜찮은 척하는 데\n체력을 너무 다 써버린 거 아니어?' },
+  { id: 6, style: 'cinema', img: './assets/cards/05.jpg', text: '기다리면 올 것 같지.\n안 와. 그냥 네가 먼저 움직여.' },
+  { id: 7, style: 'deepblack', img: '', text: '남 눈치 보느라 미룬 선택,\n결국 아무도 책임 안 져줘.' },
+  { id: 8, style: 'anime', img: './assets/cards/06.jpg', text: '완벽한 타이밍은 없어.\n그냥 오늘 대충 시작하는 사람이 이겨.' },
+  { id: 9, style: 'cinema', img: './assets/cards/07.jpg', text: '네가 계속 끌려가는 이유는\n착해서가 아니라 거절이 무서워서야.' },
+  { id: 10, style: 'deepblack', img: '', text: '아까운 건 지난 시간이 아니라\n앞으로도 똑같이 흘려보낼 시간이야.' },
+  { id: 11, style: 'anime', img: './assets/cards/08.jpg', text: '오늘만큼은 아무 생산적인 일 안 해도\n세상 안 무너져.' },
+  { id: 12, style: 'cinema', img: './assets/cards/09.jpg', text: '질문이 너무 복잡하면\n대부분 하기 싫다는 뜻이더라.' },
+
+  // 진지한 사유 문장 (12종)
+  { id: 13, style: 'deepblack', img: '', text: '모든 인연은 떠나기 위해 만난다.\n다만 그 시간을 함께하는 것뿐이다.' },
+  { id: 14, style: 'cinema', img: './assets/cards/10.jpg', text: '성숙한 이성과 낭만적인 마음이 한 몸에 있는 것,\n그것을 비극이라 부른다.' },
+  { id: 15, style: 'deepblack', img: '', text: '우리가 두려워하는 건 실패가 아니라,\n진심을 다했는데도 닿지 않는 순간이다.' },
+  { id: 16, style: 'anime', img: './assets/cards/11.jpg', text: '지나고 나면 아무것도 아닌 날들이\n결국 인생의 대부분을 채우고 있다.' },
+  { id: 17, style: 'cinema', img: './assets/cards/12.jpg', text: '마음이 먼저 떠난 자리에\n몸만 오래 머물러 있을 필요는 없다.' },
+  { id: 18, style: 'deepblack', img: '', text: '침묵이 길어질수록\n진짜 하고 싶은 말은 더 선명해진다.' },
+  { id: 19, style: 'anime', img: './assets/cards/13.jpg', text: '누군가를 이해한다는 건\n그 사람의 모순까지 그대로 두는 일이다.' },
+  { id: 20, style: 'cinema', img: './assets/cards/14.jpg', text: '결국 끝까지 남는 건\n거창한 계획이 아니라 매일의 태도다.' },
+  { id: 21, style: 'deepblack', img: '', text: '흔들리는 건 약해서가 아니라,\n아직 네 중심을 찾고 있는 중이라서다.' },
+  { id: 22, style: 'anime', img: './assets/cards/15.jpg', text: '어떤 계절은 아무 일도 일어나지 않아서\n오히려 오래 기억에 남는다.' },
+  { id: 23, style: 'cinema', img: './assets/cards/16.jpg', text: '돌아갈 수 없다는 사실을 받아들일 때\n비로소 다음 문이 열린다.' },
+  { id: 24, style: 'deepblack', img: '', text: '인생은 사건이 아니라,\n그 사건을 바라보는 마음의 상태다.' }
+];
+
+let freeUsed = localStorage.getItem('molla_free_used') === '1';
+let seenIds = JSON.parse(localStorage.getItem('molla_seen') || '[]');
+let shelf = JSON.parse(localStorage.getItem('molla_shelf') || '[]');
+let dialAngle = 0;
+let isSpinning = false;
+
+const modeBadge = document.getElementById('modeBadge');
+const priceNote = document.getElementById('priceNote');
+const dialBtn = document.getElementById('dialBtn');
+const dialKnob = document.getElementById('dialKnob');
+const machine = document.getElementById('machine');
+const resultModal = document.getElementById('resultModal');
+const resultSheet = document.getElementById('resultSheet');
+const shelfModal = document.getElementById('shelfModal');
+const shelfBody = document.getElementById('shelfBody');
+const shelfCount = document.getElementById('shelfCount');
+
+function updateUI() {
+  shelfCount.textContent = shelf.length;
+  if (freeUsed) {
+    modeBadge.textContent = '이미지 카드 모드 · ₩300';
+    modeBadge.classList.add('paid');
+    priceNote.textContent = '고화질 이미지 카드 저장 + 보관함 기록 (₩300)';
+  } else {
+    modeBadge.textContent = '1회 무료 맛보기';
+    modeBadge.classList.remove('paid');
+    priceNote.textContent = '첫 뽑기는 텍스트 무료 · 다음부터 이미지 카드 ₩300';
+  }
+}
+
+// 짤깍 아날로그 다이얼 사운드
+function playClickSound() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, 0.14, 0.30, 0.50].forEach((t, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = i === 3 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(i === 3 ? 280 : 520 + i * 60, ctx.currentTime + t);
+      gain.gain.setValueAtTime(0.08, ctx.currentTime + t);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.08);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + t); osc.stop(ctx.currentTime + t + 0.09);
+    });
+  } catch (e) {}
+}
+
+function pickCard() {
+  let pool = ORACLE_DECK.filter(c => !seenIds.includes(c.id));
+  if (pool.length === 0) { seenIds = []; pool = ORACLE_DECK; }
+  const picked = pool[Math.floor(Math.random() * pool.length)];
+  seenIds.push(picked.id);
+  localStorage.setItem('molla_seen', JSON.stringify(seenIds));
+  return picked;
+}
+
+function loadImage(src) {
+  return new Promise((resolve) => {
+    if (!src) return resolve(null);
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => resolve(null);
+    img.src = src;
+  });
+}
+
+// 고화질 카드 렌더링 (서버 이미지 + 무드별 자막/필름그레인)
+async function renderCardDataURL(card) {
+  await document.fonts.ready;
+  const canvas = document.getElementById('renderCanvas');
+  const ctx = canvas.getContext('2d');
+  const lines = card.text.split('\n');
+
+  if (card.style === 'deepblack') {
+    canvas.width = 1080; canvas.height = 1920;
+    ctx.fillStyle = '#090909';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 미세한 노이즈
+    ctx.fillStyle = 'rgba(255,255,255,0.015)';
+    for (let i = 0; i < 1800; i++) {
+      ctx.fillRect(Math.random() * 1080, Math.random() * 1920, 2, 2);
+    }
+
+    ctx.fillStyle = '#EAE8E3';
+    ctx.font = '300 38px "Noto Serif KR", serif';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    const startY = 860 - (lines.length - 1) * 34;
+    lines.forEach((line, idx) => {
+      ctx.fillText(line, 130, startY + idx * 68);
+    });
+
+    ctx.fillStyle = '#525252';
+    ctx.font = '400 22px "Pretendard", sans-serif';
+    ctx.fillText('— MOLLA.', 130, startY + lines.length * 68 + 52);
+    return canvas.toDataURL('image/png');
+  }
+
+  // cinema (16:9) 또는 anime (4:3)
+  const isCinema = card.style === 'cinema';
+  canvas.width = isCinema ? 1600 : 1200;
+  canvas.height = isCinema ? 900 : 900;
+
+  const img = await loadImage(card.img);
+  if (img) {
+    // 비율 맞춰 크롭(cover)
+    const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+    const w = img.width * scale, h = img.height * scale;
+    ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+  } else {
+    // 서버에 아직 이미지가 없을 때의 깔끔한 폴백 배경
+    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, isCinema ? '#24272B' : '#3C4654');
+    grad.addColorStop(1, '#121316');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // 하단 자막 가독성용 아주 자연스러운 어둠
+  const scrim = ctx.createLinearGradient(0, canvas.height * 0.62, 0, canvas.height);
+  scrim.addColorStop(0, 'rgba(0,0,0,0)');
+  scrim.addColorStop(1, 'rgba(0,0,0,0.52)');
+  ctx.fillStyle = scrim;
+  ctx.fillRect(0, canvas.height * 0.62, canvas.width, canvas.height * 0.38);
+
+  // 미세 필름 그레인
+  ctx.fillStyle = 'rgba(255,255,255,0.025)';
+  for (let i = 0; i < 1400; i++) {
+    ctx.fillRect(Math.random() * canvas.width, Math.random() * canvas.height, 2, 2);
+  }
+
+  // 자막 스타일 (영화: 담백한 고딕+얇은 외곽선 / 애니: 부드러운 화이트+살짝 번짐)
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'bottom';
+  const fontSize = isCinema ? 44 : 38;
+  const lineGap = isCinema ? 62 : 54;
+  ctx.font = isCinema
+    ? `500 ${fontSize}px "Pretendard", sans-serif`
+    : `400 ${fontSize}px "Noto Serif KR", serif`;
+
+  const bottomMargin = isCinema ? 76 : 70;
+  lines.forEach((line, idx) => {
+    const y = canvas.height - bottomMargin - (lines.length - 1 - idx) * lineGap;
+    ctx.shadowColor = 'rgba(0,0,0,0.85)';
+    ctx.shadowBlur = isCinema ? 6 : 12;
+    ctx.shadowOffsetY = 2;
+    ctx.lineWidth = isCinema ? 4 : 3;
+    ctx.strokeStyle = 'rgba(0,0,0,0.75)';
+    ctx.strokeText(line, canvas.width / 2, y);
+    ctx.fillStyle = '#F7F6F2';
+    ctx.fillText(line, canvas.width / 2, y);
+  });
+  ctx.shadowBlur = 0;
+
+  return canvas.toDataURL('image/png');
+}
+
+function downloadDataURL(dataUrl, id) {
+  const a = document.createElement('a');
+  a.href = dataUrl;
+  a.download = `molla-oracle-${id}.png`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+function saveToShelf(card, dataUrl) {
+  if (!shelf.some(item => item.id === card.id)) {
+    shelf.unshift({ id: card.id, text: card.text, dataUrl });
+    if (shelf.length > 24) shelf.pop();
+    try { localStorage.setItem('molla_shelf', JSON.stringify(shelf)); } catch (e) {}
+    updateUI();
+  }
+}
+
+async function openPaidCard(card) {
+  const dataUrl = await renderCardDataURL(card);
+  saveToShelf(card, dataUrl);
+  resultSheet.innerHTML = `
+    <div class="card-preview-wrap"><img src="${dataUrl}" alt="점괘 카드"></div>
+    <div class="actions">
+      <button class="btn btn-primary" id="downloadBtn">이미지 저장하기</button>
+      <button class="btn btn-ghost" id="closeResultBtn">닫고 한 번 더 돌리기</button>
+    </div>
+  `;
+  document.getElementById('downloadBtn').onclick = () => downloadDataURL(dataUrl, card.id);
+  document.getElementById('closeResultBtn').onclick = () => resultModal.classList.remove('open');
+  resultModal.classList.add('open');
+}
+
+function openFreeText(card) {
+  freeUsed = true;
+  localStorage.setItem('molla_free_used', '1');
+  updateUI();
+  resultSheet.innerHTML = `
+    <div class="free-card">
+      <div class="free-tag">오늘의 첫 맛보기</div>
+      <div class="free-quote">${card.text.replace(/\n/g, '<br>')}</div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="upgradeBtn">₩300으로 이 문장 이미지 카드 받기</button>
+      <button class="btn btn-ghost" id="closeFreeBtn">닫기</button>
+    </div>
+  `;
+  document.getElementById('upgradeBtn').onclick = () => openPaidCard(card);
+  document.getElementById('closeFreeBtn').onclick = () => resultModal.classList.remove('open');
+  resultModal.classList.add('open');
+}
+
+dialBtn.onclick = () => {
+  if (isSpinning) return;
+  isSpinning = true;
+  playClickSound();
+  dialAngle += 360;
+  dialKnob.style.transform = `rotate(${dialAngle}deg)`;
+  machine.classList.add('shaking');
+
+  setTimeout(async () => {
+    machine.classList.remove('shaking');
+    const card = pickCard();
+    if (!freeUsed) {
+      openFreeText(card);
+    } else {
+      await openPaidCard(card);
+    }
+    isSpinning = false;
+  }, 760);
+};
+
+// 보관함 열기
+document.getElementById('openShelf').onclick = () => {
+  if (shelf.length === 0) {
+    shelfBody.innerHTML = '<div class="shelf-empty">아직 뽑은 이미지 카드가 없어.</div>';
+  } else {
+    shelfBody.innerHTML = `<div class="shelf-grid">${
+      shelf.map((item, idx) => `<div class="shelf-item" data-idx="${idx}"><img src="${item.dataUrl}" alt="보관 카드"></div>`).join('')
+    }</div>`;
+    shelfBody.querySelectorAll('.shelf-item').forEach(el => {
+      el.onclick = () => {
+        const item = shelf[el.dataset.idx];
+        shelfModal.classList.remove('open');
+        resultSheet.innerHTML = `
+          <div class="card-preview-wrap"><img src="${item.dataUrl}" alt="점괘 카드"></div>
+          <div class="actions">
+            <button class="btn btn-primary" id="dlShelf">이미지 저장하기</button>
+            <button class="btn btn-ghost" id="closeShelfView">닫기</button>
+          </div>
+        `;
+        document.getElementById('dlShelf').onclick = () => downloadDataURL(item.dataUrl, item.id);
+        document.getElementById('closeShelfView').onclick = () => resultModal.classList.remove('open');
+        resultModal.classList.add('open');
+      };
+    });
+  }
+  shelfModal.classList.add('open');
+};
+
+document.getElementById('closeShelf').onclick = () => shelfModal.classList.remove('open');
+resultModal.onclick = (e) => { if (e.target === resultModal) resultModal.classList.remove('open'); };
+shelfModal.onclick = (e) => { if (e.target === shelfModal) resultModal.classList.remove('open'); };
+
+updateUI();
+</script>
+</body>
+</html>
