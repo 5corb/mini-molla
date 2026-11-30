@@ -247,6 +247,11 @@
   width: 100%;
   max-width: 312px;
   margin: 0 auto;
+  transition: max-width 360ms var(--ease-editorial);
+}
+
+.card-stage[data-wide="true"] {
+  max-width: 100%;
 }
 
 .card-frame {
@@ -258,13 +263,22 @@
   background: var(--bg-darkroom);
   box-shadow: var(--shadow-card);
   transition: aspect-ratio 360ms var(--ease-editorial),
+    max-width 360ms var(--ease-editorial),
     transform 260ms var(--ease-editorial),
     box-shadow 360ms var(--ease-editorial);
 }
 
+.card-frame[data-ratio="16:9"] {
+  aspect-ratio: 16 / 9;
+}
+
+.card-frame[data-ratio="4:3"] {
+  aspect-ratio: 4 / 3;
+}
+
 .card-frame[data-ratio="9:16"] {
   aspect-ratio: 9 / 16;
-  max-width: 286px;
+  max-width: 248px;
   margin: 0 auto;
 }
 
@@ -367,7 +381,7 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
-  background: rgba(14, 14, 16, 0.88);
+  background: #0e0e10;
   color: var(--ink-inverse);
   opacity: 0;
   pointer-events: none;

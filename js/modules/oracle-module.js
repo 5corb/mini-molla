@@ -1,14 +1,13 @@
 /**
- * Mini MOLLA — Module 01: 한줄점괘 가챠 Controller
+ * Mini MOLLA — Module 01: 한줄점괘 통합 컨트롤러
  *
- * 흐름:
- * 1) idle: 질문 떠올리기 (선택 1줄 입력) + 무광 암실 플레이트
- * 2) free_taste: 1회 무료 텍스트 맛보기 (안개 걷힘 연출 → 모노크롬 명조 텍스트 카드)
- * 3) paid_print: ₩300 인화 결제 → ./assets/cards/ 실사·셀·딥블랙 에셋 + Canvas 1080px+ PNG 합성
- *    → 안개 걷히듯(blur → 선명) 차분한 인화 연출 → 3:4 / 9:16 PNG 저장 & 보관함 자동 소장
+ * 통합 구성:
+ * - 기존 24종 촌철살인/사유 문장 + 16:9 영화 / 4:3 셀애니 / 9:16 딥블랙 3포맷 + 짤깍 아날로그 사운드
+ * - 미니몰라 암실 인화 연출(화면 소프트 블러 → blur→선명 안개 걷힘) — 장난감 캡슐 전면 배제
+ * - 1회 무료 텍스트 맛보기 → ₩300 결제 바텀시트 → 1080px+ PNG 저장 & 통합 보관함 자동 소장
  */
 
-import { ORACLE_DECK } from '../data/oracle-deck.js';
+import { ORACLE_DECK, STYLE_META } from '../data/oracle-deck.js';
 import {
   loadState,
   updateState,
@@ -29,6 +28,31 @@ function escapeHtml(text) {
     .replace(/"/g, '&quot;');
 }
 
+/**
+ * Quiet tactile analog shutter/dial click via Web Audio API
+ */
+function playAnalogClick() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    [0, 0.13, 0.28].forEach((t, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = i === 2 ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(i === 2 ? 270 : 480 + i * 55, ctx.currentTime + t);
+      gain.gain.setValueAtTime(0.055, ctx.currentTime + t);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.07);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + t);
+      osc.stop(ctx.currentTime + t + 0.08);
+    });
+  } catch {
+    // AudioContext blocked or unsupported — fail silently
+  }
+}
+
 export function createOracleModule({
   containerEl,
   appShellEl,
@@ -37,15 +61,14 @@ export function createOracleModule({
   onOpenBuilderBridge,
   showToast,
 }) {
-  // Module local runtime state
   let viewState = 'idle'; // 'idle' | 'taste' | 'print'
   let isBusy = false;
   let activeCard = null;
   let activeQuestion = '';
   let includeQuestionOnCard = false;
   let activeDateLabel = formatDateStamp();
-  let activeRatio = '3:4';
-  let currentRender = null; // { blob, dataUrl, width, height, ratio }
+  let renderMode = 'native'; // 'native' (16:9 / 4:3 / 9:16) | 'wallpaper' (9:16)
+  let currentRender = null;
 
   function revokeCurrentUrl() {
     if (currentRender && currentRender.dataUrl) {
@@ -54,17 +77,15 @@ export function createOracleModule({
     }
   }
 
-  /**
-   * Pick a fresh oracle card avoiding immediate repeats
-   */
+  function getStyleMeta(card) {
+    return STYLE_META[card.style] || STYLE_META.cinema;
+  }
+
   function drawNextCard() {
     const state = loadState();
     const recent = new Set(state.oracle.lastDrawnIds || []);
     let candidates = ORACLE_DECK.filter((c) => !recent.has(c.id));
-
-    if (candidates.length === 0) {
-      candidates = [...ORACLE_DECK];
-    }
+    if (candidates.length === 0) candidates = [...ORACLE_DECK];
 
     const picked = candidates[Math.floor(Math.random() * candidates.length)];
 
@@ -78,9 +99,6 @@ export function createOracleModule({
     return picked;
   }
 
-  /**
-   * Render module scaffold into main stage
-   */
   function mount() {
     const state = loadState();
     const freeAvailable = !state.oracle.freeTasteUsed;
@@ -89,14 +107,14 @@ export function createOracleModule({
       <header class="stage-header">
         <p class="stage-eyebrow">MODULE 01 · ONE-LINE ORACLE</p>
         <h1 class="stage-title" id="oracle-stage-title">
-          질문 하나를 떠올리고<br />한 줄을 꺼내보세요
+          지금 머릿속 질문 하나,<br />떠올리고 꺼내보세요
         </h1>
         <p class="stage-desc" id="oracle-stage-desc">
-          90년대 인디 필름 · 셀 프레임 · 딥 블랙 명조 카드
+          90s 인디 영화 · 셀 애니 · 딥 블랙 명조 카드
         </p>
       </header>
 
-      <section class="card-stage" aria-live="polite">
+      <section class="card-stage" id="oracle-card-stage" aria-live="polite">
         <div class="card-frame" id="oracle-card-frame" data-ratio="3:4">
           <div class="develop-overlay" id="develop-overlay" aria-hidden="true">
             <span class="develop-status" id="develop-status-text">장면을 인화하는 중</span>
@@ -127,6 +145,7 @@ export function createOracleModule({
 
   function renderIdleView(freeAvailable) {
     viewState = 'idle';
+    const stageEl = containerEl.querySelector('#oracle-card-stage');
     const frameEl = containerEl.querySelector('#oracle-card-frame');
     const layerEl = containerEl.querySelector('#oracle-reveal-layer');
     const reflectionEl = containerEl.querySelector('#oracle-reflection');
@@ -136,29 +155,30 @@ export function createOracleModule({
 
     if (!frameEl || !layerEl || !controlsEl) return;
 
+    stageEl.dataset.wide = 'false';
     frameEl.dataset.ratio = '3:4';
     reflectionEl.hidden = true;
     reflectionEl.classList.remove('is-visible');
 
-    titleEl.innerHTML = '질문 하나를 떠올리고<br />한 줄을 꺼내보세요';
+    titleEl.innerHTML = '지금 머릿속 질문 하나,<br />떠올리고 꺼내보세요';
     descEl.textContent = freeAvailable
-      ? '첫 1회는 텍스트로 무료 체험할 수 있어요'
-      : '90년대 인디 필름 · 셀 프레임 · 딥 블랙 명조 카드';
+      ? '첫 1회는 텍스트로 무료 맛보기 · 24종 촌철살인·사유 문장'
+      : '90s 인디 영화(16:9) · 셀 애니(4:3) · 딥 블랙 명조(9:16)';
 
     layerEl.className = 'reveal-layer';
     layerEl.innerHTML = `
       <button type="button" class="plate-idle" id="idle-plate-trigger" aria-label="한줄점괘 카드 뽑기">
         <div class="plate-idle-top">
           <span>UNEXPOSED</span>
-          <span>MINI MOLLA</span>
+          <span>MOLLA.</span>
         </div>
         <div class="plate-idle-center">
           <span class="plate-rule" aria-hidden="true"></span>
-          <p class="plate-prompt">지금 마음에 걸린 질문 하나를<br />조용히 떠올려 보세요</p>
-          <span class="plate-hint">화면을 눌러 인화 시작</span>
+          <p class="plate-prompt">타로 한 장 뽑듯,<br />오늘의 한 줄을 인화합니다</p>
+          <span class="plate-hint">화면을 눌러 조용히 시작</span>
         </div>
         <div class="plate-idle-bottom">
-          <span class="plate-mode-tag">${freeAvailable ? 'FREE TASTE · 1/1' : '1080PX PNG PRINT'}</span>
+          <span class="plate-mode-tag">${freeAvailable ? 'FREE TASTE · 1/1' : '1080PX+ PNG PRINT'}</span>
           <span class="plate-mode-tag">${freeAvailable ? '₩0' : '₩300'}</span>
         </div>
       </button>
@@ -171,7 +191,7 @@ export function createOracleModule({
           type="text"
           id="oracle-question-input"
           class="question-input"
-          maxlength="36"
+          maxlength="32"
           placeholder="마음속 질문 한 줄 (입력하지 않아도 돼요)"
           value="${escapeHtml(activeQuestion)}"
           autocomplete="off"
@@ -185,19 +205,19 @@ export function createOracleModule({
             />
             <span>인화 카드에 질문 메모 함께 남기기</span>
           </label>
-          <span id="question-char-count">${activeQuestion.length}/36</span>
+          <span id="question-char-count">${activeQuestion.length}/32</span>
         </div>
       </div>
 
       <button type="button" class="btn-primary" id="primary-draw-btn">
-        ${freeAvailable ? '무료로 한 줄 먼저 보기' : '새 이미지 카드 인화하기 · ₩300'}
+        ${freeAvailable ? '무료로 한 줄 먼저 보기' : '이미지 카드 인화하기 · ₩300'}
       </button>
 
       <p class="helper-caption">
         ${
           freeAvailable
-            ? '첫 1회 텍스트 무료 맛보기 · 1080px 고화질 이미지 카드 ₩300'
-            : '1080px 고화질 PNG 저장 · 내 보관함에 자동 소장'
+            ? '첫 뽑기는 텍스트 무료 · 다음부터 고화질 이미지 카드 ₩300'
+            : '1080px+ 고화질 PNG 저장 · 내 보관함 자동 기록'
         }
       </p>
     `;
@@ -210,7 +230,7 @@ export function createOracleModule({
 
     inputEl.addEventListener('input', () => {
       activeQuestion = inputEl.value;
-      charCountEl.textContent = `${activeQuestion.length}/36`;
+      charCountEl.textContent = `${activeQuestion.length}/32`;
     });
 
     toggleEl.addEventListener('change', () => {
@@ -219,6 +239,7 @@ export function createOracleModule({
 
     const triggerDraw = () => {
       if (isBusy) return;
+      playAnalogClick();
       activeQuestion = inputEl.value.trim();
       includeQuestionOnCard = toggleEl.checked;
       const latest = loadState();
@@ -234,11 +255,11 @@ export function createOracleModule({
   }
 
   /**
-   * Calm Darkroom Mist-Clearing Choreography (blur -> sharp)
-   * No toy capsules or bouncy gimmicks.
+   * Darkroom Mist-Clearing Choreography (화면 소프트 블러 → 카드 안개 걷힘 blur→선명)
    */
-  async function runDarkroomDevelop(statusMessage, asyncPrepareWork) {
+  async function runDarkroomDevelop(statusMessage, targetRatio, asyncPrepareWork) {
     isBusy = true;
+    const stageEl = containerEl.querySelector('#oracle-card-stage');
     const frameEl = containerEl.querySelector('#oracle-card-frame');
     const statusEl = containerEl.querySelector('#develop-status-text');
     const layerEl = containerEl.querySelector('#oracle-reveal-layer');
@@ -247,45 +268,39 @@ export function createOracleModule({
     reflectionEl.classList.remove('is-visible');
     statusEl.textContent = statusMessage;
 
-    // 1. Gently blur the surrounding screen and enter darkroom focus
+    // 1. Gently dim & soft-blur surrounding UI while entering darkroom focus
     appShellEl.classList.add('is-developing');
     frameEl.classList.add('state-developing');
 
-    // 2. Run actual render / draw work alongside a quiet minimum breathing beat (580ms)
-    const [workResult] = await Promise.all([
-      asyncPrepareWork(),
-      sleep(580),
-    ]);
+    // 2. Prepare image/canvas alongside a calm minimum breathing beat (580ms)
+    const [workResult] = await Promise.all([asyncPrepareWork(), sleep(580)]);
 
-    // 3. Place new content inside reveal layer in blurred mist state
+    // 3. Adjust frame ratio smoothly for 16:9 cinema / 4:3 anime / 9:16 deepblack
+    stageEl.dataset.wide = targetRatio === '16:9' || targetRatio === '4:3' ? 'true' : 'false';
+    frameEl.dataset.ratio = targetRatio;
+
+    // 4. Mount revealed content in blurred mist state & force reflow
     layerEl.className = 'reveal-layer is-mist';
     workResult.applyContent(layerEl);
-
-    // Force browser style flush so transition from blur(22px) -> blur(0px) always fires cleanly
     void layerEl.offsetWidth;
 
-    // 4. Dissolve darkroom veil & clear the mist smoothly into crisp focus
+    // 5. Lift veil & clear mist smoothly into razor-sharp focus
     frameEl.classList.remove('state-developing');
     requestAnimationFrame(() => {
       layerEl.classList.remove('is-mist');
       layerEl.classList.add('is-clearing');
     });
 
-    // 5. Gently unblur surrounding chrome halfway through the print clearing
     await sleep(620);
     appShellEl.classList.remove('is-developing');
 
-    await sleep(360);
+    await sleep(340);
     if (typeof workResult.afterReveal === 'function') {
       workResult.afterReveal();
     }
-
     isBusy = false;
   }
 
-  /**
-   * Flow A: 1회 무료 텍스트 맛보기
-   */
   async function startFreeTasteFlow() {
     const picked = drawNextCard();
     activeCard = picked;
@@ -297,7 +312,7 @@ export function createOracleModule({
       return s;
     });
 
-    await runDarkroomDevelop('한 줄을 고르는 중', async () => ({
+    await runDarkroomDevelop('오늘의 한 줄을 고르는 중', '3:4', async () => ({
       applyContent(layerEl) {
         layerEl.innerHTML = buildTasteCardHtml(picked, activeQuestion);
       },
@@ -308,6 +323,7 @@ export function createOracleModule({
   }
 
   function buildTasteCardHtml(card, question) {
+    const meta = getStyleMeta(card);
     const qHtml = question
       ? `<p class="taste-question-echo">“${escapeHtml(question)}”</p>`
       : '';
@@ -316,7 +332,7 @@ export function createOracleModule({
       <article class="taste-card" aria-label="무료 텍스트 맛보기 카드">
         <div class="taste-top">
           <span>NO. ${card.number}</span>
-          <span class="taste-badge">텍스트 맛보기</span>
+          <span class="taste-badge">오늘의 첫 맛보기</span>
         </div>
 
         <div class="taste-body">
@@ -326,8 +342,8 @@ export function createOracleModule({
 
         <div class="taste-footer">
           <p class="taste-lock-copy">
-            <strong>${escapeHtml(card.styleLabel)}</strong> 배경이 잠겨 있어요.<br />
-            1080px 고화질 카드로 인화해 소장할 수 있습니다.
+            <strong>${escapeHtml(meta.label)} (${meta.ratio})</strong> 프레임이 잠겨 있어요.<br />
+            ₩300으로 고화질 이미지 카드를 인화해 소장할 수 있습니다.
           </p>
         </div>
       </article>
@@ -336,6 +352,8 @@ export function createOracleModule({
 
   function renderTasteContent(alreadyInDom) {
     viewState = 'taste';
+    const meta = getStyleMeta(activeCard);
+    const stageEl = containerEl.querySelector('#oracle-card-stage');
     const frameEl = containerEl.querySelector('#oracle-card-frame');
     const layerEl = containerEl.querySelector('#oracle-reveal-layer');
     const reflectionEl = containerEl.querySelector('#oracle-reflection');
@@ -343,6 +361,7 @@ export function createOracleModule({
     const titleEl = containerEl.querySelector('#oracle-stage-title');
     const descEl = containerEl.querySelector('#oracle-stage-desc');
 
+    stageEl.dataset.wide = 'false';
     frameEl.dataset.ratio = '3:4';
     if (!alreadyInDom) {
       layerEl.className = 'reveal-layer';
@@ -350,19 +369,20 @@ export function createOracleModule({
     }
 
     titleEl.innerHTML = '오늘의 한 줄이<br />도착했어요';
-    descEl.textContent = '마음에 남는다면 고화질 이미지 카드로 인화해 보세요';
+    descEl.textContent = `${activeCard.toneLabel} · 마음에 남는다면 이미지 카드로 인화해 보세요`;
 
     containerEl.querySelector('#reflection-style-label').textContent =
-      `예정 프레임 · ${activeCard.styleLabel}`;
+      `인화 예정 포맷 · ${meta.label} (${meta.ratio})`;
     containerEl.querySelector('#reflection-number-label').textContent =
       `NO. ${activeCard.number}`;
-    containerEl.querySelector('#reflection-note-text').textContent = activeCard.note;
+    containerEl.querySelector('#reflection-note-text').textContent =
+      '고화질 PNG로 인화하면 보관함에 자동 저장되고, 추후 미니몰라 페이지에도 붙일 수 있어요.';
     reflectionEl.hidden = false;
     requestAnimationFrame(() => reflectionEl.classList.add('is-visible'));
 
     controlsEl.innerHTML = `
       <button type="button" class="btn-primary" id="upgrade-taste-btn">
-        이 문장으로 이미지 카드 인화하기 · ₩300
+        ₩300으로 이 문장 이미지 카드 인화하기
       </button>
       <div class="btn-row-split">
         <button type="button" class="btn-secondary" id="taste-redraw-btn">
@@ -372,7 +392,7 @@ export function createOracleModule({
           미니몰라 미리보기
         </button>
       </div>
-      <p class="helper-caption">무료 맛보기를 사용했어요 · 인화 시 1080px PNG 저장 &amp; 보관함 영구 소장</p>
+      <p class="helper-caption">무료 맛보기를 사용했어요 · 인화 시 ${meta.sizeLabel} 고화질 PNG 저장</p>
     `;
 
     controlsEl.querySelector('#upgrade-taste-btn').addEventListener('click', () => {
@@ -391,28 +411,29 @@ export function createOracleModule({
     });
   }
 
-  /**
-   * Flow B: Upgrade the exact free-taste oracle into a ₩300 high-res image card
-   */
   async function upgradeCurrentCardToPrint() {
+    const meta = getStyleMeta(activeCard);
     const payResult = await payment.requestMicroPayment({
       itemName: `한줄점괘 이미지 카드 인화 (NO. ${activeCard.number})`,
-      itemSub: `${activeCard.styleLabel} · 1080px 고화질 PNG + 보관함 소장`,
+      itemSub: `${meta.label} (${meta.sizeLabel}) · PNG 저장 + 보관함 소장`,
       amountKRW: 300,
     });
 
     if (!payResult.approved) return;
 
-    await developAndStorePrintCard(activeCard, activeQuestion, includeQuestionOnCard, activeDateLabel);
+    playAnalogClick();
+    await developAndStorePrintCard(
+      activeCard,
+      activeQuestion,
+      includeQuestionOnCard,
+      activeDateLabel
+    );
   }
 
-  /**
-   * Flow C: Draw a brand-new ₩300 high-res image card directly
-   */
   async function startNewPaidPrintFlow() {
     const payResult = await payment.requestMicroPayment({
       itemName: '한줄점괘 이미지 카드 인화',
-      itemSub: '90s 인디 필름·셀 프레임·딥 블랙 명조 · 1080px PNG',
+      itemSub: '90s 영화(16:9) · 셀 애니(4:3) · 딥 블랙 명조(9:16)',
       amountKRW: 300,
     });
 
@@ -421,20 +442,29 @@ export function createOracleModule({
     const picked = drawNextCard();
     activeCard = picked;
     activeDateLabel = formatDateStamp();
-    await developAndStorePrintCard(picked, activeQuestion, includeQuestionOnCard, activeDateLabel);
+    await developAndStorePrintCard(
+      picked,
+      activeQuestion,
+      includeQuestionOnCard,
+      activeDateLabel
+    );
   }
 
-  /**
-   * Composite high-res 1080px PNG, animate blur -> sharp reveal, and persist to Archive
-   */
-  async function developAndStorePrintCard(card, question, includeQ, dateLabel, skipSave = false) {
-    activeRatio = '3:4';
+  async function developAndStorePrintCard(
+    card,
+    question,
+    includeQ,
+    dateLabel,
+    skipSave = false
+  ) {
+    renderMode = 'native';
     viewState = 'print';
+    const meta = getStyleMeta(card);
 
-    await runDarkroomDevelop('장면을 인화하는 중', async () => {
+    await runDarkroomDevelop('장면을 인화하는 중', meta.ratio, async () => {
       revokeCurrentUrl();
       const rendered = await renderOracleCardPng(card, {
-        ratio: activeRatio,
+        mode: renderMode,
         question,
         includeQuestion: includeQ,
         dateLabel,
@@ -449,12 +479,11 @@ export function createOracleModule({
           itemType: 'oracle_card',
           assetId: card.id,
           number: card.number,
-          styleLabel: card.styleLabel,
-          layout: card.layout,
-          scrimStrength: card.scrimStrength,
+          style: card.style,
+          styleLabel: meta.label,
+          toneLabel: card.toneLabel,
           image: card.image,
           headline: card.headline,
-          note: card.note,
           question,
           includeQuestion: includeQ,
           createdAt: new Date().toISOString(),
@@ -466,7 +495,6 @@ export function createOracleModule({
           s.oracle.totalPaidPrints = (s.oracle.totalPaidPrints || 0) + 1;
           return s;
         });
-
         onInventoryChange();
       }
 
@@ -489,7 +517,7 @@ export function createOracleModule({
       <div class="print-image-wrap">
         <img
           src="${dataUrl}"
-          alt="미니몰라 한줄점괘 카드 ${card.number}: ${escapeHtml(card.headline.replace(/\n/g, ' '))}"
+          alt="MOLLA 한줄점괘 카드 ${card.number}: ${escapeHtml(card.headline.replace(/\n/g, ' '))}"
           class="print-image"
           id="rendered-print-img"
         />
@@ -499,6 +527,9 @@ export function createOracleModule({
 
   function renderPrintContent(alreadyInDom) {
     viewState = 'print';
+    const meta = getStyleMeta(activeCard);
+    const activeRatio = renderMode === 'wallpaper' ? '9:16' : meta.ratio;
+    const stageEl = containerEl.querySelector('#oracle-card-stage');
     const frameEl = containerEl.querySelector('#oracle-card-frame');
     const layerEl = containerEl.querySelector('#oracle-reveal-layer');
     const reflectionEl = containerEl.querySelector('#oracle-reflection');
@@ -506,6 +537,7 @@ export function createOracleModule({
     const titleEl = containerEl.querySelector('#oracle-stage-title');
     const descEl = containerEl.querySelector('#oracle-stage-desc');
 
+    stageEl.dataset.wide = activeRatio === '16:9' || activeRatio === '4:3' ? 'true' : 'false';
     frameEl.dataset.ratio = activeRatio;
 
     if (!alreadyInDom && currentRender) {
@@ -514,42 +546,51 @@ export function createOracleModule({
     }
 
     titleEl.innerHTML = '카드가 선명하게<br />인화되었어요';
-    descEl.textContent = `${activeCard.styleLabel} · 1080px 고화질 PNG 저장 준비 완료`;
+    descEl.textContent = `${meta.label} · ${currentRender ? `${currentRender.width}×${currentRender.height}` : meta.sizeLabel} PNG`;
 
-    containerEl.querySelector('#reflection-style-label').textContent = activeCard.styleLabel;
+    containerEl.querySelector('#reflection-style-label').textContent =
+      `${meta.label} · ${activeCard.toneLabel}`;
     containerEl.querySelector('#reflection-number-label').textContent =
       `NO. ${activeCard.number} · ${activeDateLabel}`;
-    containerEl.querySelector('#reflection-note-text').textContent = activeCard.note;
+    containerEl.querySelector('#reflection-note-text').textContent =
+      activeCard.headline.replace(/\n/g, ' ');
     reflectionEl.hidden = false;
     requestAnimationFrame(() => reflectionEl.classList.add('is-visible'));
 
+    const showFormatToggle = activeCard.style !== 'deepblack';
+    const ratioSwitcherHtml = showFormatToggle
+      ? `
+        <div class="ratio-switcher" role="group" aria-label="저장 비율 선택">
+          <button
+            type="button"
+            class="ratio-btn"
+            data-mode="native"
+            aria-pressed="${renderMode === 'native' ? 'true' : 'false'}"
+          >
+            오리지널 (${meta.ratio} · ${meta.sizeLabel})
+          </button>
+          <button
+            type="button"
+            class="ratio-btn"
+            data-mode="wallpaper"
+            aria-pressed="${renderMode === 'wallpaper' ? 'true' : 'false'}"
+          >
+            배경화면 (9:16 · 1080×1920)
+          </button>
+        </div>
+      `
+      : '';
+
     controlsEl.innerHTML = `
-      <div class="ratio-switcher" role="group" aria-label="저장 비율 선택">
-        <button
-          type="button"
-          class="ratio-btn"
-          data-ratio="3:4"
-          aria-pressed="${activeRatio === '3:4' ? 'true' : 'false'}"
-        >
-          3:4 카드 (1080×1440)
-        </button>
-        <button
-          type="button"
-          class="ratio-btn"
-          data-ratio="9:16"
-          aria-pressed="${activeRatio === '9:16' ? 'true' : 'false'}"
-        >
-          9:16 스토리 (1080×1920)
-        </button>
-      </div>
+      ${ratioSwitcherHtml}
 
       <button type="button" class="btn-primary" id="save-png-btn">
-        1080px PNG 저장하기
+        고화질 PNG 저장하기
       </button>
 
       <div class="btn-row-split">
         <button type="button" class="btn-secondary" id="print-again-btn">
-          다시 뽑기 · ₩300
+          한 번 더 뽑기 · ₩300
         </button>
         <button type="button" class="btn-secondary" id="pin-to-molla-btn">
           미니몰라에 붙이기
@@ -557,40 +598,40 @@ export function createOracleModule({
       </div>
 
       <p class="ios-save-tip">
-        아이폰 사파리에서는 카드를 길게 눌러 바로 사진 앱에 저장할 수도 있어요
+        아이폰 사파리에서는 카드를 길게 눌러 사진 앱에 바로 저장할 수도 있어요
       </p>
     `;
 
-    // Ratio switch handler (re-composites 1080px PNG cleanly)
     controlsEl.querySelectorAll('.ratio-btn').forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const nextRatio = btn.dataset.ratio;
-        if (isBusy || nextRatio === activeRatio) return;
+        const nextMode = btn.dataset.mode;
+        if (isBusy || nextMode === renderMode) return;
         isBusy = true;
-        activeRatio = nextRatio;
+        renderMode = nextMode;
+        const nextRatio = nextMode === 'wallpaper' ? '9:16' : meta.ratio;
+        stageEl.dataset.wide = nextRatio === '16:9' || nextRatio === '4:3' ? 'true' : 'false';
         frameEl.dataset.ratio = nextRatio;
 
         controlsEl.querySelectorAll('.ratio-btn').forEach((b) => {
-          b.setAttribute('aria-pressed', b.dataset.ratio === nextRatio ? 'true' : 'false');
+          b.setAttribute('aria-pressed', b.dataset.mode === nextMode ? 'true' : 'false');
         });
 
         try {
           revokeCurrentUrl();
           const rendered = await renderOracleCardPng(activeCard, {
-            ratio: activeRatio,
+            mode: renderMode,
             question: activeQuestion,
             includeQuestion: includeQuestionOnCard,
             dateLabel: activeDateLabel,
           });
           currentRender = rendered;
           const imgEl = containerEl.querySelector('#rendered-print-img');
-          if (imgEl) {
-            imgEl.src = rendered.dataUrl;
-          }
+          if (imgEl) imgEl.src = rendered.dataUrl;
+          descEl.textContent = `${meta.label} · ${rendered.width}×${rendered.height} PNG`;
           showToast(
-            nextRatio === '9:16'
-              ? '9:16 스토리 규격(1080×1920)으로 인화했어요'
-              : '3:4 카드 규격(1080×1440)으로 인화했어요'
+            nextMode === 'wallpaper'
+              ? '9:16 배경화면(1080×1920)으로 인화했어요'
+              : `오리지널 ${meta.ratio}(${meta.sizeLabel})로 인화했어요`
           );
         } finally {
           isBusy = false;
@@ -598,52 +639,44 @@ export function createOracleModule({
       });
     });
 
-    // Save 1080px+ PNG
     controlsEl.querySelector('#save-png-btn').addEventListener('click', async () => {
       if (!currentRender || isBusy) return;
-      const ratioSlug = activeRatio === '9:16' ? 'story' : 'card';
-      const filename = `mini-molla-oracle-${activeCard.number}-${ratioSlug}.png`;
+      const slug = renderMode === 'wallpaper' ? 'wallpaper' : activeCard.style;
+      const filename = `molla-oracle-${activeCard.number}-${slug}.png`;
       const result = await saveRenderedPng(currentRender.blob, filename);
       if (result.method === 'download') {
-        showToast('1080px 고화질 PNG 저장을 시작했어요');
+        showToast('고화질 PNG 저장을 시작했어요');
       } else if (result.method === 'share') {
         showToast('공유 시트에서 이미지 저장을 완료했어요');
       }
     });
 
-    // Draw another card
     controlsEl.querySelector('#print-again-btn').addEventListener('click', () => {
       if (isBusy) return;
       activeQuestion = '';
       renderIdleView(false);
     });
 
-    // Connect to upcoming Mini MOLLA Builder
     controlsEl.querySelector('#pin-to-molla-btn').addEventListener('click', () => {
       onOpenBuilderBridge(activeCard);
     });
   }
 
-  /**
-   * Re-open any collected card from Archive Drawer (no extra payment!)
-   */
   async function openArchivedCard(item) {
     if (isBusy) return;
-    activeCard = {
+    const fromDeck = ORACLE_DECK.find((c) => c.id === item.assetId);
+    activeCard = fromDeck || {
       id: item.assetId,
       number: item.number,
-      styleLabel: item.styleLabel,
-      layout: item.layout || 'subtitle',
-      scrimStrength: typeof item.scrimStrength === 'number' ? item.scrimStrength : 0.78,
+      style: item.style || 'cinema',
+      toneLabel: item.toneLabel || '한줄점괘',
       image: item.image,
       headline: item.headline,
-      note: item.note,
     };
     activeQuestion = item.question || '';
     includeQuestionOnCard = Boolean(item.includeQuestion);
     activeDateLabel = item.dateLabel || formatDateStamp();
 
-    // Ensure oracle module DOM is mounted
     if (!containerEl.querySelector('#oracle-card-frame')) {
       mount();
     }
@@ -662,7 +695,7 @@ export function createOracleModule({
     activeCard = null;
     activeQuestion = '';
     includeQuestionOnCard = false;
-    activeRatio = '3:4';
+    renderMode = 'native';
     viewState = 'idle';
     mount();
   }
