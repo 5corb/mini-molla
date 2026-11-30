@@ -512,9 +512,12 @@
 
       <div class="flex flex-col gap-2">
         <button id="btnUpgradeToCard" type="button" class="w-full py-3.5 rounded-2xl bg-ink text-white text-[13.5px] font-semibold hover:bg-ink/90 transition-colors">
-          ₩300으로 이 문장 이미지 카드 인화하기
+          ₩300으로 5종 에디션 전부 인화하기
         </button>
-        <button id="btnCloseFree" type="button" class="w-full py-3 rounded-2xl bg-coolBg text-muted text-[13px] font-medium hover:text-ink transition-colors">
+        <p class="text-center text-[11px] text-muted">
+          같은 무드의 90s 영화 · 셀 애니 짝꿍 + 딥 블랙 + 영수증 · 4종 비율 포함
+        </p>
+        <button id="btnCloseFree" type="button" class="w-full py-2.5 rounded-2xl bg-coolBg text-muted text-[13px] font-medium hover:text-ink transition-colors">
           닫기
         </button>
       </div>
@@ -523,18 +526,18 @@
 
   <!-- ==========================================
        MODAL 2: HIGH-RES PRINT STUDIO (DRAW 2+ / UPGRADED)
-       Choose Background Mood (Movie / Anime / Snap / Deep Black / Receipt) + Ratio!
+       1 Oracle -> Paired Movie & Cel Anime Twins + Deep Black + Receipt + 4 Ratios!
   =========================================== -->
   <div id="cardModal" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="이미지 카드 인화 결과">
     <div id="cardModalSheet" class="w-full max-w-[404px] bg-white rounded-3xl p-4 border border-hairline shadow-2xl flex flex-col gap-3 my-auto">
       <!-- Top Bar -->
       <div class="flex items-center justify-between px-0.5">
-        <div class="flex items-center gap-2">
-          <span id="cardOracleBadge" class="font-mono text-[10.5px] font-semibold text-ink">ORACLE NO.01</span>
-          <span id="cardCatBadge" class="text-[11px] text-muted"></span>
-          <span id="cardResBadge" class="font-mono text-[10px] text-muted"></span>
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span id="cardOracleBadge" class="font-mono text-[10.5px] font-semibold text-ink shrink-0">ORACLE NO.01</span>
+          <span id="cardPairBadge" class="text-[11px] text-muted truncate"></span>
+          <span id="cardResBadge" class="font-mono text-[10px] text-muted shrink-0"></span>
         </div>
-        <button id="btnCloseCardX" type="button" class="w-8 h-8 rounded-full bg-coolBg border border-hairline flex items-center justify-center text-ink text-[13px] hover:border-ink/40" aria-label="닫기">✕</button>
+        <button id="btnCloseCardX" type="button" class="w-8 h-8 rounded-full bg-coolBg border border-hairline flex items-center justify-center text-ink text-[13px] hover:border-ink/40 shrink-0" aria-label="닫기">✕</button>
       </div>
 
       <!-- Rendered 1080px+ PNG Image Preview (Long-press saveable on iPhone Safari!) -->
@@ -542,7 +545,7 @@
         <img
           id="cardPreviewImg"
           alt="인화된 미니몰라 한줄점괘 카드"
-          class="mist-reveal max-w-full max-h-[46dvh] w-auto h-auto rounded-xl shadow-lg block"
+          class="mist-reveal max-w-full max-h-[45dvh] w-auto h-auto rounded-xl shadow-lg block"
         />
       </div>
 
@@ -580,7 +583,7 @@
       <!-- Primary Save & Redraw Actions -->
       <div class="grid grid-cols-2 gap-2 pt-0.5">
         <button id="btnSavePng" type="button" class="py-3 rounded-2xl bg-ink text-white text-[13px] font-semibold hover:bg-ink/90 transition-colors">
-          고화질 PNG 저장
+          이 버전 PNG 저장
         </button>
         <button id="btnSpinAgain" type="button" class="py-3 rounded-2xl bg-coolBg border border-hairline text-ink text-[13px] font-semibold hover:border-ink/40 transition-colors">
           한 번 더 뽑기
@@ -588,7 +591,7 @@
       </div>
 
       <p class="text-center text-[10.5px] text-muted">
-        아이폰 사파리에서는 이미지를 길게 눌러 사진 앱에 바로 저장할 수도 있어요
+        한 번 인화하면 영화·셀 애니·딥 블랙·영수증 버전을 자유롭게 바꿔 저장할 수 있어요
       </p>
     </div>
   </div>
@@ -638,139 +641,88 @@
       'use strict';
 
       // ==========================================
-      // 1. 24 CURATED QUOTES (5:5 WITTY & DEEP, ZERO HANJA)
-      //    Each quote paired with BOTH a real 90s Cinema still & a real 90s Cel Anime still
+      // 1. PAIRED SCENE TWINS (같은 장면의 90s 영화판 ↔ 90s 셀 애니판 짝꿍 구조)
+      //    추후 1:1 동일 구도 영화/애니 실사·셀 파일만 assets/cards/에 넣으면 즉시 확장 가능!
       // ==========================================
+      const SCENE_PAIRS = {
+        rain_station: {
+          label: '비 오는 역',
+          cinemaImg: './assets/cards/still_train.jpg',
+          animeImg: './assets/cards/anime_platform.jpg'
+        },
+        window_after_rain: {
+          label: '창가와 오후 빛',
+          cinemaImg: './assets/cards/still_window.jpg',
+          animeImg: './assets/cards/anime_balcony.jpg'
+        },
+        dusk_street: {
+          label: '비 온 뒤 저녁 길',
+          cinemaImg: './assets/cards/still_crosswalk.jpg',
+          animeImg: './assets/cards/anime_twilight.jpg'
+        },
+        night_stillness: {
+          label: '고요한 밤',
+          cinemaImg: './assets/cards/still_corridor.jpg',
+          animeImg: './assets/cards/anime_glass.jpg'
+        },
+        mono_rain: {
+          label: '흑백 빗방울',
+          cinemaImg: './assets/cards/still_bw_rain.jpg',
+          animeImg: './assets/cards/anime_platform.jpg'
+        },
+        mono_corridor: {
+          label: '어둠과 빛',
+          cinemaImg: './assets/cards/still_bw_corridor.jpg',
+          animeImg: './assets/cards/anime_twilight.jpg'
+        }
+      };
+
+      function makeQuote(id, num, cat, mood, defaultStyle, pairKey, text) {
+        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.rain_station;
+        return {
+          id, num, cat, mood, defaultStyle,
+          pairKey,
+          pairLabel: pair.label,
+          cinemaImg: pair.cinemaImg,
+          animeImg: pair.animeImg,
+          text
+        };
+      }
+
       const QUOTES = [
         // --- 일·돈 ---
-        {
-          id: 'o01', num: '01', cat: '일·돈', mood: 'witty', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'
-        },
-        {
-          id: 'o02', num: '02', cat: '일·돈', mood: 'witty', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_balcony.jpg',
-          text: '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'
-        },
-        {
-          id: 'o03', num: '03', cat: '일·돈', mood: 'witty', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
-          text: '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'
-        },
-        {
-          id: 'o04', num: '04', cat: '일·돈', mood: 'deep', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'
-        },
-        {
-          id: 'o05', num: '05', cat: '일·돈', mood: 'deep', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_bw_corridor.jpg', animeImg: './assets/cards/anime_glass.jpg',
-          text: '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'
-        },
+        makeQuote('o01', '01', '일·돈', 'witty', 'cinema', 'dusk_street', '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'),
+        makeQuote('o02', '02', '일·돈', 'witty', 'anime', 'window_after_rain', '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'),
+        makeQuote('o03', '03', '일·돈', 'witty', 'cinema', 'night_stillness', '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'),
+        makeQuote('o04', '04', '일·돈', 'deep', 'cinema', 'rain_station', '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'),
+        makeQuote('o05', '05', '일·돈', 'deep', 'anime', 'mono_corridor', '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'),
 
         // --- 인간관계 ---
-        {
-          id: 'o06', num: '06', cat: '인간관계', mood: 'witty', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'
-        },
-        {
-          id: 'o07', num: '07', cat: '인간관계', mood: 'witty', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_balcony.jpg',
-          text: '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'
-        },
-        {
-          id: 'o08', num: '08', cat: '인간관계', mood: 'witty', defaultStyle: 'snap',
-          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_glass.jpg',
-          text: '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'
-        },
-        {
-          id: 'o09', num: '09', cat: '인간관계', mood: 'deep', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_bw_rain.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'
-        },
-        {
-          id: 'o10', num: '10', cat: '인간관계', mood: 'deep', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
-          text: '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'
-        },
+        makeQuote('o06', '06', '인간관계', 'witty', 'cinema', 'rain_station', '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'),
+        makeQuote('o07', '07', '인간관계', 'witty', 'anime', 'window_after_rain', '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'),
+        makeQuote('o08', '08', '인간관계', 'witty', 'snap', 'night_stillness', '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'),
+        makeQuote('o09', '09', '인간관계', 'deep', 'anime', 'mono_rain', '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'),
+        makeQuote('o10', '10', '인간관계', 'deep', 'cinema', 'mono_corridor', '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'),
 
         // --- 연애·마음 ---
-        {
-          id: 'o11', num: '11', cat: '연애·마음', mood: 'witty', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_twilight.jpg',
-          text: '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'
-        },
-        {
-          id: 'o12', num: '12', cat: '연애·마음', mood: 'witty', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_balcony.jpg',
-          text: '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'
-        },
-        {
-          id: 'o13', num: '13', cat: '연애·마음', mood: 'deep', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_bw_rain.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'
-        },
-        {
-          id: 'o14', num: '14', cat: '연애·마음', mood: 'deep', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_glass.jpg',
-          text: '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'
-        },
-        {
-          id: 'o15', num: '15', cat: '연애·마음', mood: 'deep', defaultStyle: 'snap',
-          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_balcony.jpg',
-          text: '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'
-        },
+        makeQuote('o11', '11', '연애·마음', 'witty', 'cinema', 'dusk_street', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
+        makeQuote('o12', '12', '연애·마음', 'witty', 'anime', 'window_after_rain', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
+        makeQuote('o13', '13', '연애·마음', 'deep', 'cinema', 'mono_rain', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
+        makeQuote('o14', '14', '연애·마음', 'deep', 'anime', 'night_stillness', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
+        makeQuote('o15', '15', '연애·마음', 'deep', 'snap', 'rain_station', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
 
         // --- 멘탈·무기력 ---
-        {
-          id: 'o16', num: '16', cat: '멘탈·무기력', mood: 'witty', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_balcony.jpg',
-          text: '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'
-        },
-        {
-          id: 'o17', num: '17', cat: '멘탈·무기력', mood: 'witty', defaultStyle: 'snap',
-          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_glass.jpg',
-          text: '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'
-        },
-        {
-          id: 'o18', num: '18', cat: '멘탈·무기력', mood: 'deep', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'
-        },
-        {
-          id: 'o19', num: '19', cat: '멘탈·무기력', mood: 'deep', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_bw_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
-          text: '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'
-        },
-        {
-          id: 'o20', num: '20', cat: '멘탈·무기력', mood: 'deep', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_corridor.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'
-        },
+        makeQuote('o16', '16', '멘탈·무기력', 'witty', 'anime', 'window_after_rain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
+        makeQuote('o17', '17', '멘탈·무기력', 'witty', 'snap', 'night_stillness', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
+        makeQuote('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'rain_station', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
+        makeQuote('o19', '19', '멘탈·무기력', 'deep', 'anime', 'mono_corridor', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
+        makeQuote('o20', '20', '멘탈·무기력', 'deep', 'cinema', 'dusk_street', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
 
         // --- 아무거나 ---
-        {
-          id: 'o21', num: '21', cat: '아무거나', mood: 'witty', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_platform.jpg',
-          text: '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'
-        },
-        {
-          id: 'o22', num: '22', cat: '아무거나', mood: 'witty', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_balcony.jpg',
-          text: '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'
-        },
-        {
-          id: 'o23', num: '23', cat: '아무거나', mood: 'deep', defaultStyle: 'cinema',
-          cinemaImg: './assets/cards/still_bw_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
-          text: '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'
-        },
-        {
-          id: 'o24', num: '24', cat: '아무거나', mood: 'deep', defaultStyle: 'anime',
-          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_glass.jpg',
-          text: '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.'
-        }
+        makeQuote('o21', '21', '아무거나', 'witty', 'cinema', 'dusk_street', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
+        makeQuote('o22', '22', '아무거나', 'witty', 'anime', 'window_after_rain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
+        makeQuote('o23', '23', '아무거나', 'deep', 'cinema', 'mono_corridor', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
+        makeQuote('o24', '24', '아무거나', 'deep', 'anime', 'rain_station', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
       ];
 
       const STYLE_DEFAULTS = {
@@ -1662,7 +1614,7 @@
       function openImageCardModal(quote, entry, preRendered = null) {
         state.activeEntry = { quote, entry };
         document.getElementById('cardOracleBadge').textContent = `ORACLE NO.${quote.num}`;
-        document.getElementById('cardCatBadge').textContent = quote.cat;
+        document.getElementById('cardPairBadge').textContent = `· ${quote.cat} · ${quote.pairLabel}`;
         syncStudioControls(entry);
         cardModal.classList.add('open');
 
