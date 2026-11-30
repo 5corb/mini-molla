@@ -1,196 +1,1900 @@
 <!DOCTYPE html>
 <html lang="ko">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F5F6F8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>MINI MOLLA — 한줄점괘</title>
+  <meta name="description" content="질문 하나를 떠올리고 꺼내는 촌철살인·사유 문장과 90s 영화·셀 애니·딥 블랙 명조·영수증 1080px 고화질 이미지 카드. 미니몰라(Mini MOLLA)." />
 
-    <title>MINI MOLLA — 한줄점괘</title>
-    <meta
-      name="description"
-      content="질문 하나를 떠올리고 꺼내는 한 줄의 문장과 1080px 고화질 이미지 카드. 미니몰라(Mini MOLLA) 첫 번째 모듈, 한줄점괘."
-    />
+  <!-- Typography: Pretendard + Gowun Batang + Noto Serif KR + IBM Plex Mono -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+KR:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-    <!-- Fonts: Pretendard (Toss/Apple Korean Sans) + Noto Serif KR (Editorial Myeongjo) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-      crossorigin="anonymous"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;600&display=swap"
-    />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coolOuter: '#ECEEF2',
+            coolBg: '#F5F6F8',
+            surface: '#FFFFFF',
+            hairline: '#E4E6EB',
+            ink: '#141518',
+            muted: '#6B6F78',
+            signal: '#FF4D1A',
+          },
+          fontFamily: {
+            sans: ['"Pretendard Variable"', '"Pretendard"', '-apple-system', 'BlinkMacSystemFont', '"Apple SD Gothic Neo"', 'sans-serif'],
+            serif: ['"Gowun Batang"', '"Noto Serif KR"', '"AppleMyungjo"', 'Georgia', 'serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
 
-    <link rel="stylesheet" href="./css/tokens.css" />
-    <link rel="stylesheet" href="./css/base.css" />
-    <link rel="stylesheet" href="./css/app.css" />
-  </head>
-  <body>
-    <div class="app-shell" id="app-shell">
-      <!-- Ambient Darkroom Blur Veil during card developing -->
-      <div class="darkroom-veil" aria-hidden="true"></div>
+  <style>
+    :root {
+      --bg-outer: #ECEEF2;
+      --bg-page: #F5F6F8;
+      --surface: #FFFFFF;
+      --hairline: #E4E6EB;
+      --hairline-strong: #D0D4DC;
+      --ink: #141518;
+      --muted: #6B6F78;
+      --signal: #FF4D1A;
+      --ease-ed: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-      <!-- Top Navigation Bar -->
-      <header class="top-bar">
-        <a href="./" class="brand-mark" aria-label="미니몰라 홈">
-          <span class="brand-name">MINI MOLLA</span>
-          <span class="brand-tag">pilot</span>
-        </a>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        <button
-          type="button"
-          class="archive-trigger"
-          id="archive-trigger-btn"
-          aria-haspopup="dialog"
-          aria-controls="archive-sheet"
-        >
-          <span>보관함</span>
-          <span class="archive-count" id="archive-count" data-empty="true">0</span>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--ink);
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      overscroll-behavior-y: none;
+    }
+
+    @media (max-width: 460px) {
+      html, body { background-color: var(--bg-page); }
+    }
+
+    /* Centered Mobile-First 430px Shell (iPhone Safari Safe Area) */
+    .app-shell {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-page);
+      border-left: 1px solid var(--hairline);
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Subtle Ambient Screen Blur while Developing */
+    .blur-on-develop {
+      transition: filter 420ms var(--ease-ed), opacity 420ms var(--ease-ed);
+    }
+    body.is-developing .blur-on-develop {
+      filter: blur(7px);
+      opacity: 0.35;
+    }
+
+    /* Main Tactile Machine Chassis (MOLLA v7 Cool-White Industrial) */
+    .oracle-chassis {
+      background: #FFFFFF;
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: 0 14px 34px -16px rgba(20, 21, 24, 0.08);
+    }
+
+    /* Unexposed Paper-Grid Darkroom Plate (No toy capsules!) */
+    .darkroom-plate {
+      position: relative;
+      width: 100%;
+      height: 176px;
+      border-radius: 16px;
+      background-color: #111215;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.038) 1px, transparent 1px),
+        radial-gradient(circle at 22% 18%, rgba(255,255,255,0.07), transparent 58%);
+      background-size: 22px 22px, 22px 22px, 100% 100%;
+      border: 1px solid #24262C;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 16px;
+      color: #F4F5F7;
+      cursor: pointer;
+      transition: transform 160ms var(--ease-ed), border-color 180ms ease;
+    }
+    .darkroom-plate:active {
+      transform: scale(0.992);
+    }
+
+    /* Control Deck + Rotary Metal Dial */
+    .control-deck {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #F5F6F8;
+      border: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    #dialWell {
+      width: 80px;
+      height: 80px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 30%, #FFFFFF 0%, #E3E6EC 68%, #CFD4DD 100%);
+      border: 1.5px solid #C6CBD5;
+      box-shadow:
+        inset 0 2px 6px rgba(20, 21, 24, 0.11),
+        0 6px 14px rgba(20, 21, 24, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    #dialWell:active { cursor: grabbing; }
+
+    #dialKnob {
+      width: 58px;
+      height: 58px;
+      border-radius: 999px;
+      background: conic-gradient(from 0deg, #F7F8FA, #DCDEE4, #FFFFFF, #D4D7DF, #F7F8FA);
+      border: 1px solid #B5BAC4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.05s linear;
+      box-shadow: 0 2px 6px rgba(20, 21, 24, 0.14);
+    }
+    #dialKnob::before {
+      content: '';
+      width: 48px;
+      height: 10px;
+      border-radius: 999px;
+      background: #141518;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    }
+    #dialKnob::after {
+      content: '';
+      position: absolute;
+      right: 7px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: var(--signal);
+    }
+
+    .ratchet-dot {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 999px;
+      background: #D5D9E1;
+      transition: background 0.12s ease, transform 0.12s ease;
+    }
+    .ratchet-dot.on {
+      background: var(--ink);
+      transform: scale(1.18);
+    }
+
+    /* Darkroom Mist-Clearing Developing Overlay (No toy capsule breaking!) */
+    #developBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 115;
+      background: rgba(17, 18, 21, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 360ms var(--ease-ed);
+    }
+    #developBackdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    @keyframes calmPulse {
+      0%, 100% { opacity: 0.38; }
+      50% { opacity: 0.95; }
+    }
+    .develop-breath {
+      animation: calmPulse 1.3s ease-in-out infinite;
+    }
+
+    /* Card Reveal Blur -> Crisp Focus Transition */
+    .mist-reveal {
+      will-change: filter, opacity, transform;
+    }
+    .mist-reveal.is-mist {
+      filter: blur(22px) brightness(1.06) saturate(0.75);
+      opacity: 0;
+      transform: scale(1.035);
+    }
+    .mist-reveal.is-clear {
+      filter: blur(0px) brightness(1) saturate(1);
+      opacity: 1;
+      transform: scale(1);
+      transition:
+        filter 1250ms var(--ease-ed),
+        opacity 900ms var(--ease-ed),
+        transform 1250ms var(--ease-ed);
+    }
+
+    /* Modal & Drawer Overlays */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(17, 18, 21, 0.54);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .overlay-backdrop.open { display: flex; }
+
+    #shelfDrawer {
+      position: fixed;
+      inset: 0;
+      z-index: 130;
+      background: rgba(17, 18, 21, 0.44);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+    }
+    #shelfDrawer.open { display: flex; }
+
+    .drawer-panel {
+      width: min(390px, 94vw);
+      height: 100%;
+      background: var(--bg-page);
+      border-left: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 36px rgba(20, 21, 24, 0.14);
+    }
+
+    /* Toast */
+    #toastBar {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      left: 50%;
+      transform: translate(-50%, -12px);
+      background: #141518;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 999px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.22s var(--ease-ed);
+      z-index: 220;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(20, 21, 24, 0.18);
+    }
+    #toastBar.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Allows iOS Safari long-press "사진에 저장" directly on preview image */
+    #cardPreviewImg {
+      -webkit-touch-callout: default;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBar" role="status" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <!-- 1. STICKY HEADER -->
+    <header class="blur-on-develop sticky top-0 z-40 bg-[#F5F6F8]/95 backdrop-blur-md border-b border-hairline px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-[15.5px] font-bold tracking-[0.06em] text-ink">MINI MOLLA</span>
+        <span class="font-mono text-[10px] text-muted tracking-wider uppercase">ORACLE</span>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <!-- Sound Toggle -->
+        <button id="btnMute" type="button" class="w-8 h-8 rounded-full bg-white border border-hairline flex items-center justify-center text-ink hover:border-ink/40 transition-colors" aria-label="사운드 켜기/끄기">
+          <svg id="iconAudioOn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg id="iconAudioOff" class="hidden text-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
         </button>
-      </header>
 
-      <!-- Multi-Module Platform Switcher -->
-      <nav
-        class="module-nav"
-        id="module-nav"
-        role="tablist"
-        aria-label="미니몰라 모듈 선택"
-      ></nav>
-
-      <!-- Active Module Stage -->
-      <main class="main-stage" id="main-stage"></main>
-
-      <!-- Subtle Mini MOLLA Main Builder Bridge -->
-      <footer class="app-footer">
-        <button
-          type="button"
-          class="builder-bridge"
-          id="builder-bridge-btn"
-          aria-haspopup="dialog"
-          aria-controls="builder-sheet"
-        >
-          <div>
-            <div class="builder-bridge-title">미니몰라(Mini MOLLA) 페이지 빌더</div>
-            <div class="builder-bridge-sub">
-              모아둔 카드와 스티커로 나만의 미니 페이지를 꾸며보세요
-            </div>
-          </div>
-          <span class="builder-bridge-arrow" aria-hidden="true">→</span>
+        <!-- Test Balance Pill -->
+        <button id="btnBalance" type="button" class="h-8 px-2.5 rounded-full bg-white border border-hairline font-mono text-[11px] font-medium text-ink hover:border-ink/40 transition-colors" title="클릭 시 테스트 잔액 +₩3,000">
+          <span id="balanceText">₩3,000</span>
         </button>
-      </footer>
-    </div>
 
-    <!-- Bottom Sheet 1: ₩300 Micro-Payment Pilot Sheet -->
-    <div
-      class="sheet-backdrop"
-      id="payment-sheet"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="payment-sheet-title"
-      aria-hidden="true"
-    >
-      <div class="sheet-panel">
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="sheet-header">
-          <h2 class="sheet-title" id="payment-sheet-title">이미지 카드 인화 결제</h2>
-          <button
-            type="button"
-            class="sheet-close"
-            id="pay-close-btn"
-            aria-label="결제 창 닫기"
-          >
-            ×
-          </button>
-        </div>
+        <!-- SHELF Drawer Trigger -->
+        <button id="btnOpenShelf" type="button" class="h-8 px-3 rounded-full bg-ink text-white text-[11.5px] font-medium hover:bg-ink/90 transition-colors flex items-center gap-1.5">
+          <span>SHELF</span>
+          <span id="shelfBadge" class="font-mono text-[10px] px-1.5 rounded-full bg-white/20 text-white">0</span>
+        </button>
+      </div>
+    </header>
 
-        <div class="sheet-body">
-          <div class="pay-summary">
-            <div>
-              <div class="pay-item-name" id="pay-item-name">한줄점괘 이미지 카드 인화</div>
-              <div class="pay-item-sub" id="pay-item-sub">1080px 고화질 PNG · 보관함 소장</div>
-            </div>
-            <div class="pay-price" id="pay-item-price">₩300</div>
-          </div>
+    <!-- MULTI-MODULE PLATFORM STRIP -->
+    <nav class="blur-on-develop px-4 border-b border-hairline bg-white flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-4 text-[12.5px]">
+        <span class="py-2.5 font-semibold text-ink border-b-[1.5px] border-ink shrink-0">한줄점괘</span>
+        <button type="button" data-upcoming="스티커 낱개 뽑기" class="upcoming-tab py-2.5 text-muted hover:text-ink shrink-0">스티커 뽑기 <span class="text-[10px] opacity-60">예정</span></button>
+        <button type="button" data-upcoming="디저트 처방전" class="upcoming-tab py-2.5 text-muted hover:text-ink shrink-0">디저트 처방전 <span class="text-[10px] opacity-60">예정</span></button>
+      </div>
+      <a href="./molla-portal-v7.html" class="font-mono text-[10.5px] text-muted hover:text-ink shrink-0 py-1.5 pl-2">포털 v7 ↗</a>
+    </nav>
 
-          <div
-            class="pay-methods"
-            id="pay-methods-list"
-            role="radiogroup"
-            aria-label="결제 수단 선택"
-          ></div>
-
-          <p class="pay-pilot-note">
-            시범 운영 테스트 모드 · 실제 금액은 청구되지 않습니다
+    <main class="blur-on-develop px-4 pt-4 flex flex-col gap-3.5 flex-1">
+      <!-- 2. PROMPT & CATEGORY SELECTION -->
+      <section class="flex flex-col gap-2.5">
+        <div class="px-0.5">
+          <p class="text-[16px] font-semibold text-ink tracking-[-0.025em] leading-snug">
+            질문 하나를 떠올리고 다이얼을 돌리세요.
           </p>
+          <p class="text-[12px] text-muted mt-0.5">
+            내 상황에 맞는 문장 + 90s 영화·셀 애니·딥 블랙·영수증 카드
+          </p>
+        </div>
 
-          <button type="button" class="btn-primary" id="pay-confirm-btn">
-            ₩300 결제하고 인화하기
+        <!-- 5 Category Pills -->
+        <div id="categoryStrip" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-cat="아무거나" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-ink text-white border border-ink transition-colors">아무거나</button>
+          <button type="button" data-cat="일·돈" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white text-ink border border-hairline hover:border-ink/40 transition-colors">일·돈</button>
+          <button type="button" data-cat="인간관계" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white text-ink border border-hairline hover:border-ink/40 transition-colors">인간관계</button>
+          <button type="button" data-cat="연애·마음" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white text-ink border border-hairline hover:border-ink/40 transition-colors">연애·마음</button>
+          <button type="button" data-cat="멘탈·무기력" class="cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white text-ink border border-hairline hover:border-ink/40 transition-colors">멘탈·무기력</button>
+        </div>
+
+        <!-- Optional 1-Line Question Input (16px font prevents iPhone Safari zoom) -->
+        <input
+          id="questionInput"
+          type="text"
+          maxlength="36"
+          placeholder="질문을 적거나 마음속으로만 생각해도 돼요"
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-hairline text-[16px] leading-snug text-ink placeholder:text-[13px] placeholder:text-muted/75 outline-none focus:border-ink/60 transition-colors"
+        />
+      </section>
+
+      <!-- 3. DARKROOM EXPOSURE CHASSIS + ROTARY DIAL (NO TOY CAPSULES) -->
+      <section class="oracle-chassis">
+        <!-- Mode & Anti-Dup Header -->
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div id="modeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF2EE] border border-[#FFD6C9] text-[11px] font-semibold text-signal">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+            <span>1회 무료 맛보기 (텍스트)</span>
+          </div>
+          <span id="antiDupBadge" class="font-mono text-[10px] font-medium text-muted">첫 5회 중복 방지 ON</span>
+        </div>
+
+        <!-- Unexposed Darkroom Film Chamber (Tap or turn dial below) -->
+        <button id="darkroomPlateBtn" type="button" class="darkroom-plate text-left" aria-label="한줄점괘 인화 시작">
+          <div class="w-full flex items-center justify-between font-mono text-[9.5px] tracking-[0.14em] text-white/45">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+              <span>DARKROOM · 24</span>
+            </span>
+            <span id="plateCategoryTag">ALL</span>
+          </div>
+
+          <div class="w-full text-center px-2">
+            <p class="font-serif text-[15px] leading-relaxed text-white/92">
+              장면이 안개 걷히듯<br />차분하게 인화됩니다
+            </p>
+            <p class="text-[11px] text-white/45 mt-1.5">
+              다이얼을 돌리거나 이 화면을 눌러주세요
+            </p>
+          </div>
+
+          <div class="w-full flex items-center justify-between font-mono text-[9.5px] text-white/40">
+            <span>FILM · ANIME · BLACK · RECEIPT</span>
+            <span id="platePriceTag">FREE 1/1</span>
+          </div>
+        </button>
+
+        <!-- Tactile Rotary Metal Dial Deck -->
+        <div class="control-deck">
+          <div class="flex flex-col gap-2 flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px] font-semibold text-ink tracking-wider">ROTARY DIAL</span>
+              <span id="dialDegLabel" class="font-mono text-[10px] text-muted">0°</span>
+            </div>
+            <div id="ratchetDots" class="flex items-center gap-1.5">
+              <span class="ratchet-dot"></span>
+              <span class="ratchet-dot"></span>
+              <span class="ratchet-dot"></span>
+              <span class="ratchet-dot"></span>
+              <span class="ratchet-dot"></span>
+              <span class="ratchet-dot"></span>
+              <span class="ratchet-dot"></span>
+              <span class="ratchet-dot"></span>
+            </div>
+            <p class="text-[11.5px] text-muted leading-snug">
+              시계방향으로 돌리거나 탭하면 바로 인화돼요.
+            </p>
+          </div>
+
+          <div id="dialWell" role="button" tabindex="0" aria-label="가챠 다이얼 돌리기">
+            <div id="dialKnob"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle Platform Footer -->
+      <div class="mt-auto pt-1 flex items-center justify-between px-1 text-[11px] text-muted">
+        <span>뽑은 카드는 추후 미니몰라 내 페이지에 배치 연동</span>
+        <span class="font-mono text-[10px]">1080px+ PNG</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==========================================
+       DARKROOM DEVELOPING VEIL (Blur -> Crisp Focus)
+  =========================================== -->
+  <div id="developBackdrop" aria-hidden="true">
+    <div class="flex flex-col items-center gap-3 text-white">
+      <div class="w-6 h-px bg-white/40"></div>
+      <span id="developStatusText" class="font-serif text-[14px] tracking-[0.08em] text-white/90 develop-breath">장면을 인화하는 중</span>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 1: FREE TEXT TASTE REVEAL (DRAW 1)
+  =========================================== -->
+  <div id="freeModal" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="무료 점괘 결과">
+    <div id="freeModalCard" class="mist-reveal w-full max-w-[366px] bg-white rounded-3xl p-6 border border-hairline shadow-2xl flex flex-col gap-5">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-full bg-coolBg border border-hairline font-mono text-[10px] font-medium text-muted">
+          1회 무료 맛보기 · TEXT
+        </span>
+        <span id="freeMetaCat" class="font-mono text-[10.5px] text-muted"></span>
+      </div>
+
+      <div id="freeQuestionBox" class="hidden px-3 py-2 rounded-xl bg-coolBg text-[12px] text-muted"></div>
+
+      <div class="py-5 border-y border-hairline">
+        <p id="freeQuoteText" class="text-[17.5px] leading-[1.78] text-ink break-keep"></p>
+        <div class="mt-4 flex items-center justify-between font-mono text-[10px] text-muted tracking-wider">
+          <span id="freeOracleNum"></span>
+          <span id="freeLockedHint"></span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <button id="btnUpgradeToCard" type="button" class="w-full py-3.5 rounded-2xl bg-ink text-white text-[13.5px] font-semibold hover:bg-ink/90 transition-colors">
+          ₩300으로 이 문장 이미지 카드 인화하기
+        </button>
+        <button id="btnCloseFree" type="button" class="w-full py-3 rounded-2xl bg-coolBg text-muted text-[13px] font-medium hover:text-ink transition-colors">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL 2: HIGH-RES PRINT STUDIO (DRAW 2+ / UPGRADED)
+       Choose Background Mood (Movie / Anime / Snap / Deep Black / Receipt) + Ratio!
+  =========================================== -->
+  <div id="cardModal" class="overlay-backdrop" role="dialog" aria-modal="true" aria-label="이미지 카드 인화 결과">
+    <div id="cardModalSheet" class="w-full max-w-[404px] bg-white rounded-3xl p-4 border border-hairline shadow-2xl flex flex-col gap-3 my-auto">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between px-0.5">
+        <div class="flex items-center gap-2">
+          <span id="cardOracleBadge" class="font-mono text-[10.5px] font-semibold text-ink">ORACLE NO.01</span>
+          <span id="cardCatBadge" class="text-[11px] text-muted"></span>
+          <span id="cardResBadge" class="font-mono text-[10px] text-muted"></span>
+        </div>
+        <button id="btnCloseCardX" type="button" class="w-8 h-8 rounded-full bg-coolBg border border-hairline flex items-center justify-center text-ink text-[13px] hover:border-ink/40" aria-label="닫기">✕</button>
+      </div>
+
+      <!-- Rendered 1080px+ PNG Image Preview (Long-press saveable on iPhone Safari!) -->
+      <div class="w-full rounded-2xl bg-[#E8EBF0] border border-hairline p-2.5 flex items-center justify-center overflow-hidden min-h-[210px]">
+        <img
+          id="cardPreviewImg"
+          alt="인화된 미니몰라 한줄점괘 카드"
+          class="mist-reveal max-w-full max-h-[46dvh] w-auto h-auto rounded-xl shadow-lg block"
+        />
+      </div>
+
+      <!-- 5 Background / Form Style Pills (All visible at a glance!) -->
+      <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap items-center justify-center gap-1.5 py-0.5">
+          <button type="button" data-style="cinema" class="style-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors">90s 영화</button>
+          <button type="button" data-style="anime" class="style-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors">셀 애니</button>
+          <button type="button" data-style="snap" class="style-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors">필름 스냅</button>
+          <button type="button" data-style="obsidian" class="style-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors">딥 블랙</button>
+          <button type="button" data-style="receipt" class="style-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold border transition-colors">영수증</button>
+        </div>
+
+        <!-- Aspect Ratio Switcher (16:9 / 4:3 / 3:4 / 9:16) -->
+        <div id="ratioRow" class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-coolBg border border-hairline">
+          <button type="button" data-ratio="16:9" class="ratio-pill py-1.5 rounded-lg font-mono text-[10.5px] font-medium transition-colors">16:9</button>
+          <button type="button" data-ratio="4:3" class="ratio-pill py-1.5 rounded-lg font-mono text-[10.5px] font-medium transition-colors">4:3</button>
+          <button type="button" data-ratio="3:4" class="ratio-pill py-1.5 rounded-lg font-mono text-[10.5px] font-medium transition-colors">3:4</button>
+          <button type="button" data-ratio="9:16" class="ratio-pill py-1.5 rounded-lg font-mono text-[10.5px] font-medium transition-colors">9:16</button>
+        </div>
+
+        <!-- Optional Gallery Photo Upload -->
+        <div id="customPhotoRow" class="flex items-center justify-between gap-2 px-0.5 pt-0.5">
+          <label for="bgPhotoInput" class="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-muted hover:text-ink cursor-pointer transition-colors">
+            <span class="px-2.5 py-1 rounded-full bg-coolBg border border-hairline text-ink font-medium">+ 내 사진 넣기</span>
+            <span id="customPhotoHint" class="text-[11px] text-muted truncate">내 앨범 사진에 자막 합성</span>
+            <input id="bgPhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="btnClearCustomPhoto" type="button" class="hidden text-[11px] font-mono text-muted hover:text-signal shrink-0">
+            기본 이미지 ↺
           </button>
         </div>
       </div>
-    </div>
 
-    <!-- Bottom Sheet 2: Unified Archive Drawer -->
-    <div
-      class="sheet-backdrop"
-      id="archive-sheet"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="archive-sheet-title"
-      aria-hidden="true"
-    >
-      <div class="sheet-panel">
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="sheet-header">
-          <h2 class="sheet-title" id="archive-sheet-title">내 보관함</h2>
-          <button
-            type="button"
-            class="sheet-close"
-            aria-label="보관함 닫기"
-          >
-            ×
-          </button>
+      <!-- Primary Save & Redraw Actions -->
+      <div class="grid grid-cols-2 gap-2 pt-0.5">
+        <button id="btnSavePng" type="button" class="py-3 rounded-2xl bg-ink text-white text-[13px] font-semibold hover:bg-ink/90 transition-colors">
+          고화질 PNG 저장
+        </button>
+        <button id="btnSpinAgain" type="button" class="py-3 rounded-2xl bg-coolBg border border-hairline text-ink text-[13px] font-semibold hover:border-ink/40 transition-colors">
+          한 번 더 뽑기
+        </button>
+      </div>
+
+      <p class="text-center text-[10.5px] text-muted">
+        아이폰 사파리에서는 이미지를 길게 눌러 사진 앱에 바로 저장할 수도 있어요
+      </p>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       DRAWER: SHELF (보관함)
+  =========================================== -->
+  <div id="shelfDrawer" role="dialog" aria-modal="true" aria-label="SHELF 보관함">
+    <div class="drawer-panel">
+      <div class="px-4 py-4 border-b border-hairline bg-white flex items-center justify-between">
+        <div>
+          <div class="font-mono text-[10px] text-muted tracking-wider">MINI MOLLA · SHELF</div>
+          <h2 class="text-[16px] font-bold text-ink tracking-tight">내 보관함</h2>
         </div>
-        <div class="sheet-body" id="archive-sheet-body"></div>
+        <button id="btnCloseShelf" type="button" class="w-8 h-8 rounded-full bg-coolBg border border-hairline flex items-center justify-center text-ink text-[13px]" aria-label="보관함 닫기">✕</button>
+      </div>
+
+      <!-- Collection Progress -->
+      <div class="px-4 py-3.5 bg-white border-b border-hairline">
+        <div class="flex items-center justify-between mb-2">
+          <span id="shelfProgressLabel" class="font-mono text-[12px] font-semibold text-ink">0 / 24 수집</span>
+          <span class="font-mono text-[10px] text-muted">24 ORACLES</span>
+        </div>
+        <div class="w-full h-1.5 rounded-full bg-hairline overflow-hidden">
+          <div id="shelfProgressBar" class="h-full bg-ink transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Saved Cards Grid -->
+      <div id="shelfGrid" class="p-4 flex-1 overflow-y-auto grid grid-cols-2 gap-2.5 content-start"></div>
+
+      <!-- Reset Footer -->
+      <div class="px-4 py-3.5 border-t border-hairline bg-white flex items-center justify-between">
+        <span class="font-mono text-[10px] text-muted">보관 카드 누르면 비율·스타일 재변경</span>
+        <button id="btnResetExperience" type="button" class="text-[11.5px] font-medium text-muted hover:text-signal transition-colors">
+          체험 초기화
+        </button>
       </div>
     </div>
+  </div>
 
-    <!-- Bottom Sheet 3: Mini MOLLA Builder Preview -->
-    <div
-      class="sheet-backdrop"
-      id="builder-sheet"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="builder-sheet-title"
-      aria-hidden="true"
-    >
-      <div class="sheet-panel">
-        <div class="sheet-handle" aria-hidden="true"></div>
-        <div class="sheet-header">
-          <h2 class="sheet-title" id="builder-sheet-title">미니몰라 페이지 빌더</h2>
-          <button
-            type="button"
-            class="sheet-close"
-            aria-label="빌더 안내 닫기"
-          >
-            ×
-          </button>
-        </div>
-        <div class="sheet-body" id="builder-sheet-body"></div>
-      </div>
-    </div>
+  <!-- Offscreen High-Res Rendering Canvas -->
+  <canvas id="offscreenCanvas" class="hidden"></canvas>
 
-    <!-- Quiet Monochrome Toast -->
-    <div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+  <script>
+    (function () {
+      'use strict';
 
-    <script type="module" src="./js/app.js"></script>
-  </body>
+      // ==========================================
+      // 1. 24 CURATED QUOTES (5:5 WITTY & DEEP, ZERO HANJA)
+      //    Each quote paired with BOTH a real 90s Cinema still & a real 90s Cel Anime still
+      // ==========================================
+      const QUOTES = [
+        // --- 일·돈 ---
+        {
+          id: 'o01', num: '01', cat: '일·돈', mood: 'witty', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'
+        },
+        {
+          id: 'o02', num: '02', cat: '일·돈', mood: 'witty', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_balcony.jpg',
+          text: '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'
+        },
+        {
+          id: 'o03', num: '03', cat: '일·돈', mood: 'witty', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
+          text: '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'
+        },
+        {
+          id: 'o04', num: '04', cat: '일·돈', mood: 'deep', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'
+        },
+        {
+          id: 'o05', num: '05', cat: '일·돈', mood: 'deep', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_bw_corridor.jpg', animeImg: './assets/cards/anime_glass.jpg',
+          text: '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'
+        },
+
+        // --- 인간관계 ---
+        {
+          id: 'o06', num: '06', cat: '인간관계', mood: 'witty', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'
+        },
+        {
+          id: 'o07', num: '07', cat: '인간관계', mood: 'witty', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_balcony.jpg',
+          text: '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'
+        },
+        {
+          id: 'o08', num: '08', cat: '인간관계', mood: 'witty', defaultStyle: 'snap',
+          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_glass.jpg',
+          text: '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'
+        },
+        {
+          id: 'o09', num: '09', cat: '인간관계', mood: 'deep', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_bw_rain.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'
+        },
+        {
+          id: 'o10', num: '10', cat: '인간관계', mood: 'deep', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
+          text: '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'
+        },
+
+        // --- 연애·마음 ---
+        {
+          id: 'o11', num: '11', cat: '연애·마음', mood: 'witty', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_twilight.jpg',
+          text: '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'
+        },
+        {
+          id: 'o12', num: '12', cat: '연애·마음', mood: 'witty', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_balcony.jpg',
+          text: '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'
+        },
+        {
+          id: 'o13', num: '13', cat: '연애·마음', mood: 'deep', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_bw_rain.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'
+        },
+        {
+          id: 'o14', num: '14', cat: '연애·마음', mood: 'deep', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_glass.jpg',
+          text: '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'
+        },
+        {
+          id: 'o15', num: '15', cat: '연애·마음', mood: 'deep', defaultStyle: 'snap',
+          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_balcony.jpg',
+          text: '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'
+        },
+
+        // --- 멘탈·무기력 ---
+        {
+          id: 'o16', num: '16', cat: '멘탈·무기력', mood: 'witty', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_balcony.jpg',
+          text: '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'
+        },
+        {
+          id: 'o17', num: '17', cat: '멘탈·무기력', mood: 'witty', defaultStyle: 'snap',
+          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_glass.jpg',
+          text: '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'
+        },
+        {
+          id: 'o18', num: '18', cat: '멘탈·무기력', mood: 'deep', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'
+        },
+        {
+          id: 'o19', num: '19', cat: '멘탈·무기력', mood: 'deep', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_bw_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
+          text: '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'
+        },
+        {
+          id: 'o20', num: '20', cat: '멘탈·무기력', mood: 'deep', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_corridor.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'
+        },
+
+        // --- 아무거나 ---
+        {
+          id: 'o21', num: '21', cat: '아무거나', mood: 'witty', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_crosswalk.jpg', animeImg: './assets/cards/anime_platform.jpg',
+          text: '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'
+        },
+        {
+          id: 'o22', num: '22', cat: '아무거나', mood: 'witty', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_window.jpg', animeImg: './assets/cards/anime_balcony.jpg',
+          text: '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'
+        },
+        {
+          id: 'o23', num: '23', cat: '아무거나', mood: 'deep', defaultStyle: 'cinema',
+          cinemaImg: './assets/cards/still_bw_corridor.jpg', animeImg: './assets/cards/anime_twilight.jpg',
+          text: '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'
+        },
+        {
+          id: 'o24', num: '24', cat: '아무거나', mood: 'deep', defaultStyle: 'anime',
+          cinemaImg: './assets/cards/still_train.jpg', animeImg: './assets/cards/anime_glass.jpg',
+          text: '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.'
+        }
+      ];
+
+      const STYLE_DEFAULTS = {
+        cinema:   { label: '90s 영화 자막', defaultRatio: '16:9', supportsPhoto: true },
+        anime:    { label: '90s 셀 애니',  defaultRatio: '4:3',  supportsPhoto: true },
+        snap:     { label: '필름 스냅',    defaultRatio: '3:4',  supportsPhoto: true },
+        obsidian: { label: '딥 블랙 단색', defaultRatio: '9:16', supportsPhoto: false },
+        receipt:  { label: '영수증 폼',    defaultRatio: '3:4',  supportsPhoto: false }
+      };
+
+      const RATIO_DIMS = {
+        '16:9': { w: 1600, h: 900 },
+        '4:3':  { w: 1200, h: 900 },
+        '3:4':  { w: 1080, h: 1440 },
+        '9:16': { w: 1080, h: 1920 }
+      };
+
+      // ==========================================
+      // 2. TOAST & WEB AUDIO ASMR
+      // ==========================================
+      const toastEl = document.getElementById('toastBar');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      let soundEnabled = true;
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!soundEnabled) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+        return audioCtx;
+      }
+
+      function synthTone(type, f1, f2, dur, vol = 0.055, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, t);
+          if (f2) osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+        } catch (e) {}
+      }
+
+      const ASMR = {
+        tap: () => synthTone('triangle', 480, 190, 0.024, 0.04),
+        ratchet: (step) => {
+          synthTone('square', 220 + step * 26, 95, 0.02, 0.036);
+          synthTone('triangle', 660 + step * 28, 250, 0.015, 0.022);
+        },
+        shutter: () => {
+          synthTone('triangle', 260, 110, 0.075, 0.07);
+          synthTone('sine', 420, 290, 0.14, 0.045, 0.08);
+        },
+        reveal: () => {
+          [440, 554.37, 659.25].forEach((f, idx) => {
+            synthTone('sine', f, f * 1.008, 0.28, 0.038, idx * 0.065);
+          });
+        }
+      };
+
+      document.getElementById('btnMute').addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        document.getElementById('iconAudioOn').classList.toggle('hidden', !soundEnabled);
+        document.getElementById('iconAudioOff').classList.toggle('hidden', soundEnabled);
+        if (soundEnabled) ASMR.tap();
+      });
+
+      document.querySelectorAll('.upcoming-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          ASMR.tap();
+          showToast(`${btn.dataset.upcoming} 모듈은 곧 공개될 예정이에요.`);
+        });
+      });
+
+      // ==========================================
+      // 3. STATE & LOCALSTORAGE
+      // ==========================================
+      const STORAGE_KEY = 'miniMolla_oracle_v4';
+      let persisted = null;
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) persisted = JSON.parse(raw);
+      } catch (e) {}
+
+      const state = {
+        balance: typeof persisted?.balance === 'number' ? persisted.balance : 3000,
+        freeUsed: Boolean(persisted?.freeUsed),
+        totalDraws: typeof persisted?.totalDraws === 'number' ? persisted.totalDraws : 0,
+        seenIds: Array.isArray(persisted?.seenIds) ? persisted.seenIds : [],
+        shelf: Array.isArray(persisted?.shelf) ? persisted.shelf : [],
+        selectedCategory: '아무거나',
+        activeEntry: null,
+        customBgImg: null,
+        currentBlob: null,
+        currentBlobUrl: null,
+        isBusy: false,
+        resetPending: false
+      };
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            balance: state.balance,
+            freeUsed: state.freeUsed,
+            totalDraws: state.totalDraws,
+            seenIds: state.seenIds,
+            shelf: state.shelf.slice(0, 60)
+          }));
+        } catch (e) {}
+      }
+
+      function formatKRW(n) {
+        return '₩' + Number(n).toLocaleString('ko-KR');
+      }
+
+      function todayStamp() {
+        const d = new Date();
+        return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getUniqueCollectedIds() {
+        return new Set(state.shelf.map((s) => s.id));
+      }
+
+      function updateUI() {
+        document.getElementById('balanceText').textContent = formatKRW(state.balance);
+        document.getElementById('shelfBadge').textContent = getUniqueCollectedIds().size;
+        document.getElementById('plateCategoryTag').textContent =
+          state.selectedCategory === '아무거나' ? 'ALL' : state.selectedCategory;
+        document.getElementById('platePriceTag').textContent = !state.freeUsed ? 'FREE 1/1' : '₩300';
+
+        const modeBadge = document.getElementById('modeBadge');
+        if (!state.freeUsed) {
+          modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF2EE] border border-[#FFD6C9] text-[11px] font-semibold text-signal';
+          modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-signal"></span><span>1회 무료 맛보기 (텍스트)</span>';
+        } else {
+          modeBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink border border-ink text-[11px] font-semibold text-white';
+          modeBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-white/80"></span><span>₩300 이미지 카드 모드</span>';
+        }
+
+        const antiDupBadge = document.getElementById('antiDupBadge');
+        const seenSet = new Set(state.seenIds);
+        if (state.totalDraws < 5 && seenSet.size < QUOTES.length) {
+          antiDupBadge.textContent = '첫 5회 중복 방지 ON';
+        } else if (state.totalDraws < 10 && seenSet.size < QUOTES.length) {
+          antiDupBadge.textContent = '미보유 우선 적용';
+        } else {
+          antiDupBadge.textContent = `수집 ${getUniqueCollectedIds().size}/${QUOTES.length}`;
+        }
+      }
+
+      document.getElementById('btnBalance').addEventListener('click', () => {
+        state.balance += 3000;
+        persistState();
+        updateUI();
+        ASMR.reveal();
+        showToast('테스트 잔액 +₩3,000 충전되었어요.');
+      });
+
+      document.querySelectorAll('.cat-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.selectedCategory = pill.dataset.cat;
+          document.querySelectorAll('.cat-pill').forEach((p) => {
+            const active = p.dataset.cat === state.selectedCategory;
+            p.className = active
+              ? 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-ink text-white border border-ink transition-colors'
+              : 'cat-pill shrink-0 px-3.5 py-1.5 rounded-full text-[12px] font-medium bg-white text-ink border border-hairline hover:border-ink/40 transition-colors';
+          });
+          updateUI();
+          ASMR.tap();
+        });
+      });
+
+      // ==========================================
+      // 4. ANTI-DUPLICATE ORACLE SELECTION ENGINE
+      // ==========================================
+      function pickOracleQuote() {
+        const seenSet = new Set(state.seenIds);
+        const nextDrawNum = state.totalDraws + 1;
+
+        const categoryPool = state.selectedCategory === '아무거나'
+          ? QUOTES
+          : QUOTES.filter((q) => q.cat === state.selectedCategory);
+
+        const unownedInCat = categoryPool.filter((q) => !seenSet.has(q.id));
+        const unownedGlobal = QUOTES.filter((q) => !seenSet.has(q.id));
+
+        if (nextDrawNum <= 5) {
+          if (unownedInCat.length > 0) return unownedInCat[Math.floor(Math.random() * unownedInCat.length)];
+          if (unownedGlobal.length > 0) return unownedGlobal[Math.floor(Math.random() * unownedGlobal.length)];
+        } else if (nextDrawNum <= 10 && Math.random() < 0.85) {
+          if (unownedInCat.length > 0) return unownedInCat[Math.floor(Math.random() * unownedInCat.length)];
+          if (unownedGlobal.length > 0) return unownedGlobal[Math.floor(Math.random() * unownedGlobal.length)];
+        }
+
+        return categoryPool[Math.floor(Math.random() * categoryPool.length)];
+      }
+
+      // ==========================================
+      // 5. ROTARY METAL DIAL + DIRECT DARKROOM DEVELOP
+      // ==========================================
+      const dialWell = document.getElementById('dialWell');
+      const dialKnob = document.getElementById('dialKnob');
+      const dialDegLabel = document.getElementById('dialDegLabel');
+      const ratchetDots = Array.from(document.querySelectorAll('#ratchetDots .ratchet-dot'));
+      const questionInput = document.getElementById('questionInput');
+      const darkroomPlateBtn = document.getElementById('darkroomPlateBtn');
+
+      let dialAngle = 0;
+      let lastNotch = 0;
+      let isDragging = false;
+      let lastDragAngle = 0;
+      let autoSpinning = false;
+      let movedInDrag = false;
+
+      function resetDial() {
+        dialAngle = 0;
+        lastNotch = 0;
+        dialKnob.style.transform = 'rotate(0deg)';
+        dialDegLabel.textContent = '0°';
+        ratchetDots.forEach((d) => d.classList.remove('on'));
+      }
+
+      function updateDial(deg) {
+        dialKnob.style.transform = `rotate(${deg}deg)`;
+        dialDegLabel.textContent = `${Math.min(360, Math.round(deg))}°`;
+        const notch = Math.min(8, Math.floor(deg / 45));
+        if (notch > lastNotch) {
+          lastNotch = notch;
+          ratchetDots.forEach((d, idx) => d.classList.toggle('on', idx < notch));
+          ASMR.ratchet(notch);
+        }
+        if (deg >= 360) completeDrawAndDevelop();
+      }
+
+      function triggerAutoSpin() {
+        if (autoSpinning || state.isBusy) return;
+        autoSpinning = true;
+        const step = () => {
+          if (!autoSpinning) return;
+          dialAngle += 15;
+          updateDial(dialAngle);
+          if (dialAngle < 360) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      darkroomPlateBtn.addEventListener('click', triggerAutoSpin);
+
+      dialWell.addEventListener('pointerdown', (e) => {
+        if (autoSpinning || state.isBusy) return;
+        isDragging = true;
+        movedInDrag = false;
+        dialWell.setPointerCapture(e.pointerId);
+        const r = dialWell.getBoundingClientRect();
+        lastDragAngle = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+      });
+
+      dialWell.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const r = dialWell.getBoundingClientRect();
+        const ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+        let delta = ang - lastDragAngle;
+        if (delta < -180) delta += 360;
+        if (delta > 180) delta -= 360;
+        if (delta > 1.5) {
+          movedInDrag = true;
+          dialAngle = Math.min(360, dialAngle + delta);
+          updateDial(dialAngle);
+        }
+        lastDragAngle = ang;
+      });
+
+      dialWell.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!movedInDrag && dialAngle < 20) triggerAutoSpin();
+      });
+
+      dialWell.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          triggerAutoSpin();
+        }
+      });
+
+      // ==========================================
+      // 6. HIGH-RES CANVAS COMPOSITOR WITH REAL ./assets/cards/ STILLS
+      // ==========================================
+      const offscreenCanvas = document.getElementById('offscreenCanvas');
+      const cardPreviewImg = document.getElementById('cardPreviewImg');
+      const imageCache = new Map();
+      let grainPatternCache = null;
+
+      function loadImageAsset(src) {
+        if (!src) return Promise.resolve(null);
+        if (imageCache.has(src)) return imageCache.get(src);
+        const p = new Promise((resolve) => {
+          const img = new Image();
+          if (window.location.protocol.startsWith('http')) img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = src;
+        });
+        imageCache.set(src, p);
+        return p;
+      }
+
+      function drawImageCover(ctx, img, dx, dy, dw, dh) {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        const ir = iw / ih;
+        const dr = dw / dh;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (ir > dr) {
+          sw = ih * dr;
+          sx = (iw - sw) * 0.5;
+        } else {
+          sh = iw / dr;
+          sy = (ih - sh) * 0.5;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+
+      function drawFilmGrain(ctx, w, h, alpha = 0.045) {
+        if (!grainPatternCache) {
+          const gcv = document.createElement('canvas');
+          gcv.width = 200;
+          gcv.height = 200;
+          const gctx = gcv.getContext('2d');
+          const imgData = gctx.createImageData(200, 200);
+          const d = imgData.data;
+          let seed = 19950924;
+          const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+          for (let i = 0; i < d.length; i += 4) {
+            const g = (rnd() + rnd() + rnd()) / 3;
+            const v = g > 0.5 ? 255 : 0;
+            d[i] = v; d[i + 1] = v; d[i + 2] = v;
+            d[i + 3] = Math.floor(Math.abs(g - 0.5) * 2 * 255);
+          }
+          gctx.putImageData(imgData, 0, 0);
+          grainPatternCache = gcv;
+        }
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = ctx.createPattern(grainPatternCache, 'repeat');
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+      }
+
+      function wrapKoreanText(ctx, text, maxW) {
+        const lines = [];
+        for (const para of String(text || '').split('\n')) {
+          if (ctx.measureText(para).width <= maxW) {
+            lines.push(para);
+            continue;
+          }
+          let cur = '';
+          for (const word of para.split(' ')) {
+            const test = cur ? `${cur} ${word}` : word;
+            if (ctx.measureText(test).width > maxW && cur) {
+              lines.push(cur);
+              cur = word;
+            } else {
+              cur = test;
+            }
+          }
+          if (cur) lines.push(cur);
+        }
+        return lines;
+      }
+
+      let fontsChecked = false;
+      async function ensureFontsOnce() {
+        if (fontsChecked) return;
+        fontsChecked = true;
+        if (document.fonts && document.fonts.ready) {
+          try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]); } catch (e) {}
+        }
+      }
+
+      async function renderCardBlob(quote, entry, customImg) {
+        await ensureFontsOnce();
+
+        const styleKey = entry.style || 'cinema';
+        const ratioKey = styleKey === 'receipt' ? '3:4' : (entry.ratio || STYLE_DEFAULTS[styleKey].defaultRatio);
+        const { w, h } = RATIO_DIMS[ratioKey] || RATIO_DIMS['3:4'];
+
+        offscreenCanvas.width = w;
+        offscreenCanvas.height = h;
+        const ctx = offscreenCanvas.getContext('2d');
+        ctx.clearRect(0, 0, w, h);
+
+        const serif = '"Gowun Batang", "Noto Serif KR", "AppleMyungjo", Georgia, serif';
+        const sans = '"Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif';
+        const mono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+        const isTall = h > w;
+
+        if (styleKey === 'obsidian') {
+          // ── 딥 블랙 단색 (16:9 / 4:3 / 3:4 / 9:16 all supported!) ──
+          ctx.fillStyle = '#09090B';
+          ctx.fillRect(0, 0, w, h);
+
+          // Ultra-subtle darkroom light falloff
+          const rad = ctx.createRadialGradient(w * 0.24, h * 0.16, 20, w * 0.32, h * 0.25, Math.max(w, h) * 0.72);
+          rad.addColorStop(0, 'rgba(255, 255, 255, 0.055)');
+          rad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = rad;
+          ctx.fillRect(0, 0, w, h);
+
+          drawFilmGrain(ctx, w, h, 0.05);
+
+          // Delicate editorial inset hairline
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+          ctx.lineWidth = 1.5;
+          ctx.strokeRect(42, 42, w - 84, h - 84);
+
+          const marginX = isTall ? 118 : 150;
+          const fontSize = isTall ? 44 : 42;
+          const lineHeight = Math.round(fontSize * 1.76);
+
+          ctx.fillStyle = 'rgba(246, 247, 249, 0.94)';
+          ctx.font = `400 ${fontSize}px ${serif}`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+
+          const lines = wrapKoreanText(ctx, quote.text, w - marginX * 2);
+          const blockH = lines.length * lineHeight;
+          let y = Math.round(h * (isTall ? 0.44 : 0.48) - blockH / 2);
+
+          lines.forEach((line) => {
+            ctx.fillText(line, marginX, y);
+            y += lineHeight;
+          });
+
+          if (entry.question) {
+            ctx.fillStyle = 'rgba(246, 247, 249, 0.42)';
+            ctx.font = `400 22px ${sans}`;
+            ctx.fillText(`Q. ${entry.question}`, marginX, y + 36);
+            y += 42;
+          }
+
+          ctx.fillStyle = 'rgba(246, 247, 249, 0.42)';
+          ctx.font = `400 21px ${mono}`;
+          ctx.fillText(`— MOLLA. ORACLE NO.${quote.num}  ·  ${entry.dateStr}`, marginX, y + 48);
+
+        } else if (styleKey === 'receipt') {
+          // ── 아날로그 영수증 폼 (Cool-White Thermal Receipt, Zero Beige) ──
+          ctx.fillStyle = '#E5E8EE';
+          ctx.fillRect(0, 0, w, h);
+
+          const px = 86, py = 78, pw = w - 172, ph = h - 156;
+          const teeth = 28;
+          const tw = pw / teeth;
+
+          // Serrated zigzag thermal receipt silhouette
+          ctx.save();
+          ctx.shadowColor = 'rgba(20, 21, 24, 0.10)';
+          ctx.shadowBlur = 32;
+          ctx.shadowOffsetY = 12;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(px, py + 12);
+          for (let i = 0; i < teeth; i++) {
+            ctx.lineTo(px + i * tw + tw * 0.5, py);
+            ctx.lineTo(px + (i + 1) * tw, py + 12);
+          }
+          ctx.lineTo(px + pw, py + ph - 12);
+          for (let i = teeth; i > 0; i--) {
+            ctx.lineTo(px + i * tw - tw * 0.5, py + ph);
+            ctx.lineTo(px + (i - 1) * tw, py + ph - 12);
+          }
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          drawFilmGrain(ctx, w, h, 0.032);
+
+          const left = px + 68;
+          const right = px + pw - 68;
+          const innerW = right - left;
+
+          ctx.fillStyle = '#141518';
+          ctx.textAlign = 'left';
+          ctx.font = `600 32px ${mono}`;
+          ctx.fillText('MOLLA. ORACLE', left, py + 108);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#6B6F78';
+          ctx.font = `400 22px ${mono}`;
+          ctx.fillText(entry.dateStr, right, py + 106);
+
+          ctx.strokeStyle = '#D0D4DC';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 8]);
+          ctx.beginPath(); ctx.moveTo(left, py + 148); ctx.lineTo(right, py + 148); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#6B6F78';
+          ctx.font = `400 21px ${mono}`;
+          ctx.fillText(`CATEGORY : ${quote.cat}`, left, py + 198);
+          ctx.fillText(`SERIAL   : ${entry.serial}`, left, py + 236);
+
+          let curY = py + 324;
+          if (entry.question) {
+            ctx.fillStyle = '#6B6F78';
+            ctx.font = `500 25px ${sans}`;
+            wrapKoreanText(ctx, `Q. ${entry.question}`, innerW).forEach((ql) => {
+              ctx.fillText(ql, left, curY);
+              curY += 40;
+            });
+            curY += 42;
+          } else {
+            curY += 28;
+          }
+
+          ctx.fillStyle = '#141518';
+          ctx.font = quote.mood === 'deep' ? `400 42px ${serif}` : `600 40px ${sans}`;
+          wrapKoreanText(ctx, quote.text, innerW).forEach((line) => {
+            ctx.fillText(line, left, curY);
+            curY += 68;
+          });
+
+          const footY = py + ph - 208;
+          ctx.strokeStyle = '#D0D4DC';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 8]);
+          ctx.beginPath(); ctx.moveTo(left, footY); ctx.lineTo(right, footY); ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Deterministic barcode
+          ctx.fillStyle = '#141518';
+          let bx = left;
+          let seed = parseInt(quote.num, 10) * 41 + 19;
+          const barW = 360;
+          while (bx < left + barW) {
+            seed = (seed * 16807) % 2147483647;
+            const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2);
+            const gap = (seed % 3 === 0) ? 5 : 3;
+            if (bx + bw <= left + barW) ctx.fillRect(bx, footY + 46, bw, 74);
+            bx += bw + gap;
+          }
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#6B6F78';
+          ctx.font = `500 22px ${mono}`;
+          ctx.fillText(`NO.${quote.num}`, right, footY + 90);
+          ctx.fillText('₩300', right, footY + 120);
+
+        } else {
+          // ── 90s 영화 자막 (cinema) / 90s 셀 애니 (anime) / 필름 스냅 (snap) ──
+          const isCinema = styleKey === 'cinema';
+          const isAnime = styleKey === 'anime';
+          const isSnap = styleKey === 'snap';
+
+          const assetSrc = isAnime
+            ? quote.animeImg
+            : isSnap
+              ? (quote.defaultStyle === 'anime' ? quote.animeImg : quote.cinemaImg)
+              : quote.cinemaImg;
+
+          const bgImg = customImg || (await loadImageAsset(assetSrc));
+          if (bgImg) {
+            drawImageCover(ctx, bgImg, 0, 0, w, h);
+          } else {
+            const g = ctx.createLinearGradient(0, 0, 0, h);
+            g.addColorStop(0, '#2A313A');
+            g.addColorStop(1, '#121418');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+          }
+
+          // Subtle natural darkroom scrim for clean subtitle contrast
+          const scrimStart = isTall ? h * 0.56 : h * 0.54;
+          const scrim = ctx.createLinearGradient(0, scrimStart, 0, h);
+          scrim.addColorStop(0, 'rgba(10, 12, 16, 0)');
+          scrim.addColorStop(0.55, 'rgba(10, 12, 16, 0.34)');
+          scrim.addColorStop(1, 'rgba(10, 12, 16, 0.68)');
+          ctx.fillStyle = scrim;
+          ctx.fillRect(0, scrimStart, w, h - scrimStart);
+
+          drawFilmGrain(ctx, w, h, 0.055);
+
+          if (isSnap) {
+            // Portrait / Film Snap Archive Stamp + Left-Aligned Editorial Caption
+            ctx.save();
+            ctx.textAlign = 'right';
+            ctx.fillStyle = 'rgba(248, 249, 251, 0.78)';
+            ctx.shadowColor = 'rgba(0,0,0,0.4)';
+            ctx.shadowBlur = 8;
+            ctx.font = `500 21px ${mono}`;
+            ctx.fillText(`ARCHIVE ${entry.dateStr}`, w - 62, 74);
+            ctx.restore();
+
+            const fontSize = isTall ? 38 : 36;
+            const lineHeight = Math.round(fontSize * 1.56);
+            ctx.font = `400 ${fontSize}px ${serif}`;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'alphabetic';
+
+            const lines = wrapKoreanText(ctx, quote.text, w - 136);
+            let y = h - (isTall ? 136 : 96) - (lines.length - 1) * lineHeight;
+
+            lines.forEach((line) => {
+              ctx.save();
+              ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+              ctx.shadowBlur = 10;
+              ctx.fillStyle = '#F8F9FB';
+              ctx.fillText(line, 68, y);
+              ctx.restore();
+              y += lineHeight;
+            });
+
+            ctx.fillStyle = 'rgba(248, 249, 251, 0.64)';
+            ctx.font = `400 19px ${mono}`;
+            ctx.fillText(`MOLLA. NO.${quote.num}`, 68, h - (isTall ? 68 : 42));
+          } else {
+            // Cinema (16:9 default) & Cel Anime (4:3 default) — Authentic Bottom-Center Subtitles
+            ctx.save();
+            ctx.font = `500 18px ${mono}`;
+            ctx.fillStyle = 'rgba(248, 249, 251, 0.52)';
+            ctx.textBaseline = 'top';
+            ctx.textAlign = 'left';
+            ctx.fillText(`NO.${quote.num}`, isTall ? 58 : 48, isTall ? 78 : 38);
+            ctx.textAlign = 'right';
+            ctx.fillText('MOLLA.', w - (isTall ? 58 : 48), isTall ? 78 : 38);
+            ctx.restore();
+
+            const fontSize = isCinema ? (isTall ? 40 : 44) : (isTall ? 38 : 39);
+            const lineHeight = Math.round(fontSize * 1.46);
+            ctx.font = isCinema ? `500 ${fontSize}px ${sans}` : `400 ${fontSize}px ${serif}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'alphabetic';
+
+            const lines = wrapKoreanText(ctx, quote.text, w * 0.80);
+            const bottomPad = isTall ? 186 : 72;
+            let y = h - bottomPad - (lines.length - 1) * lineHeight;
+
+            lines.forEach((line) => {
+              ctx.save();
+              ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+              ctx.shadowBlur = isCinema ? 7 : 13;
+              ctx.shadowOffsetY = 2;
+              ctx.lineWidth = isCinema ? 3.4 : 2.6;
+              ctx.lineJoin = 'round';
+              ctx.strokeStyle = 'rgba(10, 12, 16, 0.78)';
+              ctx.strokeText(line, w / 2, y);
+              ctx.fillStyle = '#F9FAFC';
+              ctx.fillText(line, w / 2, y);
+              ctx.restore();
+              y += lineHeight;
+            });
+
+            if (entry.question) {
+              ctx.save();
+              ctx.textAlign = 'center';
+              ctx.font = `400 ${isTall ? 21 : 19}px ${sans}`;
+              ctx.fillStyle = 'rgba(248, 249, 251, 0.65)';
+              ctx.shadowColor = 'rgba(0,0,0,0.7)';
+              ctx.shadowBlur = 8;
+              ctx.fillText(`“${entry.question}”`, w / 2, h - bottomPad + 40);
+              ctx.restore();
+            }
+          }
+        }
+
+        const blob = await new Promise((resolve, reject) => {
+          offscreenCanvas.toBlob((res) => (res ? resolve(res) : reject(new Error('PNG export failed'))), 'image/png', 1.0);
+        });
+
+        return { blob, w, h, ratioKey };
+      }
+
+      // ==========================================
+      // 7. DARKROOM MIST-CLEARING REVEAL FLOW
+      // ==========================================
+      const developBackdrop = document.getElementById('developBackdrop');
+      const developStatusText = document.getElementById('developStatusText');
+      const freeModal = document.getElementById('freeModal');
+      const freeModalCard = document.getElementById('freeModalCard');
+      const cardModal = document.getElementById('cardModal');
+
+      function sleep(ms) {
+        return new Promise((r) => setTimeout(r, ms));
+      }
+
+      function triggerMistClear(el) {
+        el.classList.remove('is-clear');
+        el.classList.add('is-mist');
+        void el.offsetWidth;
+        requestAnimationFrame(() => {
+          el.classList.remove('is-mist');
+          el.classList.add('is-clear');
+        });
+      }
+
+      async function completeDrawAndDevelop() {
+        isDragging = false;
+        autoSpinning = false;
+        state.isBusy = true;
+
+        const isFreeDraw = !state.freeUsed;
+        if (!isFreeDraw && state.balance < 300) {
+          state.balance += 3000;
+          showToast('테스트 잔액이 부족해 +₩3,000 자동 충전했어요.');
+        }
+
+        const quote = pickOracleQuote();
+        const serial = 'ML-' + Math.floor(100000 + Math.random() * 899999);
+        const question = (questionInput.value || '').trim();
+        const defaultStyle = quote.defaultStyle || 'cinema';
+        const defaultRatio = STYLE_DEFAULTS[defaultStyle].defaultRatio;
+
+        if (isFreeDraw) state.freeUsed = true;
+        else state.balance -= 300;
+
+        state.totalDraws += 1;
+        if (!state.seenIds.includes(quote.id)) state.seenIds.push(quote.id);
+
+        const entry = {
+          id: quote.id,
+          style: defaultStyle,
+          ratio: defaultRatio,
+          serial,
+          question,
+          dateStr: todayStamp()
+        };
+
+        persistState();
+        updateUI();
+        ASMR.shutter();
+        setTimeout(resetDial, 320);
+
+        // Soft ambient screen blur + darkroom developing beat (No toy capsule!)
+        developStatusText.textContent = isFreeDraw ? '한 줄을 꺼내는 중' : '장면을 인화하는 중';
+        document.body.classList.add('is-developing');
+        developBackdrop.classList.add('open');
+
+        if (isFreeDraw) {
+          await sleep(620);
+          developBackdrop.classList.remove('open');
+          document.body.classList.remove('is-developing');
+          ASMR.reveal();
+          openFreeTextModal(quote, entry);
+        } else {
+          saveEntryToShelf(entry);
+          const [rendered] = await Promise.all([
+            renderCardBlob(quote, entry, state.customBgImg),
+            sleep(680)
+          ]);
+          developBackdrop.classList.remove('open');
+          document.body.classList.remove('is-developing');
+          ASMR.reveal();
+          openImageCardModal(quote, entry, rendered);
+        }
+
+        state.isBusy = false;
+      }
+
+      function saveEntryToShelf(entry) {
+        if (!state.shelf.some((s) => s.serial === entry.serial)) {
+          state.shelf.unshift(entry);
+          persistState();
+          updateUI();
+        }
+      }
+
+      function openFreeTextModal(quote, entry) {
+        state.activeEntry = { quote, entry };
+        document.getElementById('freeMetaCat').textContent = quote.cat;
+        const qBox = document.getElementById('freeQuestionBox');
+        if (entry.question) {
+          qBox.textContent = `Q. ${entry.question}`;
+          qBox.classList.remove('hidden');
+        } else {
+          qBox.classList.add('hidden');
+        }
+
+        const quoteEl = document.getElementById('freeQuoteText');
+        quoteEl.textContent = quote.text;
+        quoteEl.className = quote.mood === 'deep'
+          ? 'font-serif text-[17.5px] leading-[1.85] text-ink break-keep whitespace-pre-line'
+          : 'font-sans font-semibold text-[17px] leading-[1.7] text-ink break-keep whitespace-pre-line';
+
+        document.getElementById('freeOracleNum').textContent = `— ORACLE NO.${quote.num}`;
+        document.getElementById('freeLockedHint').textContent = `${STYLE_DEFAULTS[entry.style].label} 잠금`;
+
+        freeModal.classList.add('open');
+        triggerMistClear(freeModalCard);
+      }
+
+      document.getElementById('btnUpgradeToCard').addEventListener('click', async () => {
+        if (!state.activeEntry || state.isBusy) return;
+        state.isBusy = true;
+        if (state.balance < 300) {
+          state.balance += 3000;
+          showToast('테스트 잔액 +₩3,000 자동 충전되었어요.');
+        }
+        state.balance -= 300;
+        const { quote, entry } = state.activeEntry;
+        saveEntryToShelf(entry);
+        persistState();
+        updateUI();
+        freeModal.classList.remove('open');
+
+        ASMR.shutter();
+        developStatusText.textContent = '이미지 카드로 인화하는 중';
+        document.body.classList.add('is-developing');
+        developBackdrop.classList.add('open');
+
+        const [rendered] = await Promise.all([
+          renderCardBlob(quote, entry, state.customBgImg),
+          sleep(660)
+        ]);
+        developBackdrop.classList.remove('open');
+        document.body.classList.remove('is-developing');
+        ASMR.reveal();
+        openImageCardModal(quote, entry, rendered);
+        state.isBusy = false;
+      });
+
+      document.getElementById('btnCloseFree').addEventListener('click', () => {
+        freeModal.classList.remove('open');
+        ASMR.tap();
+      });
+
+      // ==========================================
+      // 8. IMAGE CARD PRINT STUDIO MODAL
+      // ==========================================
+      function syncStudioControls(entry) {
+        document.querySelectorAll('.style-pill').forEach((btn) => {
+          const on = btn.dataset.style === entry.style;
+          btn.className = on
+            ? 'style-pill px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-ink text-white border border-ink transition-colors'
+            : 'style-pill px-2.5 py-1.5 rounded-full text-[11px] font-medium bg-white text-ink border border-hairline hover:border-ink/40 transition-colors';
+        });
+
+        const isReceipt = entry.style === 'receipt';
+        document.getElementById('ratioRow').classList.toggle('hidden', isReceipt);
+
+        document.querySelectorAll('.ratio-pill').forEach((btn) => {
+          const on = btn.dataset.ratio === entry.ratio;
+          btn.className = on
+            ? 'ratio-pill py-1.5 rounded-lg font-mono text-[10.5px] font-semibold bg-white text-ink shadow-sm transition-colors'
+            : 'ratio-pill py-1.5 rounded-lg font-mono text-[10.5px] font-medium text-muted hover:text-ink transition-colors';
+        });
+
+        const supportsPhoto = STYLE_DEFAULTS[entry.style]?.supportsPhoto;
+        document.getElementById('customPhotoRow').classList.toggle('hidden', !supportsPhoto);
+      }
+
+      function applyRenderedOutput(rendered, animateMist) {
+        if (state.currentBlobUrl) URL.revokeObjectURL(state.currentBlobUrl);
+        state.currentBlob = rendered.blob;
+        state.currentBlobUrl = URL.createObjectURL(rendered.blob);
+        cardPreviewImg.src = state.currentBlobUrl;
+        document.getElementById('cardResBadge').textContent = `${rendered.w}×${rendered.h}`;
+        if (animateMist) triggerMistClear(cardPreviewImg);
+      }
+
+      async function redrawActiveCard(animateMist = false) {
+        if (!state.activeEntry) return;
+        const { quote, entry } = state.activeEntry;
+        syncStudioControls(entry);
+        const rendered = await renderCardBlob(quote, entry, state.customBgImg);
+        applyRenderedOutput(rendered, animateMist);
+      }
+
+      function openImageCardModal(quote, entry, preRendered = null) {
+        state.activeEntry = { quote, entry };
+        document.getElementById('cardOracleBadge').textContent = `ORACLE NO.${quote.num}`;
+        document.getElementById('cardCatBadge').textContent = quote.cat;
+        syncStudioControls(entry);
+        cardModal.classList.add('open');
+
+        if (preRendered) {
+          applyRenderedOutput(preRendered, true);
+        } else {
+          redrawActiveCard(true);
+        }
+      }
+
+      // Style Switcher (90s Movie / 90s Cel Anime / Film Snap / Deep Black / Receipt)
+      document.querySelectorAll('.style-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!state.activeEntry) return;
+          const nextStyle = btn.dataset.style;
+          state.activeEntry.entry.style = nextStyle;
+          state.activeEntry.entry.ratio = STYLE_DEFAULTS[nextStyle].defaultRatio;
+
+          const shelfItem = state.shelf.find((s) => s.serial === state.activeEntry.entry.serial);
+          if (shelfItem) {
+            shelfItem.style = nextStyle;
+            shelfItem.ratio = state.activeEntry.entry.ratio;
+            persistState();
+          }
+          ASMR.tap();
+          redrawActiveCard(false);
+        });
+      });
+
+      // Ratio Switcher (16:9 / 4:3 / 3:4 / 9:16)
+      document.querySelectorAll('.ratio-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!state.activeEntry) return;
+          state.activeEntry.entry.ratio = btn.dataset.ratio;
+          const shelfItem = state.shelf.find((s) => s.serial === state.activeEntry.entry.serial);
+          if (shelfItem) {
+            shelfItem.ratio = btn.dataset.ratio;
+            persistState();
+          }
+          ASMR.tap();
+          redrawActiveCard(false);
+        });
+      });
+
+      // Custom Photo Upload
+      const bgPhotoInput = document.getElementById('bgPhotoInput');
+      const btnClearCustomPhoto = document.getElementById('btnClearCustomPhoto');
+      const customPhotoHint = document.getElementById('customPhotoHint');
+
+      bgPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        const img = new Image();
+        img.onload = () => {
+          state.customBgImg = img;
+          btnClearCustomPhoto.classList.remove('hidden');
+          customPhotoHint.textContent = '내 사진 적용됨';
+          redrawActiveCard(false);
+          ASMR.tap();
+          showToast('내 사진에 자막을 합성했어요.');
+        };
+        img.src = URL.createObjectURL(file);
+      });
+
+      btnClearCustomPhoto.addEventListener('click', () => {
+        state.customBgImg = null;
+        btnClearCustomPhoto.classList.add('hidden');
+        customPhotoHint.textContent = '내 앨범 사진에 자막 합성';
+        redrawActiveCard(false);
+        ASMR.tap();
+      });
+
+      // iPhone Safari Friendly PNG Save (Web Share API + Download fallback)
+      document.getElementById('btnSavePng').addEventListener('click', async () => {
+        if (!state.activeEntry || !state.currentBlob) return;
+        const { quote, entry } = state.activeEntry;
+        const filename = `molla-oracle-${quote.num}-${entry.style}-${entry.ratio.replace(':', 'x')}.png`;
+        const file = new File([state.currentBlob], filename, { type: 'image/png' });
+
+        const isTouchMobile =
+          /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        if (isTouchMobile && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: 'MINI MOLLA 한줄점괘 카드' });
+            ASMR.tap();
+            showToast('사진 저장을 완료했어요.');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+
+        const a = document.createElement('a');
+        a.download = filename;
+        a.href = state.currentBlobUrl;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        ASMR.tap();
+        showToast('고화질 PNG 저장을 시작했어요.');
+      });
+
+      document.getElementById('btnSpinAgain').addEventListener('click', () => {
+        cardModal.classList.remove('open');
+        ASMR.tap();
+      });
+      document.getElementById('btnCloseCardX').addEventListener('click', () => {
+        cardModal.classList.remove('open');
+        ASMR.tap();
+      });
+      cardModal.addEventListener('click', (e) => {
+        if (e.target === cardModal) cardModal.classList.remove('open');
+      });
+      freeModal.addEventListener('click', (e) => {
+        if (e.target === freeModal) freeModal.classList.remove('open');
+      });
+
+      // ==========================================
+      // 9. SHELF DRAWER
+      // ==========================================
+      const shelfDrawer = document.getElementById('shelfDrawer');
+      const shelfGrid = document.getElementById('shelfGrid');
+      const btnResetExperience = document.getElementById('btnResetExperience');
+
+      function renderShelf() {
+        const uniqueCount = getUniqueCollectedIds().size;
+        const pct = Math.round((uniqueCount / QUOTES.length) * 100);
+        document.getElementById('shelfProgressLabel').textContent = `${uniqueCount} / ${QUOTES.length} 수집`;
+        document.getElementById('shelfProgressBar').style.width = `${pct}%`;
+
+        if (!state.shelf.length) {
+          shelfGrid.innerHTML = '<div class="col-span-2 py-16 text-center text-[12.5px] text-muted">아직 인화한 이미지 카드가 없어요.</div>';
+          return;
+        }
+
+        shelfGrid.innerHTML = '';
+        state.shelf.forEach((entry) => {
+          const quote = QUOTES.find((q) => q.id === entry.id);
+          if (!quote) return;
+          const styleInfo = STYLE_DEFAULTS[entry.style] || STYLE_DEFAULTS.cinema;
+          const isDark = entry.style === 'obsidian';
+          const isPhoto = styleInfo.supportsPhoto;
+          const thumbSrc = entry.style === 'anime' ? quote.animeImg : quote.cinemaImg;
+
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = `relative overflow-hidden rounded-2xl border text-left flex flex-col justify-between gap-2 min-h-[146px] transition-colors ${
+            isDark
+              ? 'bg-[#09090B] border-[#262629] text-white p-3'
+              : isPhoto
+                ? 'bg-[#111215] border-hairline text-white p-3'
+                : 'bg-white border-hairline text-ink p-3'
+          }`;
+
+          const bgHtml = isPhoto
+            ? `<img src="${thumbSrc}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-55" loading="lazy" /><div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/25"></div>`
+            : '';
+
+          card.innerHTML = `
+            ${bgHtml}
+            <div class="relative z-10 w-full flex items-center justify-between gap-1">
+              <span class="font-mono text-[9.5px] opacity-75">NO.${quote.num}</span>
+              <span class="text-[9.5px] opacity-75 truncate">${styleInfo.label}</span>
+            </div>
+            <p class="relative z-10 ${quote.mood === 'deep' ? 'font-serif' : 'font-sans font-medium'} text-[11.5px] leading-relaxed line-clamp-3 break-keep">
+              ${quote.text.replace(/\n/g, ' ')}
+            </p>
+            <div class="relative z-10 w-full flex items-center justify-between font-mono text-[9px] opacity-65">
+              <span>${quote.cat}</span>
+              <span>PNG ↗</span>
+            </div>
+          `;
+
+          card.addEventListener('click', () => {
+            shelfDrawer.classList.remove('open');
+            ASMR.tap();
+            openImageCardModal(quote, entry);
+          });
+          shelfGrid.appendChild(card);
+        });
+      }
+
+      document.getElementById('btnOpenShelf').addEventListener('click', () => {
+        state.resetPending = false;
+        btnResetExperience.textContent = '체험 초기화';
+        renderShelf();
+        shelfDrawer.classList.add('open');
+        ASMR.tap();
+      });
+
+      document.getElementById('btnCloseShelf').addEventListener('click', () => {
+        shelfDrawer.classList.remove('open');
+        ASMR.tap();
+      });
+
+      shelfDrawer.addEventListener('click', (e) => {
+        if (e.target === shelfDrawer) shelfDrawer.classList.remove('open');
+      });
+
+      btnResetExperience.addEventListener('click', () => {
+        if (!state.resetPending) {
+          state.resetPending = true;
+          btnResetExperience.textContent = '한 번 더 누르면 초기화';
+          return;
+        }
+        state.balance = 3000;
+        state.freeUsed = false;
+        state.totalDraws = 0;
+        state.seenIds = [];
+        state.shelf = [];
+        state.resetPending = false;
+        btnResetExperience.textContent = '체험 초기화';
+        persistState();
+        updateUI();
+        renderShelf();
+        ASMR.tap();
+        showToast('1회 무료 맛보기부터 다시 테스트할 수 있어요.');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          freeModal.classList.remove('open');
+          cardModal.classList.remove('open');
+          shelfDrawer.classList.remove('open');
+        }
+      });
+
+      updateUI();
+    })();
+  </script>
+</body>
 </html>
