@@ -778,9 +778,10 @@
       ctx.beginPath(); ctx.moveTo(left, py + 136); ctx.lineTo(right, py + 136); ctx.stroke();
       ctx.setLineDash([]);
 
-      // 2. Artwork frame (./assets/art/<file> or clean editorial placeholder)
-      const artX = left, artY = py + 174, artW = innerW, artH = 580;
-      const artImg = await loadImage(receipt.image);
+      // 2. Artwork frame (./assets/art/<file> web-optimized jpg with png fallback)
+      const artX = left, artY = py + 170, artW = innerW, artH = 604;
+      const jpgPath = receipt.image.replace(/\.png$/i, '.jpg');
+      const artImg = (await loadImage(jpgPath)) || (await loadImage(receipt.image));
       ctx.save();
       ctx.beginPath();
       ctx.roundRect(artX, artY, artW, artH, 16);
