@@ -18,7 +18,7 @@
       --ink: #141518;
       --muted: #6B7280;
       --hairline: #E4E6EB;
-      --signal: #FF4D1A;
+      --signal: #3B5BFF;
     }
 
     * {
@@ -136,7 +136,7 @@
       bottom: 0;
       width: 4px;
       background: var(--signal);
-      box-shadow: 0 0 12px rgba(255, 77, 26, 0.55);
+      box-shadow: 0 0 12px rgba(59, 91, 255, 0.55);
       z-index: 8;
       display: none;
       pointer-events: none;
@@ -173,7 +173,7 @@
 
     body.edit-mode .sticker-item.selected {
       border-color: var(--signal);
-      background: rgba(255, 77, 26, 0.05);
+      background: rgba(59, 91, 255, 0.05);
       z-index: 40 !important;
     }
 
@@ -316,7 +316,7 @@
       background-size: 6px 6px;
     }
     .fx-motion {
-      background: linear-gradient(110deg, transparent 25%, rgba(255,77,26,0.12) 50%, transparent 75%);
+      background: linear-gradient(110deg, transparent 25%, rgba(59, 91, 255,0.12) 50%, transparent 75%);
       background-size: 220% 100%;
       animation: shimmerSlot 2.6s linear infinite;
     }
@@ -746,11 +746,11 @@
       <div class="flex items-center gap-1 shrink-0">
         <button id="btnSoundToggle" type="button" class="w-7 h-7 rounded-lg bg-white border border-[#E4E6EB] flex items-center justify-center text-[12px] hover:bg-[#F1F3F6]" title="ASMR 사운드 켜기/끄기">🔊</button>
         <button id="btnCoinStation" type="button" class="h-7 px-2 rounded-lg bg-white border border-[#E4E6EB] font-mono-tech text-[10.5px] font-bold text-[#141518] hover:bg-[#F1F3F6] flex items-center gap-1" title="₩1,000 단위 충전">
-          <span class="w-3.5 h-3.5 rounded-full bg-[#FF4D1A] text-white text-[8.5px] flex items-center justify-center">₩</span>
+          <span class="w-3.5 h-3.5 rounded-full bg-[#3B5BFF] text-white text-[8.5px] flex items-center justify-center">₩</span>
           <span id="coinCountLabel">1,000</span>
         </button>
         <button id="btnOpenShelf" type="button" class="h-7 px-2 rounded-lg bg-white border border-[#E4E6EB] font-mono-tech text-[10px] font-semibold text-[#141518] hover:bg-[#F1F3F6]" title="내 보관함">
-          SHELF <span id="shelfCountLabel" class="text-[#FF4D1A]">0</span>
+          SHELF <span id="shelfCountLabel" class="text-[#3B5BFF]">0</span>
         </button>
         <button id="btnToggleEdit" type="button" class="h-7 px-2.5 rounded-lg bg-[#141518] text-white text-[11px] font-semibold hover:bg-[#2a2d35]">꾸미기</button>
       </div>
@@ -838,7 +838,7 @@
           </div>
 
           <!-- Center Entrance CTA -->
-          <button id="portalEntranceBtn" type="button" class="px-4 py-2 rounded-full bg-[#141518] text-white text-[11.5px] font-semibold tracking-tight shadow-md hover:bg-[#FF4D1A] transition-colors ">
+          <button id="portalEntranceBtn" type="button" class="px-4 py-2 rounded-full bg-[#141518] text-white text-[11.5px] font-semibold tracking-tight shadow-md hover:bg-[#3B5BFF] transition-colors ">
             ✧ 입장하기 : 지금 열려있는 뽑기방 ✧
           </button>
 
@@ -868,7 +868,7 @@
           <!-- PONDSIDE Hint & Replay Controls -->
           <div id="pondControlsBar" class="absolute bottom-2.5 left-2.5 right-2.5 z-10 flex items-center justify-between gap-2 pointer-events-none hidden">
             <span id="pondHintLabel" class="text-[10.5px] font-medium px-2.5 py-1 rounded-md bg-white/95 text-[#141518] border border-[#E4E6EB]">개구리 가까이를 톡 건드려 봐.</span>
-            <button id="btnPondReplay" type="button" class="hidden pointer-events-auto px-2.5 py-1 rounded-md bg-[#141518] text-white text-[10.5px] font-semibold hover:bg-[#FF4D1A]">다시 접기</button>
+            <button id="btnPondReplay" type="button" class="hidden pointer-events-auto px-2.5 py-1 rounded-md bg-[#141518] text-white text-[10.5px] font-semibold hover:bg-[#3B5BFF]">다시 접기</button>
           </div>
         </div>
       </section>
@@ -904,12 +904,12 @@
               + 내 사진 / 개구리 커버
             </label>
             <input id="portalPhotoUpload" type="file" accept="image/*" class="hidden" />
-            <button id="btnClearPortalPhoto" type="button" class="py-2 px-3 rounded-xl bg-white border border-[#E4E6EB] text-[11.5px] text-[#6B7280] hover:text-[#FF4D1A]">사진 빼기</button>
+            <button id="btnClearPortalPhoto" type="button" class="py-2 px-3 rounded-xl bg-white border border-[#E4E6EB] text-[11.5px] text-[#6B7280] hover:text-[#3B5BFF]">사진 빼기</button>
           </div>
 
           <div class="flex items-center gap-1.5">
             <input id="aiRemixInput" type="text" placeholder="AI 리믹스 키워드 (예: 밤하늘, 크롬, 개구리)" class="flex-1 px-3 py-1.5 rounded-xl border border-[#E4E6EB] bg-white text-[11.5px] outline-none focus:border-[#141518]" />
-            <button id="btnAiRemix" type="button" class="px-3 py-1.5 rounded-xl bg-[#141518] text-white text-[11px] font-semibold hover:bg-[#FF4D1A] shrink-0">AI 리믹스</button>
+            <button id="btnAiRemix" type="button" class="px-3 py-1.5 rounded-xl bg-[#141518] text-white text-[11px] font-semibold hover:bg-[#3B5BFF] shrink-0">AI 리믹스</button>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
@@ -969,7 +969,7 @@
             <div class="flex items-center gap-2">
               <button data-pcolor="#141518" type="button" class="pcolor-btn w-6 h-6 rounded-full bg-[#141518] ring-2 ring-offset-2 ring-[#141518]"></button>
               <button data-pcolor="#FFFFFF" type="button" class="pcolor-btn w-6 h-6 rounded-full bg-white border border-[#C8CDD5]"></button>
-              <button data-pcolor="#FF4D1A" type="button" class="pcolor-btn w-6 h-6 rounded-full bg-[#FF4D1A]"></button>
+              <button data-pcolor="#3B5BFF" type="button" class="pcolor-btn w-6 h-6 rounded-full bg-[#3B5BFF]"></button>
               <button data-pcolor="#2563EB" type="button" class="pcolor-btn w-6 h-6 rounded-full bg-[#2563EB]"></button>
             </div>
           </div>
@@ -990,7 +990,7 @@
               + 내 사진 스티커 올리기
             </label>
             <input id="customStickerUpload" type="file" accept="image/*" class="hidden" />
-            <button id="btnClearStickers" type="button" class="py-2 px-3 rounded-xl bg-white border border-[#E4E6EB] text-[11.5px] text-[#6B7280] hover:text-[#FF4D1A]">비우기</button>
+            <button id="btnClearStickers" type="button" class="py-2 px-3 rounded-xl bg-white border border-[#E4E6EB] text-[11.5px] text-[#6B7280] hover:text-[#3B5BFF]">비우기</button>
           </div>
 
           <div class="grid grid-cols-3 gap-1.5">
@@ -1023,7 +1023,7 @@
               <span class="text-[10px] font-medium">네잎클로버</span>
             </button>
             <button data-stk="heart" type="button" class="add-stk-btn p-2 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] flex flex-col items-center gap-1 hover:bg-[#EAECEF]">
-              <svg width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="3" height="4" fill="#FF4D1A" /><rect x="7" y="2" width="3" height="4" fill="#FF4D1A" /><rect x="5" y="3" width="2" height="6" fill="#FF4D1A" /><rect x="3" y="6" width="6" height="2" fill="#FF4D1A" /><rect x="4" y="8" width="4" height="1" fill="#FF4D1A" /><rect x="5" y="9" width="2" height="1" fill="#FF4D1A" /></svg>
+              <svg width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="3" height="4" fill="#F43F5E" /><rect x="7" y="2" width="3" height="4" fill="#F43F5E" /><rect x="5" y="3" width="2" height="6" fill="#F43F5E" /><rect x="3" y="6" width="6" height="2" fill="#F43F5E" /><rect x="4" y="8" width="4" height="1" fill="#F43F5E" /><rect x="5" y="9" width="2" height="1" fill="#F43F5E" /></svg>
               <span class="text-[10px] font-medium">픽셀 하트</span>
             </button>
             <button data-stk="badge" type="button" class="add-stk-btn p-2 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] flex flex-col items-center gap-1 hover:bg-[#EAECEF]">
@@ -1059,11 +1059,11 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="btnShowroomCoin" type="button" class="h-7 px-2 rounded-lg bg-[#F5F6F8] border border-[#E4E6EB] font-mono-tech text-[10px] font-bold text-[#141518] hover:border-[#141518] flex items-center gap-1" title="₩1,000 단위 충전">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#FF4D1A]"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#3B5BFF]"></span>
               <span id="coinCountShowroom">₩1,000</span>
             </button>
             <button id="btnShowroomShelf" type="button" class="h-7 px-2 rounded-lg bg-[#F5F6F8] border border-[#E4E6EB] font-mono-tech text-[10px] font-semibold text-[#141518] hover:border-[#141518]" title="내 보관함">
-              SHELF <span id="shelfCountShowroom" class="text-[#FF4D1A]">0</span>
+              SHELF <span id="shelfCountShowroom" class="text-[#3B5BFF]">0</span>
             </button>
             <button type="button" data-close-modal="gachaShowroomModal" class="w-7 h-7 rounded-lg border border-[#E4E6EB] bg-white hover:bg-[#F1F3F6] font-bold text-[13px]">✕</button>
           </div>
@@ -1488,7 +1488,7 @@
         document.body.classList.toggle('pen-active', open && state.activeEditTab === 'pen');
         btnToggleEdit.textContent = open ? '완료' : '꾸미기';
         btnToggleEdit.className = open
-          ? 'h-7 px-2.5 rounded-lg bg-[#FF4D1A] text-white text-[11px] font-semibold'
+          ? 'h-7 px-2.5 rounded-lg bg-[#3B5BFF] text-white text-[11px] font-semibold'
           : 'h-7 px-2.5 rounded-lg bg-[#141518] text-white text-[11px] font-semibold hover:bg-[#2a2d35]';
         if (!open) selectSticker(null);
       }
@@ -1731,14 +1731,14 @@
               for (let gy = 0; gy <= h; gy += 20) { bgCtx.moveTo(0, gy + 0.5); bgCtx.lineTo(w, gy + 0.5); }
               bgCtx.stroke();
               if (state.pointer.inside) {
-                bgCtx.strokeStyle = 'rgba(255, 77, 26, 0.5)';
+                bgCtx.strokeStyle = 'rgba(59, 91, 255, 0.5)';
                 bgCtx.setLineDash([3, 3]);
                 bgCtx.beginPath();
                 bgCtx.moveTo(state.pointer.px, 0); bgCtx.lineTo(state.pointer.px, h);
                 bgCtx.moveTo(0, state.pointer.py); bgCtx.lineTo(w, state.pointer.py);
                 bgCtx.stroke();
                 bgCtx.setLineDash([]);
-                bgCtx.fillStyle = '#FF4D1A';
+                bgCtx.fillStyle = '#3B5BFF';
                 bgCtx.beginPath();
                 bgCtx.arc(state.pointer.px, state.pointer.py, 3.2, 0, Math.PI * 2);
                 bgCtx.fill();
@@ -2150,9 +2150,9 @@
           case 'clover':
             return `<svg width="48" height="48" viewBox="0 0 48 48" fill="none"><path d="M24 22 C24 10 10 10 15 22 C3 22 3 36 15 31 C15 43 29 43 24 31 C36 36 36 22 24 22 Z" fill="#2F6F4E" stroke="#141518" stroke-width="1.8"/><path d="M22 31 C22 38 27 42 32 44" stroke="#141518" stroke-width="2" stroke-linecap="round"/></svg>`;
           case 'heart':
-            return `<svg width="42" height="42" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="3" height="4" fill="#FF4D1A"/><rect x="7" y="2" width="3" height="4" fill="#FF4D1A"/><rect x="5" y="3" width="2" height="6" fill="#FF4D1A"/><rect x="3" y="6" width="6" height="2" fill="#FF4D1A"/><rect x="4" y="8" width="4" height="1" fill="#FF4D1A"/><rect x="5" y="9" width="2" height="1" fill="#FF4D1A"/><rect x="3" y="3" width="1" height="1" fill="#fff"/></svg>`;
+            return `<svg width="42" height="42" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="3" height="4" fill="#F43F5E"/><rect x="7" y="2" width="3" height="4" fill="#F43F5E"/><rect x="5" y="3" width="2" height="6" fill="#F43F5E"/><rect x="3" y="6" width="6" height="2" fill="#F43F5E"/><rect x="4" y="8" width="4" height="1" fill="#F43F5E"/><rect x="5" y="9" width="2" height="1" fill="#F43F5E"/><rect x="3" y="3" width="1" height="1" fill="#fff"/></svg>`;
           case 'badge':
-            return `<div class="badge-chip bg-white border border-[#141518] px-2.5 py-1 rounded-md shadow-xs flex items-center gap-1.5 cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-[#FF4D1A]"></span><span class="badge-text font-mono-tech text-[10px] font-bold text-[#141518]">${item.label}</span></div>`;
+            return `<div class="badge-chip bg-white border border-[#141518] px-2.5 py-1 rounded-md shadow-xs flex items-center gap-1.5 cursor-pointer"><span class="w-1.5 h-1.5 rounded-full bg-[#3B5BFF]"></span><span class="badge-text font-mono-tech text-[10px] font-bold text-[#141518]">${item.label}</span></div>`;
           default:
             return `<div class="bg-white p-1 rounded-lg border border-[#141518]/15 shadow-sm"><img src="${item.src}" alt="" class="w-[74px] h-[74px] object-cover rounded pointer-events-none block"/></div>`;
         }
@@ -2267,7 +2267,7 @@
             <div class="relative z-10 flex items-center justify-between w-full gap-2">
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-mono-tech text-[10px] font-bold text-[#FF4D1A]">${slot.num}</span>
+                  <span class="font-mono-tech text-[10px] font-bold text-[#3B5BFF]">${slot.num}</span>
                   <span class="font-mono-tech text-[12.5px] font-bold text-[#141518] truncate">${slot.title}</span>
                 </div>
                 <div class="text-[11px] text-[#6B7280] truncate mt-0.5">${slot.sub}</div>
@@ -2790,28 +2790,29 @@
       // v7 Exact Bright 3D Capsule Palettes (IMG_3073)
       const machineMeta = [
         {
-          id: 0, tab: 'NO.01 촌철살인', code: 'NO.01 / ONE-LINE ORACLE', title: '촌철살인 한줄점괘', led: '#FF4D1A',
+          id: 0, tab: 'NO.01 촌철살인', code: 'NO.01 / ONE-LINE ORACLE', title: '촌철살인 한줄점괘', led: '#3B5BFF',
           capsules: [
-            { top: '#FFFFFF', bottom: '#FF4D1A' },
-            { top: '#F1F5F9', bottom: '#334155' },
-            { top: '#FFFFFF', bottom: '#2563EB' }
+            { top: '#FFFFFF', bottom: '#3B5BFF' },
+            { top: '#FFFFFF', bottom: '#F472B6' },
+            { top: '#FFFFFF', bottom: '#14B8A6' },
+            { top: '#F1F5F9', bottom: '#334155' }
           ]
         },
         {
-          id: 1, tab: 'NO.02 오늘한줄', code: 'NO.02 / LUMERIA ARCHIVE', title: '오늘의 한줄 영수증', led: '#EAB308',
+          id: 1, tab: 'NO.02 오늘한줄', code: 'NO.02 / LUMERIA ARCHIVE', title: '오늘의 한줄 영수증', led: '#A78BFA',
           capsules: [
-            { top: '#FFFFFF', bottom: '#F59E0B' },
-            { top: '#FFFFFF', bottom: '#EC4899' },
-            { top: '#FFFFFF', bottom: '#8B5CF6' },
-            { top: '#F1F5F9', bottom: '#3B82F6' }
+            { top: '#FFFFFF', bottom: '#818CF8' },
+            { top: '#FFFFFF', bottom: '#F472B6' },
+            { top: '#FFFFFF', bottom: '#38BDF8' },
+            { top: '#FFFFFF', bottom: '#FBBF24' }
           ]
         },
         {
-          id: 2, tab: 'NO.03 인디 LP', code: 'NO.03 / INDIE VINYL', title: '오늘의 인디 LP', led: '#2563EB',
+          id: 2, tab: 'NO.03 인디 LP', code: 'NO.03 / INDIE VINYL', title: '오늘의 인디 LP', led: '#14B8A6',
           capsules: [
-            { top: '#FFFFFF', bottom: '#64748B' },
-            { top: '#EFF6FF', bottom: '#2563EB' },
-            { top: '#F8FAFC', bottom: '#10B981' }
+            { top: '#FFFFFF', bottom: '#3B5BFF' },
+            { top: '#FFFFFF', bottom: '#10B981' },
+            { top: '#FFFFFF', bottom: '#A78BFA' }
           ]
         }
       ];
@@ -2932,7 +2933,7 @@
             </div>
             <p class="text-[11.5px] text-[#6B7280]">1호기·2호기 첫 1회 무료 · 이미지 버전 ₩300<br/>충전은 ₩1,000 단위로 바로 충전됩니다.</p>
             <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-topup="1000" class="topup-btn py-2.5 rounded-xl bg-[#141518] text-white font-mono-tech text-[12px] font-bold hover:bg-[#FF4D1A] transition-colors">+₩1,000</button>
+              <button type="button" data-topup="1000" class="topup-btn py-2.5 rounded-xl bg-[#141518] text-white font-mono-tech text-[12px] font-bold hover:bg-[#3B5BFF] transition-colors">+₩1,000</button>
               <button type="button" data-topup="3000" class="topup-btn py-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[#141518] font-mono-tech text-[12px] font-bold hover:border-[#141518] transition-colors">+₩3,000</button>
               <button type="button" data-topup="5000" class="topup-btn py-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[#141518] font-mono-tech text-[12px] font-bold hover:border-[#141518] transition-colors">+₩5,000</button>
             </div>
@@ -3190,41 +3191,58 @@
           return {
             x: 34 + (i % 4) * ((dw - 68) / 3) + (Math.random() - 0.5) * 14,
             y: dh - 24 - Math.floor(i / 4) * 34 - Math.random() * 8,
-            vx: (Math.random() - 0.5) * 0.6,
-            vy: 0,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: (Math.random() - 0.5) * 0.8,
             r: 20 + (i % 2) * 2,
             a: Math.random() * Math.PI * 2,
-            va: (Math.random() - 0.5) * 0.03,
+            va: (Math.random() - 0.5) * 0.04,
+            phase: i * 1.37 + Math.random() * 2,
             top: c.top,
             bottom: c.bottom
           };
         });
 
-        function jostleDome(power = 0.65) {
+        function jostleDome(power = 0.7) {
           for (const c of domeCaps) {
-            c.vx = Math.max(-4.2, Math.min(4.2, c.vx + (Math.random() - 0.5) * 3.8 * power));
-            c.vy = Math.max(-4.8, c.vy - (1.8 + Math.random() * 2.8) * power);
-            c.va += (Math.random() - 0.5) * 0.16 * power;
+            c.vx = Math.max(-4.4, Math.min(4.4, c.vx + (Math.random() - 0.5) * 4.2 * power));
+            c.vy = Math.max(-5.0, c.vy - (1.8 + Math.random() * 2.8) * power);
+            c.va += (Math.random() - 0.5) * 0.18 * power;
           }
         }
 
         domeCanvas.addEventListener('pointerdown', () => {
-          jostleDome(0.7);
+          jostleDome(0.75);
           ASMR.playCapsuleRattle();
         });
 
-        function animateDome() {
+        let domeFrame = 0;
+        function animateDome(ts = 0) {
+          domeFrame++;
           dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
           dCtx.clearRect(0, 0, dw, dh);
 
+          // Gentle living tumbler nudge every ~38 frames so capsules keep rolling cutely without popping wildly
+          if (domeFrame % 38 === 0) {
+            const pick = domeCaps[Math.floor(Math.random() * domeCaps.length)];
+            pick.vx += (Math.random() - 0.5) * 2.4;
+            pick.vy -= 1.5 + Math.random() * 1.4;
+            pick.va += (Math.random() - 0.5) * 0.1;
+          }
+
           for (let i = 0; i < domeCaps.length; i++) {
             const a = domeCaps[i];
-            a.vy += 0.34; a.vx *= 0.96; a.vy *= 0.96; a.va *= 0.95;
-            a.x += a.vx; a.y += a.vy; a.a += a.va;
-            if (a.x < a.r + 6) { a.x = a.r + 6; a.vx *= -0.55; }
-            if (a.x > dw - a.r - 6) { a.x = dw - a.r - 6; a.vx *= -0.55; }
+            // Continuous soft living roll & sway inside dome
+            const sway = Math.sin(ts * 0.0018 + a.phase) * 0.085;
+            a.vx += sway;
+            a.vy += 0.28;
+            a.vx *= 0.985;
+            a.vy *= 0.975;
+            a.va = a.va * 0.94 + a.vx * 0.004;
+            a.x += a.vx; a.y += a.vy; a.a += a.va + a.vx * 0.025;
+            if (a.x < a.r + 6) { a.x = a.r + 6; a.vx = Math.abs(a.vx) * 0.7 + 0.35; }
+            if (a.x > dw - a.r - 6) { a.x = dw - a.r - 6; a.vx = -Math.abs(a.vx) * 0.7 - 0.35; }
             if (a.y < a.r + 8) { a.y = a.r + 8; a.vy *= -0.45; }
-            if (a.y > dh - a.r - 6) { a.y = dh - a.r - 6; a.vy *= -0.42; a.vx *= 0.9; }
+            if (a.y > dh - a.r - 6) { a.y = dh - a.r - 6; a.vy *= -0.45; a.vx *= 0.96; }
 
             for (let j = i + 1; j < domeCaps.length; j++) {
               const b = domeCaps[j];
@@ -3232,7 +3250,7 @@
               if (dist < minD) {
                 const ov = (minD - dist) * 0.5, nx = dx / dist, ny = dy / dist;
                 a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
-                const imp = ((b.vx - a.vx) * nx + (b.vy - a.vy) * ny) * 0.45;
+                const imp = ((b.vx - a.vx) * nx + (b.vy - a.vy) * ny) * 0.52;
                 if (imp < 0) { a.vx += nx * imp; a.vy += ny * imp; b.vx -= nx * imp; b.vy -= ny * imp; }
               }
             }
@@ -3253,6 +3271,7 @@
           }
           domeAnimId = requestAnimationFrame(animateDome);
         }
+        jostleDome(0.5);
         animateDome();
 
         // Rotary Dial & Dispense Tray Controls
@@ -3553,7 +3572,7 @@
                   </div>
                 </div>
                 <div class="w-full flex flex-col gap-2">
-                  <button id="btnUnlockOracle1" type="button" class="w-full py-3 rounded-full bg-[#FF4D1A] text-white text-[13px] font-bold hover:bg-[#e54212] shadow-lg">₩300으로 이미지 버전 받기</button>
+                  <button id="btnUnlockOracle1" type="button" class="w-full py-3 rounded-full bg-[#3B5BFF] text-white text-[13px] font-bold hover:bg-[#2845E0] shadow-lg">₩300으로 이미지 버전 받기</button>
                   <button id="btnRetryGacha" type="button" class="w-full py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12.5px] font-semibold hover:bg-white/25">${retryLabel}</button>
                 </div>
               </div>
@@ -3594,7 +3613,7 @@
                           + 내 사진
                           <input id="v9CustomPhotoIn" type="file" accept="image/*" class="hidden" />
                         </label>
-                        <button id="v9ResetPhotoBtn" type="button" class="hidden px-2 py-0.5 rounded-md bg-[#FFF2EE] text-[10px] font-semibold text-[#FF4D1A]">기본</button>
+                        <button id="v9ResetPhotoBtn" type="button" class="hidden px-2 py-0.5 rounded-md bg-[#EEF2FF] text-[10px] font-semibold text-[#3B5BFF]">기본</button>
                       </div>
                     </div>
                     <div class="grid grid-cols-5 gap-1">
@@ -3613,7 +3632,7 @@
                 </div>
               </div>
               <div class="flex items-center gap-2 pt-0.5">
-                <button id="btnExportOraclePng" type="button" class="px-5 py-2.5 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+                <button id="btnExportOraclePng" type="button" class="px-5 py-2.5 rounded-full bg-[#3B5BFF] text-white text-[12px] font-bold hover:bg-[#2845E0]">고화질 PNG 저장</button>
                 <button id="btnRetryGacha" type="button" class="px-5 py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${retryLabel}</button>
               </div>
             </div>
@@ -3720,7 +3739,7 @@
                   </div>
                 </div>
                 <div class="w-full flex flex-col gap-2">
-                  <button id="btnUnlockLumeria2" type="button" class="w-full py-3 rounded-full bg-[#FF4D1A] text-white text-[13px] font-bold hover:bg-[#e54212] shadow-lg">₩300으로 이미지 버전 받기</button>
+                  <button id="btnUnlockLumeria2" type="button" class="w-full py-3 rounded-full bg-[#3B5BFF] text-white text-[13px] font-bold hover:bg-[#2845E0] shadow-lg">₩300으로 이미지 버전 받기</button>
                   <button id="btnRetryGacha" type="button" class="w-full py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12.5px] font-semibold hover:bg-white/25">${retryLabel}</button>
                 </div>
               </div>
@@ -3751,7 +3770,7 @@
                 <img id="v9LumeriaPreview" alt="LUMERIA ARCHIVE 운세 영수증" class="max-w-full max-h-[60dvh] w-auto h-auto rounded-xl shadow-md block" />
               </div>
               <div class="flex items-center gap-2 pt-0.5">
-                <button id="btnExportLumeriaPng" type="button" class="px-5 py-2.5 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+                <button id="btnExportLumeriaPng" type="button" class="px-5 py-2.5 rounded-full bg-[#3B5BFF] text-white text-[12px] font-bold hover:bg-[#2845E0]">고화질 PNG 저장</button>
                 <button id="btnRetryGacha" type="button" class="px-5 py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${retryLabel}</button>
               </div>
             </div>
@@ -3771,7 +3790,7 @@
 
         // ── 3호기: 인디 LP ──
         const rarityStyle = prize.rarity === 'SECRET HOLO'
-          ? 'bg-gradient-to-r from-[#FF4D1A] to-[#8B5CF6] text-white'
+          ? 'bg-gradient-to-r from-[#3B5BFF] to-[#8B5CF6] text-white'
           : prize.rarity === 'RARE' ? 'bg-[#141518] text-white' : 'bg-[#EAECEF] text-[#141518]';
 
         hatchPrizeStage.innerHTML = `
@@ -3780,14 +3799,14 @@
             <div class="bg-white rounded-2xl p-4 w-full max-w-[320px] text-[#141518] shadow-xl text-left">
               <div class="flex items-center gap-3.5">
                 <div class="w-20 h-20 rounded-full bg-[#141518] flex items-center justify-center shrink-0 spin-vinyl border-2 border-[#343943]">
-                  <div class="w-7 h-7 rounded-full bg-[#FF4D1A] border-2 border-white flex items-center justify-center">
+                  <div class="w-7 h-7 rounded-full bg-[#3B5BFF] border-2 border-white flex items-center justify-center">
                     <div class="w-2 h-2 rounded-full bg-white"></div>
                   </div>
                 </div>
                 <div class="min-w-0">
                   <div class="font-mono-tech text-[9.5px] text-[#6B7280]">MOLLA RECORDS · ${prize.bpm} BPM</div>
                   <div class="font-extrabold text-[15px] leading-tight mt-0.5">${prize.title}</div>
-                  <div class="font-mono-tech text-[10px] text-[#FF4D1A] mt-0.5">${prize.band}</div>
+                  <div class="font-mono-tech text-[10px] text-[#3B5BFF] mt-0.5">${prize.band}</div>
                 </div>
               </div>
               <p class="text-[11.5px] text-[#6B7280] mt-3 italic">"${prize.quote}"</p>
@@ -3796,7 +3815,7 @@
               </div>
             </div>
             <div class="flex items-center gap-2">
-              <button id="btnExportLpPng" type="button" class="px-5 py-2.5 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+              <button id="btnExportLpPng" type="button" class="px-5 py-2.5 rounded-full bg-[#3B5BFF] text-white text-[12px] font-bold hover:bg-[#2845E0]">고화질 PNG 저장</button>
               <button id="btnRetryGacha" type="button" class="px-5 py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${retryLabel}</button>
             </div>
           </div>
@@ -3807,7 +3826,7 @@
           c.width = 1080; c.height = 1080;
           ctx.fillStyle = '#F5F6F8'; ctx.fillRect(0, 0, 1080, 1080);
           ctx.fillStyle = '#141518'; ctx.beginPath(); ctx.arc(540, 440, 260, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#FF4D1A'; ctx.beginPath(); ctx.arc(540, 440, 86, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#3B5BFF'; ctx.beginPath(); ctx.arc(540, 440, 86, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(540, 440, 22, 0, Math.PI * 2); ctx.fill();
           ctx.fillStyle = '#141518'; ctx.textAlign = 'center';
           ctx.font = '800 54px Inter, sans-serif'; ctx.fillText(prize.title, 540, 820);
@@ -3837,7 +3856,7 @@
                 <div class="font-mono-tech text-[9.5px] text-[#6B7280]">${kindLabel} · ${statusTag}</div>
                 <div class="text-[12.5px] font-bold text-[#141518] truncate mt-0.5">${item.title}</div>
               </div>
-              <span class="font-mono-tech text-[10px] text-[#FF4D1A] shrink-0">VIEW ↗</span>
+              <span class="font-mono-tech text-[10px] text-[#3B5BFF] shrink-0">VIEW ↗</span>
             </button>
           `;
         }).join('');
@@ -3921,7 +3940,7 @@
               cx.imageSmoothingEnabled = false;
               cx.drawImage(off, 0, 0, cv.width, cv.height);
               cx.restore();
-              cx.fillStyle = '#FF4D1A'; cx.fillRect(cv.width * split - 1, 0, 2, cv.height);
+              cx.fillStyle = '#3B5BFF'; cx.fillRect(cv.width * split - 1, 0, 2, cv.height);
             }
             drawPix();
             document.getElementById('wtPixFile').addEventListener('change', (e) => {
@@ -3934,12 +3953,12 @@
               const a = document.createElement('a'); a.download = 'molla-pixel.png'; a.href = cv.toDataURL(); a.click();
             });
           } else if (t === 'neon') {
-            let neonColor = '#FF4D1A';
+            let neonColor = '#3B5BFF';
             st.innerHTML = `
               <div class="flex flex-col gap-2.5">
                 <input id="wtNeonText" type="text" value="MOLLA." class="px-3 py-2 rounded-xl border border-[#E4E6EB] text-[12px] font-mono-tech outline-none" />
                 <div class="grid grid-cols-3 gap-1.5">
-                  <button data-nc="#FF4D1A" type="button" class="nc-btn py-1.5 rounded-lg bg-[#141518] text-white text-[10.5px] font-semibold">SIGNAL</button>
+                  <button data-nc="#3B5BFF" type="button" class="nc-btn py-1.5 rounded-lg bg-[#141518] text-white text-[10.5px] font-semibold">COBALT</button>
                   <button data-nc="#38BDF8" type="button" class="nc-btn py-1.5 rounded-lg bg-white border border-[#E4E6EB] text-[10.5px] font-medium">CYAN</button>
                   <button data-nc="#A855F7" type="button" class="nc-btn py-1.5 rounded-lg bg-white border border-[#E4E6EB] text-[10.5px] font-medium">VIOLET</button>
                 </div>
@@ -3991,7 +4010,7 @@
                       <span id="wtLpCoverTxt" class="font-mono-tech text-[9px] font-bold text-[#6B7280] text-center px-2">AFTER HOURS</span>
                     </div>
                     <div class="w-24 h-24 -ml-8 rounded-full bg-[#141518] spin-vinyl flex items-center justify-center shadow-md">
-                      <div class="w-8 h-8 rounded-full bg-[#FF4D1A] border-2 border-white flex items-center justify-center">
+                      <div class="w-8 h-8 rounded-full bg-[#3B5BFF] border-2 border-white flex items-center justify-center">
                         <div class="w-2.5 h-2.5 rounded-full bg-white"></div>
                       </div>
                     </div>
@@ -4015,7 +4034,7 @@
               const cx = c.getContext('2d');
               cx.fillStyle = '#F5F6F8'; cx.fillRect(0, 0, 800, 500);
               cx.fillStyle = '#141518'; cx.beginPath(); cx.arc(510, 250, 150, 0, Math.PI * 2); cx.fill();
-              cx.fillStyle = '#FF4D1A'; cx.beginPath(); cx.arc(510, 250, 52, 0, Math.PI * 2); cx.fill();
+              cx.fillStyle = '#3B5BFF'; cx.beginPath(); cx.arc(510, 250, 52, 0, Math.PI * 2); cx.fill();
               cx.fillStyle = '#FFFFFF'; cx.beginPath(); cx.arc(510, 250, 14, 0, Math.PI * 2); cx.fill();
               cx.fillStyle = '#FFFFFF'; cx.fillRect(140, 90, 320, 320);
               if (lpImg && lpImg.complete) cx.drawImage(lpImg, 140, 90, 320, 320);
