@@ -400,205 +400,257 @@
       box-shadow: 0 24px 48px rgba(20, 21, 24, 0.24);
     }
 
-    /* Industrial Gacha Chassis (3 Distinct Themes) */
+    /* iOS Safari clean date/time input sizing (zero overlap) */
+    .v9-ios-input {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      max-width: 100%;
+      display: block;
+    }
+
+    /* v7 Exact Industrial Gacha Hardware (IMG_3073) */
     .gacha-chassis {
-      border-radius: 20px;
-      padding: 14px;
-      border: 1px solid #D4D8DF;
-      transition: background 0.25s ease, border-color 0.25s ease;
       position: relative;
+      border-radius: 24px;
+      padding: 16px;
+      transition: background 0.34s ease, border-color 0.34s ease, box-shadow 0.34s ease, color 0.34s ease;
     }
     .gacha-chassis[data-m="0"] {
-      background: linear-gradient(180deg, #FFFFFF 0%, #ECEFF3 100%);
-      border-color: #D4D8DF;
+      background: linear-gradient(166deg, #FFFFFF 0%, #F1F3F6 54%, #E4E7ED 100%);
+      border: 1px solid rgba(20, 21, 24, 0.14);
       color: #141518;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95), inset 0 -3px 8px rgba(20, 21, 24, 0.06), 0 22px 44px -18px rgba(20, 21, 24, 0.18);
     }
     .gacha-chassis[data-m="1"] {
-      background: linear-gradient(180deg, #23262D 0%, #15171B 100%);
-      border-color: #343943;
+      background: linear-gradient(166deg, #24252B 0%, #18191D 55%, #111215 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #F5F6F8;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.16), inset 0 -4px 10px rgba(0, 0, 0, 0.58), 0 26px 52px -18px rgba(0, 0, 0, 0.52);
     }
     .gacha-chassis[data-m="2"] {
-      background: linear-gradient(180deg, #DCE4EE 0%, #C3CFD9 100%);
-      border-color: #AEBCCB;
-      color: #141518;
+      background: linear-gradient(166deg, #F3F6FA 0%, #E2E8F0 54%, #CBD5E1 100%);
+      border: 1px solid rgba(20, 30, 44, 0.16);
+      color: #141E2C;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.94), inset 0 -3px 8px rgba(20, 30, 44, 0.10), 0 22px 44px -18px rgba(20, 30, 44, 0.2);
     }
 
     .acrylic-dome {
       position: relative;
-      width: 100%;
-      height: 174px;
-      border-radius: 16px 16px 8px 8px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(235,240,246,0.45) 100%);
-      border: 1.5px solid rgba(255,255,255,0.75);
-      box-shadow: inset 0 8px 18px rgba(255,255,255,0.6), inset 0 -10px 18px rgba(20,21,24,0.08);
+      height: 176px;
+      border-radius: 18px 18px 9px 9px;
       overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 1px solid rgba(20, 21, 24, 0.12);
+      box-shadow: inset 0 10px 22px rgba(255, 255, 255, 0.65), inset 0 -10px 18px rgba(0, 0, 0, 0.06);
     }
     .gacha-chassis[data-m="1"] .acrylic-dome {
-      background: linear-gradient(180deg, rgba(45,50,60,0.75) 0%, rgba(22,25,31,0.85) 100%);
-      border-color: rgba(255,255,255,0.16);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.34) 100%);
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 10px 22px rgba(255, 255, 255, 0.09), inset 0 -12px 24px rgba(0, 0, 0, 0.58);
+    }
+    .dome-reflection {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(112deg, rgba(255, 255, 255, 0.46) 0%, rgba(255, 255, 255, 0.1) 17%, transparent 33%),
+        radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.34) 0%, transparent 45%);
+    }
+    .gacha-chassis[data-m="1"] .dome-reflection {
+      background:
+        linear-gradient(112deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 18%, transparent 34%),
+        radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.12) 0%, transparent 45%);
     }
 
-    .control-bar {
-      margin-top: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #F3F5F8 0%, #DFE3EA 100%);
-      border: 1px solid #C8CFD9;
+    .metal-trim {
+      background: linear-gradient(90deg, #D8DCE3 0%, #F4F6F9 36%, #CBD0D9 70%, #E7EAF0 100%);
+      border: 1px solid rgba(20, 21, 24, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .gacha-chassis[data-m="1"] .metal-trim {
+      background: linear-gradient(90deg, #2D2E35 0%, #464852 38%, #26272D 72%, #3A3C44 100%);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+    .gacha-chassis[data-m="2"] .metal-trim {
+      background: linear-gradient(90deg, #C7D2DF 0%, #EAF0F6 40%, #B8C5D4 72%, #DCE4EE 100%);
+    }
+
+    .dial-well {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 38% 32%, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.2));
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.2), 0 1px 0 rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+    .dial-well:active { cursor: grabbing; }
+    .gacha-chassis[data-m="1"] .dial-well {
+      background: radial-gradient(circle at 38% 32%, #111114, #070709);
+      box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .dial-knob {
+      width: 78px;
+      height: 78px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, #EEF0F4, #C7CBD3, #FFFFFF, #BFC4CD, #EEF0F4);
+      border: 1.5px solid rgba(20, 21, 24, 0.22);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+    .gacha-chassis[data-m="1"] .dial-knob {
+      background:
+        repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0 1.5px, transparent 2px 4px),
+        conic-gradient(from 0deg, #52545E, #2C2D33, #6A6D78, #27282E, #52545E);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.24);
+    }
+    .dial-bar {
+      width: 62px;
+      height: 17px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9DDE4 52%, #B8BEC8 100%);
+      border: 1px solid rgba(20, 21, 24, 0.24);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18), inset 0 1px 0 #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      color: #141518;
+      padding: 0 6px;
     }
-    .gacha-chassis[data-m="1"] .control-bar {
-      background: linear-gradient(180deg, #2D313B 0%, #1E2128 100%);
-      border-color: #3E4451;
-      color: #F5F6F8;
-    }
-
-    #dialWell {
-      width: 82px;
-      height: 82px;
-      border-radius: 999px;
-      background: radial-gradient(circle at 35% 35%, #FFFFFF, #C5CCD6);
-      border: 2px solid #9FA8B5;
-      box-shadow: inset 0 3px 8px rgba(0,0,0,0.16), 0 4px 10px rgba(0,0,0,0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: grab;
-      touch-action: none;
-      position: relative;
-      flex-shrink: 0;
-    }
-    #dialWell:active { cursor: grabbing; }
-
-    #dialKnob {
-      width: 62px;
-      height: 62px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #FFFFFF 0%, #D9DFE8 55%, #AEB6C3 100%);
-      border: 1.5px solid #8A93A2;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.08s linear;
-    }
-    #dialKnob::before {
-      content: '';
-      width: 54px;
-      height: 12px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #2B2E36, #141518);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.28);
-    }
-    #dialKnob::after {
-      content: '';
-      position: absolute;
-      right: 7px;
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: var(--signal);
-    }
-
-    .ratchet-led {
-      width: 7px;
-      height: 7px;
-      border-radius: 999px;
-      background: #CBD1DB;
-      transition: background 0.12s ease, box-shadow 0.12s ease;
-    }
-    .ratchet-led.on {
-      background: var(--signal);
-      box-shadow: 0 0 6px rgba(255, 77, 26, 0.7);
+    .gacha-chassis[data-m="1"] .dial-bar {
+      background: linear-gradient(180deg, #7C7F8B 0%, #44464E 55%, #2B2C32 100%);
+      border-color: rgba(255, 255, 255, 0.22);
     }
 
     .dispense-chute {
-      margin-top: 10px;
-      min-height: 74px;
-      border-radius: 14px;
-      background: #141518;
-      border: 2px solid #2D313B;
-      box-shadow: inset 0 8px 16px rgba(0,0,0,0.65);
+      position: relative;
+      height: 74px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #16171B 0%, #24262C 100%);
+      border: 1px solid rgba(20, 21, 24, 0.28);
+      box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 14px;
-      position: relative;
-      overflow: hidden;
     }
-
     @keyframes capsuleDropBounce {
-      0% { transform: translateY(-48px) scale(0.85); opacity: 0; }
-      55% { transform: translateY(6px) scale(1.06); opacity: 1; }
-      78% { transform: translateY(-5px) scale(0.97); }
-      100% { transform: translateY(0) scale(1); opacity: 1; }
+      0% { transform: translateY(-60px) rotate(-38deg) scale(0.85); opacity: 0; }
+      38% { transform: translateY(6px) rotate(12deg) scale(1.03); opacity: 1; }
+      62% { transform: translateY(-9px) rotate(-7deg) scale(0.98); opacity: 1; }
+      82% { transform: translateY(2px) rotate(3deg) scale(1.01); opacity: 1; }
+      100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
     }
-    .capsule-dropped {
-      animation: capsuleDropBounce 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .capsule-dropped { animation: capsuleDropBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
-    /* Pokémon-style Egg Hatching Overlay (HIDDEN BY DEFAULT) */
+    /* Modal z-index layering: Showroom (120) < Coin & Shelf (155) < Hatch Overlay (170) < Flash (180) */
+    #coinModal { z-index: 155; }
+    #shelfModal { z-index: 155; }
+
+    /* v7 Exact Pokémon-Style Egg Hatching Overlay */
     #hatchOverlay {
       position: fixed;
       inset: 0;
-      z-index: 160;
-      background: rgba(12, 13, 16, 0.92);
-      display: none;
+      z-index: 170;
+      background: radial-gradient(circle at 50% 44%, rgba(36, 38, 46, 0.95) 0%, rgba(12, 13, 16, 0.98) 74%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      overflow: hidden;
     }
-    #hatchOverlay.open { display: flex; }
+    #hatchOverlay.open { opacity: 1; pointer-events: auto; }
+
+    .hatch-capsule {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      cursor: pointer;
+      user-select: none;
+      transform-origin: 50% 92%;
+    }
+    .cap-half {
+      position: absolute;
+      left: 0;
+      width: 170px;
+      height: 85px;
+      overflow: hidden;
+      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+    }
+    .cap-top {
+      top: 0;
+      border-radius: 170px 170px 0 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.26);
+      box-shadow: inset 0 12px 24px rgba(255, 255, 255, 0.44);
+    }
+    .cap-bottom {
+      bottom: 0;
+      border-radius: 0 0 170px 170px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-top: 2px solid rgba(255, 255, 255, 0.44);
+      box-shadow: inset 0 -14px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    @keyframes wobble1 { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-12deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-5deg); } }
+    @keyframes wobble2 { 0%, 100% { transform: rotate(0deg) scale(1); } 20% { transform: rotate(-18deg) scale(1.03); } 46% { transform: rotate(16deg) scale(1.04); } 72% { transform: rotate(-12deg) scale(1.02); } 88% { transform: rotate(8deg) scale(1.01); } }
+    @keyframes shake3 { 0% { transform: translate(0, 0) rotate(0deg) scale(1.05); } 20% { transform: translate(-5px, -2px) rotate(-8deg) scale(1.08); } 40% { transform: translate(5px, 1px) rotate(8deg) scale(1.1); } 60% { transform: translate(-6px, 0) rotate(-10deg) scale(1.12); } 80% { transform: translate(5px, -2px) rotate(9deg) scale(1.14); } 100% { transform: translate(0, 0) rotate(0deg) scale(1.16); } }
+    .hatch-wobble-1 { animation: wobble1 0.72s ease-in-out; }
+    .hatch-wobble-2 { animation: wobble2 0.76s ease-in-out; }
+    .hatch-shake-3 { animation: shake3 0.42s linear infinite; }
+    .hatch-popped .cap-top { transform: translate(-36px, -110px) rotate(-32deg) scale(0.9); opacity: 0; }
+    .hatch-popped .cap-bottom { transform: translate(32px, 96px) rotate(28deg) scale(0.9); opacity: 0; }
+
+    @keyframes spinRays { from { transform: translate(-50%, -50%) rotate(0deg) scale(0.95); } to { transform: translate(-50%, -50%) rotate(360deg) scale(1.15); } }
+    #hatchRays {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 350px; height: 350px;
+      border-radius: 9999px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.78) 0deg 8deg, transparent 8deg 28deg);
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 16%, rgba(0, 0, 0, 0) 68%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 16%, rgba(0, 0, 0, 0) 68%);
+      animation: spinRays 7s linear infinite;
+    }
+    #hatchRays.active { opacity: 1; }
 
     #hatchFlash {
       position: fixed;
       inset: 0;
+      z-index: 180;
       background: #FFFFFF;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      z-index: 170;
-      transition: opacity 0.24s ease;
+      transition: opacity 0.34s ease;
     }
-    #hatchFlash.flash {
-      opacity: 1;
-      visibility: visible;
-    }
+    #hatchFlash.flash { opacity: 1; visibility: visible; transition: opacity 0.08s ease; }
 
-    @keyframes wobble1 {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-10deg); }
-      75% { transform: rotate(10deg); }
-    }
-    @keyframes wobble2 {
-      0%, 100% { transform: rotate(0deg) scale(1.04); }
-      20% { transform: rotate(-16deg) scale(1.06); }
-      50% { transform: rotate(16deg) scale(1.08); }
-      80% { transform: rotate(-12deg) scale(1.05); }
-    }
-    @keyframes shake3 {
-      0%, 100% { transform: translate(0, 0) scale(1.12); }
-      20% { transform: translate(-6px, -3px) rotate(-8deg) scale(1.14); }
-      40% { transform: translate(6px, 3px) rotate(8deg) scale(1.16); }
-      60% { transform: translate(-5px, 2px) rotate(-6deg) scale(1.15); }
-      80% { transform: translate(5px, -2px) rotate(6deg) scale(1.18); }
-    }
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .anim-wobble1 { animation: wobble1 0.45s ease-in-out 2; }
-    .anim-wobble2 { animation: wobble2 0.36s ease-in-out 2; }
-    .anim-shake3 { animation: shake3 0.22s ease-in-out 3; }
-    .spin-rays { animation: spinSlow 6s linear infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
     .spin-vinyl { animation: spinSlow 5s linear infinite; }
+
+    @keyframes v9DevelopIn {
+      0% { filter: blur(8px); opacity: 0.5; transform: scale(0.985); }
+      100% { filter: blur(0); opacity: 1; transform: scale(1); }
+    }
+    .v9-develop-reveal { animation: v9DevelopIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     .receipt-jagged {
       position: relative;
@@ -673,31 +725,6 @@
       visibility: visible;
       transform: translate(-50%, 0);
     }
-
-    /* v9 Merged Gacha 1 Print Studio & Gacha 2 Hatch Polish */
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes v9CapsuleFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-6px) scale(1.02); }
-    }
-    .v9-tap-capsule {
-      cursor: pointer;
-      animation: v9CapsuleFloat 2.2s ease-in-out infinite;
-      transition: transform 0.14s ease;
-    }
-    .v9-tap-capsule:active {
-      transform: scale(0.94);
-    }
-
-    @keyframes v9DevelopIn {
-      0% { filter: blur(9px); opacity: 0.45; transform: scale(0.985); }
-      100% { filter: blur(0); opacity: 1; transform: scale(1); }
-    }
-    .v9-develop-reveal {
-      animation: v9DevelopIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
   </style>
 </head>
 <body>
@@ -718,9 +745,9 @@
 
       <div class="flex items-center gap-1 shrink-0">
         <button id="btnSoundToggle" type="button" class="w-7 h-7 rounded-lg bg-white border border-[#E4E6EB] flex items-center justify-center text-[12px] hover:bg-[#F1F3F6]" title="ASMR 사운드 켜기/끄기">🔊</button>
-        <button id="btnCoinStation" type="button" class="h-7 px-2 rounded-lg bg-white border border-[#E4E6EB] font-mono-tech text-[10.5px] font-bold text-[#141518] hover:bg-[#F1F3F6] flex items-center gap-1" title="코인 충전">
-          <span class="w-3.5 h-3.5 rounded-full bg-[#FF4D1A] text-white text-[8.5px] flex items-center justify-center">C</span>
-          <span id="coinCountLabel">3</span>
+        <button id="btnCoinStation" type="button" class="h-7 px-2 rounded-lg bg-white border border-[#E4E6EB] font-mono-tech text-[10.5px] font-bold text-[#141518] hover:bg-[#F1F3F6] flex items-center gap-1" title="₩1,000 단위 충전">
+          <span class="w-3.5 h-3.5 rounded-full bg-[#FF4D1A] text-white text-[8.5px] flex items-center justify-center">₩</span>
+          <span id="coinCountLabel">1,000</span>
         </button>
         <button id="btnOpenShelf" type="button" class="h-7 px-2 rounded-lg bg-white border border-[#E4E6EB] font-mono-tech text-[10px] font-semibold text-[#141518] hover:bg-[#F1F3F6]" title="내 보관함">
           SHELF <span id="shelfCountLabel" class="text-[#FF4D1A]">0</span>
@@ -811,13 +838,13 @@
           </div>
 
           <!-- Center Entrance CTA -->
-          <button id="portalEntranceBtn" type="button" class="px-4 py-2 rounded-full bg-[#141518] text-white text-[11.5px] font-semibold tracking-tight shadow-md hover:bg-[#FF4D1A] transition-colors">
+          <button id="portalEntranceBtn" type="button" class="px-4 py-2 rounded-full bg-[#141518] text-white text-[11.5px] font-semibold tracking-tight shadow-md hover:bg-[#FF4D1A] transition-colors ">
             ✧ 입장하기 : 지금 열려있는 뽑기방 ✧
           </button>
 
           <!-- FROG.01 Bottom-Right Corner Widget -->
           <div id="frogSpeechBubble">개굴. 문 열려있음.</div>
-          <button id="frogCornerWidget" type="button" class="absolute bottom-2.5 right-2.5 z-10 px-2 py-1 rounded-lg bg-white/95 border border-[#E4E6EB] flex items-center gap-1.5 hover:bg-white shadow-sm transition-transform active:scale-95" title="FROG.01">
+          <button id="frogCornerWidget" type="button" class="absolute bottom-2.5 right-2.5 z-10 px-2 py-1 rounded-lg bg-white/95 border border-[#E4E6EB] flex items-center gap-1.5 hover:bg-white shadow-xs transition-transform active:scale-95" title="FROG.01">
             <!-- Pixel Frog SVG -->
             <svg id="frogPixelSvg" width="18" height="18" viewBox="0 0 16 16" shape-rendering="crispEdges">
               <rect x="3" y="2" width="3" height="3" fill="#141518" /><rect x="10" y="2" width="3" height="3" fill="#141518" />
@@ -1025,11 +1052,23 @@
     <!-- GACHA SHOWROOM MODAL (CLOSED BY DEFAULT) -->
     <div id="gachaShowroomModal" class="modal-backdrop" role="dialog" aria-modal="true">
       <div class="modal-card">
-        <div class="flex items-center justify-between pb-2.5 border-b border-[#E4E6EB]">
-          <h2 class="font-mono-tech text-[13px] font-bold text-[#141518]">GACHA SHOWROOM</h2>
-          <button type="button" data-close-modal="gachaShowroomModal" class="w-7 h-7 rounded-lg hover:bg-[#F1F3F6] font-bold text-[15px]">✕</button>
+        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#E4E6EB]">
+          <div class="min-w-0">
+            <div class="font-mono-tech text-[9px] tracking-[0.14em] text-[#6B7280]">MOLLA. GACHA SHOWROOM</div>
+            <h2 class="text-[14px] font-bold text-[#141518] leading-tight">디지털 뽑기방</h2>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnShowroomCoin" type="button" class="h-7 px-2 rounded-lg bg-[#F5F6F8] border border-[#E4E6EB] font-mono-tech text-[10px] font-bold text-[#141518] hover:border-[#141518] flex items-center gap-1" title="₩1,000 단위 충전">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FF4D1A]"></span>
+              <span id="coinCountShowroom">₩1,000</span>
+            </button>
+            <button id="btnShowroomShelf" type="button" class="h-7 px-2 rounded-lg bg-[#F5F6F8] border border-[#E4E6EB] font-mono-tech text-[10px] font-semibold text-[#141518] hover:border-[#141518]" title="내 보관함">
+              SHELF <span id="shelfCountShowroom" class="text-[#FF4D1A]">0</span>
+            </button>
+            <button type="button" data-close-modal="gachaShowroomModal" class="w-7 h-7 rounded-lg border border-[#E4E6EB] bg-white hover:bg-[#F1F3F6] font-bold text-[13px]">✕</button>
+          </div>
         </div>
-        <div id="gachaShowroomRoot" class="pt-3 flex flex-col gap-3"></div>
+        <div id="gachaShowroomRoot" class="pt-3 flex flex-col gap-2.5"></div>
       </div>
     </div>
 
@@ -1059,7 +1098,7 @@
     <div id="coinModal" class="modal-backdrop" role="dialog" aria-modal="true">
       <div class="modal-card">
         <div class="flex items-center justify-between pb-2.5 border-b border-[#E4E6EB]">
-          <h2 class="font-mono-tech text-[13px] font-bold text-[#141518]">COIN STATION</h2>
+          <h2 class="font-mono-tech text-[13px] font-bold text-[#141518]">₩1,000 단위 충전</h2>
           <button type="button" data-close-modal="coinModal" class="w-7 h-7 rounded-lg hover:bg-[#F1F3F6] font-bold text-[15px]">✕</button>
         </div>
         <div id="coinModalBody" class="pt-3"></div>
@@ -1077,10 +1116,49 @@
       </div>
     </div>
 
-    <!-- POKÉMON-STYLE EGG HATCHING OVERLAY (CLOSED BY DEFAULT) -->
+    <!-- v7 EXACT POKÉMON-STYLE EGG HATCHING & PRIZE OVERLAY -->
     <div id="hatchOverlay" role="dialog" aria-modal="true">
-      <canvas id="burstParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-      <div id="hatchStage" class="relative z-10 w-full max-w-[404px] max-h-[92dvh] overflow-y-auto no-scrollbar px-3 py-3 flex flex-col items-center justify-center"></div>
+      <canvas id="burstParticlesCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+      <div class="fixed top-0 inset-x-0 max-w-[440px] mx-auto px-5 py-4 flex items-center justify-between z-30 text-white">
+        <span id="hatchMachineMeta" class="font-mono-tech text-[10px] tracking-[0.16em] text-white/65">NO.01 // CAPSULE</span>
+        <button id="btnHatchTopClose" type="button" class="font-mono-tech text-[10.5px] px-2.5 py-1 rounded-full border border-white/25 text-white/85 hover:text-white cursor-pointer">CLOSE</button>
+      </div>
+
+      <!-- Stage A: v7 Cute 3D Capsule Hatching -->
+      <div id="hatchCapsuleStage" class="relative z-20 flex flex-col items-center justify-center gap-7 px-6">
+        <div class="relative flex items-center justify-center">
+          <div id="hatchRays"></div>
+          <div class="absolute -bottom-5 w-36 h-6 rounded-full bg-black/65 blur-md"></div>
+
+          <div id="hatchCapsuleEl" role="button" tabindex="0" aria-label="캡슐 부화시키기" class="hatch-capsule">
+            <div id="hatchCapTop" class="cap-half cap-top">
+              <div class="absolute top-3.5 left-6 w-12 h-5 rounded-full bg-white/55 -rotate-25 blur-[1px]"></div>
+            </div>
+            <div id="hatchCapBottom" class="cap-half cap-bottom"></div>
+
+            <svg id="hatchCrackSvg" class="absolute inset-0 w-full h-full pointer-events-none opacity-0 transition-opacity duration-300" viewBox="0 0 170 170">
+              <defs>
+                <filter id="crackGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <g stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#crackGlow)">
+                <path d="M85 85 L63 70 L73 50 L53 36"/>
+                <path d="M85 85 L112 76 L104 56 L126 44"/>
+                <path d="M85 85 L76 112 L94 126 L86 146"/>
+                <path d="M16 85 L52 81 L85 85 L122 91 L154 85"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="text-center space-y-1 text-white">
+          <p id="hatchPromptTitle" class="font-mono-tech text-[11px] tracking-[0.16em]">TAP CAPSULE TO HATCH</p>
+          <p id="hatchPromptSub" class="text-xs text-white/55">캡슐을 탭하면 부화가 시작됩니다</p>
+        </div>
+      </div>
+
+      <!-- Stage B: Revealed Prize -->
+      <div id="hatchPrizeStage" class="hidden relative z-20 w-full max-w-[408px] max-h-[86dvh] overflow-y-auto no-scrollbar px-4 py-4"></div>
     </div>
   </div>
 
@@ -1139,13 +1217,109 @@
       }
 
       const ASMR = {
-        playKeySwitch: () => playTone('triangle', 520, 180, 0.03, 0.07),
-        playRatchetClick: (step = 1) => playTone('square', 260 + step * 35, 110, 0.028, 0.06),
-        playCapsuleRattle: () => { playTone('sine', 340, 220, 0.04, 0.05); playTone('sine', 420, 280, 0.04, 0.04, 0.035); },
-        playChuteDrop: () => { playTone('sine', 210, 68, 0.14, 0.14); playTone('triangle', 160, 85, 0.08, 0.09, 0.14); },
-        playEggWobble: () => playTone('sine', 280, 390, 0.11, 0.08),
-        playCrackSnap: () => { playTone('sawtooth', 980, 240, 0.05, 0.09); playTone('square', 640, 180, 0.04, 0.07, 0.04); },
-        playHatchChime: () => { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone('sine', f, f * 1.02, 0.22, 0.09, i * 0.06)); },
+        playKeySwitch: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(340, now);
+          o.frequency.exponentialRampToValueAtTime(98, now + 0.034);
+          g.gain.setValueAtTime(0.12, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.04);
+        },
+        playRatchetClick: (step = 1) => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const len = Math.floor(ctx.sampleRate * 0.02);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1750 + step * 95; bp.Q.value = 2.4;
+          const g1 = ctx.createGain(); g1.gain.setValueAtTime(0.24, now); g1.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+          src.connect(bp); bp.connect(g1); g1.connect(ctx.destination);
+          src.start(now);
+          const o = ctx.createOscillator(), g2 = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(540 + step * 34, now);
+          o.frequency.exponentialRampToValueAtTime(150, now + 0.034);
+          g2.gain.setValueAtTime(0.11, now); g2.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+          o.connect(g2); g2.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.04);
+        },
+        playCapsuleRattle: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          [0, 0.045].forEach((off, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(900 + Math.random() * 440, now + off);
+            o.frequency.exponentialRampToValueAtTime(320, now + off + 0.028);
+            g.gain.setValueAtTime(i === 0 ? 0.05 : 0.03, now + off);
+            g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.03);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + off); o.stop(now + off + 0.032);
+          });
+        },
+        playChuteDrop: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          [{ t: 0.02, f: 215, v: 0.22 }, { t: 0.22, f: 285, v: 0.14 }, { t: 0.36, f: 340, v: 0.08 }].forEach((h) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(h.f, now + h.t);
+            o.frequency.exponentialRampToValueAtTime(66, now + h.t + 0.095);
+            g.gain.setValueAtTime(h.v, now + h.t);
+            g.gain.exponentialRampToValueAtTime(0.001, now + h.t + 0.11);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(now + h.t); o.stop(now + h.t + 0.12);
+          });
+        },
+        playEggWobble: (phase = 1) => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          const base = phase === 1 ? 230 : (phase === 2 ? 320 : 440);
+          o.frequency.setValueAtTime(base, now);
+          o.frequency.exponentialRampToValueAtTime(base * 1.44, now + 0.26);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.14, now + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.34);
+        },
+        playCrackSnap: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const len = Math.floor(ctx.sampleRate * 0.075);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1550;
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.24, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+          src.start(now);
+        },
+        playHatchChime: (isRare = false) => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = isRare ? [523.25, 659.25, 783.99, 987.77, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine';
+            const t = now + i * 0.06;
+            o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.001, t);
+            g.gain.linearRampToValueAtTime(0.11, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(t); o.stop(t + 0.58);
+          });
+        },
         playStickerPop: () => playTone('sine', 420, 740, 0.06, 0.07),
         playFrogCroak: () => { playTone('sawtooth', 145, 220, 0.09, 0.07); playTone('sawtooth', 160, 120, 0.12, 0.07, 0.1); },
         playToyPenSfx: () => playTone('triangle', 760, 620, 0.018, 0.025),
@@ -1162,9 +1336,9 @@
       // ==========================================
       // 2. CORE STATE & LOCALSTORAGE SHELF
       // ==========================================
-      const SHELF_KEY = 'molla_v9_shelf';
-      let savedShelf = [];
-      try { savedShelf = JSON.parse(localStorage.getItem(SHELF_KEY) || '[]'); } catch (e) { savedShelf = []; }
+      const STATE_KEY = 'molla_v9_state_v3';
+      let persisted = null;
+      try { persisted = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); } catch (e) {}
       const kstTodayStr = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short' }).format(new Date());
 
       const state = {
@@ -1173,8 +1347,8 @@
         activeEditTab: 'graphic',
         preset: 'grid',
         portalPhotoUrl: '',
-        coins: 5,
-        shelf: Array.isArray(savedShelf) ? savedShelf : [],
+        balance: typeof persisted?.balance === 'number' ? persisted.balance : 1000,
+        shelf: Array.isArray(persisted?.shelf) ? persisted.shelf : [],
         penType: 'magnet',
         penSize: 4,
         penColor: '#141518',
@@ -1190,11 +1364,14 @@
         ],
         gacha: {
           machine: 0,
+          g1Nickname: '',
           g1Category: '아무거나',
           g1Question: '',
-          g1SeenIds: [],
-          g1TotalDraws: 0,
+          g1FreeUsed: Boolean(persisted?.g1FreeUsed),
+          g1SeenIds: Array.isArray(persisted?.g1SeenIds) ? persisted.g1SeenIds : [],
+          g1TotalDraws: typeof persisted?.g1TotalDraws === 'number' ? persisted.g1TotalDraws : 0,
           g1CustomBgImg: null,
+          g2FreeUsed: Boolean(persisted?.g2FreeUsed),
           g2BirthDate: '1997-08-22',
           g2BirthTime: '12:00',
           g2UnknownTime: false,
@@ -1205,12 +1382,30 @@
         }
       };
 
+      function persistAll() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify({
+            balance: state.balance,
+            g1FreeUsed: state.gacha.g1FreeUsed,
+            g1SeenIds: state.gacha.g1SeenIds,
+            g1TotalDraws: state.gacha.g1TotalDraws,
+            g2FreeUsed: state.gacha.g2FreeUsed,
+            shelf: state.shelf.slice(0, 40)
+          }));
+        } catch (e) {}
+      }
       function saveShelf() {
-        try { localStorage.setItem(SHELF_KEY, JSON.stringify(state.shelf.slice(0, 40))); } catch (e) {}
+        persistAll();
         document.getElementById('shelfCountLabel').textContent = state.shelf.length;
+        const srShelf = document.getElementById('shelfCountShowroom');
+        if (srShelf) srShelf.textContent = state.shelf.length;
       }
       function updateCoinsUI() {
-        document.getElementById('coinCountLabel').textContent = state.coins;
+        persistAll();
+        const fmt = Number(state.balance).toLocaleString('ko-KR');
+        document.getElementById('coinCountLabel').textContent = fmt;
+        const srCoin = document.getElementById('coinCountShowroom');
+        if (srCoin) srCoin.textContent = '₩' + fmt;
       }
       saveShelf();
       updateCoinsUI();
@@ -2098,7 +2293,7 @@
       }
 
       // ==========================================
-      // 10. FULL-QUALITY ASMR GACHA SHOWROOM v9 (1호기 촌철살인 + 2호기 오늘의 한줄 + 3호기 인디 LP)
+      // 10. v7 EXACT HARDWARE GACHA SHOWROOM + 1호기/2호기 1회무료→₩300 ENGINE
       // ==========================================
       const V9_SCENE_PAIRS = {
         rainy_window:        { label: '비 오는 창가',   cinemaImg: './assets/cards/pairs/01-rainy-window/film.jpg',       animeImg: './assets/cards/pairs/01-rainy-window/anime.jpg' },
@@ -2119,13 +2314,7 @@
 
       function makeV9Quote(id, num, cat, mood, defaultStyle, pairKey, text) {
         const pair = V9_SCENE_PAIRS[pairKey] || V9_SCENE_PAIRS.rainy_window;
-        return {
-          id, num, cat, mood, defaultStyle, pairKey,
-          pairLabel: pair.label,
-          cinemaImg: pair.cinemaImg,
-          animeImg: pair.animeImg,
-          text
-        };
+        return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, text };
       }
 
       const V9_QUOTES = [
@@ -2299,6 +2488,7 @@
         const sans = '"Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif';
         const mono = '"IBM Plex Mono", "JetBrains Mono", ui-monospace, Menlo, monospace';
         const isTall = h > w;
+        const nickTag = prize.nickname ? `FOR. ${prize.nickname}` : '';
 
         if (styleKey === 'obsidian') {
           ctx.fillStyle = '#09090B';
@@ -2335,7 +2525,8 @@
           }
           ctx.fillStyle = 'rgba(246, 247, 249, 0.42)';
           ctx.font = `400 21px ${mono}`;
-          ctx.fillText(`— MOLLA. ORACLE NO.${quote.num}  ·  ${prize.dateStr}`, marginX, y + 48);
+          const footerMeta = nickTag ? `— ${nickTag}  ·  NO.${quote.num}  ·  ${prize.dateStr}` : `— MOLLA. ORACLE NO.${quote.num}  ·  ${prize.dateStr}`;
+          ctx.fillText(footerMeta, marginX, y + 48);
 
         } else if (styleKey === 'receipt') {
           ctx.fillStyle = '#E5E8EE';
@@ -2374,15 +2565,20 @@
           ctx.setLineDash([]);
 
           ctx.textAlign = 'left'; ctx.fillStyle = '#6B6F78'; ctx.font = `400 21px ${mono}`;
-          ctx.fillText(`CATEGORY : ${quote.cat}`, left, py + 198);
-          ctx.fillText(`SERIAL   : ${prize.serial}`, left, py + 236);
+          let metaY = py + 196;
+          if (prize.nickname) {
+            ctx.fillText(`FOR      : ${prize.nickname}`, left, metaY);
+            metaY += 36;
+          }
+          ctx.fillText(`CATEGORY : ${quote.cat}`, left, metaY);
+          ctx.fillText(`SERIAL   : ${prize.serial}`, left, metaY + 36);
 
-          let curY = py + 324;
+          let curY = metaY + 120;
           if (prize.question) {
             ctx.fillStyle = '#6B6F78'; ctx.font = `500 25px ${sans}`;
             v9WrapText(ctx, `Q. ${prize.question}`, innerW).forEach((ql) => { ctx.fillText(ql, left, curY); curY += 40; });
-            curY += 42;
-          } else curY += 28;
+            curY += 36;
+          }
 
           ctx.fillStyle = '#141518';
           ctx.font = quote.mood === 'deep' ? `400 42px ${serif}` : `600 40px ${sans}`;
@@ -2405,7 +2601,7 @@
           }
           ctx.textAlign = 'right'; ctx.fillStyle = '#6B6F78'; ctx.font = `500 22px ${mono}`;
           ctx.fillText(`NO.${quote.num}`, right, footY + 90);
-          ctx.fillText('MINI MOLLA · NO.01', right, footY + 120);
+          ctx.fillText('₩300', right, footY + 120);
 
         } else {
           const isCinema = styleKey === 'cinema';
@@ -2434,7 +2630,7 @@
             ctx.save();
             ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(248, 249, 251, 0.78)';
             ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 8; ctx.font = `500 21px ${mono}`;
-            ctx.fillText(`ARCHIVE ${prize.dateStr}`, w - 62, 74);
+            ctx.fillText(nickTag ? `${nickTag} · ${prize.dateStr}` : `ARCHIVE ${prize.dateStr}`, w - 62, 74);
             ctx.restore();
 
             const fontSize = isTall ? 38 : 36;
@@ -2454,9 +2650,9 @@
             ctx.fillText(`MOLLA. NO.${quote.num}`, 68, h - (isTall ? 68 : 42));
           } else {
             ctx.save();
-            ctx.font = `500 18px ${mono}`; ctx.fillStyle = 'rgba(248, 249, 251, 0.52)';
+            ctx.font = `500 18px ${mono}`; ctx.fillStyle = 'rgba(248, 249, 251, 0.56)';
             ctx.textBaseline = 'top';
-            ctx.textAlign = 'left'; ctx.fillText(`NO.${quote.num}`, isTall ? 58 : 48, isTall ? 78 : 38);
+            ctx.textAlign = 'left'; ctx.fillText(nickTag ? `NO.${quote.num} · ${nickTag}` : `NO.${quote.num}`, isTall ? 58 : 48, isTall ? 78 : 38);
             ctx.textAlign = 'right'; ctx.fillText('MOLLA.', w - (isTall ? 58 : 48), isTall ? 78 : 38);
             ctx.restore();
 
@@ -2487,7 +2683,6 @@
             }
           }
         }
-
         return new Promise((resolve) => v9Offscreen.toBlob((blob) => resolve(blob), 'image/png', 1.0));
       }
 
@@ -2592,11 +2787,46 @@
         return new Promise((resolve) => v9Offscreen.toBlob((blob) => resolve(blob), 'image/png', 1.0));
       }
 
+      // v7 Exact Bright 3D Capsule Palettes (IMG_3073)
       const machineMeta = [
-        { id: 0, code: 'NO.01 촌철살인', title: 'ONE-LINE ORACLE', sub: '5스타일(영화·애니·단색·영수증) × 4비율', colors: ['#FF4D1A', '#141518', '#3B82F6', '#10B981'] },
-        { id: 1, code: 'NO.02 오늘한줄', title: 'LUMERIA ARCHIVE', sub: '사주 × 점성술 · 실제 일러스트 16종 영수증', colors: ['#F59E0B', '#EC4899', '#8B5CF6', '#FFFFFF'] },
-        { id: 2, code: 'NO.03 인디 LP',  title: 'INDIE LP PRESS',  sub: '나만의 인디 바이닐 에디션',               colors: ['#0EA5E9', '#141518', '#FF4D1A', '#64748B'] }
+        {
+          id: 0, tab: 'NO.01 촌철살인', code: 'NO.01 / ONE-LINE ORACLE', title: '촌철살인 한줄점괘', led: '#FF4D1A',
+          capsules: [
+            { top: '#FFFFFF', bottom: '#FF4D1A' },
+            { top: '#F1F5F9', bottom: '#334155' },
+            { top: '#FFFFFF', bottom: '#2563EB' }
+          ]
+        },
+        {
+          id: 1, tab: 'NO.02 오늘한줄', code: 'NO.02 / LUMERIA ARCHIVE', title: '오늘의 한줄 영수증', led: '#EAB308',
+          capsules: [
+            { top: '#FFFFFF', bottom: '#F59E0B' },
+            { top: '#FFFFFF', bottom: '#EC4899' },
+            { top: '#FFFFFF', bottom: '#8B5CF6' },
+            { top: '#F1F5F9', bottom: '#3B82F6' }
+          ]
+        },
+        {
+          id: 2, tab: 'NO.03 인디 LP', code: 'NO.03 / INDIE VINYL', title: '오늘의 인디 LP', led: '#2563EB',
+          capsules: [
+            { top: '#FFFFFF', bottom: '#64748B' },
+            { top: '#EFF6FF', bottom: '#2563EB' },
+            { top: '#F8FAFC', bottom: '#10B981' }
+          ]
+        }
       ];
+
+      function isMachineFreeNext(mId) {
+        if (mId === 0) return !state.gacha.g1FreeUsed;
+        if (mId === 1) return !state.gacha.g2FreeUsed;
+        return false;
+      }
+
+      function updateMachinePriceUI() {
+        const badge = document.getElementById('machinePriceLabel');
+        if (!badge) return;
+        badge.textContent = isMachineFreeNext(state.gacha.machine) ? '첫 1회 무료' : '₩300';
+      }
 
       function pickV9OracleQuote() {
         const seenSet = new Set(state.gacha.g1SeenIds);
@@ -2616,7 +2846,7 @@
         return pool[Math.floor(Math.random() * pool.length)];
       }
 
-      async function generatePrizePayload(mIdx) {
+      async function generatePrizePayload(mIdx, isFreeDraw) {
         const d = new Date();
         const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
         const serial = 'ML-' + Math.floor(100000 + Math.random() * 899999);
@@ -2627,20 +2857,16 @@
           if (!state.gacha.g1SeenIds.includes(q.id)) state.gacha.g1SeenIds.push(q.id);
           const defStyle = q.defaultStyle || 'cinema';
           const defStyleObj = V9_STYLE_LIST.find((s) => s.key === defStyle) || V9_STYLE_LIST[0];
-          // Preload both film & anime twin stills immediately
           v9LoadImage(q.cinemaImg);
           v9LoadImage(q.animeImg);
           return {
             kind: 'oracle1',
-            rarity: q.mood === 'deep' ? 'DEEP EDITION' : 'WITTY EDITION',
-            serial,
-            dateStr,
-            quoteId: q.id,
-            num: q.num,
-            cat: q.cat,
-            pairLabel: q.pairLabel,
-            style: defStyle,
-            ratio: defStyleObj.defaultRatio,
+            unlocked: !isFreeDraw,
+            rarity: isFreeDraw ? 'FREE TEXT' : (q.mood === 'deep' ? 'DEEP EDITION' : 'WITTY EDITION'),
+            serial, dateStr,
+            quoteId: q.id, num: q.num, cat: q.cat, pairLabel: q.pairLabel,
+            style: defStyle, ratio: defStyleObj.defaultRatio,
+            nickname: (state.gacha.g1Nickname || '').trim(),
             question: (state.gacha.g1Question || '').trim(),
             title: `NO.${q.num} ${q.text.split('\n')[0]}`
           };
@@ -2660,11 +2886,11 @@
             location: birthTime ? { latitude: lat, longitude: lng } : undefined
           }, { day: state.gacha.g2Day || kstTodayStr });
 
-          // Preload real artwork immediately
           v9LoadImage(String(receipt.image || '').replace(/\.png$/i, '.jpg'));
           return {
             kind: 'lumeria2',
-            rarity: 'LUMERIA ARCHIVE',
+            unlocked: !isFreeDraw,
+            rarity: isFreeDraw ? 'FREE TEXT' : 'LUMERIA ARCHIVE',
             serial: receipt.cardId.toUpperCase(),
             dateStr: receipt.day.replace(/-/g, '.'),
             receipt,
@@ -2686,7 +2912,7 @@
             '오늘 하루의 끝을 33⅓ RPM으로 천천히 감아두기.'
           ];
           return {
-            kind: 'lp', rarity, serial, dateStr, mood,
+            kind: 'lp', unlocked: true, rarity, serial, dateStr, mood,
             bpm: Math.floor(72 + Math.random() * 44),
             band: bands[Math.floor(Math.random() * bands.length)],
             title: titles[mood] || 'AFTER HOURS',
@@ -2696,9 +2922,58 @@
         }
       }
 
+      function openChargeModal() {
+        const body = document.getElementById('coinModalBody');
+        body.innerHTML = `
+          <div class="flex flex-col gap-3 text-center py-1">
+            <div>
+              <div class="font-mono-tech text-[10px] tracking-widest text-[#6B7280]">CURRENT BALANCE</div>
+              <div id="chargeModalBal" class="font-mono-tech text-[28px] font-extrabold text-[#141518] mt-0.5">₩${state.balance.toLocaleString('ko-KR')}</div>
+            </div>
+            <p class="text-[11.5px] text-[#6B7280]">1호기·2호기 첫 1회 무료 · 이미지 버전 ₩300<br/>충전은 ₩1,000 단위로 바로 충전됩니다.</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-topup="1000" class="topup-btn py-2.5 rounded-xl bg-[#141518] text-white font-mono-tech text-[12px] font-bold hover:bg-[#FF4D1A] transition-colors">+₩1,000</button>
+              <button type="button" data-topup="3000" class="topup-btn py-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[#141518] font-mono-tech text-[12px] font-bold hover:border-[#141518] transition-colors">+₩3,000</button>
+              <button type="button" data-topup="5000" class="topup-btn py-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[#141518] font-mono-tech text-[12px] font-bold hover:border-[#141518] transition-colors">+₩5,000</button>
+            </div>
+            <button id="btnResetFreeTest" type="button" class="text-[11px] text-[#6B7280] underline underline-offset-4 hover:text-[#141518] pt-1">첫 1회 무료 체험 초기화</button>
+          </div>
+        `;
+        body.querySelectorAll('.topup-btn').forEach((b) => b.addEventListener('click', () => {
+          const amt = Number(b.dataset.topup);
+          state.balance += amt;
+          updateCoinsUI();
+          ASMR.playHatchChime(false);
+          showToast(`+₩${amt.toLocaleString('ko-KR')} 충전 완료!`);
+          closeModalById('coinModal');
+        }));
+        document.getElementById('btnResetFreeTest').addEventListener('click', () => {
+          state.gacha.g1FreeUsed = false;
+          state.gacha.g2FreeUsed = false;
+          persistAll();
+          updateMachinePriceUI();
+          ASMR.playKeySwitch();
+          showToast('1·2호기 첫 1회 무료 체험이 초기화되었어요.');
+          closeModalById('coinModal');
+        });
+        document.getElementById('coinModal').classList.add('open');
+      }
+
+      document.getElementById('btnShowroomCoin').addEventListener('click', () => {
+        ASMR.playKeySwitch();
+        openChargeModal();
+      });
+      document.getElementById('btnShowroomShelf').addEventListener('click', () => {
+        renderShelfDrawer();
+        shelfModal.classList.add('open');
+        ASMR.playKeySwitch();
+      });
+
       function openGachaShowroom(machineIdx) {
         if (typeof machineIdx === 'number') state.gacha.machine = machineIdx;
         state.gacha.droppedCapsule = null;
+        updateCoinsUI();
+        saveShelf();
         document.getElementById('gachaShowroomModal').classList.add('open');
         renderGachaShowroom();
       }
@@ -2707,43 +2982,49 @@
         if (domeAnimId) { cancelAnimationFrame(domeAnimId); domeAnimId = null; }
         const root = document.getElementById('gachaShowroomRoot');
         const m = machineMeta[state.gacha.machine];
+        const freeNow = isMachineFreeNext(m.id);
 
         let personalHtml = '';
         if (m.id === 0) {
+          // Matches IMG_3073 top card: Nickname (col-span-5) + Question/Mood (col-span-7) + 5 Category pills
           personalHtml = `
             <div class="p-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] flex flex-col gap-2">
+              <div class="grid grid-cols-12 gap-1.5">
+                <input id="g1NickInput" type="text" maxlength="12" value="${state.gacha.g1Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="col-span-5 h-9 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[12px] outline-none focus:border-[#141518]" />
+                <input id="g1QuestionInput" type="text" maxlength="36" value="${state.gacha.g1Question.replace(/"/g, '&quot;')}" placeholder="지금 고민/기분 한 줄" class="col-span-7 h-9 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[12px] outline-none focus:border-[#141518]" />
+              </div>
               <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
                 ${['아무거나', '일·돈', '인간관계', '연애·마음', '멘탈·무기력'].map((cat) => `
                   <button type="button" data-g1cat="${cat}" class="g1-cat-btn shrink-0 px-2.5 py-1 rounded-full text-[10.5px] font-semibold border ${state.gacha.g1Category === cat ? 'bg-[#141518] text-white border-[#141518]' : 'bg-white text-[#141518] border-[#E4E6EB]'}">${cat}</button>
                 `).join('')}
               </div>
-              <input id="g1QuestionInput" type="text" maxlength="40" value="${state.gacha.g1Question.replace(/"/g, '&quot;')}" placeholder="지금 머릿속 고민 한 줄 (선택 · 카드에 새겨짐)" class="w-full px-2.5 py-1.5 rounded-lg border border-[#E4E6EB] bg-white text-[12px] outline-none focus:border-[#141518]" />
             </div>`;
         } else if (m.id === 1) {
+          // iOS Safari ZERO-overlap layout: NEVER put two native date/time pickers on the same row!
           personalHtml = `
-            <div class="p-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] grid grid-cols-2 gap-1.5">
-              <div>
-                <label class="block text-[9.5px] font-medium text-[#6B7280] mb-0.5">생년월일</label>
-                <input id="g2BirthDate" type="date" value="${state.gacha.g2BirthDate}" class="w-full h-[32px] px-2 rounded-lg border border-[#E4E6EB] bg-white text-[12px] outline-none focus:border-[#141518]" />
-              </div>
-              <div>
-                <div class="flex items-center justify-between mb-0.5">
-                  <label class="text-[9.5px] font-medium text-[#6B7280]">태어난 시각</label>
-                  <label class="flex items-center gap-1 text-[9.5px] text-[#6B7280] cursor-pointer">
-                    <input id="g2UnknownChk" type="checkbox" ${state.gacha.g2UnknownTime ? 'checked' : ''} class="accent-[#141518]" /> 모름
-                  </label>
+            <div class="p-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] flex flex-col gap-2">
+              <div class="flex items-end gap-2">
+                <div class="flex-1 min-w-0">
+                  <label class="block text-[10px] font-medium text-[#6B7280] mb-1">생년월일</label>
+                  <input id="g2BirthDate" type="date" value="${state.gacha.g2BirthDate}" class="v9-ios-input w-full h-9 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[13px] text-[#141518] outline-none focus:border-[#141518]" />
                 </div>
-                <input id="g2BirthTime" type="time" value="${state.gacha.g2BirthTime}" ${state.gacha.g2UnknownTime ? 'disabled' : ''} class="w-full h-[32px] px-2 rounded-lg border border-[#E4E6EB] bg-white text-[12px] outline-none focus:border-[#141518] disabled:opacity-40" />
+                <div class="w-[88px] shrink-0">
+                  <label class="block text-[10px] font-medium text-[#6B7280] mb-1">출생 지역</label>
+                  <select id="g2CitySelect" class="w-full h-9 px-2 rounded-lg border border-[#E4E6EB] bg-white text-[13px] text-[#141518] outline-none focus:border-[#141518]">
+                    ${V9_CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}
+                  </select>
+                </div>
               </div>
-              <div>
-                <label class="block text-[9.5px] font-medium text-[#6B7280] mb-0.5">출생 지역</label>
-                <select id="g2CitySelect" class="w-full h-[32px] px-2 rounded-lg border border-[#E4E6EB] bg-white text-[12px] outline-none focus:border-[#141518]">
-                  ${V9_CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}
-                </select>
+              <div class="flex items-end gap-2">
+                <div class="flex-1 min-w-0">
+                  <label class="block text-[10px] font-medium text-[#6B7280] mb-1">태어난 시각</label>
+                  <input id="g2BirthTime" type="time" value="${state.gacha.g2BirthTime}" ${state.gacha.g2UnknownTime ? 'disabled' : ''} class="v9-ios-input w-full h-9 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[13px] text-[#141518] outline-none focus:border-[#141518] disabled:opacity-40" />
+                </div>
+                <button id="g2UnknownBtn" type="button" class="w-[88px] shrink-0 h-9 rounded-lg border text-[11.5px] font-semibold transition-colors ${state.gacha.g2UnknownTime ? 'bg-[#141518] text-white border-[#141518]' : 'bg-white text-[#6B7280] border-[#E4E6EB]'}">시각 모름</button>
               </div>
-              <div>
-                <label class="block text-[9.5px] font-medium text-[#6B7280] mb-0.5">발행 기준일</label>
-                <input id="g2DayInput" type="date" value="${state.gacha.g2Day}" class="w-full h-[32px] px-2 rounded-lg border border-[#E4E6EB] bg-white text-[12px] outline-none focus:border-[#141518]" />
+              <div class="flex items-center justify-between gap-2 pt-0.5 border-t border-[#E4E6EB]/70">
+                <label class="text-[10.5px] font-medium text-[#6B7280] shrink-0">발행 기준일</label>
+                <input id="g2DayInput" type="date" value="${state.gacha.g2Day}" class="v9-ios-input w-[156px] h-8 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[12px] text-[#141518] outline-none focus:border-[#141518]" />
               </div>
             </div>`;
         } else {
@@ -2760,7 +3041,7 @@
             <button id="btnPrevMachine" type="button" class="w-8 h-8 rounded-lg bg-[#F5F6F8] border border-[#E4E6EB] font-bold">‹</button>
             <div class="flex-1 grid grid-cols-3 gap-1">
               ${machineMeta.map((item) => `
-                <button type="button" data-mid="${item.id}" class="g-m-tab py-1.5 rounded-lg font-mono-tech text-[10px] font-bold border ${item.id === m.id ? 'bg-[#141518] text-white border-[#141518]' : 'bg-white text-[#6B7280] border-[#E4E6EB]'}">${item.code}</button>
+                <button type="button" data-mid="${item.id}" class="g-m-tab py-1.5 rounded-lg font-mono-tech text-[10px] font-bold border ${item.id === m.id ? 'bg-[#141518] text-white border-[#141518]' : 'bg-white text-[#6B7280] border-[#E4E6EB]'}">${item.tab}</button>
               `).join('')}
             </div>
             <button id="btnNextMachine" type="button" class="w-8 h-8 rounded-lg bg-[#F5F6F8] border border-[#E4E6EB] font-bold">›</button>
@@ -2768,34 +3049,83 @@
 
           ${personalHtml}
 
-          <div class="gacha-chassis" data-m="${m.id}">
-            <div class="flex items-center justify-between mb-2 px-1">
+          <!-- v7 Exact Hardware Chassis (IMG_3073) -->
+          <div id="gachaChassis" class="gacha-chassis space-y-2.5" data-m="${m.id}">
+            <div class="flex items-center justify-between px-0.5">
               <div>
-                <div class="font-mono-tech text-[11px] font-bold tracking-wider">${m.title}</div>
-                <div class="text-[10px] opacity-75">${m.sub}</div>
+                <p class="font-mono-tech text-[9.5px] tracking-[0.14em] opacity-65">${m.code}</p>
+                <h3 class="text-[15px] font-bold tracking-tight mt-0.5">${m.title}</h3>
               </div>
-              <span class="font-mono-tech text-[10px] font-bold px-2 py-0.5 rounded bg-[#FF4D1A] text-white">1 COIN</span>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full" style="background:${m.led}; box-shadow:0 0 8px ${m.led};"></span>
+                <span id="machinePriceLabel" class="font-mono-tech text-[10px] font-bold tracking-[0.06em] opacity-85">${freeNow ? '첫 1회 무료' : '₩300'}</span>
+              </div>
             </div>
 
+            <!-- Acrylic Dome with 3D Glossy Physics Capsules -->
             <div class="acrylic-dome">
               <canvas id="domeCanvas" class="w-full h-full block cursor-pointer"></canvas>
+              <div class="dome-reflection"></div>
+              <div class="absolute top-2 left-3 pointer-events-none font-mono-tech text-[8px] tracking-[0.16em] opacity-55">
+                MOLLA HARDWARE · SERIES 0${m.id + 1}
+              </div>
             </div>
 
-            <div class="control-bar">
-              <div class="flex flex-col gap-2 flex-1">
-                <div class="font-mono-tech text-[10px] font-bold tracking-wider">ROTARY DIAL · 360°</div>
-                <div id="ratchetLeds" class="flex items-center gap-1.5">
-                  ${Array.from({ length: 8 }).map((_, i) => `<span class="ratchet-led" data-led="${i}"></span>`).join('')}
+            <!-- Brushed Metal Control Bar + 8-Notch LEDs -->
+            <div class="metal-trim rounded-xl px-3.5 py-2 flex items-center justify-between">
+              <span class="font-mono-tech text-[9px] tracking-[0.14em] font-semibold opacity-75">TURN 360° CLOCKWISE</span>
+              <div class="flex items-center gap-1" id="ratchetLeds">
+                ${Array.from({ length: 8 }).map(() => `<span class="w-1.5 h-1.5 rounded-full bg-current opacity-20 transition-opacity"></span>`).join('')}
+              </div>
+            </div>
+
+            <!-- Lower Deck: Machined Rotary Dial (Left) + Pure Capsule Dispense Tray (Right) -->
+            <div class="grid grid-cols-12 gap-3 items-center pt-0.5">
+              <div class="col-span-6 flex flex-col items-center gap-1.5">
+                <div class="relative flex items-center justify-center p-1.5">
+                  <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-35" viewBox="0 0 120 120">
+                    <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                      <line x1="60" y1="2" x2="60" y2="7"/><line x1="60" y1="113" x2="60" y2="118"/>
+                      <line x1="2" y1="60" x2="7" y2="60"/><line x1="113" y1="60" x2="118" y2="60"/>
+                      <line x1="19" y1="19" x2="23" y2="23"/><line x1="97" y1="97" x2="101" y2="101"/>
+                      <line x1="101" y1="19" x2="97" y2="23"/><line x1="23" y1="97" x2="19" y2="101"/>
+                    </g>
+                  </svg>
+                  <div id="dialWell" class="dial-well" role="button" tabindex="0" title="시계방향으로 드래그하거나 탭해서 돌리세요">
+                    <div id="dialKnob" class="dial-knob">
+                      <div class="dial-bar">
+                        <span class="w-1.5 h-1.5 rounded-full bg-black/30"></span>
+                        <span class="w-2 h-2 rounded-full border border-black/30"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-black/30"></span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div class="text-[10px] opacity-75">시계방향 드래그 또는 탭해서 돌리기</div>
+                <button id="btnAutoTurnText" type="button" class="font-mono-tech text-[9.5px] tracking-[0.08em] opacity-75 hover:opacity-100 underline underline-offset-4 cursor-pointer">
+                  DRAG OR TAP TO TURN
+                </button>
               </div>
-              <div id="dialWell" role="button" tabindex="0" title="다이얼 돌리기">
-                <div id="dialKnob"></div>
-              </div>
-            </div>
 
-            <div id="dispenseChute" class="dispense-chute">
-              <span class="font-mono-tech text-[10px] text-[#8E98A8] tracking-widest">DISPENSE CHUTE · READY</span>
+              <div class="col-span-6 flex flex-col gap-2">
+                <div class="flex items-center justify-between font-mono-tech text-[8.5px] tracking-[0.14em] opacity-60 px-0.5">
+                  <span>DISPENSE TRAY</span>
+                  <span id="trayStatusLabel">EMPTY</span>
+                </div>
+
+                <!-- Pure Round Capsule Only Drops Inside Tray (No Label Attached!) -->
+                <div class="dispense-chute">
+                  <span id="chuteEmptyCue" class="font-mono-tech text-[8.5px] tracking-[0.16em] text-white/30 pointer-events-none">OUTLET</span>
+                  <button id="dispensedCapsuleBtn" type="button" class="hidden relative w-12 h-12 rounded-full cursor-pointer focus:outline-none" aria-label="캡슐 열기">
+                    <div id="trayCapTop" class="w-12 h-6 rounded-t-full border border-white/40 border-b-black/30"></div>
+                    <div id="trayCapBottom" class="w-12 h-6 rounded-b-full border border-white/25 border-t-white/40"></div>
+                    <div class="absolute top-1 left-2 w-3 h-1.5 rounded-full bg-white/60 -rotate-25 pointer-events-none"></div>
+                  </button>
+                </div>
+
+                <button id="openCapsuleCta" type="button" disabled class="h-8 rounded-lg font-mono-tech text-[10px] font-bold tracking-[0.06em] border border-current opacity-30 transition cursor-not-allowed">
+                  WAITING FOR CAPSULE
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -2816,23 +3146,24 @@
           ASMR.playKeySwitch(); renderGachaShowroom();
         }));
 
-        // Bind machine-specific controls
+        const g1Nick = document.getElementById('g1NickInput');
+        if (g1Nick) g1Nick.addEventListener('input', (e) => { state.gacha.g1Nickname = e.target.value; });
+        const g1Q = document.getElementById('g1QuestionInput');
+        if (g1Q) g1Q.addEventListener('input', (e) => { state.gacha.g1Question = e.target.value; });
         root.querySelectorAll('.g1-cat-btn').forEach((b) => b.addEventListener('click', () => {
           state.gacha.g1Category = b.dataset.g1cat;
           ASMR.playKeySwitch(); renderGachaShowroom();
         }));
-        const g1Q = document.getElementById('g1QuestionInput');
-        if (g1Q) g1Q.addEventListener('input', (e) => { state.gacha.g1Question = e.target.value; });
 
         const g2BD = document.getElementById('g2BirthDate');
         if (g2BD) g2BD.addEventListener('change', (e) => { state.gacha.g2BirthDate = e.target.value; });
         const g2BT = document.getElementById('g2BirthTime');
         if (g2BT) g2BT.addEventListener('change', (e) => { state.gacha.g2BirthTime = e.target.value; });
-        const g2Unk = document.getElementById('g2UnknownChk');
-        if (g2Unk) g2Unk.addEventListener('change', (e) => {
-          state.gacha.g2UnknownTime = e.target.checked;
-          if (g2BT) g2BT.disabled = e.target.checked;
+        const g2UnkBtn = document.getElementById('g2UnknownBtn');
+        if (g2UnkBtn) g2UnkBtn.addEventListener('click', () => {
+          state.gacha.g2UnknownTime = !state.gacha.g2UnknownTime;
           ASMR.playKeySwitch();
+          renderGachaShowroom();
         });
         const g2City = document.getElementById('g2CitySelect');
         if (g2City) g2City.addEventListener('change', (e) => { state.gacha.g2City = e.target.value; });
@@ -2844,338 +3175,447 @@
           ASMR.playKeySwitch(); renderGachaShowroom();
         }));
 
-        // 12 Physics Capsules inside Acrylic Dome
+        // v7 Exact 3D Glossy Capsule Physics inside Acrylic Dome (gentle & damped!)
         const domeCanvas = document.getElementById('domeCanvas');
         const dCtx = domeCanvas.getContext('2d');
         const dRect = domeCanvas.getBoundingClientRect();
-        const dw = Math.max(200, Math.round(dRect.width));
-        const dh = Math.max(150, Math.round(dRect.height));
+        const dw = Math.max(240, Math.round(dRect.width));
+        const dh = Math.max(160, Math.round(dRect.height));
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         domeCanvas.width = dw * dpr;
         domeCanvas.height = dh * dpr;
 
-        const capsules = Array.from({ length: 12 }, (_, i) => ({
-          x: 36 + (i % 4) * ((dw - 72) / 3) + (Math.random() - 0.5) * 14,
-          y: dh - 24 - Math.floor(i / 4) * 34,
-          vx: (Math.random() - 0.5) * 0.8,
-          vy: 0,
-          r: 17,
-          rot: Math.random() * Math.PI * 2,
-          color: m.colors[i % m.colors.length]
-        }));
+        const domeCaps = Array.from({ length: 12 }, (_, i) => {
+          const c = m.capsules[i % m.capsules.length];
+          return {
+            x: 34 + (i % 4) * ((dw - 68) / 3) + (Math.random() - 0.5) * 14,
+            y: dh - 24 - Math.floor(i / 4) * 34 - Math.random() * 8,
+            vx: (Math.random() - 0.5) * 0.6,
+            vy: 0,
+            r: 20 + (i % 2) * 2,
+            a: Math.random() * Math.PI * 2,
+            va: (Math.random() - 0.5) * 0.03,
+            top: c.top,
+            bottom: c.bottom
+          };
+        });
 
-        function jostleCapsules(power = 2.0) {
-          capsules.forEach((c) => {
-            c.vx = Math.max(-4.2, Math.min(4.2, c.vx + (Math.random() - 0.5) * power));
-            c.vy = Math.max(-4.6, c.vy - Math.random() * power * 0.65);
-          });
+        function jostleDome(power = 0.65) {
+          for (const c of domeCaps) {
+            c.vx = Math.max(-4.2, Math.min(4.2, c.vx + (Math.random() - 0.5) * 3.8 * power));
+            c.vy = Math.max(-4.8, c.vy - (1.8 + Math.random() * 2.8) * power);
+            c.va += (Math.random() - 0.5) * 0.16 * power;
+          }
         }
 
         domeCanvas.addEventListener('pointerdown', () => {
-          jostleCapsules(2.4);
+          jostleDome(0.7);
           ASMR.playCapsuleRattle();
         });
 
         function animateDome() {
           dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
           dCtx.clearRect(0, 0, dw, dh);
-          for (let i = 0; i < capsules.length; i++) {
-            const c = capsules[i];
-            c.vy += 0.28;
-            c.x += c.vx; c.y += c.vy;
-            c.vx *= 0.975;
-            c.rot += c.vx * 0.036;
 
-            if (c.x < c.r + 4) { c.x = c.r + 4; c.vx *= -0.5; }
-            if (c.x > dw - c.r - 4) { c.x = dw - c.r - 4; c.vx *= -0.5; }
-            if (c.y > dh - c.r - 4) { c.y = dh - c.r - 4; c.vy *= -0.32; }
-            if (c.y < c.r + 4) { c.y = c.r + 4; c.vy *= -0.35; }
+          for (let i = 0; i < domeCaps.length; i++) {
+            const a = domeCaps[i];
+            a.vy += 0.34; a.vx *= 0.96; a.vy *= 0.96; a.va *= 0.95;
+            a.x += a.vx; a.y += a.vy; a.a += a.va;
+            if (a.x < a.r + 6) { a.x = a.r + 6; a.vx *= -0.55; }
+            if (a.x > dw - a.r - 6) { a.x = dw - a.r - 6; a.vx *= -0.55; }
+            if (a.y < a.r + 8) { a.y = a.r + 8; a.vy *= -0.45; }
+            if (a.y > dh - a.r - 6) { a.y = dh - a.r - 6; a.vy *= -0.42; a.vx *= 0.9; }
 
-            for (let j = i + 1; j < capsules.length; j++) {
-              const o = capsules[j];
-              const dx = o.x - c.x, dy = o.y - c.y;
-              const dist = Math.hypot(dx, dy);
-              const minD = c.r + o.r;
-              if (dist > 0 && dist < minD) {
-                const nx = dx / dist, ny = dy / dist;
-                const overlap = (minD - dist) * 0.5;
-                c.x -= nx * overlap; c.y -= ny * overlap;
-                o.x += nx * overlap; o.y += ny * overlap;
+            for (let j = i + 1; j < domeCaps.length; j++) {
+              const b = domeCaps[j];
+              const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 0.01, minD = a.r + b.r - 1;
+              if (dist < minD) {
+                const ov = (minD - dist) * 0.5, nx = dx / dist, ny = dy / dist;
+                a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+                const imp = ((b.vx - a.vx) * nx + (b.vy - a.vy) * ny) * 0.45;
+                if (imp < 0) { a.vx += nx * imp; a.vy += ny * imp; b.vx -= nx * imp; b.vy -= ny * imp; }
               }
             }
+          }
 
-            dCtx.save();
-            dCtx.translate(c.x, c.y);
-            dCtx.rotate(c.rot);
-            dCtx.beginPath(); dCtx.arc(0, 0, c.r, 0, Math.PI, true); dCtx.fillStyle = c.color; dCtx.fill();
-            dCtx.beginPath(); dCtx.arc(0, 0, c.r, 0, Math.PI, false); dCtx.fillStyle = '#FFFFFF'; dCtx.fill();
-            dCtx.strokeStyle = 'rgba(20,21,24,0.22)'; dCtx.lineWidth = 1.2;
-            dCtx.beginPath(); dCtx.arc(0, 0, c.r, 0, Math.PI * 2); dCtx.stroke();
-            dCtx.beginPath(); dCtx.moveTo(-c.r, 0); dCtx.lineTo(c.r, 0); dCtx.stroke();
-            dCtx.fillStyle = 'rgba(255,255,255,0.55)';
-            dCtx.beginPath(); dCtx.ellipse(-5, -6, 5, 2.5, -0.5, 0, Math.PI * 2); dCtx.fill();
+          for (const cap of domeCaps) {
+            dCtx.save(); dCtx.translate(cap.x, cap.y); dCtx.rotate(cap.a);
+            dCtx.beginPath(); dCtx.arc(0, 0, cap.r, Math.PI, 0); dCtx.closePath(); dCtx.fillStyle = cap.top; dCtx.fill();
+            dCtx.beginPath(); dCtx.arc(0, 0, cap.r, 0, Math.PI); dCtx.closePath(); dCtx.fillStyle = cap.bottom; dCtx.fill();
+            dCtx.strokeStyle = 'rgba(0,0,0,0.22)'; dCtx.lineWidth = 1.2;
+            dCtx.beginPath(); dCtx.moveTo(-cap.r, 0); dCtx.lineTo(cap.r, 0); dCtx.stroke();
+            const sh = dCtx.createRadialGradient(-cap.r * 0.3, -cap.r * 0.3, 2, 0, 0, cap.r);
+            sh.addColorStop(0, 'rgba(255,255,255,0.44)'); sh.addColorStop(0.6, 'rgba(255,255,255,0.02)'); sh.addColorStop(1, 'rgba(0,0,0,0.24)');
+            dCtx.fillStyle = sh; dCtx.beginPath(); dCtx.arc(0, 0, cap.r, 0, Math.PI * 2); dCtx.fill();
+            dCtx.fillStyle = 'rgba(255,255,255,0.62)';
+            dCtx.beginPath(); dCtx.ellipse(-cap.r * 0.34, -cap.r * 0.36, cap.r * 0.22, cap.r * 0.11, -0.5, 0, Math.PI * 2); dCtx.fill();
             dCtx.restore();
           }
           domeAnimId = requestAnimationFrame(animateDome);
         }
         animateDome();
 
+        // Rotary Dial & Dispense Tray Controls
         const dialWell = document.getElementById('dialWell');
         const dialKnob = document.getElementById('dialKnob');
-        const leds = Array.from(document.querySelectorAll('#ratchetLeds .ratchet-led'));
-        let dialAngle = 0, lastNotch = 0, turning = false, lastDragAng = 0, autoTurning = false, movedDuringDrag = false;
+        const ratchetLeds = Array.from(document.getElementById('ratchetLeds').children);
+        let dialDeg = 0, lastNotch = 0, draggingDial = false, isAutoTurning = false, lastAng = 0, dialDragged = false;
 
-        function resetDialNow() {
-          dialAngle = 0; lastNotch = 0;
-          dialKnob.style.transform = 'rotate(0deg)';
-          leds.forEach((l) => l.classList.remove('on'));
+        function updateDialUI() {
+          dialKnob.style.transform = `rotate(${dialDeg}deg)`;
+          const n = Math.floor(dialDeg / 45);
+          ratchetLeds.forEach((dot, i) => { dot.style.opacity = i < n ? '0.95' : '0.2'; });
         }
+        function resetDial() { dialDeg = 0; lastNotch = 0; updateDialUI(); }
 
-        function updateDialUI(deg) {
-          dialKnob.style.transform = `rotate(${deg}deg)`;
-          const notch = Math.min(8, Math.floor(deg / 45));
-          if (notch > lastNotch) {
-            lastNotch = notch;
-            leds.forEach((l, idx) => l.classList.toggle('on', idx < notch));
-            ASMR.playRatchetClick(notch);
-            jostleCapsules(1.8);
-            if (notch % 2 === 0) ASMR.playCapsuleRattle();
+        function advanceDial(delta) {
+          if (delta <= 0) return;
+          dialDeg = Math.min(360, dialDeg + delta);
+          updateDialUI();
+          const n = Math.floor(dialDeg / 45);
+          if (n > lastNotch) {
+            lastNotch = n;
+            ASMR.playRatchetClick(n);
+            if (n % 2 === 0) ASMR.playCapsuleRattle();
+            jostleDome(0.55);
           }
-          if (deg >= 360) finishDispense();
+          if (dialDeg >= 360) { draggingDial = false; isAutoTurning = false; completeDispense(); }
         }
 
-        async function finishDispense() {
-          turning = false; autoTurning = false;
-          if (state.coins <= 0) {
-            showToast('코인이 부족합니다! 상단 C 버튼에서 무료 충전하세요.');
-            resetDialNow();
+        function ptrAngle(e) {
+          const r = dialWell.getBoundingClientRect();
+          return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+        }
+
+        function canAffordNextDraw() {
+          if (isMachineFreeNext(m.id)) return true;
+          if (state.balance >= 300) return true;
+          showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
+          openChargeModal();
+          return false;
+        }
+
+        async function completeDispense() {
+          const isFree = isMachineFreeNext(m.id);
+          if (!isFree && state.balance < 300) {
+            resetDial();
+            openChargeModal();
             return;
           }
 
           let prize;
           try {
-            prize = await generatePrizePayload(m.id);
+            prize = await generatePrizePayload(m.id, isFree);
           } catch (err) {
             showToast(err && err.message ? err.message : '입력값을 확인해 주세요.');
-            resetDialNow();
+            resetDial();
             return;
           }
 
-          state.coins -= 1;
+          if (isFree) {
+            if (m.id === 0) state.gacha.g1FreeUsed = true;
+            if (m.id === 1) state.gacha.g2FreeUsed = true;
+          } else {
+            state.balance -= 300;
+          }
           updateCoinsUI();
+          updateMachinePriceUI();
+
+          // Exact v7 3-bounce chute drop sound!
           ASMR.playChuteDrop();
-          jostleCapsules(3.0);
+          jostleDome(0.95);
 
-          const capColor = m.colors[Math.floor(Math.random() * m.colors.length)];
-          state.gacha.droppedCapsule = { color: capColor, prize };
+          const colors = m.capsules[Math.floor(Math.random() * m.capsules.length)];
+          state.gacha.droppedCapsule = { mIdx: m.id, colors, prize };
 
-          const chute = document.getElementById('dispenseChute');
-          chute.innerHTML = `
-            <button id="btnOpenDroppedCapsule" type="button" class="capsule-dropped flex items-center gap-3 px-4 py-2 rounded-full bg-white text-[#141518] shadow-md hover:scale-105 transition-transform">
-              <span class="w-8 h-8 rounded-full border border-[#141518]/20 overflow-hidden flex flex-col shrink-0">
-                <span class="flex-1" style="background:${capColor}"></span>
-                <span class="flex-1 bg-white border-t border-[#141518]/20"></span>
-              </span>
-              <span class="font-mono-tech text-[11px] font-bold">TAP TO OPEN CAPSULE ↗</span>
-            </button>
-          `;
-          document.getElementById('btnOpenDroppedCapsule').addEventListener('click', () => startEggHatching(capColor, prize));
-          setTimeout(resetDialNow, 420);
+          document.getElementById('trayCapTop').style.backgroundColor = colors.top;
+          document.getElementById('trayCapBottom').style.backgroundColor = colors.bottom;
+          document.getElementById('chuteEmptyCue').classList.add('hidden');
+
+          const capBtn = document.getElementById('dispensedCapsuleBtn');
+          capBtn.classList.remove('hidden', 'capsule-dropped');
+          void capBtn.offsetWidth;
+          capBtn.classList.add('capsule-dropped');
+
+          document.getElementById('trayStatusLabel').textContent = 'READY';
+          const cta = document.getElementById('openCapsuleCta');
+          cta.disabled = false;
+          cta.textContent = 'TAP TO OPEN CAPSULE ↗';
+          cta.className = 'h-8 rounded-lg font-mono-tech text-[10px] font-bold tracking-[0.06em] border border-current opacity-100 hover:opacity-80 transition cursor-pointer';
+          setTimeout(resetDial, 450);
         }
 
         function autoTurnDial() {
-          if (autoTurning || state.gacha.droppedCapsule) return;
-          if (state.coins <= 0) { showToast('코인이 부족해요! 상단 C 버튼에서 무료 충전!'); return; }
-          autoTurning = true;
-          const step = () => {
-            if (!autoTurning) return;
-            dialAngle += 14;
-            updateDialUI(dialAngle);
-            if (dialAngle < 360) requestAnimationFrame(step);
+          if (isAutoTurning) return;
+          if (state.gacha.droppedCapsule) { enterHatchStage(); return; }
+          if (!canAffordNextDraw()) return;
+          isAutoTurning = true;
+          const tick = () => {
+            if (!isAutoTurning) return;
+            advanceDial(10);
+            if (dialDeg < 360) requestAnimationFrame(tick);
           };
-          requestAnimationFrame(step);
+          requestAnimationFrame(tick);
         }
 
         dialWell.addEventListener('pointerdown', (e) => {
-          if (autoTurning || state.gacha.droppedCapsule) return;
-          turning = true; movedDuringDrag = false;
+          if (isAutoTurning) return;
+          if (state.gacha.droppedCapsule) { enterHatchStage(); return; }
+          if (!canAffordNextDraw()) return;
           dialWell.setPointerCapture(e.pointerId);
-          const r = dialWell.getBoundingClientRect();
-          lastDragAng = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
+          draggingDial = true; dialDragged = false; lastAng = ptrAngle(e);
         });
-
         dialWell.addEventListener('pointermove', (e) => {
-          if (!turning) return;
-          const r = dialWell.getBoundingClientRect();
-          const ang = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI;
-          let delta = ang - lastDragAng;
-          if (delta < -180) delta += 360;
-          if (delta > 180) delta -= 360;
-          if (delta > 1.5) {
-            movedDuringDrag = true;
-            dialAngle = Math.min(360, dialAngle + delta);
-            updateDialUI(dialAngle);
-          }
-          lastDragAng = ang;
+          if (!draggingDial) return;
+          let diff = ptrAngle(e) - lastAng;
+          if (diff < -180) diff += 360; if (diff > 180) diff -= 360;
+          lastAng = ptrAngle(e);
+          if (Math.abs(diff) > 2) dialDragged = true;
+          if (diff > 0 && diff < 75) advanceDial(diff);
         });
-
-        dialWell.addEventListener('pointerup', () => {
-          if (!turning) return;
-          turning = false;
-          if (!movedDuringDrag && dialAngle < 20) autoTurnDial();
-        });
-
+        const endDial = () => {
+          if (!draggingDial) return;
+          draggingDial = false;
+          if (!dialDragged && dialDeg < 360) autoTurnDial();
+        };
+        dialWell.addEventListener('pointerup', endDial);
+        dialWell.addEventListener('pointercancel', endDial);
         dialWell.addEventListener('keydown', (e) => {
           if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); autoTurnDial(); }
         });
+
+        document.getElementById('btnAutoTurnText').addEventListener('click', autoTurnDial);
+        document.getElementById('dispensedCapsuleBtn').addEventListener('click', enterHatchStage);
+        document.getElementById('openCapsuleCta').addEventListener('click', enterHatchStage);
+      }
+
+      function clearDispenseTrayUI() {
+        state.gacha.droppedCapsule = null;
+        const btn = document.getElementById('dispensedCapsuleBtn');
+        if (btn) { btn.classList.add('hidden'); btn.classList.remove('capsule-dropped'); }
+        const cue = document.getElementById('chuteEmptyCue');
+        if (cue) cue.classList.remove('hidden');
+        const st = document.getElementById('trayStatusLabel');
+        if (st) st.textContent = 'EMPTY';
+        const cta = document.getElementById('openCapsuleCta');
+        if (cta) {
+          cta.disabled = true;
+          cta.textContent = 'WAITING FOR CAPSULE';
+          cta.className = 'h-8 rounded-lg font-mono-tech text-[10px] font-bold tracking-[0.06em] border border-current opacity-30 transition cursor-not-allowed';
+        }
       }
 
       // ==========================================
-      // 11. ORIGINAL CUTE POKÉMON-STYLE EGG HATCHING + MULTI-OPTION PRINT STUDIO & RECEIPT
+      // 11. v7 EXACT CUTE 3D EGG HATCHING + FREE→₩300 UPGRADE & PRINT STUDIO
       // ==========================================
       const hatchOverlay = document.getElementById('hatchOverlay');
-      const hatchStage = document.getElementById('hatchStage');
+      const hatchCapsuleStage = document.getElementById('hatchCapsuleStage');
+      const hatchPrizeStage = document.getElementById('hatchPrizeStage');
       const hatchFlash = document.getElementById('hatchFlash');
       const burstCanvas = document.getElementById('burstParticlesCanvas');
       const bCtx = burstCanvas.getContext('2d');
+      let isHatching = false;
+      let pendingHatchPayload = null;
 
-      function runBurstParticles(color) {
-        burstCanvas.width = window.innerWidth;
-        burstCanvas.height = window.innerHeight;
-        const cx = burstCanvas.width / 2, cy = burstCanvas.height / 2;
-        const parts = Array.from({ length: 42 }, () => {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = 4 + Math.random() * 10;
-          return { x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, sz: 4 + Math.random() * 6, life: 1, col: Math.random() > 0.4 ? color : '#FFFFFF' };
+      function fireBurstParticles() {
+        const W = window.innerWidth, H = window.innerHeight;
+        burstCanvas.width = W; burstCanvas.height = H;
+        const pts = Array.from({ length: 40 }, (_, i) => {
+          const ang = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.25, sp = 3.5 + Math.random() * 9.5;
+          return { x: W / 2, y: H * 0.45, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, s: 3 + Math.random() * 4.5, a: 1 };
         });
-        function tick() {
-          bCtx.clearRect(0, 0, burstCanvas.width, burstCanvas.height);
-          let alive = false;
-          parts.forEach((p) => {
-            p.x += p.vx; p.y += p.vy; p.vy += 0.18; p.life -= 0.024;
-            if (p.life > 0) {
-              alive = true;
-              bCtx.globalAlpha = p.life;
-              bCtx.fillStyle = p.col;
-              bCtx.fillRect(p.x, p.y, p.sz, p.sz);
-            }
-          });
-          bCtx.globalAlpha = 1;
-          if (alive) requestAnimationFrame(tick);
-        }
-        tick();
+        const step = () => {
+          bCtx.clearRect(0, 0, W, H); let alive = false;
+          for (const p of pts) {
+            p.x += p.vx; p.y += p.vy; p.vx *= 0.95; p.vy *= 0.95; p.a -= 0.022;
+            if (p.a > 0.01) { alive = true; bCtx.fillStyle = `rgba(255,255,255,${p.a})`; bCtx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); }
+          }
+          if (alive) requestAnimationFrame(step); else bCtx.clearRect(0, 0, W, H);
+        };
+        requestAnimationFrame(step);
       }
 
-      function startEggHatching(capColor, prize) {
-        // Keep gachaShowroomModal open right underneath so "다시 뽑기" stays right inside the 뽑기방!
-        state.gacha.droppedCapsule = null;
-        const chute = document.getElementById('dispenseChute');
-        if (chute) {
-          chute.innerHTML = '<span class="font-mono-tech text-[10px] text-[#6B7280] tracking-widest">DISPENSE CHUTE · READY</span>';
-        }
+      function enterHatchStage() {
+        const dropped = state.gacha.droppedCapsule;
+        if (!dropped) return;
+        isHatching = false;
+        pendingHatchPayload = dropped;
+
+        // Keep gachaShowroomModal OPEN underneath so "다시 뽑기" stays right inside the 뽑기방!
+        document.getElementById('hatchMachineMeta').textContent = `${machineMeta[dropped.mIdx].code} // CAPSULE`;
+        document.getElementById('hatchCapTop').style.backgroundColor = dropped.colors.top;
+        document.getElementById('hatchCapBottom').style.backgroundColor = dropped.colors.bottom;
+        document.getElementById('hatchCapsuleEl').className = 'hatch-capsule';
+        document.getElementById('hatchCrackSvg').style.opacity = '0';
+        document.getElementById('hatchRays').classList.remove('active');
+        document.getElementById('hatchPromptTitle').textContent = 'TAP CAPSULE TO HATCH';
+        document.getElementById('hatchPromptSub').textContent = '캡슐을 탭하면 부화가 시작됩니다';
+        hatchCapsuleStage.classList.remove('hidden');
+        hatchPrizeStage.classList.add('hidden');
         hatchOverlay.classList.add('open');
+      }
 
-        hatchStage.innerHTML = `
-          <div class="relative flex items-center justify-center w-56 h-56">
-            <svg id="hatchRays" class="hidden absolute inset-0 w-full h-full spin-rays opacity-75" viewBox="0 0 200 200">
-              <g fill="#FFFFFF" opacity="0.25">
-                ${Array.from({ length: 12 }).map((_, i) => `<polygon points="100,100 ${100 + Math.cos(i * Math.PI / 6) * 100},${100 + Math.sin(i * Math.PI / 6) * 100} ${100 + Math.cos((i + 0.35) * Math.PI / 6) * 100},${100 + Math.sin((i + 0.35) * Math.PI / 6) * 100}"/>`).join('')}
-              </g>
-            </svg>
-            <div id="bigEgg" class="relative w-32 h-32 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-wobble1">
-              <div class="flex-1" style="background:${capColor}"></div>
-              <div class="flex-1 bg-white border-t-4 border-[#141518]"></div>
-              <svg id="eggCrackSvg" class="hidden absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none">
-                <path d="M50 18 L43 38 L58 50 L40 68 L52 86" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M50 18 L43 38 L58 50 L40 68 L52 86" stroke="#FF4D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
-          <div class="font-mono-tech text-[12px] text-white/80 mt-4 tracking-widest">CAPSULE OPENING...</div>
-        `;
-
-        const bigEgg = document.getElementById('bigEgg');
-        const crackSvg = document.getElementById('eggCrackSvg');
+      function startHatchSequence() {
+        if (isHatching || !pendingHatchPayload) return;
+        isHatching = true;
+        const capEl = document.getElementById('hatchCapsuleEl');
+        const cracks = document.getElementById('hatchCrackSvg');
         const rays = document.getElementById('hatchRays');
-        ASMR.playEggWobble();
+        const titleEl = document.getElementById('hatchPromptTitle');
+        const subEl = document.getElementById('hatchPromptSub');
+        const payload = pendingHatchPayload;
+
+        titleEl.textContent = 'SIGNAL DETECTED...';
+        subEl.textContent = '캡슐 내부에서 반응이 느껴집니다';
+        capEl.classList.add('hatch-wobble-1');
+        ASMR.playEggWobble(1);
 
         setTimeout(() => {
-          bigEgg.className = 'relative w-32 h-32 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-wobble2';
-          crackSvg.classList.remove('hidden');
+          capEl.classList.remove('hatch-wobble-1'); void capEl.offsetWidth;
+          capEl.classList.add('hatch-wobble-2');
+          cracks.style.opacity = '0.78';
+          titleEl.textContent = 'SHELL CRACKING...';
+          subEl.textContent = '균열 사이로 빛이 새어 나옵니다';
+          ASMR.playEggWobble(2);
           ASMR.playCrackSnap();
-        }, 700);
+        }, 760);
 
         setTimeout(() => {
-          bigEgg.className = 'relative w-32 h-32 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-shake3';
-          rays.classList.remove('hidden');
+          capEl.classList.remove('hatch-wobble-2');
+          capEl.classList.add('hatch-shake-3');
+          cracks.style.opacity = '1';
+          rays.classList.add('active');
+          titleEl.textContent = 'OPENING...';
+          subEl.textContent = '결과물이 곧 공개됩니다';
+          ASMR.playEggWobble(3);
           ASMR.playCrackSnap();
-        }, 1350);
+        }, 1600);
 
         setTimeout(() => {
           hatchFlash.classList.add('flash');
-          ASMR.playHatchChime();
-          runBurstParticles(capColor);
+          capEl.classList.remove('hatch-shake-3');
+          capEl.classList.add('hatch-popped');
+          rays.classList.remove('active');
+
+          const prize = payload.prize;
+          state.shelf.unshift(prize);
+          saveShelf();
+          clearDispenseTrayUI();
+          pendingHatchPayload = null;
+          fireBurstParticles();
+          ASMR.playHatchChime(prize.unlocked);
+
           setTimeout(() => {
-            hatchFlash.classList.remove('flash');
-            state.shelf.unshift(prize);
-            saveShelf();
+            hatchCapsuleStage.classList.add('hidden');
+            hatchPrizeStage.classList.remove('hidden');
             renderPrizeReveal(prize);
-          }, 220);
-        }, 1950);
+            hatchFlash.classList.remove('flash');
+            isHatching = false;
+          }, 210);
+        }, 2420);
       }
+
+      document.getElementById('hatchCapsuleEl').addEventListener('click', startHatchSequence);
+      document.getElementById('hatchCapsuleEl').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); startHatchSequence(); }
+      });
+
+      function closeHatchOverlayOnly() {
+        if (isHatching) return;
+        hatchOverlay.classList.remove('open');
+        ASMR.playKeySwitch();
+      }
+      document.getElementById('btnHatchTopClose').addEventListener('click', closeHatchOverlayOnly);
 
       async function renderPrizeReveal(prize) {
         if (v9ActiveBlobUrl) { URL.revokeObjectURL(v9ActiveBlobUrl); v9ActiveBlobUrl = null; }
         v9ActiveBlob = null;
         const inShowroom = document.getElementById('gachaShowroomModal').classList.contains('open');
-        const secondaryLabel = inShowroom ? '다시 뽑기' : '닫기';
+        const retryLabel = inShowroom ? '다시 뽑기' : '닫기';
 
+        // ── 1호기: 촌철살인 (첫 1회 무료 텍스트 → ₩300 이미지 카드 업그레이드 OR 바로 5×4 이미지 스튜디오) ──
         if (prize.kind === 'oracle1') {
           const quote = V9_QUOTES.find((q) => q.id === prize.quoteId) || V9_QUOTES[0];
-          state.gacha.g1CustomBgImg = null;
 
-          hatchStage.innerHTML = `
-            <span class="px-3 py-1 rounded-full font-mono-tech text-[10.5px] font-bold mb-2.5 bg-[#141518] text-white border border-white/15">NO.${quote.num} · ${quote.cat} · ${quote.pairLabel}</span>
-            <div class="w-full rounded-[20px] bg-white text-[#141518] border border-[#E4E6EB] shadow-2xl overflow-hidden text-left">
-              <div class="p-2.5 bg-[#ECEFF4] flex items-center justify-center min-h-[196px]">
-                <img id="v9OraclePreview" alt="1호기 한줄점괘 인화 카드" class="v9-develop-reveal max-w-full max-h-[38dvh] w-auto h-auto rounded-xl shadow-md block" />
+          if (!prize.unlocked) {
+            hatchPrizeStage.innerHTML = `
+              <div class="flex flex-col items-center gap-3.5">
+                <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/25">첫 1회 무료 맛보기 · NO.${quote.num}</span>
+                <div class="w-full rounded-[22px] bg-white text-[#141518] p-6 shadow-2xl text-left space-y-4">
+                  <div class="flex items-center justify-between font-mono-tech text-[10px] text-[#6B7280]">
+                    <span>${prize.nickname ? `FOR. ${prize.nickname} · ${quote.cat}` : quote.cat}</span>
+                    <span>${prize.dateStr}</span>
+                  </div>
+                  <p class="text-[20px] font-semibold leading-[1.65] tracking-tight text-[#141518] whitespace-pre-line" style="font-family:'Gowun Batang','Noto Serif KR',serif;">${quote.text}</p>
+                  ${prize.question ? `<div class="text-[12px] text-[#6B7280] pt-2 border-t border-[#E4E6EB]">Q. ${prize.question}</div>` : ''}
+                  <div class="p-3 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[11.5px] text-[#4B5563] leading-relaxed">
+                    이 문장을 <b class="text-[#141518]">90s 영화 · 셀 애니 · 필름 스냅 · 딥 블랙 · 영수증</b> 5가지 스타일과 4가지 비율의 고화질 이미지 카드로 받아볼 수 있어요.
+                  </div>
+                </div>
+                <div class="w-full flex flex-col gap-2">
+                  <button id="btnUnlockOracle1" type="button" class="w-full py-3 rounded-full bg-[#FF4D1A] text-white text-[13px] font-bold hover:bg-[#e54212] shadow-lg">₩300으로 이미지 버전 받기</button>
+                  <button id="btnRetryGacha" type="button" class="w-full py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12.5px] font-semibold hover:bg-white/25">${retryLabel}</button>
+                </div>
               </div>
+            `;
+            document.getElementById('btnUnlockOracle1').addEventListener('click', () => {
+              if (state.balance < 300) {
+                showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
+                openChargeModal();
+                return;
+              }
+              state.balance -= 300;
+              prize.unlocked = true;
+              prize.rarity = quote.mood === 'deep' ? 'DEEP EDITION' : 'WITTY EDITION';
+              updateCoinsUI();
+              saveShelf();
+              ASMR.playHatchChime(true);
+              showToast('₩300 결제 완료 · 이미지 카드를 인화했어요!');
+              renderPrizeReveal(prize);
+            });
+            document.getElementById('btnRetryGacha').addEventListener('click', closeHatchOverlayOnly);
+            return;
+          }
 
-              <div class="p-3 space-y-2.5 bg-white">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="font-mono-tech text-[9.5px] font-bold text-[#6B7280] tracking-wider">STYLE (5)</span>
-                    <div class="flex items-center gap-1.5">
-                      <label class="px-2 py-0.5 rounded-md bg-[#F5F6F8] border border-[#E4E6EB] text-[10px] font-semibold text-[#141518] cursor-pointer hover:border-[#141518]">
-                        + 내 사진
-                        <input id="v9CustomPhotoIn" type="file" accept="image/*" class="hidden" />
-                      </label>
-                      <button id="v9ResetPhotoBtn" type="button" class="hidden px-2 py-0.5 rounded-md bg-[#FFF2EE] text-[10px] font-semibold text-[#FF4D1A]">기본</button>
+          state.gacha.g1CustomBgImg = null;
+          hatchPrizeStage.innerHTML = `
+            <div class="flex flex-col items-center gap-3">
+              <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/20">NO.${quote.num} · ${quote.cat} · ${quote.pairLabel}</span>
+              <div class="w-full rounded-[20px] bg-white text-[#141518] border border-[#E4E6EB] shadow-2xl overflow-hidden text-left">
+                <div class="p-2.5 bg-[#ECEFF4] flex items-center justify-center min-h-[192px]">
+                  <img id="v9OraclePreview" alt="1호기 한줄점괘 이미지 카드" class="v9-develop-reveal max-w-full max-h-[38dvh] w-auto h-auto rounded-xl shadow-md block" />
+                </div>
+                <div class="p-3 space-y-2.5 bg-white">
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-mono-tech text-[9.5px] font-bold text-[#6B7280] tracking-wider">STYLE (5)</span>
+                      <div class="flex items-center gap-1.5">
+                        <label class="px-2 py-0.5 rounded-md bg-[#F5F6F8] border border-[#E4E6EB] text-[10px] font-semibold text-[#141518] cursor-pointer hover:border-[#141518]">
+                          + 내 사진
+                          <input id="v9CustomPhotoIn" type="file" accept="image/*" class="hidden" />
+                        </label>
+                        <button id="v9ResetPhotoBtn" type="button" class="hidden px-2 py-0.5 rounded-md bg-[#FFF2EE] text-[10px] font-semibold text-[#FF4D1A]">기본</button>
+                      </div>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1">
+                      ${V9_STYLE_LIST.map((s) => `<button type="button" data-v9style="${s.key}" class="v9-style-btn py-1.5 rounded-lg text-[10.5px] font-semibold border transition-colors">${s.label}</button>`).join('')}
                     </div>
                   </div>
-                  <div id="v9StyleRow" class="grid grid-cols-5 gap-1">
-                    ${V9_STYLE_LIST.map((s) => `
-                      <button type="button" data-v9style="${s.key}" class="v9-style-btn py-1.5 rounded-lg text-[10.5px] font-semibold border transition-colors">${s.label}</button>
-                    `).join('')}
-                  </div>
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <span class="font-mono-tech text-[9.5px] font-bold text-[#6B7280] tracking-wider">RATIO (4)</span>
-                    <span id="v9RatioNote" class="font-mono-tech text-[9.5px] text-[#6B7280]"></span>
-                  </div>
-                  <div id="v9RatioRow" class="grid grid-cols-4 gap-1.5">
-                    ${['16:9', '4:3', '3:4', '9:16'].map((r) => `
-                      <button type="button" data-v9ratio="${r}" class="v9-ratio-btn py-1.5 rounded-lg font-mono-tech text-[10.5px] font-semibold border transition-colors">${r}</button>
-                    `).join('')}
+                  <div>
+                    <div class="flex items-center justify-between mb-1">
+                      <span class="font-mono-tech text-[9.5px] font-bold text-[#6B7280] tracking-wider">RATIO (4)</span>
+                      <span id="v9RatioNote" class="font-mono-tech text-[9.5px] text-[#6B7280]"></span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5">
+                      ${['16:9', '4:3', '3:4', '9:16'].map((r) => `<button type="button" data-v9ratio="${r}" class="v9-ratio-btn py-1.5 rounded-lg font-mono-tech text-[10.5px] font-semibold border transition-colors">${r}</button>`).join('')}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="flex items-center gap-2 mt-4">
-              <button id="btnExportOraclePng" type="button" class="px-4 py-2 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
-              <button id="btnCloseHatch" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${secondaryLabel}</button>
+              <div class="flex items-center gap-2 pt-0.5">
+                <button id="btnExportOraclePng" type="button" class="px-5 py-2.5 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+                <button id="btnRetryGacha" type="button" class="px-5 py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${retryLabel}</button>
+              </div>
             </div>
           `;
 
@@ -3188,14 +3628,13 @@
             const effRatio = isReceipt ? '3:4' : (prize.ratio || '16:9');
             const dims = V9_RATIO_DIMS[effRatio] || V9_RATIO_DIMS['3:4'];
             ratioNote.textContent = isReceipt ? '영수증 전용 3:4 · 1080×1440' : `${dims.w}×${dims.h}px`;
-
-            hatchStage.querySelectorAll('.v9-style-btn').forEach((b) => {
+            hatchPrizeStage.querySelectorAll('.v9-style-btn').forEach((b) => {
               const on = b.dataset.v9style === prize.style;
               b.className = on
                 ? 'v9-style-btn py-1.5 rounded-lg text-[10.5px] font-bold border bg-[#141518] text-white border-[#141518]'
                 : 'v9-style-btn py-1.5 rounded-lg text-[10.5px] font-medium border bg-white text-[#141518] border-[#E4E6EB]';
             });
-            hatchStage.querySelectorAll('.v9-ratio-btn').forEach((b) => {
+            hatchPrizeStage.querySelectorAll('.v9-ratio-btn').forEach((b) => {
               const on = b.dataset.v9ratio === effRatio;
               const disabled = isReceipt && b.dataset.v9ratio !== '3:4';
               b.disabled = disabled;
@@ -3216,24 +3655,21 @@
             saveShelf();
           }
 
-          hatchStage.querySelectorAll('.v9-style-btn').forEach((b) => b.addEventListener('click', () => {
+          hatchPrizeStage.querySelectorAll('.v9-style-btn').forEach((b) => b.addEventListener('click', () => {
             prize.style = b.dataset.v9style;
             const st = V9_STYLE_LIST.find((x) => x.key === prize.style);
             if (st) prize.ratio = st.defaultRatio;
             ASMR.playKeySwitch();
             refreshOracleCard();
           }));
-
-          hatchStage.querySelectorAll('.v9-ratio-btn').forEach((b) => b.addEventListener('click', () => {
+          hatchPrizeStage.querySelectorAll('.v9-ratio-btn').forEach((b) => b.addEventListener('click', () => {
             if (prize.style === 'receipt') return;
             prize.ratio = b.dataset.v9ratio;
             ASMR.playKeySwitch();
             refreshOracleCard();
           }));
-
           document.getElementById('v9CustomPhotoIn').addEventListener('change', (e) => {
-            const f = e.target.files && e.target.files[0];
-            if (!f) return;
+            const f = e.target.files && e.target.files[0]; if (!f) return;
             const reader = new FileReader();
             reader.onload = () => {
               const im = new Image();
@@ -3249,87 +3685,122 @@
             reader.readAsDataURL(f);
             e.target.value = '';
           });
-
           resetPhotoBtn.addEventListener('click', () => {
             state.gacha.g1CustomBgImg = null;
             resetPhotoBtn.classList.add('hidden');
             ASMR.playKeySwitch();
             refreshOracleCard();
           });
-
           document.getElementById('btnExportOraclePng').addEventListener('click', () => {
             v9ShareOrDownloadPng(v9ActiveBlob, `molla-oracle-no${quote.num}-${prize.style}-${prize.ratio.replace(':', 'x')}.png`);
           });
-          document.getElementById('btnCloseHatch').addEventListener('click', () => {
-            hatchOverlay.classList.remove('open');
-            ASMR.playKeySwitch();
-          });
+          document.getElementById('btnRetryGacha').addEventListener('click', closeHatchOverlayOnly);
 
           await refreshOracleCard();
           return;
         }
 
+        // ── 2호기: 오늘의 한줄 (첫 1회 무료 텍스트 → ₩300 일러스트 영수증 업그레이드 OR 바로 1080×1640 영수증) ──
         if (prize.kind === 'lumeria2') {
           const receipt = prize.receipt;
-          hatchStage.innerHTML = `
-            <span class="px-3 py-1 rounded-full font-mono-tech text-[10.5px] font-bold mb-2.5 bg-[#141518] text-white border border-white/15">LUMERIA ARCHIVE · ${receipt.profileLabelKr || receipt.profileLabel}</span>
-            <div class="w-full max-w-[330px] rounded-[20px] bg-[#E8EBF1] p-2.5 shadow-2xl flex items-center justify-center min-h-[240px]">
-              <img id="v9LumeriaPreview" alt="LUMERIA ARCHIVE 운세 영수증" class="max-w-full max-h-[62dvh] w-auto h-auto rounded-xl shadow-md block" />
-            </div>
-            <div class="flex items-center gap-2 mt-4">
-              <button id="btnExportLumeriaPng" type="button" class="px-4 py-2 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
-              <button id="btnCloseHatch" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${secondaryLabel}</button>
+
+          if (!prize.unlocked) {
+            hatchPrizeStage.innerHTML = `
+              <div class="flex flex-col items-center gap-3.5">
+                <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/25">첫 1회 무료 맛보기 · LUMERIA ARCHIVE</span>
+                <div class="w-full rounded-[22px] bg-white text-[#141518] p-6 shadow-2xl text-left space-y-3.5">
+                  <div class="flex items-center justify-between text-[11px] text-[#6B7280]">
+                    <span>${receipt.profileLabelKr || receipt.profileLabel}</span>
+                    <span class="font-semibold text-[#141518]">${receipt.title}</span>
+                  </div>
+                  ${receipt.quickLine ? `<p class="text-[20px] font-bold leading-snug text-[#141518]">“${receipt.quickLine}”</p>` : ''}
+                  <p class="text-[15px] leading-[1.7] text-[#2B2D33]" style="font-family:'Gowun Batang','Noto Serif KR',serif;">${receipt.footerLine}</p>
+                  <div class="p-3 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[11.5px] text-[#4B5563]">
+                    이 운세를 <b class="text-[#141518]">실제 아트워크 일러스트 + 바코드</b>가 들어간 1080×1640 고화질 영수증으로 인화할 수 있어요.
+                  </div>
+                </div>
+                <div class="w-full flex flex-col gap-2">
+                  <button id="btnUnlockLumeria2" type="button" class="w-full py-3 rounded-full bg-[#FF4D1A] text-white text-[13px] font-bold hover:bg-[#e54212] shadow-lg">₩300으로 이미지 버전 받기</button>
+                  <button id="btnRetryGacha" type="button" class="w-full py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12.5px] font-semibold hover:bg-white/25">${retryLabel}</button>
+                </div>
+              </div>
+            `;
+            document.getElementById('btnUnlockLumeria2').addEventListener('click', () => {
+              if (state.balance < 300) {
+                showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
+                openChargeModal();
+                return;
+              }
+              state.balance -= 300;
+              prize.unlocked = true;
+              prize.rarity = 'LUMERIA ARCHIVE';
+              updateCoinsUI();
+              saveShelf();
+              ASMR.playHatchChime(true);
+              showToast('₩300 결제 완료 · 일러스트 영수증을 출력했어요!');
+              renderPrizeReveal(prize);
+            });
+            document.getElementById('btnRetryGacha').addEventListener('click', closeHatchOverlayOnly);
+            return;
+          }
+
+          hatchPrizeStage.innerHTML = `
+            <div class="flex flex-col items-center gap-3">
+              <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/20">LUMERIA ARCHIVE · ${receipt.profileLabelKr || receipt.profileLabel}</span>
+              <div class="w-full max-w-[330px] rounded-[20px] bg-[#E8EBF1] p-2.5 shadow-2xl flex items-center justify-center min-h-[240px]">
+                <img id="v9LumeriaPreview" alt="LUMERIA ARCHIVE 운세 영수증" class="max-w-full max-h-[60dvh] w-auto h-auto rounded-xl shadow-md block" />
+              </div>
+              <div class="flex items-center gap-2 pt-0.5">
+                <button id="btnExportLumeriaPng" type="button" class="px-5 py-2.5 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+                <button id="btnRetryGacha" type="button" class="px-5 py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${retryLabel}</button>
+              </div>
             </div>
           `;
-
           const blob = await renderLumeria2Blob(receipt);
           if (blob) {
             v9ActiveBlob = blob;
             v9ActiveBlobUrl = URL.createObjectURL(blob);
             document.getElementById('v9LumeriaPreview').src = v9ActiveBlobUrl;
           }
-
           document.getElementById('btnExportLumeriaPng').addEventListener('click', () => {
             v9ShareOrDownloadPng(v9ActiveBlob, `lumeria-${receipt.day}-${receipt.cardId}.png`);
           });
-          document.getElementById('btnCloseHatch').addEventListener('click', () => {
-            hatchOverlay.classList.remove('open');
-            ASMR.playKeySwitch();
-          });
+          document.getElementById('btnRetryGacha').addEventListener('click', closeHatchOverlayOnly);
           return;
         }
 
-        // 3호기: INDIE LP PRESS
+        // ── 3호기: 인디 LP ──
         const rarityStyle = prize.rarity === 'SECRET HOLO'
           ? 'bg-gradient-to-r from-[#FF4D1A] to-[#8B5CF6] text-white'
           : prize.rarity === 'RARE' ? 'bg-[#141518] text-white' : 'bg-[#EAECEF] text-[#141518]';
 
-        hatchStage.innerHTML = `
-          <span class="px-3 py-1 rounded-full font-mono-tech text-[10.5px] font-bold mb-3 ${rarityStyle}">${prize.rarity}</span>
-          <div class="bg-white rounded-2xl p-4 w-full max-w-[320px] text-[#141518] shadow-xl text-left">
-            <div class="flex items-center gap-3.5">
-              <div class="w-20 h-20 rounded-full bg-[#141518] flex items-center justify-center shrink-0 spin-vinyl border-2 border-[#343943]">
-                <div class="w-7 h-7 rounded-full bg-[#FF4D1A] border-2 border-white flex items-center justify-center">
-                  <div class="w-2 h-2 rounded-full bg-white"></div>
+        hatchPrizeStage.innerHTML = `
+          <div class="flex flex-col items-center gap-3.5">
+            <span class="px-3 py-1 rounded-full font-mono-tech text-[10.5px] font-bold ${rarityStyle}">${prize.rarity}</span>
+            <div class="bg-white rounded-2xl p-4 w-full max-w-[320px] text-[#141518] shadow-xl text-left">
+              <div class="flex items-center gap-3.5">
+                <div class="w-20 h-20 rounded-full bg-[#141518] flex items-center justify-center shrink-0 spin-vinyl border-2 border-[#343943]">
+                  <div class="w-7 h-7 rounded-full bg-[#FF4D1A] border-2 border-white flex items-center justify-center">
+                    <div class="w-2 h-2 rounded-full bg-white"></div>
+                  </div>
+                </div>
+                <div class="min-w-0">
+                  <div class="font-mono-tech text-[9.5px] text-[#6B7280]">MOLLA RECORDS · ${prize.bpm} BPM</div>
+                  <div class="font-extrabold text-[15px] leading-tight mt-0.5">${prize.title}</div>
+                  <div class="font-mono-tech text-[10px] text-[#FF4D1A] mt-0.5">${prize.band}</div>
                 </div>
               </div>
-              <div class="min-w-0">
-                <div class="font-mono-tech text-[9.5px] text-[#6B7280]">MOLLA RECORDS · ${prize.bpm} BPM</div>
-                <div class="font-extrabold text-[15px] leading-tight mt-0.5">${prize.title}</div>
-                <div class="font-mono-tech text-[10px] text-[#FF4D1A] mt-0.5">${prize.band}</div>
+              <p class="text-[11.5px] text-[#6B7280] mt-3 italic">"${prize.quote}"</p>
+              <div class="mt-2.5 pt-2 border-t border-[#E4E6EB] font-mono-tech text-[10px] space-y-0.5">
+                ${prize.tracks.map((t) => `<div>${t}</div>`).join('')}
               </div>
             </div>
-            <p class="text-[11.5px] text-[#6B7280] mt-3 italic">"${prize.quote}"</p>
-            <div class="mt-2.5 pt-2 border-t border-[#E4E6EB] font-mono-tech text-[10px] space-y-0.5">
-              ${prize.tracks.map((t) => `<div>${t}</div>`).join('')}
+            <div class="flex items-center gap-2">
+              <button id="btnExportLpPng" type="button" class="px-5 py-2.5 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+              <button id="btnRetryGacha" type="button" class="px-5 py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${retryLabel}</button>
             </div>
           </div>
-          <div class="flex items-center gap-2 mt-5">
-            <button id="btnExportLpPng" type="button" class="px-4 py-2 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
-            <button id="btnCloseHatch" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${secondaryLabel}</button>
-          </div>
         `;
-
         document.getElementById('btnExportLpPng').addEventListener('click', () => {
           const c = document.createElement('canvas');
           const ctx = c.getContext('2d');
@@ -3344,10 +3815,7 @@
           ctx.fillText(`${prize.band} · ${prize.bpm} BPM`, 540, 880);
           c.toBlob((blob) => v9ShareOrDownloadPng(blob, `molla-lp-${prize.serial}.png`), 'image/png', 1.0);
         });
-        document.getElementById('btnCloseHatch').addEventListener('click', () => {
-          hatchOverlay.classList.remove('open');
-          ASMR.playKeySwitch();
-        });
+        document.getElementById('btnRetryGacha').addEventListener('click', closeHatchOverlayOnly);
       }
 
       // ==========================================
@@ -3362,10 +3830,11 @@
         }
         body.innerHTML = state.shelf.map((item, idx) => {
           const kindLabel = item.kind === 'oracle1' ? 'NO.01 촌철살인' : item.kind === 'lumeria2' ? 'NO.02 오늘한줄' : 'NO.03 인디 LP';
+          const statusTag = item.unlocked === false ? '무료 텍스트' : '이미지 버전';
           return `
             <button type="button" data-sidx="${idx}" class="shelf-item-btn p-3 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-left hover:border-[#141518] flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="font-mono-tech text-[9.5px] text-[#6B7280]">${kindLabel} · ${item.dateStr || ''}</div>
+                <div class="font-mono-tech text-[9.5px] text-[#6B7280]">${kindLabel} · ${statusTag}</div>
                 <div class="text-[12.5px] font-bold text-[#141518] truncate mt-0.5">${item.title}</div>
               </div>
               <span class="font-mono-tech text-[10px] text-[#FF4D1A] shrink-0">VIEW ↗</span>
@@ -3375,6 +3844,8 @@
         body.querySelectorAll('.shelf-item-btn').forEach((b) => b.addEventListener('click', () => {
           const item = state.shelf[Number(b.dataset.sidx)];
           shelfModal.classList.remove('open');
+          hatchCapsuleStage.classList.add('hidden');
+          hatchPrizeStage.classList.remove('hidden');
           hatchOverlay.classList.add('open');
           renderPrizeReveal(item);
         }));
@@ -3598,19 +4069,8 @@
       }
 
       document.getElementById('btnCoinStation').addEventListener('click', () => {
-        const body = document.getElementById('coinModalBody');
-        body.innerHTML = `
-          <div class="flex flex-col gap-3 text-center py-2">
-            <div class="font-mono-tech text-[28px] font-extrabold text-[#141518]">C ${state.coins}</div>
-            <p class="text-[12px] text-[#6B7280]">가챠 쇼룸에서 1회 뽑기 시 1코인이 사용됩니다.</p>
-            <button id="btnFreeCoin" type="button" class="py-2.5 rounded-xl bg-[#FF4D1A] text-white text-[12.5px] font-bold hover:bg-[#e54212]">무료 데일리 코인 +5 받기</button>
-          </div>
-        `;
-        document.getElementById('btnFreeCoin').addEventListener('click', () => {
-          state.coins += 5; updateCoinsUI(); ASMR.playHatchChime(); showToast('+5 코인 충전 완료!');
-          closeModalById('coinModal');
-        });
-        document.getElementById('coinModal').classList.add('open');
+        ASMR.playKeySwitch();
+        openChargeModal();
       });
 
       function openSlotCustomizer(slotId) {
