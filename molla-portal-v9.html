@@ -2593,9 +2593,9 @@
       }
 
       const machineMeta = [
-        { id: 0, code: 'NO.01 촌철살인', title: 'ONE-LINE ORACLE', sub: '5스타일(영화·애니·단색·영수증) × 4비율', colors: ['#141518', '#FF4D1A', '#8E98A8', '#3B414D'] },
-        { id: 1, code: 'NO.02 오늘한줄', title: 'LUMERIA ARCHIVE', sub: '사주 × 점성술 · 실제 일러스트 16종 영수증', colors: ['#FF4D1A', '#E4E6EB', '#8E98A8', '#3B414D'] },
-        { id: 2, code: 'NO.03 인디 LP',  title: 'INDIE LP PRESS',  sub: '나만의 인디 바이닐 에디션',               colors: ['#141518', '#FF4D1A', '#64748B', '#FFFFFF'] }
+        { id: 0, code: 'NO.01 촌철살인', title: 'ONE-LINE ORACLE', sub: '5스타일(영화·애니·단색·영수증) × 4비율', colors: ['#FF4D1A', '#141518', '#3B82F6', '#10B981'] },
+        { id: 1, code: 'NO.02 오늘한줄', title: 'LUMERIA ARCHIVE', sub: '사주 × 점성술 · 실제 일러스트 16종 영수증', colors: ['#F59E0B', '#EC4899', '#8B5CF6', '#FFFFFF'] },
+        { id: 2, code: 'NO.03 인디 LP',  title: 'INDIE LP PRESS',  sub: '나만의 인디 바이닐 에디션',               colors: ['#0EA5E9', '#141518', '#FF4D1A', '#64748B'] }
       ];
 
       function pickV9OracleQuote() {
@@ -2864,15 +2864,15 @@
           color: m.colors[i % m.colors.length]
         }));
 
-        function jostleCapsules(power = 4.5) {
+        function jostleCapsules(power = 2.0) {
           capsules.forEach((c) => {
-            c.vx += (Math.random() - 0.5) * power;
-            c.vy -= Math.random() * power * 1.1;
+            c.vx = Math.max(-4.2, Math.min(4.2, c.vx + (Math.random() - 0.5) * power));
+            c.vy = Math.max(-4.6, c.vy - Math.random() * power * 0.65);
           });
         }
 
         domeCanvas.addEventListener('pointerdown', () => {
-          jostleCapsules(5.4);
+          jostleCapsules(2.4);
           ASMR.playCapsuleRattle();
         });
 
@@ -2881,15 +2881,15 @@
           dCtx.clearRect(0, 0, dw, dh);
           for (let i = 0; i < capsules.length; i++) {
             const c = capsules[i];
-            c.vy += 0.32;
+            c.vy += 0.28;
             c.x += c.vx; c.y += c.vy;
-            c.vx *= 0.985;
-            c.rot += c.vx * 0.04;
+            c.vx *= 0.975;
+            c.rot += c.vx * 0.036;
 
-            if (c.x < c.r + 4) { c.x = c.r + 4; c.vx *= -0.6; }
-            if (c.x > dw - c.r - 4) { c.x = dw - c.r - 4; c.vx *= -0.6; }
-            if (c.y > dh - c.r - 4) { c.y = dh - c.r - 4; c.vy *= -0.45; }
-            if (c.y < c.r + 4) { c.y = c.r + 4; c.vy *= -0.5; }
+            if (c.x < c.r + 4) { c.x = c.r + 4; c.vx *= -0.5; }
+            if (c.x > dw - c.r - 4) { c.x = dw - c.r - 4; c.vx *= -0.5; }
+            if (c.y > dh - c.r - 4) { c.y = dh - c.r - 4; c.vy *= -0.32; }
+            if (c.y < c.r + 4) { c.y = c.r + 4; c.vy *= -0.35; }
 
             for (let j = i + 1; j < capsules.length; j++) {
               const o = capsules[j];
@@ -2938,7 +2938,7 @@
             lastNotch = notch;
             leds.forEach((l, idx) => l.classList.toggle('on', idx < notch));
             ASMR.playRatchetClick(notch);
-            jostleCapsules(3.8);
+            jostleCapsules(1.8);
             if (notch % 2 === 0) ASMR.playCapsuleRattle();
           }
           if (deg >= 360) finishDispense();
@@ -2964,31 +2964,27 @@
           state.coins -= 1;
           updateCoinsUI();
           ASMR.playChuteDrop();
-          jostleCapsules(7.2);
+          jostleCapsules(3.0);
 
           const capColor = m.colors[Math.floor(Math.random() * m.colors.length)];
           state.gacha.droppedCapsule = { color: capColor, prize };
 
           const chute = document.getElementById('dispenseChute');
           chute.innerHTML = `
-            <button id="btnOpenDroppedCapsule" type="button" class="capsule-dropped flex items-center gap-3 px-4 py-2 rounded-full bg-white text-[#141518] shadow-md hover:scale-105 active:scale-95 transition-transform">
+            <button id="btnOpenDroppedCapsule" type="button" class="capsule-dropped flex items-center gap-3 px-4 py-2 rounded-full bg-white text-[#141518] shadow-md hover:scale-105 transition-transform">
               <span class="w-8 h-8 rounded-full border border-[#141518]/20 overflow-hidden flex flex-col shrink-0">
                 <span class="flex-1" style="background:${capColor}"></span>
                 <span class="flex-1 bg-white border-t border-[#141518]/20"></span>
               </span>
-              <span class="text-[12px] font-bold">캡슐 꺼내서 깨뜨리기 ↗</span>
+              <span class="font-mono-tech text-[11px] font-bold">TAP TO OPEN CAPSULE ↗</span>
             </button>
           `;
-          document.getElementById('btnOpenDroppedCapsule').addEventListener('click', () => openTapToHatch(capColor, prize));
+          document.getElementById('btnOpenDroppedCapsule').addEventListener('click', () => startEggHatching(capColor, prize));
           setTimeout(resetDialNow, 420);
         }
 
         function autoTurnDial() {
-          if (autoTurning) return;
-          if (state.gacha.droppedCapsule) {
-            showToast('배출구에 나온 캡슐을 먼저 눌러 깨뜨려 주세요!');
-            return;
-          }
+          if (autoTurning || state.gacha.droppedCapsule) return;
           if (state.coins <= 0) { showToast('코인이 부족해요! 상단 C 버튼에서 무료 충전!'); return; }
           autoTurning = true;
           const step = () => {
@@ -3001,10 +2997,7 @@
         }
 
         dialWell.addEventListener('pointerdown', (e) => {
-          if (autoTurning || state.gacha.droppedCapsule) {
-            if (state.gacha.droppedCapsule) showToast('배출구에 나온 캡슐을 먼저 눌러 깨뜨려 주세요!');
-            return;
-          }
+          if (autoTurning || state.gacha.droppedCapsule) return;
           turning = true; movedDuringDrag = false;
           dialWell.setPointerCapture(e.pointerId);
           const r = dialWell.getBoundingClientRect();
@@ -3038,7 +3031,7 @@
       }
 
       // ==========================================
-      // 11. MANUAL TAP-TO-CRACK POKÉMON EGG HATCH + MULTI-OPTION PRINT STUDIO & RECEIPT
+      // 11. ORIGINAL CUTE POKÉMON-STYLE EGG HATCHING + MULTI-OPTION PRINT STUDIO & RECEIPT
       // ==========================================
       const hatchOverlay = document.getElementById('hatchOverlay');
       const hatchStage = document.getElementById('hatchStage');
@@ -3073,111 +3066,82 @@
         tick();
       }
 
-      function openTapToHatch(capColor, prize) {
-        closeModalById('gachaShowroomModal');
+      function startEggHatching(capColor, prize) {
+        // Keep gachaShowroomModal open right underneath so "다시 뽑기" stays right inside the 뽑기방!
         state.gacha.droppedCapsule = null;
+        const chute = document.getElementById('dispenseChute');
+        if (chute) {
+          chute.innerHTML = '<span class="font-mono-tech text-[10px] text-[#6B7280] tracking-widest">DISPENSE CHUTE · READY</span>';
+        }
         hatchOverlay.classList.add('open');
 
         hatchStage.innerHTML = `
-          <div class="relative flex items-center justify-center w-60 h-60">
+          <div class="relative flex items-center justify-center w-56 h-56">
             <svg id="hatchRays" class="hidden absolute inset-0 w-full h-full spin-rays opacity-75" viewBox="0 0 200 200">
-              <g fill="#FFFFFF" opacity="0.26">
+              <g fill="#FFFFFF" opacity="0.25">
                 ${Array.from({ length: 12 }).map((_, i) => `<polygon points="100,100 ${100 + Math.cos(i * Math.PI / 6) * 100},${100 + Math.sin(i * Math.PI / 6) * 100} ${100 + Math.cos((i + 0.35) * Math.PI / 6) * 100},${100 + Math.sin((i + 0.35) * Math.PI / 6) * 100}"/>`).join('')}
               </g>
             </svg>
-            <div id="bigEgg" role="button" tabindex="0" aria-label="캡슐 눌러 깨뜨리기" class="v9-tap-capsule relative w-36 h-36 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col">
-              <div class="flex-1 relative" style="background:${capColor}">
-                <div class="absolute top-3 left-5 w-7 h-3 rounded-full bg-white/35"></div>
-              </div>
+            <div id="bigEgg" class="relative w-32 h-32 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-wobble1">
+              <div class="flex-1" style="background:${capColor}"></div>
               <div class="flex-1 bg-white border-t-4 border-[#141518]"></div>
-              <svg id="eggCrackSvg" class="hidden absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 100 100" fill="none">
-                <path d="M50 16 L43 38 L58 50 L40 68 L52 86" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M50 16 L43 38 L58 50 L40 68 L52 86" stroke="#FF4D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M18 50 L45 48 L64 34 L76 38" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+              <svg id="eggCrackSvg" class="hidden absolute inset-0 w-full h-full" viewBox="0 0 100 100" fill="none">
+                <path d="M50 18 L43 38 L58 50 L40 68 L52 86" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M50 18 L43 38 L58 50 L40 68 L52 86" stroke="#FF4D1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
           </div>
-          <div id="hatchPromptTitle" class="font-mono-tech text-[13px] font-bold text-white mt-3 tracking-[0.16em]">TAP TO HATCH</div>
-          <div id="hatchPromptSub" class="text-[12px] text-white/75 mt-1">캡슐을 직접 눌러 깨뜨려 보세요</div>
+          <div class="font-mono-tech text-[12px] text-white/80 mt-4 tracking-widest">CAPSULE OPENING...</div>
         `;
 
         const bigEgg = document.getElementById('bigEgg');
         const crackSvg = document.getElementById('eggCrackSvg');
         const rays = document.getElementById('hatchRays');
-        const promptTitle = document.getElementById('hatchPromptTitle');
-        const promptSub = document.getElementById('hatchPromptSub');
-        let cracking = false;
+        ASMR.playEggWobble();
 
-        function runCrackSequence() {
-          if (cracking) return;
-          cracking = true;
-          promptTitle.textContent = 'OPENING...';
-          promptSub.textContent = prize.kind === 'oracle1'
-            ? '한줄점괘 카드를 인화하고 있어요'
-            : prize.kind === 'lumeria2'
-              ? '오늘의 한줄 영수증을 출력하고 있어요'
-              : '인디 LP 에디션을 꺼내고 있어요';
+        setTimeout(() => {
+          bigEgg.className = 'relative w-32 h-32 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-wobble2';
+          crackSvg.classList.remove('hidden');
+          ASMR.playCrackSnap();
+        }, 700);
 
-          bigEgg.className = 'relative w-36 h-36 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-wobble1';
-          ASMR.playEggWobble();
+        setTimeout(() => {
+          bigEgg.className = 'relative w-32 h-32 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-shake3';
+          rays.classList.remove('hidden');
+          ASMR.playCrackSnap();
+        }, 1350);
 
+        setTimeout(() => {
+          hatchFlash.classList.add('flash');
+          ASMR.playHatchChime();
+          runBurstParticles(capColor);
           setTimeout(() => {
-            bigEgg.className = 'relative w-36 h-36 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-wobble2';
-            crackSvg.classList.remove('hidden');
-            ASMR.playCrackSnap();
-          }, 620);
-
-          setTimeout(() => {
-            bigEgg.className = 'relative w-36 h-36 rounded-full border-4 border-white shadow-2xl overflow-hidden flex flex-col anim-shake3';
-            rays.classList.remove('hidden');
-            ASMR.playCrackSnap();
-          }, 1220);
-
-          setTimeout(() => {
-            hatchFlash.classList.add('flash');
-            ASMR.playHatchChime();
-            runBurstParticles(capColor);
-            setTimeout(() => {
-              hatchFlash.classList.remove('flash');
-              state.shelf.unshift(prize);
-              saveShelf();
-              renderPrizeReveal(prize);
-            }, 220);
-          }, 1780);
-        }
-
-        bigEgg.addEventListener('click', runCrackSequence);
-        bigEgg.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); runCrackSequence(); }
-        });
+            hatchFlash.classList.remove('flash');
+            state.shelf.unshift(prize);
+            saveShelf();
+            renderPrizeReveal(prize);
+          }, 220);
+        }, 1950);
       }
 
       async function renderPrizeReveal(prize) {
         if (v9ActiveBlobUrl) { URL.revokeObjectURL(v9ActiveBlobUrl); v9ActiveBlobUrl = null; }
         v9ActiveBlob = null;
+        const inShowroom = document.getElementById('gachaShowroomModal').classList.contains('open');
+        const secondaryLabel = inShowroom ? '다시 뽑기' : '닫기';
 
         if (prize.kind === 'oracle1') {
           const quote = V9_QUOTES.find((q) => q.id === prize.quoteId) || V9_QUOTES[0];
           state.gacha.g1CustomBgImg = null;
 
           hatchStage.innerHTML = `
-            <div class="w-full rounded-[22px] bg-white text-[#141518] border border-[#E4E6EB] shadow-2xl overflow-hidden text-left">
-              <div class="px-4 py-3 border-b border-[#E4E6EB] flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="font-mono-tech text-[10px] font-bold text-[#FF4D1A]">NO.${quote.num}</span>
-                    <span class="text-[12px] font-bold truncate">${quote.cat} · ${quote.pairLabel}</span>
-                  </div>
-                  <div id="v9OracleMetaSub" class="text-[10.5px] text-[#6B7280] mt-0.5">스타일·비율을 자유롭게 바꿔 고화질 PNG 저장</div>
-                </div>
-                <button id="btnCloseHatch" type="button" class="w-8 h-8 rounded-full bg-[#F5F6F8] border border-[#E4E6EB] flex items-center justify-center text-[13px] font-bold shrink-0">✕</button>
+            <span class="px-3 py-1 rounded-full font-mono-tech text-[10.5px] font-bold mb-2.5 bg-[#141518] text-white border border-white/15">NO.${quote.num} · ${quote.cat} · ${quote.pairLabel}</span>
+            <div class="w-full rounded-[20px] bg-white text-[#141518] border border-[#E4E6EB] shadow-2xl overflow-hidden text-left">
+              <div class="p-2.5 bg-[#ECEFF4] flex items-center justify-center min-h-[196px]">
+                <img id="v9OraclePreview" alt="1호기 한줄점괘 인화 카드" class="v9-develop-reveal max-w-full max-h-[38dvh] w-auto h-auto rounded-xl shadow-md block" />
               </div>
 
-              <div class="p-3 bg-[#ECEFF4] flex items-center justify-center min-h-[210px]">
-                <img id="v9OraclePreview" alt="1호기 한줄점괘 인화 카드" class="v9-develop-reveal max-w-full max-h-[40dvh] w-auto h-auto rounded-xl shadow-md block" />
-              </div>
-
-              <div class="p-3.5 space-y-2.5 bg-white">
+              <div class="p-3 space-y-2.5 bg-white">
                 <div>
                   <div class="flex items-center justify-between mb-1">
                     <span class="font-mono-tech text-[9.5px] font-bold text-[#6B7280] tracking-wider">STYLE (5)</span>
@@ -3207,12 +3171,11 @@
                     `).join('')}
                   </div>
                 </div>
-
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                  <button id="btnExportOraclePng" type="button" class="py-2.5 rounded-xl bg-[#141518] text-white text-[12px] font-bold hover:bg-[#FF4D1A] transition-colors">고화질 PNG 저장</button>
-                  <button id="btnBackShowroom" type="button" class="py-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[#141518] text-[12px] font-semibold">쇼룸으로</button>
-                </div>
               </div>
+            </div>
+            <div class="flex items-center gap-2 mt-4">
+              <button id="btnExportOraclePng" type="button" class="px-4 py-2 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+              <button id="btnCloseHatch" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${secondaryLabel}</button>
             </div>
           `;
 
@@ -3297,11 +3260,6 @@
           document.getElementById('btnExportOraclePng').addEventListener('click', () => {
             v9ShareOrDownloadPng(v9ActiveBlob, `molla-oracle-no${quote.num}-${prize.style}-${prize.ratio.replace(':', 'x')}.png`);
           });
-          document.getElementById('btnBackShowroom').addEventListener('click', () => {
-            hatchOverlay.classList.remove('open');
-            ASMR.playKeySwitch();
-            openGachaShowroom(0);
-          });
           document.getElementById('btnCloseHatch').addEventListener('click', () => {
             hatchOverlay.classList.remove('open');
             ASMR.playKeySwitch();
@@ -3314,24 +3272,13 @@
         if (prize.kind === 'lumeria2') {
           const receipt = prize.receipt;
           hatchStage.innerHTML = `
-            <div class="w-full rounded-[22px] bg-white text-[#141518] border border-[#E4E6EB] shadow-2xl overflow-hidden text-left">
-              <div class="px-4 py-3 border-b border-[#E4E6EB] flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <span class="font-mono-tech text-[11px] font-bold">LUMERIA ARCHIVE</span>
-                    <span class="text-[11px] text-[#6B7280] truncate">· ${receipt.title}</span>
-                  </div>
-                  <div class="text-[10px] text-[#6B7280] mt-0.5">${receipt.profileLabelKr || receipt.profileLabel} · 1080×1640 PNG</div>
-                </div>
-                <button id="btnCloseHatch" type="button" class="w-8 h-8 rounded-full bg-[#F5F6F8] border border-[#E4E6EB] flex items-center justify-center text-[13px] font-bold shrink-0">✕</button>
-              </div>
-              <div class="p-3 bg-[#E8EBF1] flex items-center justify-center min-h-[240px]">
-                <img id="v9LumeriaPreview" alt="LUMERIA ARCHIVE 운세 영수증" class="max-w-full max-h-[54dvh] w-auto h-auto rounded-xl shadow-md block" />
-              </div>
-              <div class="p-3.5 grid grid-cols-2 gap-2 bg-white">
-                <button id="btnExportLumeriaPng" type="button" class="py-2.5 rounded-xl bg-[#141518] text-white text-[12px] font-bold hover:bg-[#FF4D1A] transition-colors">고화질 PNG 저장</button>
-                <button id="btnBackShowroom" type="button" class="py-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[#141518] text-[12px] font-semibold">쇼룸으로</button>
-              </div>
+            <span class="px-3 py-1 rounded-full font-mono-tech text-[10.5px] font-bold mb-2.5 bg-[#141518] text-white border border-white/15">LUMERIA ARCHIVE · ${receipt.profileLabelKr || receipt.profileLabel}</span>
+            <div class="w-full max-w-[330px] rounded-[20px] bg-[#E8EBF1] p-2.5 shadow-2xl flex items-center justify-center min-h-[240px]">
+              <img id="v9LumeriaPreview" alt="LUMERIA ARCHIVE 운세 영수증" class="max-w-full max-h-[62dvh] w-auto h-auto rounded-xl shadow-md block" />
+            </div>
+            <div class="flex items-center gap-2 mt-4">
+              <button id="btnExportLumeriaPng" type="button" class="px-4 py-2 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
+              <button id="btnCloseHatch" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${secondaryLabel}</button>
             </div>
           `;
 
@@ -3345,11 +3292,6 @@
           document.getElementById('btnExportLumeriaPng').addEventListener('click', () => {
             v9ShareOrDownloadPng(v9ActiveBlob, `lumeria-${receipt.day}-${receipt.cardId}.png`);
           });
-          document.getElementById('btnBackShowroom').addEventListener('click', () => {
-            hatchOverlay.classList.remove('open');
-            ASMR.playKeySwitch();
-            openGachaShowroom(1);
-          });
           document.getElementById('btnCloseHatch').addEventListener('click', () => {
             hatchOverlay.classList.remove('open');
             ASMR.playKeySwitch();
@@ -3359,7 +3301,7 @@
 
         // 3호기: INDIE LP PRESS
         const rarityStyle = prize.rarity === 'SECRET HOLO'
-          ? 'bg-[#FF4D1A] text-white'
+          ? 'bg-gradient-to-r from-[#FF4D1A] to-[#8B5CF6] text-white'
           : prize.rarity === 'RARE' ? 'bg-[#141518] text-white' : 'bg-[#EAECEF] text-[#141518]';
 
         hatchStage.innerHTML = `
@@ -3384,8 +3326,7 @@
           </div>
           <div class="flex items-center gap-2 mt-5">
             <button id="btnExportLpPng" type="button" class="px-4 py-2 rounded-full bg-[#FF4D1A] text-white text-[12px] font-bold hover:bg-[#e54212]">고화질 PNG 저장</button>
-            <button id="btnBackShowroom" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold">쇼룸으로</button>
-            <button id="btnCloseHatch" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold">닫기</button>
+            <button id="btnCloseHatch" type="button" class="px-4 py-2 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${secondaryLabel}</button>
           </div>
         `;
 
@@ -3402,11 +3343,6 @@
           ctx.font = '600 30px JetBrains Mono, monospace'; ctx.fillStyle = '#6B7280';
           ctx.fillText(`${prize.band} · ${prize.bpm} BPM`, 540, 880);
           c.toBlob((blob) => v9ShareOrDownloadPng(blob, `molla-lp-${prize.serial}.png`), 'image/png', 1.0);
-        });
-        document.getElementById('btnBackShowroom').addEventListener('click', () => {
-          hatchOverlay.classList.remove('open');
-          ASMR.playKeySwitch();
-          openGachaShowroom(2);
         });
         document.getElementById('btnCloseHatch').addEventListener('click', () => {
           hatchOverlay.classList.remove('open');
