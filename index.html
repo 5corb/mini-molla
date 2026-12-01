@@ -641,44 +641,83 @@
       'use strict';
 
       // ==========================================
-      // 1. PAIRED SCENE TWINS (같은 장면의 90s 영화판 ↔ 90s 셀 애니판 짝꿍 구조)
-      //    추후 1:1 동일 구도 영화/애니 실사·셀 파일만 assets/cards/에 넣으면 즉시 확장 가능!
+      // 1. PAIRED SCENE TWINS (12종 GPT 1:1 영화판 ↔ 셀 애니판 짝꿍 + 보존 2종)
       // ==========================================
       const SCENE_PAIRS = {
-        rain_station: {
-          label: '비 오는 역',
+        rainy_window: {
+          label: '비 오는 창문',
+          cinemaImg: './assets/cards/pairs/01-rainy-window/film.jpg',
+          animeImg: './assets/cards/pairs/01-rainy-window/anime.jpg'
+        },
+        crt_dinner: {
+          label: '저녁 식탁',
+          cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',
+          animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg'
+        },
+        glass_marble: {
+          label: '유리구슬',
+          cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',
+          animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg'
+        },
+        kitchen_talk: {
+          label: '부엌의 대화',
+          cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',
+          animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg'
+        },
+        ajar_door: {
+          label: '닫히는 문',
+          cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',
+          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg'
+        },
+        winter_seawall: {
+          label: '겨울 방파제',
+          cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',
+          animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg'
+        },
+        train_umbrella: {
+          label: '비 오는 기차',
+          cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',
+          animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg'
+        },
+        cassette_rewind: {
+          label: '카세트 되감기',
+          cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',
+          animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg'
+        },
+        cat_curtain: {
+          label: '커튼 옆 고양이',
+          cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',
+          animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg'
+        },
+        rooftop_laundry: {
+          label: '옥상 빨래',
+          cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',
+          animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg'
+        },
+        stairway_cushions: {
+          label: '계단의 오후',
+          cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',
+          animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg'
+        },
+        after_school_gym: {
+          label: '방과 후 체육관',
+          cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',
+          animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg'
+        },
+        rain_station_keep: {
+          label: '비 오는 정류장',
           cinemaImg: './assets/cards/still_train.jpg',
           animeImg: './assets/cards/anime_platform.jpg'
         },
-        window_after_rain: {
-          label: '창가와 오후 빛',
+        balcony_window_keep: {
+          label: '비 온 뒤 창문',
           cinemaImg: './assets/cards/still_window.jpg',
           animeImg: './assets/cards/anime_balcony.jpg'
-        },
-        dusk_street: {
-          label: '비 온 뒤 저녁 길',
-          cinemaImg: './assets/cards/still_crosswalk.jpg',
-          animeImg: './assets/cards/anime_twilight.jpg'
-        },
-        night_stillness: {
-          label: '고요한 밤',
-          cinemaImg: './assets/cards/still_corridor.jpg',
-          animeImg: './assets/cards/anime_glass.jpg'
-        },
-        mono_rain: {
-          label: '흑백 빗방울',
-          cinemaImg: './assets/cards/still_bw_rain.jpg',
-          animeImg: './assets/cards/anime_platform.jpg'
-        },
-        mono_corridor: {
-          label: '어둠과 빛',
-          cinemaImg: './assets/cards/still_bw_corridor.jpg',
-          animeImg: './assets/cards/anime_twilight.jpg'
         }
       };
 
       function makeQuote(id, num, cat, mood, defaultStyle, pairKey, text) {
-        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.rain_station;
+        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.rainy_window;
         return {
           id, num, cat, mood, defaultStyle,
           pairKey,
@@ -691,38 +730,38 @@
 
       const QUOTES = [
         // --- 일·돈 ---
-        makeQuote('o01', '01', '일·돈', 'witty', 'cinema', 'dusk_street', '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'),
-        makeQuote('o02', '02', '일·돈', 'witty', 'anime', 'window_after_rain', '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'),
-        makeQuote('o03', '03', '일·돈', 'witty', 'cinema', 'night_stillness', '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'),
-        makeQuote('o04', '04', '일·돈', 'deep', 'cinema', 'rain_station', '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'),
-        makeQuote('o05', '05', '일·돈', 'deep', 'anime', 'mono_corridor', '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'),
+        makeQuote('o01', '01', '일·돈', 'witty', 'cinema', 'crt_dinner', '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'),
+        makeQuote('o02', '02', '일·돈', 'witty', 'anime', 'rooftop_laundry', '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'),
+        makeQuote('o03', '03', '일·돈', 'witty', 'cinema', 'stairway_cushions', '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'),
+        makeQuote('o04', '04', '일·돈', 'deep', 'cinema', 'after_school_gym', '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'),
+        makeQuote('o05', '05', '일·돈', 'deep', 'anime', 'winter_seawall', '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'),
 
         // --- 인간관계 ---
-        makeQuote('o06', '06', '인간관계', 'witty', 'cinema', 'rain_station', '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'),
-        makeQuote('o07', '07', '인간관계', 'witty', 'anime', 'window_after_rain', '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'),
-        makeQuote('o08', '08', '인간관계', 'witty', 'snap', 'night_stillness', '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'),
-        makeQuote('o09', '09', '인간관계', 'deep', 'anime', 'mono_rain', '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'),
-        makeQuote('o10', '10', '인간관계', 'deep', 'cinema', 'mono_corridor', '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'),
+        makeQuote('o06', '06', '인간관계', 'witty', 'cinema', 'kitchen_talk', '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'),
+        makeQuote('o07', '07', '인간관계', 'witty', 'anime', 'kitchen_talk', '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'),
+        makeQuote('o08', '08', '인간관계', 'witty', 'cinema', 'ajar_door', '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'),
+        makeQuote('o09', '09', '인간관계', 'deep', 'cinema', 'winter_seawall', '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'),
+        makeQuote('o10', '10', '인간관계', 'deep', 'anime', 'rain_station_keep', '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'),
 
         // --- 연애·마음 ---
-        makeQuote('o11', '11', '연애·마음', 'witty', 'cinema', 'dusk_street', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
-        makeQuote('o12', '12', '연애·마음', 'witty', 'anime', 'window_after_rain', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
-        makeQuote('o13', '13', '연애·마음', 'deep', 'cinema', 'mono_rain', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
-        makeQuote('o14', '14', '연애·마음', 'deep', 'anime', 'night_stillness', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
-        makeQuote('o15', '15', '연애·마음', 'deep', 'snap', 'rain_station', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
+        makeQuote('o11', '11', '연애·마음', 'witty', 'cinema', 'ajar_door', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
+        makeQuote('o12', '12', '연애·마음', 'witty', 'cinema', 'cassette_rewind', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
+        makeQuote('o13', '13', '연애·마음', 'deep', 'anime', 'glass_marble', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
+        makeQuote('o14', '14', '연애·마음', 'deep', 'cinema', 'rainy_window', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
+        makeQuote('o15', '15', '연애·마음', 'deep', 'anime', 'cassette_rewind', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
 
         // --- 멘탈·무기력 ---
-        makeQuote('o16', '16', '멘탈·무기력', 'witty', 'anime', 'window_after_rain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
-        makeQuote('o17', '17', '멘탈·무기력', 'witty', 'snap', 'night_stillness', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
-        makeQuote('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'rain_station', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
-        makeQuote('o19', '19', '멘탈·무기력', 'deep', 'anime', 'mono_corridor', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
-        makeQuote('o20', '20', '멘탈·무기력', 'deep', 'cinema', 'dusk_street', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
+        makeQuote('o16', '16', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
+        makeQuote('o17', '17', '멘탈·무기력', 'witty', 'anime', 'crt_dinner', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
+        makeQuote('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'train_umbrella', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
+        makeQuote('o19', '19', '멘탈·무기력', 'deep', 'anime', 'rainy_window', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
+        makeQuote('o20', '20', '멘탈·무기력', 'deep', 'anime', 'train_umbrella', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
 
         // --- 아무거나 ---
-        makeQuote('o21', '21', '아무거나', 'witty', 'cinema', 'dusk_street', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
-        makeQuote('o22', '22', '아무거나', 'witty', 'anime', 'window_after_rain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
-        makeQuote('o23', '23', '아무거나', 'deep', 'cinema', 'mono_corridor', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
-        makeQuote('o24', '24', '아무거나', 'deep', 'anime', 'rain_station', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
+        makeQuote('o21', '21', '아무거나', 'witty', 'cinema', 'rooftop_laundry', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
+        makeQuote('o22', '22', '아무거나', 'witty', 'anime', 'cat_curtain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
+        makeQuote('o23', '23', '아무거나', 'deep', 'anime', 'balcony_window_keep', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
+        makeQuote('o24', '24', '아무거나', 'deep', 'cinema', 'glass_marble', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
       ];
 
       const STYLE_DEFAULTS = {
@@ -1617,6 +1656,10 @@
         document.getElementById('cardPairBadge').textContent = `· ${quote.cat} · ${quote.pairLabel}`;
         syncStudioControls(entry);
         cardModal.classList.add('open');
+
+        // Preload twin still in background so 90s 영화 <-> 셀 애니 switch is instant
+        loadImageAsset(quote.cinemaImg);
+        loadImageAsset(quote.animeImg);
 
         if (preRendered) {
           applyRenderedOutput(preRendered, true);
