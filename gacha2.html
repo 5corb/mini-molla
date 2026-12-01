@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F5F6F8" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>MINI MOLLA — 2호기 오늘의 한줄 (LUMERIA ARCHIVE)</title>
-  <meta name="description" content="생년월일·출생 시각 기반 사주·점성술 오늘의 한줄 운세 영수증 가챠. 미니몰라 2호기 LUMERIA ARCHIVE." />
+  <meta name="description" content="생년월일·출생 시각 기반 사주·점성술 오늘의 한줄 운세 영수증 가챠. 아크릴 돔 캡슐 물리 + 포켓몬식 알 부화 연출." />
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin="anonymous" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,19 +81,46 @@
       padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
     }
 
-    /* Industrial Gacha Chassis */
+    /* Industrial Gacha Chassis (Cool-White MOLLA v7/v8) */
     .gacha-chassis {
       background: #FFFFFF;
       border: 1px solid var(--hairline);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 16px;
       box-shadow: 0 14px 34px -16px rgba(20, 21, 24, 0.08);
     }
 
+    /* Acrylic Dome with Rolling Matte Capsules */
+    .acrylic-dome {
+      position: relative;
+      width: 100%;
+      height: 186px;
+      border-radius: 20px 20px 12px 12px;
+      background: linear-gradient(180deg, #F9FAFC 0%, #EEF0F5 100%);
+      border: 1px solid #DDE1E9;
+      box-shadow:
+        inset 0 10px 24px rgba(255, 255, 255, 0.92),
+        inset 0 -10px 18px rgba(20, 21, 24, 0.045);
+      overflow: hidden;
+    }
+
+    .acrylic-dome::after {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      width: 24%;
+      height: 44%;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0) 74%);
+      pointer-events: none;
+    }
+
+    /* Control Deck + Rotary Metal Dial */
     .control-deck {
       margin-top: 12px;
       padding: 12px 14px;
-      border-radius: 16px;
+      border-radius: 18px;
       background: #F5F6F8;
       border: 1px solid var(--hairline);
       display: flex;
@@ -159,6 +186,31 @@
     }
     .ratchet-dot.on { background: var(--ink); transform: scale(1.18); }
 
+    /* Dispense Chute — Capsule drops here & waits for user tap to crack! */
+    .dispense-chute {
+      margin-top: 12px;
+      min-height: 76px;
+      border-radius: 16px;
+      background: #141518;
+      border: 1px solid #262930;
+      box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      overflow: hidden;
+    }
+
+    @keyframes capsuleDrop {
+      0%   { transform: translateY(-54px) scale(0.84) rotate(-18deg); opacity: 0; }
+      58%  { transform: translateY(6px) scale(1.05) rotate(6deg); opacity: 1; }
+      80%  { transform: translateY(-3px) scale(0.98) rotate(-3deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    .capsule-dropped {
+      animation: capsuleDrop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     /* =========================================================
        POKEMON-STYLE EGG HATCHING OVERLAY (Ported from MOLLA v7)
        ========================================================= */
@@ -198,15 +250,13 @@
     .cap-top {
       top: 0;
       border-radius: 170px 170px 0 0;
-      background: linear-gradient(180deg, #22242A 0%, #141518 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.34);
-      border-bottom: 2px solid rgba(0, 0, 0, 0.35);
-      box-shadow: inset 0 12px 24px rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.3);
+      box-shadow: inset 0 12px 24px rgba(255, 255, 255, 0.22);
     }
     .cap-bottom {
       bottom: 0;
       border-radius: 0 0 170px 170px;
-      background: linear-gradient(180deg, #FFFFFF 0%, #E6E9F0 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.55);
       border-top: 2px solid rgba(20, 21, 24, 0.14);
       box-shadow: inset 0 -10px 20px rgba(20, 21, 24, 0.12);
@@ -281,7 +331,6 @@
       transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.72s ease;
     }
 
-    /* SHELF Drawer & Toast */
     #shelfDrawer {
       position: fixed;
       inset: 0;
@@ -367,52 +416,35 @@
       <a href="./molla-portal-v8.html" class="font-mono text-[10.5px] text-muted hover:text-ink shrink-0 py-1.5 pl-2">포털 v8 ↗</a>
     </nav>
 
-    <main class="px-4 pt-4 flex flex-col gap-3.5 flex-1">
-      <!-- Intro -->
-      <section class="px-0.5">
-        <div class="flex items-center gap-1.5 font-mono text-[10px] text-muted tracking-wider mb-1">
-          <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
-          <span>LUMERIA ARCHIVE · SAJU × ASTROLOGY</span>
-        </div>
-        <h1 class="text-[18px] font-bold tracking-[-0.03em] text-ink leading-snug">
-          생년월일로 뽑는<br />오늘의 한줄 영수증
-        </h1>
-        <p class="text-[12px] text-muted mt-1">
-          오늘의 일진과 별자리 흐름으로 16컷 아카이브 중 딱 한 장이 부화합니다.
-        </p>
-      </section>
-
-      <!-- Birth Chart Input Card -->
-      <section class="gacha-chassis space-y-3">
+    <main class="px-4 pt-3.5 flex flex-col gap-3 flex-1">
+      <!-- Compact Birth Chart Input Strip -->
+      <section class="bg-white border border-hairline rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div id="modeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF2EE] border border-[#FFD6C9] text-[11px] font-semibold text-signal">
-            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
-            <span>첫 1회 무료 발행</span>
-          </div>
-          <span class="font-mono text-[10px] text-muted">EGG HATCH · ASMR</span>
+          <span class="font-mono text-[10px] font-semibold tracking-wider text-ink">LUMERIA ARCHIVE · 오늘의 한줄</span>
+          <span class="font-mono text-[10px] text-muted">사주 × 점성술</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="birthDateInput" class="block text-[11px] font-medium text-muted mb-1">생년월일</label>
-            <input id="birthDateInput" type="date" value="1997-08-22" class="w-full h-[42px] px-3 rounded-xl bg-coolBg border border-hairline text-[15px] text-ink outline-none focus:border-ink" />
+            <label for="birthDateInput" class="block text-[10.5px] font-medium text-muted mb-1">생년월일</label>
+            <input id="birthDateInput" type="date" value="1997-08-22" class="w-full h-[38px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[14px] text-ink outline-none focus:border-ink" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label for="birthTimeInput" class="text-[11px] font-medium text-muted">태어난 시각</label>
-              <label class="inline-flex items-center gap-1 text-[10.5px] text-muted cursor-pointer">
+              <label for="birthTimeInput" class="text-[10.5px] font-medium text-muted">태어난 시각</label>
+              <label class="inline-flex items-center gap-1 text-[10px] text-muted cursor-pointer">
                 <input id="unknownTimeChk" type="checkbox" class="accent-ink" />
                 <span>모름</span>
               </label>
             </div>
-            <input id="birthTimeInput" type="time" value="12:00" class="w-full h-[42px] px-3 rounded-xl bg-coolBg border border-hairline text-[15px] text-ink outline-none focus:border-ink disabled:opacity-40" />
+            <input id="birthTimeInput" type="time" value="12:00" class="w-full h-[38px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[14px] text-ink outline-none focus:border-ink disabled:opacity-40" />
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-2 gap-2">
           <div>
-            <label for="citySelect" class="block text-[11px] font-medium text-muted mb-1">출생 지역 (한국 기준)</label>
-            <select id="citySelect" class="w-full h-[40px] px-3 rounded-xl bg-coolBg border border-hairline text-[14px] text-ink outline-none focus:border-ink">
+            <label for="citySelect" class="block text-[10.5px] font-medium text-muted mb-1">출생 지역</label>
+            <select id="citySelect" class="w-full h-[36px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[13px] text-ink outline-none focus:border-ink">
               <option value="37.5665,126.978">서울</option>
               <option value="35.1796,129.0756">부산</option>
               <option value="35.8714,128.6014">대구</option>
@@ -423,12 +455,31 @@
             </select>
           </div>
           <div>
-            <label for="issueDayInput" class="block text-[11px] font-medium text-muted mb-1">발행 기준일</label>
-            <input id="issueDayInput" type="date" class="w-full h-[40px] px-3 rounded-xl bg-coolBg border border-hairline text-[14px] text-ink outline-none focus:border-ink" />
+            <label for="issueDayInput" class="block text-[10.5px] font-medium text-muted mb-1">발행 기준일</label>
+            <input id="issueDayInput" type="date" class="w-full h-[36px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[13px] text-ink outline-none focus:border-ink" />
+          </div>
+        </div>
+      </section>
+
+      <!-- FULL TACTILE CAPSULE GACHA MACHINE (Rolling Acrylic Dome + Dial + Chute!) -->
+      <section class="gacha-chassis">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div id="modeBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FFF2EE] border border-[#FFD6C9] text-[11px] font-semibold text-signal">
+            <span class="w-1.5 h-1.5 rounded-full bg-signal"></span>
+            <span>첫 1회 무료 발행</span>
+          </div>
+          <span class="font-mono text-[10px] font-medium text-muted">CAPSULE · 16 ART</span>
+        </div>
+
+        <!-- Acrylic Dome with Live Rolling & Colliding Capsules -->
+        <div class="acrylic-dome">
+          <canvas id="domeCanvas" class="w-full h-full block"></canvas>
+          <div class="absolute bottom-2.5 right-3 font-mono text-[9.5px] text-muted/80 tracking-wider">
+            LUMERIA · 16
           </div>
         </div>
 
-        <!-- Tactile Rotary Dial -->
+        <!-- Control Deck: Ratchet LEDs + Rotary Metal Dial -->
         <div class="control-deck">
           <div class="flex flex-col gap-2 flex-1 min-w-0">
             <div class="flex items-center justify-between">
@@ -440,23 +491,24 @@
               <span class="ratchet-dot"></span><span class="ratchet-dot"></span><span class="ratchet-dot"></span><span class="ratchet-dot"></span>
             </div>
             <p class="text-[11.5px] text-muted leading-snug">
-              다이얼을 돌리거나 탭하면 캡슐이 흔들리며 부화합니다.
+              다이얼을 시계방향으로 돌리거나 탭하세요.
             </p>
           </div>
 
-          <div id="dialWell" role="button" tabindex="0" aria-label="2호기 가챠 돌리기">
+          <div id="dialWell" role="button" tabindex="0" aria-label="2호기 가챠 다이얼 돌리기">
             <div id="dialKnob"></div>
           </div>
         </div>
 
-        <button id="btnQuickSpin" type="button" class="w-full h-[48px] rounded-2xl bg-ink text-white text-[14px] font-semibold hover:bg-ink/90 transition-colors">
-          오늘의 한줄 영수증 뽑기
-        </button>
+        <!-- Dispense Chute: Dropped capsule sits here until user taps to crack it! -->
+        <div id="dispenseChute" class="dispense-chute">
+          <span class="font-mono text-[10.5px] text-white/40 tracking-widest">READY · TURN DIAL</span>
+        </div>
       </section>
 
-      <div class="mt-auto pt-1 flex items-center justify-between px-1 text-[11px] text-muted">
-        <span>실제 만세력·천체력 엔진(archive-03-pilot-1) 브라우저 구동</span>
-        <span class="font-mono text-[10px]">16 ARTWORKS</span>
+      <div class="mt-auto pt-0.5 flex items-center justify-between px-1 text-[11px] text-muted">
+        <span>캡슐 배출 후 직접 눌러 깨뜨리는 부화 연출</span>
+        <span class="font-mono text-[10px]">1080px PNG</span>
       </div>
     </main>
   </div>
@@ -465,7 +517,7 @@
        POKEMON-STYLE EGG HATCHING + RECEIPT REVEAL OVERLAY
        ========================================================= -->
   <div id="hatchOverlay" role="dialog" aria-modal="true" aria-label="캡슐 부화 및 영수증 공개">
-    <!-- Stage 1: Shaking & Cracking Capsule (Exact v7 Pokémon-style Hatch) -->
+    <!-- Stage 1: Shaking & Cracking Capsule (User taps capsule to crack!) -->
     <div id="hatchCapsuleStage" class="relative z-20 flex flex-col items-center justify-center gap-7 px-6">
       <div id="hatchRays"></div>
 
@@ -473,10 +525,10 @@
         <div class="absolute -bottom-5 w-36 h-6 rounded-full bg-black/65 blur-md"></div>
 
         <div id="hatchCapsuleEl" class="hatch-capsule" role="button" aria-label="캡슐 부화시키기">
-          <div class="cap-half cap-top">
-            <div class="absolute top-3.5 left-6 w-12 h-5 rounded-full bg-white/40 -rotate-25 blur-[1px]"></div>
+          <div id="hatchCapTop" class="cap-half cap-top">
+            <div class="absolute top-3.5 left-6 w-12 h-5 rounded-full bg-white/45 -rotate-25 blur-[1px]"></div>
           </div>
-          <div class="cap-half cap-bottom"></div>
+          <div id="hatchCapBottom" class="cap-half cap-bottom"></div>
 
           <svg id="hatchCrackSvg" class="absolute inset-0 w-full h-full pointer-events-none opacity-0 transition-opacity duration-300" viewBox="0 0 170 170">
             <defs>
@@ -497,7 +549,7 @@
 
       <div class="text-center space-y-1.5">
         <div id="hatchPromptTitle" class="font-mono text-[13px] font-semibold tracking-[0.16em] text-white">TAP TO HATCH</div>
-        <div id="hatchPromptSub" class="text-[12.5px] text-white/65">캡슐을 눌러 부화시키세요</div>
+        <div id="hatchPromptSub" class="text-[12.5px] text-white/70">캡슐을 눌러 깨뜨려 보세요</div>
       </div>
     </div>
 
@@ -512,14 +564,13 @@
           <button id="btnCloseHatch" type="button" class="w-8 h-8 rounded-full bg-coolBg border border-hairline flex items-center justify-center text-ink text-[13px]">✕</button>
         </div>
 
-        <!-- Rendered 1080×1640 Receipt PNG Preview -->
         <div class="w-full rounded-2xl bg-[#E8EBF0] border border-hairline p-2.5 flex items-center justify-center overflow-hidden">
           <img id="receiptImgPreview" alt="LUMERIA ARCHIVE 운세 영수증" class="max-w-full max-h-[56dvh] w-auto h-auto rounded-xl shadow-md block" />
         </div>
 
         <div class="grid grid-cols-2 gap-2">
           <button id="btnSaveReceiptPng" type="button" class="py-3 rounded-2xl bg-ink text-white text-[13px] font-semibold">고화질 PNG 저장</button>
-          <button id="btnDrawAnother" type="button" class="py-3 rounded-2xl bg-coolBg border border-hairline text-ink text-[13px] font-semibold">다른 날·다시 뽑기</button>
+          <button id="btnDrawAnother" type="button" class="py-3 rounded-2xl bg-coolBg border border-hairline text-ink text-[13px] font-semibold">닫고 한 번 더 돌리기</button>
         </div>
 
         <p class="text-center text-[10.5px] text-muted">
@@ -565,6 +616,7 @@
       freeUsed: Boolean(saved?.freeUsed),
       shelf: Array.isArray(saved?.shelf) ? saved.shelf : [],
       sound: true,
+      dropped: null,       // { receipt, pal } sitting in the chute waiting to be tapped!
       pendingReceipt: null,
       isHatching: false,
       currentBlob: null,
@@ -572,7 +624,6 @@
       resetPending: false,
     };
 
-    // Set default issue day to KST today
     const kstToday = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short' }).format(new Date());
     $('issueDayInput').value = kstToday;
 
@@ -608,7 +659,7 @@
       }
     }
 
-    // ── Web Audio ASMR (Exact v7 Egg Wobble + Crack Snap + Chime) ──
+    // ── Web Audio ASMR (Ratchet, Rattle, Drop Thud, Egg Wobble, Crack Snap, Chime) ──
     let audioCtx = null;
     function unlockAudio() {
       if (!state.sound) return null;
@@ -633,6 +684,36 @@
       g.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
       o.connect(g); g.connect(ctx.destination);
       o.start(now); o.stop(now + 0.024);
+    }
+
+    function playRattle() {
+      const ctx = unlockAudio(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [0, 0.035].forEach((d, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(320 + i * 80, now + d);
+        o.frequency.exponentialRampToValueAtTime(180, now + d + 0.04);
+        g.gain.setValueAtTime(0.032, now + d);
+        g.gain.exponentialRampToValueAtTime(0.001, now + d + 0.045);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + d); o.stop(now + d + 0.05);
+      });
+    }
+
+    function playDropThud() {
+      const ctx = unlockAudio(); if (!ctx) return;
+      const now = ctx.currentTime;
+      [0, 0.12].forEach((d, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = i === 0 ? 'sine' : 'triangle';
+        o.frequency.setValueAtTime(i === 0 ? 195 : 145, now + d);
+        o.frequency.exponentialRampToValueAtTime(i === 0 ? 60 : 75, now + d + (i === 0 ? 0.14 : 0.08));
+        g.gain.setValueAtTime(i === 0 ? 0.11 : 0.07, now + d);
+        g.gain.exponentialRampToValueAtTime(0.001, now + d + 0.15);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now + d); o.stop(now + d + 0.16);
+      });
     }
 
     function playEggWobble(phase) {
@@ -680,13 +761,13 @@
 
     function fireBurstParticles() {
       const colors = ['#141518', '#FFFFFF', '#FF4D1A', '#D0D4DC'];
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 26; i++) {
         const p = document.createElement('div');
         p.className = 'burst-particle';
         p.style.background = colors[i % colors.length];
         document.body.appendChild(p);
-        const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.25;
-        const dist = 95 + Math.random() * 110;
+        const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.25;
+        const dist = 95 + Math.random() * 115;
         requestAnimationFrame(() => {
           p.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px) rotate(${Math.random() * 360}deg) scale(0.2)`;
           p.style.opacity = '0';
@@ -694,6 +775,98 @@
         setTimeout(() => p.remove(), 760);
       }
     }
+
+    // ── Acrylic Dome Live Rolling Capsule Physics (12 Cool-Neutral Matte Capsules) ──
+    const domeCanvas = $('domeCanvas');
+    const dCtx = domeCanvas.getContext('2d');
+    const CAPSULE_PALETTES = [
+      { top: '#141518', bottom: '#F5F6F8' },
+      { top: '#FF4D1A', bottom: '#FFFFFF' },
+      { top: '#B8C0CC', bottom: '#FFFFFF' },
+      { top: '#3B414D', bottom: '#F1F3F7' },
+      { top: '#8E98A8', bottom: '#FFFFFF' },
+    ];
+    let domeW = 350, domeH = 186, dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const capsules = Array.from({ length: 12 }, (_, i) => {
+      const pal = CAPSULE_PALETTES[i % CAPSULE_PALETTES.length];
+      return {
+        x: 42 + (i % 6) * 54 + (Math.random() - 0.5) * 14,
+        y: 146 - Math.floor(i / 6) * 42,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: 0,
+        r: 19,
+        rot: Math.random() * Math.PI * 2,
+        top: pal.top,
+        bottom: pal.bottom,
+      };
+    });
+
+    function resizeDome() {
+      const r = domeCanvas.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      domeW = Math.round(r.width);
+      domeH = Math.round(r.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      domeCanvas.width = domeW * dpr;
+      domeCanvas.height = domeH * dpr;
+    }
+
+    function shakeCapsules(power = 4.6) {
+      capsules.forEach((c) => {
+        c.vx += (Math.random() - 0.5) * power;
+        c.vy -= Math.random() * power * 1.15;
+      });
+    }
+
+    function animateDome() {
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dCtx.clearRect(0, 0, domeW, domeH);
+
+      for (let i = 0; i < capsules.length; i++) {
+        const c = capsules[i];
+        c.vy += 0.28;
+        c.x += c.vx;
+        c.y += c.vy;
+        c.vx *= 0.986;
+        c.rot += c.vx * 0.036;
+
+        if (c.x < c.r + 8) { c.x = c.r + 8; c.vx *= -0.54; }
+        if (c.x > domeW - c.r - 8) { c.x = domeW - c.r - 8; c.vx *= -0.54; }
+        if (c.y > domeH - c.r - 8) { c.y = domeH - c.r - 8; c.vy *= -0.38; }
+        if (c.y < c.r + 8) { c.y = c.r + 8; c.vy *= -0.45; }
+
+        for (let j = i + 1; j < capsules.length; j++) {
+          const o = capsules[j];
+          const dx = o.x - c.x, dy = o.y - c.y;
+          const dist = Math.hypot(dx, dy), minD = c.r + o.r;
+          if (dist > 0 && dist < minD) {
+            const nx = dx / dist, ny = dy / dist, ov = (minD - dist) * 0.5;
+            c.x -= nx * ov; c.y -= ny * ov;
+            o.x += nx * ov; o.y += ny * ov;
+          }
+        }
+
+        dCtx.save();
+        dCtx.translate(c.x, c.y);
+        dCtx.rotate(c.rot);
+        dCtx.beginPath(); dCtx.arc(0, 0, c.r, 0, Math.PI, true); dCtx.fillStyle = c.top; dCtx.fill();
+        dCtx.beginPath(); dCtx.arc(0, 0, c.r, 0, Math.PI, false); dCtx.fillStyle = c.bottom; dCtx.fill();
+        dCtx.strokeStyle = 'rgba(20, 21, 24, 0.16)'; dCtx.lineWidth = 1.1;
+        dCtx.beginPath(); dCtx.arc(0, 0, c.r, 0, Math.PI * 2); dCtx.stroke();
+        dCtx.beginPath(); dCtx.moveTo(-c.r, 0); dCtx.lineTo(c.r, 0); dCtx.stroke();
+        dCtx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+        dCtx.beginPath(); dCtx.ellipse(-5.5, -6.5, 5, 2.3, -0.45, 0, Math.PI * 2); dCtx.fill();
+        dCtx.restore();
+      }
+      requestAnimationFrame(animateDome);
+    }
+
+    // Tap the dome itself to give the capsules a fun physical jostle!
+    domeCanvas.addEventListener('pointerdown', () => {
+      shakeCapsules(5.4);
+      playRattle();
+    });
 
     // ── Canvas 1080×1640 LUMERIA ARCHIVE Thermal Receipt Renderer ──
     function loadImage(src) {
@@ -732,11 +905,9 @@
       const serif = '"Gowun Batang", "Noto Serif KR", "AppleMyungjo", Georgia, serif';
       const mono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
 
-      // Cool neutral backdrop
       ctx.fillStyle = '#E5E8EE';
       ctx.fillRect(0, 0, w, h);
 
-      // Zigzag thermal receipt paper
       const px = 84, py = 72, pw = w - 168, ph = h - 144;
       const teeth = 28, tw = pw / teeth;
       ctx.save();
@@ -761,7 +932,6 @@
 
       const left = px + 64, right = px + pw - 64, innerW = right - left;
 
-      // 1. LUMERIA ARCHIVE & 발행일
       ctx.fillStyle = '#141518';
       ctx.textAlign = 'left';
       ctx.font = `600 30px ${mono}`;
@@ -778,7 +948,6 @@
       ctx.beginPath(); ctx.moveTo(left, py + 136); ctx.lineTo(right, py + 136); ctx.stroke();
       ctx.setLineDash([]);
 
-      // 2. Artwork frame (./assets/art/<file> web-optimized jpg with png fallback)
       const artX = left, artY = py + 170, artW = innerW, artH = 604;
       const jpgPath = receipt.image.replace(/\.png$/i, '.jpg');
       const artImg = (await loadImage(jpgPath)) || (await loadImage(receipt.image));
@@ -793,33 +962,16 @@
       } else {
         ctx.fillStyle = '#F5F6F8';
         ctx.fillRect(artX, artY, artW, artH);
-        // Subtle architectural paper grid inside placeholder
-        ctx.strokeStyle = 'rgba(20, 21, 24, 0.05)';
-        ctx.lineWidth = 1;
-        for (let gx = artX; gx < artX + artW; gx += 32) {
-          ctx.beginPath(); ctx.moveTo(gx, artY); ctx.lineTo(gx, artY + artH); ctx.stroke();
-        }
-        for (let gy = artY; gy < artY + artH; gy += 32) {
-          ctx.beginPath(); ctx.moveTo(artX, gy); ctx.lineTo(artX + artW, gy); ctx.stroke();
-        }
-        ctx.fillStyle = '#FF4D1A';
-        ctx.beginPath(); ctx.arc(artX + artW / 2, artY + artH / 2 - 64, 6, 0, Math.PI * 2); ctx.fill();
-
         ctx.textAlign = 'center';
         ctx.fillStyle = '#141518';
         ctx.font = `500 32px ${serif}`;
         ctx.fillText(receipt.imageAlt, artX + artW / 2, artY + artH / 2);
-
-        ctx.fillStyle = '#6B6F78';
-        ctx.font = `400 20px ${mono}`;
-        ctx.fillText(`ARTWORK · ${receipt.fileName}`, artX + artW / 2, artY + artH / 2 + 52);
       }
       ctx.restore();
       ctx.strokeStyle = '#E4E6EB';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.stroke();
 
-      // 3. profileLabel & meaning title
       let curY = artY + artH + 64;
       ctx.textAlign = 'left';
       ctx.fillStyle = '#6B6F78';
@@ -833,7 +985,6 @@
 
       curY += 68;
 
-      // 4. quickLine (only if present)
       if (receipt.quickLine) {
         ctx.textAlign = 'left';
         ctx.fillStyle = '#141518';
@@ -845,7 +996,6 @@
         curY += 22;
       }
 
-      // 5. footerLine (calm reflective sentence)
       ctx.textAlign = 'left';
       ctx.fillStyle = '#2B2D33';
       ctx.font = `400 33px ${serif}`;
@@ -854,7 +1004,6 @@
         curY += 54;
       });
 
-      // Bottom barcode & serial
       const footY = py + ph - 196;
       ctx.strokeStyle = '#D5D9E2';
       ctx.lineWidth = 2;
@@ -883,10 +1032,15 @@
       return new Promise((resolve) => c.toBlob((blob) => resolve(blob), 'image/png', 1.0));
     }
 
-    // ── Rotary Dial + Hatch Trigger ──
+    // ── Rotary Dial -> Drops Capsule into Chute -> User Taps Capsule to Crack! ──
     const dialWell = $('dialWell'), dialKnob = $('dialKnob'), dialDegLabel = $('dialDegLabel');
     const ratchetDots = Array.from(document.querySelectorAll('#ratchetDots .ratchet-dot'));
+    const dispenseChute = $('dispenseChute');
     let dialAngle = 0, lastNotch = 0, isDragging = false, lastDragAngle = 0, autoSpinning = false, movedInDrag = false;
+
+    function resetChute() {
+      dispenseChute.innerHTML = '<span class="font-mono text-[10.5px] text-white/40 tracking-widest">READY · TURN DIAL</span>';
+    }
 
     function resetDial() {
       dialAngle = 0; lastNotch = 0;
@@ -903,13 +1057,18 @@
         lastNotch = notch;
         ratchetDots.forEach((d, i) => d.classList.toggle('on', i < notch));
         playRatchet(notch);
+        shakeCapsules(4.4);
+        if (notch % 2 === 0) playRattle();
       }
-      if (deg >= 360) launchCapsuleHatchOverlay();
+      if (deg >= 360) dispenseCapsuleToChute();
     }
 
     function triggerAutoSpin() {
       if (autoSpinning || state.isHatching) return;
-      // Validate inputs first
+      if (state.dropped) {
+        showToast('배출구에 나온 캡슐을 먼저 눌러 깨뜨려 주세요!');
+        return;
+      }
       const birthDate = $('birthDateInput').value;
       const day = $('issueDayInput').value || kstToday;
       if (!birthDate) { showToast('생년월일을 입력해 주세요.'); return; }
@@ -918,17 +1077,19 @@
       autoSpinning = true;
       const step = () => {
         if (!autoSpinning) return;
-        dialAngle += 16;
+        dialAngle += 14;
         updateDial(dialAngle);
         if (dialAngle < 360) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
     }
 
-    $('btnQuickSpin').addEventListener('click', triggerAutoSpin);
-
     dialWell.addEventListener('pointerdown', (e) => {
       if (autoSpinning || state.isHatching) return;
+      if (state.dropped) {
+        showToast('배출구에 나온 캡슐을 먼저 눌러 깨뜨려 주세요!');
+        return;
+      }
       isDragging = true; movedInDrag = false;
       dialWell.setPointerCapture(e.pointerId);
       const r = dialWell.getBoundingClientRect();
@@ -953,10 +1114,12 @@
       isDragging = false;
       if (!movedInDrag && dialAngle < 20) triggerAutoSpin();
     });
+    dialWell.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); triggerAutoSpin(); }
+    });
 
-    function launchCapsuleHatchOverlay() {
+    function dispenseCapsuleToChute() {
       isDragging = false; autoSpinning = false;
-      setTimeout(resetDial, 300);
 
       const birthDate = $('birthDateInput').value;
       const unknownTime = $('unknownTimeChk').checked;
@@ -974,6 +1137,7 @@
           location: birthTime ? { latitude: lat, longitude: lng } : undefined,
         }, { day });
       } catch (err) {
+        setTimeout(resetDial, 200);
         showToast(err.message || '생년월일 형식을 확인해 주세요.');
         return;
       }
@@ -990,25 +1154,48 @@
       persist();
       updateUI();
 
-      state.pendingReceipt = receipt;
+      playDropThud();
+      shakeCapsules(7.5);
+      const pal = CAPSULE_PALETTES[Math.floor(Math.random() * CAPSULE_PALETTES.length)];
+      state.dropped = { receipt, pal };
 
-      // Reset Hatch Stage UI
+      // Render tactile dropped capsule inside the dark dispense chute!
+      dispenseChute.innerHTML = `
+        <button id="btnPickCapsule" type="button" class="capsule-dropped flex items-center gap-3 px-4 py-2 rounded-full bg-white text-ink shadow-xl hover:scale-[1.03] active:scale-[0.97] transition-transform">
+          <span class="w-8 h-8 rounded-full border border-black/15 overflow-hidden flex flex-col shrink-0 shadow-sm">
+            <span class="flex-1" style="background:${pal.top}"></span>
+            <span class="flex-1 border-t border-black/15" style="background:${pal.bottom}"></span>
+          </span>
+          <span class="text-[12.5px] font-semibold tracking-tight">캡슐 꺼내서 깨뜨리기</span>
+        </button>
+      `;
+
+      $('btnPickCapsule').addEventListener('click', () => {
+        if (!state.dropped) return;
+        openHatchStage(state.dropped);
+      });
+
+      setTimeout(resetDial, 420);
+    }
+
+    function openHatchStage(dropped) {
+      state.pendingReceipt = dropped.receipt;
+      state.dropped = null;
+      resetChute();
+
+      // Match hatched capsule colors to the exact dropped capsule!
+      $('hatchCapTop').style.background = `linear-gradient(180deg, ${dropped.pal.top} 0%, ${dropped.pal.top} 100%)`;
+      $('hatchCapBottom').style.background = `linear-gradient(180deg, ${dropped.pal.bottom} 0%, #E4E7EE 100%)`;
+
       const capEl = $('hatchCapsuleEl');
       capEl.className = 'hatch-capsule';
       $('hatchCrackSvg').style.opacity = '0';
       $('hatchRays').classList.remove('active');
       $('hatchPromptTitle').textContent = 'TAP TO HATCH';
-      $('hatchPromptSub').textContent = '캡슐을 눌러 부화시키세요';
+      $('hatchPromptSub').textContent = '캡슐을 눌러 깨뜨려 보세요';
       $('hatchCapsuleStage').classList.remove('hidden');
       $('hatchPrizeStage').classList.add('hidden');
       $('hatchOverlay').classList.add('open');
-
-      // Auto-start wobble slightly after opening so user gets immediate tactile delight, or tap immediately
-      setTimeout(() => {
-        if (!state.isHatching && $('hatchOverlay').classList.contains('open')) {
-          startHatchSequence();
-        }
-      }, 420);
     }
 
     async function startHatchSequence() {
@@ -1022,7 +1209,6 @@
       const titleEl = $('hatchPromptTitle');
       const subEl = $('hatchPromptSub');
 
-      // Pre-render the high-res PNG while egg shakes!
       const pngPromise = renderReceiptPng(receipt);
 
       titleEl.textContent = 'SIGNAL DETECTED...';
@@ -1065,7 +1251,6 @@
         fireBurstParticles();
         playHatchChime();
 
-        // Save to SHELF
         if (!state.shelf.some((x) => x.day === receipt.day && x.cardId === receipt.cardId && x.profileLabel === receipt.profileLabel)) {
           state.shelf.unshift(receipt);
           persist();
@@ -1132,7 +1317,6 @@
       showToast('1080px 영수증 PNG 저장을 시작했어요.');
     });
 
-    // SHELF Drawer
     function renderShelf() {
       const list = $('shelfList');
       if (!state.shelf.length) {
@@ -1182,13 +1366,16 @@
         $('btnResetGacha2').textContent = '한 번 더 누르면 초기화';
         return;
       }
-      state.balance = 3000; state.freeUsed = false; state.shelf = []; state.resetPending = false;
+      state.balance = 3000; state.freeUsed = false; state.shelf = []; state.dropped = null; state.resetPending = false;
       $('btnResetGacha2').textContent = '체험 초기화';
-      persist(); updateUI(); renderShelf();
+      resetChute(); persist(); updateUI(); renderShelf();
       showToast('첫 1회 무료 발행부터 다시 테스트할 수 있어요.');
     });
 
+    window.addEventListener('resize', resizeDome);
+    resizeDome();
     updateUI();
+    requestAnimationFrame(animateDome);
   </script>
 </body>
 </html>
