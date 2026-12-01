@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MOLLA. — Editorial Object Stand v10</title>
+  <meta name="description" content="MOLLA. 하이엔드 에디토리얼 미니 포털 & 디지털 오브제 좌판 쇼룸 — 한줄점괘, 오늘의 한줄 영수증, 인디 LP" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-outer: #E8EBF0;
+      --bg-page: #F6F7F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F1F3F6;
+      --ink: #111215;
+      --ink-soft: #2D313B;
+      --muted: #6C727F;
+      --hairline: #E4E7EE;
+      --accent: #2B50FF;
+      --accent-hover: #1D3FE0;
+      --accent-tint: #EEF2FF;
+      --accent-rgb: 43, 80, 255;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-card: 0 1px 2px rgba(17, 18, 21, 0.04), 0 10px 28px -14px rgba(17, 18, 21, 0.12);
+      --shadow-lift: 0 2px 6px rgba(17, 18, 21, 0.06), 0 18px 36px -14px rgba(17, 18, 21, 0.18);
+      --font-sans: 'Pretendard Variable', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --font-serif: 'Gowun Batang', 'Noto Serif KR', Georgia, serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-outer);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    button, input, select { font-family: inherit; }
+    button { border: none; background: none; padding: 0; color: inherit; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .mono { font-family: var(--font-mono); }
+    .serif { font-family: var(--font-serif); }
+    .hidden { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ========================================================= */
+    /* 1. ARCHITECTURAL SHELL & FROSTED HEADER                   */
+    /* ========================================================= */
+    .shell {
+      width: 100%;
+      max-width: 436px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-page);
+      border-left: 1px solid rgba(17, 18, 21, 0.06);
+      border-right: 1px solid rgba(17, 18, 21, 0.06);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+      position: relative;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 54px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(246, 247, 249, 0.86);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(17, 18, 21, 0.06);
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+    .brand-mark {
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: border-color 0.16s ease, transform 0.12s ease, background 0.16s ease;
+    }
+    .pill-btn:hover { border-color: rgba(17, 18, 21, 0.28); }
+    .pill-btn:active { transform: scale(0.96); }
+    .pill-btn.icon-only { width: 30px; padding: 0; font-size: 12px; }
+    .pill-btn.dark {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      padding: 0 11px;
+    }
+    .pill-btn.dark:hover { background: var(--accent); border-color: var(--accent); }
+    .dot-accent {
+      width: 6px; height: 6px; border-radius: 999px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ========================================================= */
+    /* 2. HIGH-END LITTL-Y EDITORIAL HERO                        */
+    /* ========================================================= */
+    .main {
+      padding: 14px 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .hero-cover {
+      position: relative;
+      height: 164px;
+      background: #1A1D24;
+      overflow: hidden;
+    }
+    .hero-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .hero-card:hover .hero-cover img { transform: scale(1.025); }
+    .hero-cover::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17, 18, 21, 0.08) 0%, rgba(17, 18, 21, 0.44) 100%);
+      pointer-events: none;
+    }
+    .hero-cover-meta {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .glass-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(17, 18, 21, 0.46);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-body {
+      padding: 0 18px 18px;
+      position: relative;
+    }
+    .avatar-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: -30px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 3;
+    }
+    .avatar-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 3px;
+      box-shadow: 0 6px 18px rgba(17, 18, 21, 0.16);
+      position: relative;
+      cursor: pointer;
+    }
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background: #F4F5F8;
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-inner img { width: 100%; height: 100%; object-fit: cover; }
+
+    .view-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      gap: 2px;
+    }
+    .view-switch button {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.18s ease;
+    }
+    .view-switch button.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(17, 18, 21, 0.1);
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .verified-dot {
+      width: 7px; height: 7px; border-radius: 999px;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+    }
+    .hero-bio {
+      margin: 5px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      letter-spacing: -0.01em;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .meta-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ========================================================= */
+    /* 3. EDITORIAL OBJECT STAND ("좌판식 셀렉트숍")              */
+    /* ========================================================= */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0 2px;
+      margin-bottom: 10px;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .section-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Stand Display Table (2-Column Editorial Object Grid) */
+    .stand-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+    .stand-grid.list-mode {
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    .obj-card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.2s ease;
+    }
+    .obj-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+      border-color: rgba(17, 18, 21, 0.16);
+    }
+    .obj-card:active { transform: scale(0.98); }
+
+    .obj-card.wide { grid-column: span 2; }
+    .stand-grid.list-mode .obj-card.wide { grid-column: span 1; }
+
+    /* Visual Stage inside Stand Cards */
+    .obj-stage {
+      position: relative;
+      height: 158px;
+      overflow: hidden;
+      background: #ECEFF4;
+    }
+    .obj-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .obj-card:hover .obj-stage img { transform: scale(1.045); }
+
+    .obj-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 3;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(17, 18, 21, 0.08);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+    }
+    .obj-tag.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* Twin Cinema/Anime Split Preview for Object 01 */
+    .twin-split {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .twin-split img { width: 100%; height: 100%; object-fit: cover; }
+    .twin-divider {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 1.5px;
+      background: rgba(255, 255, 255, 0.85);
+      z-index: 2;
+    }
+    .twin-caption {
+      position: absolute;
+      left: 8px; right: 8px; bottom: 8px;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .twin-pill {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: rgba(17, 18, 21, 0.62);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Miniature Thermal Receipt Display for Object 02 */
+    .mini-receipt-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 14px 10px;
+      background: radial-gradient(circle at 50% 24%, #FFFFFF 0%, #E7EBF2 100%);
+    }
+    .mini-receipt-paper {
+      width: 112px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      padding: 8px 8px 10px;
+      box-shadow: 0 10px 22px -8px rgba(17, 18, 21, 0.22), 0 0 0 1px rgba(17, 18, 21, 0.06);
+      transform: rotate(-2.5deg);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .obj-card:hover .mini-receipt-paper { transform: rotate(0deg) translateY(-3px); }
+    .mini-receipt-paper img {
+      width: 100%;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .mini-receipt-line {
+      height: 4px;
+      border-radius: 2px;
+      background: #111215;
+      width: 72%;
+      margin-bottom: 4px;
+    }
+    .mini-receipt-line.sub {
+      height: 3px;
+      background: #CBD2DE;
+      width: 52%;
+      margin-bottom: 0;
+    }
+
+    .obj-info {
+      padding: 12px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .obj-num {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+    }
+    .obj-title {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .obj-desc {
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    /* Wide Vinyl Object Card (Object 03) */
+    .vinyl-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 16px;
+      gap: 14px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4F6FA 100%);
+    }
+    .vinyl-art {
+      position: relative;
+      width: 78px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+    .vinyl-sleeve {
+      position: absolute;
+      left: 0; top: 2px;
+      width: 54px; height: 54px;
+      border-radius: 8px;
+      background: #14161B;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px;
+      color: #FFFFFF;
+      box-shadow: 0 8px 16px -6px rgba(17, 18, 21, 0.35);
+    }
+    .vinyl-disc {
+      position: absolute;
+      right: 0; top: 4px;
+      width: 50px; height: 50px;
+      border-radius: 999px;
+      background:
+        repeating-radial-gradient(circle at center, #23262F 0 2px, #121318 2px 4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinSlow 7s linear infinite;
+      box-shadow: 0 6px 14px rgba(17, 18, 21, 0.22);
+    }
+    .vinyl-label {
+      width: 17px; height: 17px;
+      border-radius: 999px;
+      background: var(--accent);
+      border: 2px solid #FFFFFF;
+    }
+
+    /* Compact Utility & Shop Tiles */
+    .tile-card {
+      padding: 15px 14px;
+      min-height: 112px;
+      justify-content: space-between;
+    }
+    .tile-card.obsidian {
+      background: linear-gradient(155deg, #1A1C22 0%, #101115 100%);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+    .tile-card.obsidian .obj-title { color: #FFFFFF; }
+    .tile-card.obsidian .obj-desc { color: rgba(255, 255, 255, 0.62); }
+    .tile-card.obsidian .obj-num { color: rgba(255, 255, 255, 0.56); }
+    .tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tile-arrow {
+      width: 24px; height: 24px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+    }
+    .tile-card.obsidian .tile-arrow {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    /* List-Mode Transformation for Stand Cards */
+    .stand-grid.list-mode .obj-card:not(.vinyl-card) {
+      flex-direction: row;
+      align-items: center;
+      min-height: 82px;
+    }
+    .stand-grid.list-mode .obj-stage {
+      width: 88px;
+      height: 82px;
+      flex-shrink: 0;
+    }
+    .stand-grid.list-mode .mini-receipt-stage { padding: 8px; }
+    .stand-grid.list-mode .mini-receipt-paper { width: 52px; padding: 4px; }
+    .stand-grid.list-mode .mini-receipt-paper img { height: 36px; margin-bottom: 3px; }
+    .stand-grid.list-mode .obj-tag,
+    .stand-grid.list-mode .twin-caption { display: none; }
+    .stand-grid.list-mode .tile-card {
+      flex-direction: row;
+      align-items: center;
+      min-height: 68px;
+      padding: 14px 16px;
+    }
+    .stand-grid.list-mode .tile-top { order: 2; }
+
+    /* Minimal High-End Littly Link Strip */
+    .link-stack {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .link-row {
+      width: 100%;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.16s ease;
+    }
+    .link-row + .link-row { border-top: 1px solid var(--hairline); }
+    .link-row:hover { background: var(--surface-soft); }
+    .link-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .link-badge {
+      width: 30px; height: 30px;
+      border-radius: 9px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .link-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .link-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+    /* Footer Frog Companion */
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 2px 0;
+    }
+    .frog-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 11px;
+      color: var(--ink-soft);
+      box-shadow: 0 2px 8px rgba(17, 18, 21, 0.05);
+      transition: transform 0.15s ease;
+    }
+    .frog-chip:active { transform: scale(0.95); }
+
+    /* ========================================================= */
+    /* 4. SHEETS & MODALS                                        */
+    /* ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(17, 18, 21, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.center { align-items: center; }
+    .modal-backdrop.open { display: flex; }
+    #chargeModal, #shelfModal, #customModal { z-index: 155; }
+
+    .sheet-card {
+      width: 100%;
+      max-width: 416px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 28px 60px -12px rgba(17, 18, 21, 0.34);
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp {
+      from { transform: translateY(18px) scale(0.98); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .close-x {
+      width: 30px; height: 30px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    /* ========================================================= */
+    /* 5. EXACT TACTILE GACHA HARDWARE (v7 CHASSIS + LIVING DOME)*/
+    /* ========================================================= */
+    .ios-input {
+      -webkit-appearance: none;
+      appearance: none;
+      min-width: 0;
+      max-width: 100%;
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+      outline: none;
+    }
+    .ios-input:focus { border-color: var(--ink); }
+    .ios-input:disabled { opacity: 0.4; }
+
+    .machine-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .m-arrow {
+      width: 32px; height: 32px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .m-tab-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .m-tab {
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .m-tab.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .personal-box {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cat-row {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+    }
+    .cat-chip {
+      flex-shrink: 0;
+      padding: 5px 8.5px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .cat-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .gacha-chassis {
+      margin-top: 10px;
+      position: relative;
+      border-radius: 22px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .gacha-chassis[data-m="0"] {
+      background: linear-gradient(166deg, #FFFFFF 0%, #F1F3F6 54%, #E4E7ED 100%);
+      border: 1px solid rgba(17, 18, 21, 0.12);
+      color: #111215;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95), 0 20px 40px -18px rgba(17, 18, 21, 0.18);
+    }
+    .gacha-chassis[data-m="1"] {
+      background: linear-gradient(166deg, #24262D 0%, #18191E 55%, #101115 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #F5F6F8;
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.14), 0 24px 48px -18px rgba(0, 0, 0, 0.5);
+    }
+    .gacha-chassis[data-m="2"] {
+      background: linear-gradient(166deg, #F3F6FA 0%, #E2E8F0 54%, #CBD5E1 100%);
+      border: 1px solid rgba(20, 30, 44, 0.14);
+      color: #141E2C;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.94), 0 20px 40px -18px rgba(20, 30, 44, 0.2);
+    }
+
+    .acrylic-dome {
+      position: relative;
+      height: 174px;
+      border-radius: 17px 17px 9px 9px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.54) 0%, rgba(255, 255, 255, 0.14) 100%);
+      border: 1px solid rgba(17, 18, 21, 0.11);
+      box-shadow: inset 0 10px 22px rgba(255, 255, 255, 0.65), inset 0 -10px 18px rgba(0, 0, 0, 0.05);
+    }
+    .gacha-chassis[data-m="1"] .acrylic-dome {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.34) 100%);
+      border-color: rgba(255, 255, 255, 0.13);
+      box-shadow: inset 0 10px 22px rgba(255, 255, 255, 0.08), inset 0 -12px 24px rgba(0, 0, 0, 0.55);
+    }
+    .dome-reflection {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(112deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.09) 17%, transparent 33%),
+        radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.32) 0%, transparent 45%);
+    }
+    .gacha-chassis[data-m="1"] .dome-reflection {
+      background:
+        linear-gradient(112deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.03) 18%, transparent 34%),
+        radial-gradient(ellipse at 82% 18%, rgba(255, 255, 255, 0.12) 0%, transparent 45%);
+    }
+
+    .metal-trim {
+      border-radius: 12px;
+      padding: 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(90deg, #D8DCE3 0%, #F4F6F9 36%, #CBD0D9 70%, #E7EAF0 100%);
+      border: 1px solid rgba(17, 18, 21, 0.12);
+    }
+    .gacha-chassis[data-m="1"] .metal-trim {
+      background: linear-gradient(90deg, #2D2E35 0%, #464852 38%, #26272D 72%, #3A3C44 100%);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .lower-deck {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: center;
+      padding-top: 2px;
+    }
+    .dial-well {
+      position: relative;
+      width: 102px; height: 102px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 38% 32%, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.2));
+      box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.2), 0 1px 0 rgba(255, 255, 255, 0.7);
+      display: flex; align-items: center; justify-content: center;
+      touch-action: none; user-select: none; cursor: grab;
+    }
+    .dial-well:active { cursor: grabbing; }
+    .gacha-chassis[data-m="1"] .dial-well {
+      background: radial-gradient(circle at 38% 32%, #111114, #070709);
+      box-shadow: inset 0 5px 12px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .dial-knob {
+      width: 76px; height: 76px;
+      border-radius: 999px;
+      background: conic-gradient(from 0deg, #EEF0F4, #C7CBD3, #FFFFFF, #BFC4CD, #EEF0F4);
+      border: 1.5px solid rgba(17, 18, 21, 0.22);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18), inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      display: flex; align-items: center; justify-content: center;
+      will-change: transform;
+    }
+    .gacha-chassis[data-m="1"] .dial-knob {
+      background: repeating-radial-gradient(circle at center, rgba(255, 255, 255, 0.08) 0 1.5px, transparent 2px 4px), conic-gradient(from 0deg, #52545E, #2C2D33, #6A6D78, #27282E, #52545E);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .dial-bar {
+      width: 60px; height: 17px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9DDE4 52%, #B8BEC8 100%);
+      border: 1px solid rgba(17, 18, 21, 0.24);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6px;
+    }
+    .gacha-chassis[data-m="1"] .dial-bar {
+      background: linear-gradient(180deg, #7C7F8B 0%, #44464E 55%, #2B2C32 100%);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .dispense-chute {
+      position: relative;
+      height: 74px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #16171B 0%, #24262C 100%);
+      border: 1px solid rgba(17, 18, 21, 0.26);
+      box-shadow: inset 0 8px 18px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    @keyframes capsuleDropBounce {
+      0% { transform: translateY(-60px) rotate(-38deg) scale(0.85); opacity: 0; }
+      38% { transform: translateY(6px) rotate(12deg) scale(1.03); opacity: 1; }
+      62% { transform: translateY(-9px) rotate(-7deg) scale(0.98); opacity: 1; }
+      82% { transform: translateY(2px) rotate(3deg) scale(1.01); opacity: 1; }
+      100% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+    }
+    .capsule-dropped { animation: capsuleDropBounce 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .open-cta {
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid currentColor;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      transition: opacity 0.18s ease;
+    }
+    .open-cta:disabled { opacity: 0.28; cursor: not-allowed; }
+
+    /* ========================================================= */
+    /* 6. CUTE 3D EGG HATCH OVERLAY & PRINT STUDIO               */
+    /* ========================================================= */
+    #hatchOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 170;
+      background: radial-gradient(circle at 50% 44%, rgba(32, 34, 42, 0.95) 0%, rgba(11, 12, 16, 0.98) 74%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #hatchOverlay.open { opacity: 1; pointer-events: auto; }
+
+    .hatch-capsule {
+      position: relative;
+      width: 170px; height: 170px;
+      cursor: pointer; user-select: none;
+      transform-origin: 50% 92%;
+    }
+    .cap-half {
+      position: absolute; left: 0;
+      width: 170px; height: 85px;
+      overflow: hidden;
+      transition: transform 0.54s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
+    }
+    .cap-top {
+      top: 0;
+      border-radius: 170px 170px 0 0;
+      border: 1.5px solid rgba(255, 255, 255, 0.38);
+      border-bottom: 2px solid rgba(0, 0, 0, 0.26);
+      box-shadow: inset 0 12px 24px rgba(255, 255, 255, 0.44);
+    }
+    .cap-bottom {
+      bottom: 0;
+      border-radius: 0 0 170px 170px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-top: 2px solid rgba(255, 255, 255, 0.44);
+      box-shadow: inset 0 -14px 26px rgba(0, 0, 0, 0.26);
+    }
+    @keyframes wobble1 { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-12deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-5deg); } }
+    @keyframes wobble2 { 0%, 100% { transform: rotate(0deg) scale(1); } 20% { transform: rotate(-18deg) scale(1.03); } 46% { transform: rotate(16deg) scale(1.04); } 72% { transform: rotate(-12deg) scale(1.02); } 88% { transform: rotate(8deg) scale(1.01); } }
+    @keyframes shake3 { 0% { transform: translate(0, 0) rotate(0deg) scale(1.05); } 20% { transform: translate(-5px, -2px) rotate(-8deg) scale(1.08); } 40% { transform: translate(5px, 1px) rotate(8deg) scale(1.1); } 60% { transform: translate(-6px, 0) rotate(-10deg) scale(1.12); } 80% { transform: translate(5px, -2px) rotate(9deg) scale(1.14); } 100% { transform: translate(0, 0) rotate(0deg) scale(1.16); } }
+    .hatch-wobble-1 { animation: wobble1 0.72s ease-in-out; }
+    .hatch-wobble-2 { animation: wobble2 0.76s ease-in-out; }
+    .hatch-shake-3 { animation: shake3 0.42s linear infinite; }
+    .hatch-popped .cap-top { transform: translate(-36px, -110px) rotate(-32deg) scale(0.9); opacity: 0; }
+    .hatch-popped .cap-bottom { transform: translate(32px, 96px) rotate(28deg) scale(0.9); opacity: 0; }
+
+    @keyframes spinRays { from { transform: translate(-50%, -50%) rotate(0deg) scale(0.95); } to { transform: translate(-50%, -50%) rotate(360deg) scale(1.15); } }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    #hatchRays {
+      position: absolute; top: 50%; left: 50%;
+      width: 350px; height: 350px; border-radius: 9999px;
+      pointer-events: none; opacity: 0; transition: opacity 0.35s ease;
+      background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.78) 0deg 8deg, transparent 8deg 28deg);
+      -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 16%, rgba(0, 0, 0, 0) 68%);
+      mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 16%, rgba(0, 0, 0, 0) 68%);
+      animation: spinRays 7s linear infinite;
+    }
+    #hatchRays.active { opacity: 1; }
+    #hatchFlash {
+      position: fixed; inset: 0; z-index: 185;
+      background: #FFFFFF; opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.34s ease;
+    }
+    #hatchFlash.flash { opacity: 1; visibility: visible; transition: opacity 0.08s ease; }
+
+    .cta-primary {
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px -6px rgba(var(--accent-rgb), 0.5);
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .cta-primary:hover { background: var(--accent-hover); }
+    .cta-primary:active { transform: scale(0.97); }
+    .cta-ghost {
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.16s ease;
+    }
+    .cta-ghost:hover { background: rgba(255, 255, 255, 0.24); }
+
+    .opt-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .opt-btn {
+      padding: 7px 2px;
+      border-radius: 9px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+    }
+    .opt-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .opt-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+
+    @keyframes developIn {
+      0% { filter: blur(8px); opacity: 0.48; transform: scale(0.985); }
+      100% { filter: blur(0); opacity: 1; transform: scale(1); }
+    }
+    .develop-in { animation: developIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Toast */
+    #toastBar {
+      position: fixed;
+      top: 62px; left: 50%;
+      transform: translate(-50%, -12px);
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12px; font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 999px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 210;
+      white-space: nowrap;
+      box-shadow: 0 10px 24px rgba(17, 18, 21, 0.24);
+    }
+    #toastBar.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div id="toastBar" role="status" aria-live="polite"></div>
+  <div id="hatchFlash"></div>
+
+  <div class="shell">
+    <!-- FROSTED ARCHITECTURAL HEADER -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">MOLLA.</span>
+        <span class="brand-sub">STAND</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnSound" type="button" class="pill-btn icon-only" aria-label="사운드 켜기/끄기">🔊</button>
+        <button id="btnHeaderCharge" type="button" class="pill-btn mono" title="₩1,000 단위 충전">
+          <span class="dot-accent"></span>
+          <span id="headerBalLabel">₩1,000</span>
+        </button>
+        <button id="btnHeaderShelf" type="button" class="pill-btn mono" title="내 보관함">
+          SHELF <span id="headerShelfLabel" style="color:var(--accent);font-weight:700;">0</span>
+        </button>
+        <button id="btnOpenCustom" type="button" class="pill-btn dark">꾸미기</button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- 1. HIGH-END LITTL-Y EDITORIAL CREATOR HERO -->
+      <section class="hero-card" aria-label="크리에이터 프로필">
+        <div class="hero-cover">
+          <img id="heroCoverImg" src="./assets/cards/pairs/01-rainy-window/film.jpg" alt="MOLLA 스튜디오 커버" />
+          <div class="hero-cover-meta">
+            <span class="glass-tag">SEOUL · OBJECT STAND</span>
+            <span class="glass-tag">EDITION 10</span>
+          </div>
+        </div>
+        <div class="hero-body">
+          <div class="avatar-row">
+            <label class="avatar-ring" title="프로필 사진 바꾸기">
+              <div class="avatar-inner">
+                <img id="avatarCustomImg" class="hidden" alt="프로필 사진" />
+                <svg id="avatarDefaultSvg" width="44" height="44" viewBox="0 0 64 64" fill="none">
+                  <path d="M18 28L15 15L26 22C28 21.3 30 21 32 21C34 21 36 21.3 38 22L49 15L46 28C47.5 30.8 48.2 34 48 37.5C47.5 46 40.5 51 32 51C23.5 51 16.5 46 16 37.5C15.8 34 16.5 30.8 18 28Z" fill="#FFFFFF" stroke="#111215" stroke-width="2.4" stroke-linejoin="round"/>
+                  <circle cx="26" cy="36" r="2.2" fill="#111215"/>
+                  <circle cx="38" cy="36" r="2.2" fill="#111215"/>
+                  <path d="M30 40.5L32 42.5L34 40.5" stroke="#111215" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <input id="avatarFileIn" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <div class="view-switch" role="tablist" aria-label="진열 방식 전환">
+              <button id="btnViewStand" type="button" class="active" role="tab" aria-selected="true">좌판형</button>
+              <button id="btnViewList" type="button" role="tab" aria-selected="false">리스트형</button>
+            </div>
+          </div>
+
+          <div class="hero-title-row">
+            <h1 id="heroTitleText" class="hero-title">MOLLA</h1>
+            <span class="verified-dot" aria-hidden="true"></span>
+          </div>
+          <p id="heroBioText" class="hero-bio">창문 너머로 들어오세요. 오늘의 작은 오브제들을 꺼내두었습니다.</p>
+
+          <div class="hero-chips">
+            <span class="meta-chip">첫 1회 무료 맛보기</span>
+            <span class="meta-chip">₩300 고화질 PNG</span>
+            <span class="meta-chip">NO.01–03 OPEN</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EDITORIAL OBJECT STAND ("좌판식 진열대") -->
+      <section aria-label="오늘의 오브제 좌판">
+        <div class="section-head">
+          <span class="section-kicker">TODAY’S OBJECT STAND</span>
+          <span class="section-sub">원하는 오브제를 탭해서 열어보세요</span>
+        </div>
+
+        <div id="standGrid" class="stand-grid">
+          <!-- OBJECT 01: 촌철살인 한줄점괘 (Twin Film/Anime Preview Card) -->
+          <button type="button" class="obj-card" data-open-machine="0">
+            <div class="obj-stage">
+              <span id="standTag0" class="obj-tag accent">첫 1회 무료</span>
+              <div class="twin-split">
+                <img src="./assets/cards/pairs/08-cassette-rewind/film.jpg" alt="90s 영화 스틸" />
+                <img src="./assets/cards/pairs/08-cassette-rewind/anime.jpg" alt="90s 셀 애니" />
+              </div>
+              <div class="twin-divider"></div>
+              <div class="twin-caption">
+                <span class="twin-pill">90s FILM</span>
+                <span class="twin-pill">CEL ANIME</span>
+              </div>
+            </div>
+            <div class="obj-info">
+              <span class="obj-num">NO.01 · ORACLE</span>
+              <span class="obj-title">촌철살인 한줄점괘</span>
+              <span class="obj-desc">영화·애니 12페어 · 5×4 옵션</span>
+            </div>
+          </button>
+
+          <!-- OBJECT 02: 오늘의 한줄 영수증 (Miniature Real Artwork Receipt Object) -->
+          <button type="button" class="obj-card" data-open-machine="1">
+            <div class="obj-stage mini-receipt-stage">
+              <span id="standTag1" class="obj-tag accent">첫 1회 무료</span>
+              <div class="mini-receipt-paper">
+                <img src="./assets/art/ground-resin.jpg" alt="LUMERIA 아트워크" />
+                <div class="mini-receipt-line"></div>
+                <div class="mini-receipt-line sub"></div>
+              </div>
+            </div>
+            <div class="obj-info">
+              <span class="obj-num">NO.02 · LUMERIA</span>
+              <span class="obj-title">오늘의 한줄 영수증</span>
+              <span class="obj-desc">사주×점성술 · 일러스트 16종</span>
+            </div>
+          </button>
+
+          <!-- OBJECT 03: 오늘의 인디 LP (Wide Vinyl Stand Card) -->
+          <button type="button" class="obj-card wide vinyl-card" data-open-machine="2">
+            <div class="obj-info" style="padding:0;flex:1;min-width:0;">
+              <span class="obj-num">NO.03 · VINYL PRESS · ₩300</span>
+              <span class="obj-title">오늘의 인디 LP 에디션</span>
+              <span class="obj-desc">지금 무드에 맞춘 트랙리스트 &amp; 1080px 커버 인화</span>
+            </div>
+            <div class="vinyl-art" aria-hidden="true">
+              <div class="vinyl-disc"><div class="vinyl-label"></div></div>
+              <div class="vinyl-sleeve">
+                <span class="mono" style="font-size:7px;opacity:0.65;">MOLLA</span>
+                <span style="font-size:8px;font-weight:700;line-height:1.15;">33⅓<br/>RPM</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- OBJECT 04: WEB TOOLS LAB -->
+          <button id="btnOpenTools" type="button" class="obj-card tile-card">
+            <div class="tile-top">
+              <span class="obj-num">LAB · FREE</span>
+              <span class="tile-arrow">↗</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span class="obj-title">웹 툴즈 랩</span>
+              <span class="obj-desc">픽셀 변환기 · 네온 로고</span>
+            </div>
+          </button>
+
+          <!-- OBJECT 05: MINI SHOP -->
+          <button id="btnOpenShop" type="button" class="obj-card tile-card obsidian">
+            <div class="tile-top">
+              <span class="obj-num">SHOP · CURATED</span>
+              <span class="tile-arrow">↗</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:3px;">
+              <span class="obj-title">미니 숍</span>
+              <span class="obj-desc">디지털 굿즈 · 커스텀 의뢰</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. HIGH-END LITTL-Y QUICK LINKS -->
+      <section aria-label="아카이브 링크">
+        <div class="section-head">
+          <span class="section-kicker">ARCHIVE &amp; CONTACT</span>
+          <span class="section-sub">DIRECT LINKS</span>
+        </div>
+        <div class="link-stack">
+          <button type="button" class="link-row" data-link-toast="MOLLA 아카이브 피드로 연결됩니다.">
+            <span class="link-left">
+              <span class="link-badge">IG</span>
+              <span>
+                <span class="link-title" style="display:block;">Instagram · Visual Archive</span>
+                <span class="link-sub" style="display:block;">@molla.stand — 새 카드 페어 &amp; 작업 노트</span>
+              </span>
+            </span>
+            <span class="mono" style="font-size:12px;color:var(--muted);">↗</span>
+          </button>
+          <button type="button" class="link-row" data-link-toast="협업·커스텀 제작 문의가 복사되었습니다.">
+            <span class="link-left">
+              <span class="link-badge">DM</span>
+              <span>
+                <span class="link-title" style="display:block;">Custom Stand · 1:1 제작 의뢰</span>
+                <span class="link-sub" style="display:block;">나만의 브랜드 가챠 &amp; 미니몰라 커스텀</span>
+              </span>
+            </span>
+            <span class="mono" style="font-size:12px;color:var(--muted);">↗</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. FOOTER & FROG.01 -->
+      <footer class="footer-bar">
+        <button id="btnFrog" type="button" class="frog-chip">
+          <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="3" y="2" width="3" height="3" fill="#111215"/><rect x="10" y="2" width="3" height="3" fill="#111215"/>
+            <rect x="4" y="3" width="1" height="1" fill="#fff"/><rect x="11" y="3" width="1" height="1" fill="#fff"/>
+            <rect x="2" y="5" width="12" height="6" fill="#4A6B4E"/><rect x="4" y="6" width="8" height="4" fill="#678D6B"/>
+            <rect x="5" y="8" width="6" height="1" fill="#111215"/>
+            <rect x="2" y="11" width="3" height="2" fill="#3B573E"/><rect x="11" y="11" width="3" height="2" fill="#3B573E"/>
+          </svg>
+          <span id="frogLine">개굴. 오늘 좌판 열려있음.</span>
+        </button>
+        <span class="mono" style="font-size:9.5px;color:var(--muted);letter-spacing:0.1em;">MOLLA. v10</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: TACTILE GACHA SHOWROOM (3 MACHINES)              -->
+  <!-- ========================================================= -->
+  <div id="gachaShowroomModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="디지털 뽑기방">
+    <div class="sheet-card no-scrollbar">
+      <div class="sheet-head">
+        <div>
+          <div class="mono" style="font-size:9px;letter-spacing:0.14em;color:var(--muted);">MOLLA. GACHA SHOWROOM</div>
+          <h2 style="margin:2px 0 0;font-size:15px;font-weight:700;letter-spacing:-0.02em;">디지털 뽑기방</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="btnShowroomCharge" type="button" class="pill-btn mono">
+            <span class="dot-accent"></span>
+            <span id="showroomBalLabel">₩1,000</span>
+          </button>
+          <button id="btnShowroomShelf" type="button" class="pill-btn mono">
+            SHELF <span id="showroomShelfLabel" style="color:var(--accent);font-weight:700;">0</span>
+          </button>
+          <button type="button" class="close-x" data-close="gachaShowroomModal" aria-label="닫기">✕</button>
+        </div>
+      </div>
+      <div id="gachaShowroomRoot"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ₩1,000 단위 충전                                  -->
+  <!-- ========================================================= -->
+  <div id="chargeModal" class="modal-backdrop center" role="dialog" aria-modal="true" aria-label="잔액 충전">
+    <div class="sheet-card" style="max-width:360px;">
+      <div class="sheet-head">
+        <h2 class="mono" style="margin:0;font-size:12.5px;font-weight:700;">₩1,000 단위 충전</h2>
+        <button type="button" class="close-x" data-close="chargeModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="chargeModalBody" style="padding-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: MY SHELF                                         -->
+  <!-- ========================================================= -->
+  <div id="shelfModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="내 보관함">
+    <div class="sheet-card no-scrollbar" style="max-height:80dvh;">
+      <div class="sheet-head">
+        <div>
+          <h2 class="mono" style="margin:0;font-size:13px;font-weight:700;">MY SHELF</h2>
+          <p style="margin:2px 0 0;font-size:11px;color:var(--muted);">뽑은 카드와 영수증이 자동 보관됩니다.</p>
+        </div>
+        <button type="button" class="close-x" data-close="shelfModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="shelfListBody" style="padding-top:12px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: 꾸미기 (STAND CUSTOMIZER)                         -->
+  <!-- ========================================================= -->
+  <div id="customModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="좌판 꾸미기">
+    <div class="sheet-card no-scrollbar">
+      <div class="sheet-head">
+        <div>
+          <div class="mono" style="font-size:9px;letter-spacing:0.14em;color:var(--muted);">STAND STUDIO</div>
+          <h2 style="margin:2px 0 0;font-size:14.5px;font-weight:700;">내 미니몰라 꾸미기</h2>
+        </div>
+        <button type="button" class="close-x" data-close="customModal" aria-label="닫기">✕</button>
+      </div>
+      <div style="padding-top:14px;display:flex;flex-direction:column;gap:14px;">
+        <div>
+          <div class="mono" style="font-size:9.5px;color:var(--muted);margin-bottom:6px;letter-spacing:0.1em;">ACCENT COLOR</div>
+          <div id="accentRow" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            <button type="button" class="opt-btn" data-accent="cobalt">코발트</button>
+            <button type="button" class="opt-btn" data-accent="obsidian">모노블랙</button>
+            <button type="button" class="opt-btn" data-accent="rose">체리로즈</button>
+            <button type="button" class="opt-btn" data-accent="forest">딥틸</button>
+          </div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:9.5px;color:var(--muted);margin-bottom:6px;letter-spacing:0.1em;">HERO COVER SCENE</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;">
+            <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/01-rainy-window/film.jpg">비오는창</button>
+            <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/06-winter-seawall/film.jpg">방파제</button>
+            <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/08-cassette-rewind/anime.jpg">카세트</button>
+            <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/10-rooftop-laundry/film.jpg">옥상</button>
+          </div>
+          <label style="display:block;width:100%;padding:9px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--hairline);text-align:center;font-size:12px;font-weight:600;cursor:pointer;">
+            + 내 커버 사진 올리기
+            <input id="customCoverIn" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div class="mono" style="font-size:9.5px;color:var(--muted);letter-spacing:0.1em;">PROFILE COPY</div>
+          <input id="editTitleIn" type="text" maxlength="20" class="ios-input" placeholder="스탠드 이름" />
+          <input id="editBioIn" type="text" maxlength="60" class="ios-input" placeholder="한 줄 소개" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 5: WEB TOOLS LAB & MINI SHOP                        -->
+  <!-- ========================================================= -->
+  <div id="toolsModal" class="modal-backdrop center" role="dialog" aria-modal="true" aria-label="웹 툴즈 랩">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 class="mono" style="margin:0;font-size:12.5px;font-weight:700;">WEB TOOLS LAB</h2>
+        <button type="button" class="close-x" data-close="toolsModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="toolsBody" style="padding-top:12px;"></div>
+    </div>
+  </div>
+
+  <div id="shopModal" class="modal-backdrop center" role="dialog" aria-modal="true" aria-label="미니 숍">
+    <div class="sheet-card">
+      <div class="sheet-head">
+        <h2 class="mono" style="margin:0;font-size:12.5px;font-weight:700;">MINI SHOP</h2>
+        <button type="button" class="close-x" data-close="shopModal" aria-label="닫기">✕</button>
+      </div>
+      <div id="shopBody" style="padding-top:12px;display:flex;flex-direction:column;gap:8px;"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- OVERLAY: v7 CUTE 3D EGG HATCH & PRIZE REVEAL              -->
+  <!-- ========================================================= -->
+  <div id="hatchOverlay" role="dialog" aria-modal="true" aria-label="캡슐 부화 및 결과">
+    <canvas id="burstParticlesCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;"></canvas>
+
+    <div style="position:fixed;top:0;left:0;right:0;max-width:436px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;z-index:30;color:#FFFFFF;">
+      <span id="hatchMachineMeta" class="mono" style="font-size:10px;letter-spacing:0.15em;opacity:0.65;">NO.01 // CAPSULE</span>
+      <button id="btnHatchTopClose" type="button" class="mono" style="font-size:10px;padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,0.28);color:rgba(255,255,255,0.88);">CLOSE</button>
+    </div>
+
+    <div id="hatchCapsuleStage" style="position:relative;z-index:20;display:flex;flex-direction:column;align-items:center;gap:26px;padding:0 24px;">
+      <div style="position:relative;display:flex;align-items:center;justify-content:center;">
+        <div id="hatchRays"></div>
+        <div style="position:absolute;bottom:-18px;width:140px;height:22px;border-radius:999px;background:rgba(0,0,0,0.62);filter:blur(10px);"></div>
+        <div id="hatchCapsuleEl" role="button" tabindex="0" aria-label="캡슐 부화시키기" class="hatch-capsule">
+          <div id="hatchCapTop" class="cap-half cap-top">
+            <div style="position:absolute;top:14px;left:24px;width:48px;height:19px;border-radius:999px;background:rgba(255,255,255,0.52);transform:rotate(-24deg);filter:blur(1px);"></div>
+          </div>
+          <div id="hatchCapBottom" class="cap-half cap-bottom"></div>
+          <svg id="hatchCrackSvg" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 0.3s ease;" viewBox="0 0 170 170">
+            <defs><filter id="crackGlow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g stroke="#FFFFFF" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#crackGlow)">
+              <path d="M85 85 L63 70 L73 50 L53 36"/>
+              <path d="M85 85 L112 76 L104 56 L126 44"/>
+              <path d="M85 85 L76 112 L94 126 L86 146"/>
+              <path d="M16 85 L52 81 L85 85 L122 91 L154 85"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div style="text-align:center;color:#FFFFFF;">
+        <p id="hatchPromptTitle" class="mono" style="margin:0;font-size:11px;letter-spacing:0.16em;">TAP CAPSULE TO HATCH</p>
+        <p id="hatchPromptSub" style="margin:5px 0 0;font-size:12px;color:rgba(255,255,255,0.58);">캡슐을 탭하면 부화가 시작됩니다</p>
+      </div>
+    </div>
+
+    <div id="hatchPrizeStage" class="hidden no-scrollbar" style="position:relative;z-index:20;width:100%;max-width:404px;max-height:86dvh;overflow-y:auto;padding:16px;"></div>
+  </div>
+
+  <canvas id="offscreenCanvas" class="hidden"></canvas>
+
+  <script type="module">
+    import { issueReceipt } from './js/gacha2-engine.bundle.js';
+    window.__MOLLA_G2__ = { issueReceipt };
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      // ── 1. Toast & Exact v7 Web Audio ASMR Engine ──
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toastBar');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+      }
+
+      let soundOn = true;
+      let audioCtx = null;
+      function getAudio() {
+        if (!soundOn) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+        return audioCtx;
+      }
+
+      const ASMR = {
+        playKeySwitch: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.setValueAtTime(340, now); o.frequency.exponentialRampToValueAtTime(98, now + 0.034);
+          g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.04);
+        },
+        playRatchetClick: (step = 1) => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const len = Math.floor(ctx.sampleRate * 0.02);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.25));
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1750 + step * 95; bp.Q.value = 2.4;
+          const g1 = ctx.createGain(); g1.gain.setValueAtTime(0.24, now); g1.gain.exponentialRampToValueAtTime(0.001, now + 0.02);
+          src.connect(bp); bp.connect(g1); g1.connect(ctx.destination); src.start(now);
+          const o = ctx.createOscillator(), g2 = ctx.createGain();
+          o.type = 'triangle'; o.frequency.setValueAtTime(540 + step * 34, now); o.frequency.exponentialRampToValueAtTime(150, now + 0.034);
+          g2.gain.setValueAtTime(0.11, now); g2.gain.exponentialRampToValueAtTime(0.001, now + 0.036);
+          o.connect(g2); g2.connect(ctx.destination); o.start(now); o.stop(now + 0.04);
+        },
+        playCapsuleRattle: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          [0, 0.045].forEach((off, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(900 + Math.random() * 440, now + off); o.frequency.exponentialRampToValueAtTime(320, now + off + 0.028);
+            g.gain.setValueAtTime(i === 0 ? 0.05 : 0.03, now + off); g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.03);
+            o.connect(g); g.connect(ctx.destination); o.start(now + off); o.stop(now + off + 0.032);
+          });
+        },
+        playChuteDrop: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          [{ t: 0.02, f: 215, v: 0.22 }, { t: 0.22, f: 285, v: 0.14 }, { t: 0.36, f: 340, v: 0.08 }].forEach((h) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(h.f, now + h.t); o.frequency.exponentialRampToValueAtTime(66, now + h.t + 0.095);
+            g.gain.setValueAtTime(h.v, now + h.t); g.gain.exponentialRampToValueAtTime(0.001, now + h.t + 0.11);
+            o.connect(g); g.connect(ctx.destination); o.start(now + h.t); o.stop(now + h.t + 0.12);
+          });
+        },
+        playEggWobble: (phase = 1) => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          const base = phase === 1 ? 230 : (phase === 2 ? 320 : 440);
+          o.frequency.setValueAtTime(base, now); o.frequency.exponentialRampToValueAtTime(base * 1.44, now + 0.26);
+          g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(0.14, now + 0.05); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.34);
+        },
+        playCrackSnap: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const len = Math.floor(ctx.sampleRate * 0.075);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          const src = ctx.createBufferSource(); src.buffer = buf;
+          const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1550;
+          const g = ctx.createGain(); g.gain.setValueAtTime(0.24, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+          src.connect(hp); hp.connect(g); g.connect(ctx.destination); src.start(now);
+        },
+        playHatchChime: (isRare = false) => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = isRare ? [523.25, 659.25, 783.99, 987.77, 1318.5] : [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; const t = now + i * 0.06;
+            o.frequency.setValueAtTime(freq, t);
+            g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.11, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.56);
+            o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.58);
+          });
+        },
+        playFrog: () => {
+          const ctx = getAudio(); if (!ctx) return;
+          const now = ctx.currentTime;
+          [0, 0.1].forEach((off, idx) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sawtooth'; o.frequency.setValueAtTime(idx === 0 ? 145 : 165, now + off);
+            o.frequency.exponentialRampToValueAtTime(idx === 0 ? 220 : 120, now + off + 0.1);
+            g.gain.setValueAtTime(0.055, now + off); g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.11);
+            o.connect(g); g.connect(ctx.destination); o.start(now + off); o.stop(now + off + 0.12);
+          });
+        }
+      };
+
+      $('btnSound').addEventListener('click', () => {
+        soundOn = !soundOn;
+        $('btnSound').textContent = soundOn ? '🔊' : '🔇';
+        if (soundOn) ASMR.playKeySwitch();
+      });
+
+      // ── 2. State & Persistence ──
+      const STATE_KEY = 'molla_v10_stand_v1';
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null'); } catch (e) {}
+      const kstToday = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short' }).format(new Date());
+
+      const ACCENTS = {
+        cobalt:   { main: '#2B50FF', hover: '#1D3FE0', tint: '#EEF2FF', rgb: '43, 80, 255' },
+        obsidian: { main: '#111215', hover: '#2B2F3A', tint: '#F1F3F6', rgb: '17, 18, 21' },
+        rose:     { main: '#E11D48', hover: '#BE123C', tint: '#FFF1F2', rgb: '225, 29, 72' },
+        forest:   { main: '#0F766E', hover: '#115E59', tint: '#F0FDFA', rgb: '15, 118, 110' }
+      };
+
+      const state = {
+        balance: typeof saved?.balance === 'number' ? saved.balance : 1000,
+        shelf: Array.isArray(saved?.shelf) ? saved.shelf : [],
+        accent: saved?.accent || 'cobalt',
+        title: saved?.title || 'MOLLA',
+        bio: saved?.bio || '창문 너머로 들어오세요. 오늘의 작은 오브제들을 꺼내두었습니다.',
+        cover: saved?.cover || './assets/cards/pairs/01-rainy-window/film.jpg',
+        viewMode: 'stand',
+        gacha: {
+          machine: 0,
+          g1Nickname: '',
+          g1Category: '아무거나',
+          g1Question: '',
+          g1FreeUsed: Boolean(saved?.g1FreeUsed),
+          g1SeenIds: Array.isArray(saved?.g1SeenIds) ? saved.g1SeenIds : [],
+          g1TotalDraws: typeof saved?.g1TotalDraws === 'number' ? saved.g1TotalDraws : 0,
+          g1CustomBgImg: null,
+          g2FreeUsed: Boolean(saved?.g2FreeUsed),
+          g2BirthDate: '1997-08-22',
+          g2BirthTime: '12:00',
+          g2UnknownTime: false,
+          g2City: '37.5665,126.978',
+          g2Day: kstToday,
+          lpMood: '새벽 산책',
+          droppedCapsule: null
+        }
+      };
+
+      function persist() {
+        try {
+          localStorage.setItem(STATE_KEY, JSON.stringify({
+            balance: state.balance,
+            accent: state.accent,
+            title: state.title,
+            bio: state.bio,
+            cover: state.cover.startsWith('blob:') ? './assets/cards/pairs/01-rainy-window/film.jpg' : state.cover,
+            g1FreeUsed: state.gacha.g1FreeUsed,
+            g1SeenIds: state.gacha.g1SeenIds,
+            g1TotalDraws: state.gacha.g1TotalDraws,
+            g2FreeUsed: state.gacha.g2FreeUsed,
+            shelf: state.shelf.slice(0, 40)
+          }));
+        } catch (e) {}
+      }
+
+      function applyAccent(key) {
+        const a = ACCENTS[key] || ACCENTS.cobalt;
+        state.accent = key;
+        const r = document.documentElement.style;
+        r.setProperty('--accent', a.main);
+        r.setProperty('--accent-hover', a.hover);
+        r.setProperty('--accent-tint', a.tint);
+        r.setProperty('--accent-rgb', a.rgb);
+        document.querySelectorAll('#accentRow .opt-btn').forEach((b) => b.classList.toggle('active', b.dataset.accent === key));
+        persist();
+      }
+
+      function syncBalancesAndBadges() {
+        const fmt = '₩' + Number(state.balance).toLocaleString('ko-KR');
+        $('headerBalLabel').textContent = fmt;
+        $('showroomBalLabel').textContent = fmt;
+        $('headerShelfLabel').textContent = String(state.shelf.length);
+        $('showroomShelfLabel').textContent = String(state.shelf.length);
+        $('standTag0').textContent = state.gacha.g1FreeUsed ? '₩300' : '첫 1회 무료';
+        $('standTag0').className = state.gacha.g1FreeUsed ? 'obj-tag' : 'obj-tag accent';
+        $('standTag1').textContent = state.gacha.g2FreeUsed ? '₩300' : '첫 1회 무료';
+        $('standTag1').className = state.gacha.g2FreeUsed ? 'obj-tag' : 'obj-tag accent';
+        const mp = $('machinePriceLabel');
+        if (mp) mp.textContent = isMachineFreeNext(state.gacha.machine) ? '첫 1회 무료' : '₩300';
+        persist();
+      }
+
+      // ── 3. Stand View Switcher, Customizer, Frog, Modals ──
+      $('btnViewStand').addEventListener('click', () => {
+        state.viewMode = 'stand';
+        $('standGrid').classList.remove('list-mode');
+        $('btnViewStand').classList.add('active'); $('btnViewList').classList.remove('active');
+        ASMR.playKeySwitch();
+      });
+      $('btnViewList').addEventListener('click', () => {
+        state.viewMode = 'list';
+        $('standGrid').classList.add('list-mode');
+        $('btnViewList').classList.add('active'); $('btnViewStand').classList.remove('active');
+        ASMR.playKeySwitch();
+      });
+
+      $('avatarFileIn').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        $('avatarCustomImg').src = URL.createObjectURL(f);
+        $('avatarCustomImg').classList.remove('hidden');
+        $('avatarDefaultSvg').classList.add('hidden');
+        showToast('프로필 사진이 변경되었어요.');
+      });
+
+      const frogLines = [
+        '개굴. 오늘 좌판 열려있음.',
+        '첫 1회는 공짜라던데 한 번 돌려봐.',
+        '300원이면 영화랑 애니 두 버전 다 줌.',
+        '개굴. 비 오는 날엔 2호기 영수증이 딱임.'
+      ];
+      let frogIdx = 0;
+      $('btnFrog').addEventListener('click', () => {
+        frogIdx = (frogIdx + 1) % frogLines.length;
+        $('frogLine').textContent = frogLines[frogIdx];
+        ASMR.playFrog();
+      });
+
+      document.querySelectorAll('[data-link-toast]').forEach((b) => b.addEventListener('click', () => {
+        ASMR.playKeySwitch();
+        showToast(b.dataset.linkToast);
+      }));
+
+      function closeModal(id) {
+        const el = $(id);
+        if (el) el.classList.remove('open');
+        if (id === 'gachaShowroomModal' && domeAnimId) { cancelAnimationFrame(domeAnimId); domeAnimId = null; }
+      }
+      document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => {
+        ASMR.playKeySwitch();
+        closeModal(b.dataset.close);
+      }));
+      document.querySelectorAll('.modal-backdrop').forEach((bg) => bg.addEventListener('click', (e) => {
+        if (e.target === bg) { ASMR.playKeySwitch(); closeModal(bg.id); }
+      }));
+
+      // Customizer Modal
+      $('btnOpenCustom').addEventListener('click', () => {
+        $('editTitleIn').value = state.title;
+        $('editBioIn').value = state.bio;
+        applyAccent(state.accent);
+        $('customModal').classList.add('open');
+        ASMR.playKeySwitch();
+      });
+      document.querySelectorAll('#accentRow .opt-btn').forEach((b) => b.addEventListener('click', () => {
+        applyAccent(b.dataset.accent);
+        ASMR.playKeySwitch();
+      }));
+      document.querySelectorAll('[data-cover]').forEach((b) => b.addEventListener('click', () => {
+        state.cover = b.dataset.cover;
+        $('heroCoverImg').src = state.cover;
+        persist();
+        ASMR.playKeySwitch();
+        showToast('커버 장면이 변경되었어요.');
+      }));
+      $('customCoverIn').addEventListener('change', (e) => {
+        const f = e.target.files && e.target.files[0]; if (!f) return;
+        state.cover = URL.createObjectURL(f);
+        $('heroCoverImg').src = state.cover;
+        showToast('내 커버 사진이 적용되었어요!');
+      });
+      $('editTitleIn').addEventListener('input', (e) => {
+        state.title = e.target.value || 'MOLLA';
+        $('heroTitleText').textContent = state.title;
+        persist();
+      });
+      $('editBioIn').addEventListener('input', (e) => {
+        state.bio = e.target.value;
+        $('heroBioText').textContent = state.bio;
+        persist();
+      });
+
+      // ── 4. ₩1,000 Charge Modal & Shelf Modal ──
+      function openChargeModal() {
+        $('chargeModalBody').innerHTML = `
+          <div style="text-align:center;display:flex;flex-direction:column;gap:12px;">
+            <div>
+              <div class="mono" style="font-size:10px;letter-spacing:0.12em;color:var(--muted);">CURRENT BALANCE</div>
+              <div class="mono" style="font-size:28px;font-weight:800;margin-top:2px;">₩${state.balance.toLocaleString('ko-KR')}</div>
+            </div>
+            <p style="margin:0;font-size:11.5px;color:var(--muted);line-height:1.5;">1호기·2호기 첫 1회 무료 · 이미지 버전 ₩300<br/>충전은 ₩1,000 단위로 바로 적용됩니다.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <button type="button" data-topup="1000" class="topup-btn mono" style="height:40px;border-radius:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;">+₩1,000</button>
+              <button type="button" data-topup="3000" class="topup-btn mono" style="height:40px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--hairline);font-size:12px;font-weight:700;">+₩3,000</button>
+              <button type="button" data-topup="5000" class="topup-btn mono" style="height:40px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--hairline);font-size:12px;font-weight:700;">+₩5,000</button>
+            </div>
+            <button id="btnResetFree" type="button" style="font-size:11px;color:var(--muted);text-decoration:underline;text-underline-offset:4px;padding-top:4px;">첫 1회 무료 체험 초기화</button>
+          </div>
+        `;
+        $('chargeModalBody').querySelectorAll('.topup-btn').forEach((b) => b.addEventListener('click', () => {
+          const amt = Number(b.dataset.topup);
+          state.balance += amt;
+          syncBalancesAndBadges();
+          ASMR.playHatchChime(false);
+          showToast(`+₩${amt.toLocaleString('ko-KR')} 충전 완료!`);
+          closeModal('chargeModal');
+        }));
+        $('btnResetFree').addEventListener('click', () => {
+          state.gacha.g1FreeUsed = false;
+          state.gacha.g2FreeUsed = false;
+          syncBalancesAndBadges();
+          ASMR.playKeySwitch();
+          showToast('1·2호기 첫 1회 무료 체험이 초기화되었어요.');
+          closeModal('chargeModal');
+        });
+        $('chargeModal').classList.add('open');
+      }
+
+      function openShelfModal() {
+        const body = $('shelfListBody');
+        if (!state.shelf.length) {
+          body.innerHTML = `<div class="mono" style="padding:38px 0;text-align:center;font-size:11px;color:var(--muted);">EMPTY SHELF · 좌판에서 오브제를 뽑아보세요.</div>`;
+        } else {
+          body.innerHTML = state.shelf.map((item, idx) => {
+            const k = item.kind === 'oracle1' ? 'NO.01 촌철살인' : item.kind === 'lumeria2' ? 'NO.02 오늘한줄' : 'NO.03 인디 LP';
+            const st = item.unlocked === false ? '무료 텍스트' : '이미지 버전';
+            return `
+              <button type="button" data-sidx="${idx}" style="width:100%;padding:12px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;">
+                <span style="min-width:0;">
+                  <span class="mono" style="display:block;font-size:9.5px;color:var(--muted);">${k} · ${st}</span>
+                  <span style="display:block;font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">${item.title}</span>
+                </span>
+                <span class="mono" style="font-size:10px;font-weight:700;color:var(--accent);flex-shrink:0;">VIEW ↗</span>
+              </button>
+            `;
+          }).join('');
+          body.querySelectorAll('[data-sidx]').forEach((b) => b.addEventListener('click', () => {
+            const item = state.shelf[Number(b.dataset.sidx)];
+            closeModal('shelfModal');
+            $('hatchCapsuleStage').classList.add('hidden');
+            $('hatchPrizeStage').classList.remove('hidden');
+            $('hatchOverlay').classList.add('open');
+            renderPrizeReveal(item);
+          }));
+        }
+        $('shelfModal').classList.add('open');
+      }
+
+      $('btnHeaderCharge').addEventListener('click', () => { ASMR.playKeySwitch(); openChargeModal(); });
+      $('btnShowroomCharge').addEventListener('click', () => { ASMR.playKeySwitch(); openChargeModal(); });
+      $('btnHeaderShelf').addEventListener('click', () => { ASMR.playKeySwitch(); openShelfModal(); });
+      $('btnShowroomShelf').addEventListener('click', () => { ASMR.playKeySwitch(); openShelfModal(); });
+
+      // ── 5. Gacha 1 (12 Pairs + 24 Quotes + 5×4 Studio) & Gacha 2 (LUMERIA 16 Artworks) Data ──
+      const SCENE_PAIRS = {
+        rainy_window:        { label: '비 오는 창가',   cinemaImg: './assets/cards/pairs/01-rainy-window/film.jpg',       animeImg: './assets/cards/pairs/01-rainy-window/anime.jpg' },
+        crt_dinner:          { label: '저녁 식탁',      cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',         animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg' },
+        glass_marble:        { label: '유리구슬',       cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',       animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg' },
+        kitchen_talk:        { label: '부엌의 대화',    cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',       animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg' },
+        ajar_door:           { label: '닫히는 문',      cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg' },
+        winter_seawall:      { label: '겨울 방파제',    cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',     animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg' },
+        train_umbrella:      { label: '비 오는 기차',   cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',     animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg' },
+        cassette_rewind:     { label: '카세트 되감기',  cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',    animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg' },
+        cat_curtain:         { label: '커튼 옆 고양이', cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',     animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg' },
+        rooftop_laundry:     { label: '옥상 빨래',      cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',    animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg' },
+        stairway_cushions:   { label: '계단의 오후',    cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',  animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg' },
+        after_school_gym:    { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
+        rain_station_keep:   { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' },
+        balcony_window_keep: { label: '비 온 뒤 창문',  cinemaImg: './assets/cards/still_window.jpg',                     animeImg: './assets/cards/anime_balcony.jpg' }
+      };
+      const mkQ = (id, num, cat, mood, defaultStyle, pairKey, text) => {
+        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.rainy_window;
+        return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, text };
+      };
+      const QUOTES = [
+        mkQ('o01', '01', '일·돈', 'witty', 'cinema', 'crt_dinner', '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'),
+        mkQ('o02', '02', '일·돈', 'witty', 'anime', 'rooftop_laundry', '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'),
+        mkQ('o03', '03', '일·돈', 'witty', 'cinema', 'stairway_cushions', '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'),
+        mkQ('o04', '04', '일·돈', 'deep', 'cinema', 'after_school_gym', '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'),
+        mkQ('o05', '05', '일·돈', 'deep', 'anime', 'winter_seawall', '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'),
+        mkQ('o06', '06', '인간관계', 'witty', 'cinema', 'kitchen_talk', '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'),
+        mkQ('o07', '07', '인간관계', 'witty', 'anime', 'kitchen_talk', '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'),
+        mkQ('o08', '08', '인간관계', 'witty', 'cinema', 'ajar_door', '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'),
+        mkQ('o09', '09', '인간관계', 'deep', 'cinema', 'winter_seawall', '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'),
+        mkQ('o10', '10', '인간관계', 'deep', 'anime', 'rain_station_keep', '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'),
+        mkQ('o11', '11', '연애·마음', 'witty', 'cinema', 'ajar_door', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
+        mkQ('o12', '12', '연애·마음', 'witty', 'cinema', 'cassette_rewind', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
+        mkQ('o13', '13', '연애·마음', 'deep', 'anime', 'glass_marble', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
+        mkQ('o14', '14', '연애·마음', 'deep', 'cinema', 'rainy_window', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
+        mkQ('o15', '15', '연애·마음', 'deep', 'anime', 'cassette_rewind', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
+        mkQ('o16', '16', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
+        mkQ('o17', '17', '멘탈·무기력', 'witty', 'anime', 'crt_dinner', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
+        mkQ('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'train_umbrella', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
+        mkQ('o19', '19', '멘탈·무기력', 'deep', 'anime', 'rainy_window', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
+        mkQ('o20', '20', '멘탈·무기력', 'deep', 'anime', 'train_umbrella', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
+        mkQ('o21', '21', '아무거나', 'witty', 'cinema', 'rooftop_laundry', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
+        mkQ('o22', '22', '아무거나', 'witty', 'anime', 'cat_curtain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
+        mkQ('o23', '23', '아무거나', 'deep', 'anime', 'balcony_window_keep', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
+        mkQ('o24', '24', '아무거나', 'deep', 'cinema', 'glass_marble', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
+      ];
+      const STYLE_LIST = [
+        { key: 'cinema', label: '90s 영화', defaultRatio: '16:9' },
+        { key: 'anime', label: '셀 애니', defaultRatio: '4:3' },
+        { key: 'snap', label: '필름 스냅', defaultRatio: '3:4' },
+        { key: 'obsidian', label: '딥 블랙', defaultRatio: '9:16' },
+        { key: 'receipt', label: '영수증', defaultRatio: '3:4' }
+      ];
+      const RATIO_DIMS = { '16:9': { w: 1600, h: 900 }, '4:3': { w: 1200, h: 900 }, '3:4': { w: 1080, h: 1440 }, '9:16': { w: 1080, h: 1920 } };
+      const CITIES = [
+        { label: '서울', val: '37.5665,126.978' }, { label: '부산', val: '35.1796,129.0756' },
+        { label: '대구', val: '35.8714,128.6014' }, { label: '인천', val: '37.4563,126.7052' },
+        { label: '광주', val: '35.1595,126.8526' }, { label: '대전', val: '36.3504,127.3845' },
+        { label: '제주', val: '33.4996,126.5312' }
+      ];
+      const MACHINES = [
+        {
+          id: 0, tab: 'NO.01 촌철살인', code: 'NO.01 / ONE-LINE ORACLE', title: '촌철살인 한줄점괘', led: '#2B50FF',
+          capsules: [{ top: '#FFFFFF', bottom: '#2B50FF' }, { top: '#FFFFFF', bottom: '#F472B6' }, { top: '#FFFFFF', bottom: '#14B8A6' }, { top: '#F1F5F9', bottom: '#334155' }]
+        },
+        {
+          id: 1, tab: 'NO.02 오늘한줄', code: 'NO.02 / LUMERIA ARCHIVE', title: '오늘의 한줄 영수증', led: '#A78BFA',
+          capsules: [{ top: '#FFFFFF', bottom: '#818CF8' }, { top: '#FFFFFF', bottom: '#F472B6' }, { top: '#FFFFFF', bottom: '#38BDF8' }, { top: '#FFFFFF', bottom: '#FBBF24' }]
+        },
+        {
+          id: 2, tab: 'NO.03 인디 LP', code: 'NO.03 / INDIE VINYL', title: '오늘의 인디 LP', led: '#14B8A6',
+          capsules: [{ top: '#FFFFFF', bottom: '#2B50FF' }, { top: '#FFFFFF', bottom: '#10B981' }, { top: '#FFFFFF', bottom: '#A78BFA' }]
+        }
+      ];
+
+      // ── 6. High-Res Canvas Renderers ──
+      const offscreen = $('offscreenCanvas');
+      const imgCache = new Map();
+      let grainCache = null, fontsChecked = false, activeBlob = null, activeBlobUrl = null;
+
+      function loadImg(src) {
+        if (!src) return Promise.resolve(null);
+        if (imgCache.has(src)) return imgCache.get(src);
+        const p = new Promise((res) => {
+          const im = new Image();
+          if (window.location.protocol.startsWith('http')) im.crossOrigin = 'anonymous';
+          im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+        });
+        imgCache.set(src, p);
+        return p;
+      }
+      async function ensureFontsOnce() {
+        if (fontsChecked) return;
+        fontsChecked = true;
+        if (document.fonts && document.fonts.ready) {
+          try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]); } catch (e) {}
+        }
+      }
+      function drawCover(ctx, img, dx, dy, dw, dh) {
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        const ir = iw / ih, dr = dw / dh;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (ir > dr) { sw = ih * dr; sx = (iw - sw) * 0.5; }
+        else { sh = iw / dr; sy = (ih - sh) * 0.5; }
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+      function drawGrain(ctx, w, h, alpha = 0.045) {
+        if (!grainCache) {
+          const gcv = document.createElement('canvas'); gcv.width = 200; gcv.height = 200;
+          const gctx = gcv.getContext('2d'); const imd = gctx.createImageData(200, 200); const d = imd.data;
+          let s = 19950924; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+          for (let i = 0; i < d.length; i += 4) {
+            const g = (rnd() + rnd() + rnd()) / 3, v = g > 0.5 ? 255 : 0;
+            d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = Math.floor(Math.abs(g - 0.5) * 2 * 255);
+          }
+          gctx.putImageData(imd, 0, 0); grainCache = gcv;
+        }
+        ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = ctx.createPattern(grainCache, 'repeat'); ctx.fillRect(0, 0, w, h); ctx.restore();
+      }
+      function wrapText(ctx, text, maxW) {
+        const lines = [];
+        for (const para of String(text || '').split('\n')) {
+          if (ctx.measureText(para).width <= maxW) { lines.push(para); continue; }
+          let cur = '';
+          for (const w of para.split(' ')) {
+            const test = cur ? `${cur} ${w}` : w;
+            if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+          }
+          if (cur) lines.push(cur);
+        }
+        return lines;
+      }
+      async function shareOrDownload(blob, filename) {
+        if (!blob) return;
+        try {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'MOLLA.' });
+            showToast('이미지 공유 창을 열었어요.');
+            return;
+          }
+        } catch (e) { if (e && e.name === 'AbortError') return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.download = filename; a.href = url;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('고화질 PNG 저장 완료!');
+      }
+
+      async function renderOracle1Blob(prize, customImg) {
+        await ensureFontsOnce();
+        const q = QUOTES.find((x) => x.id === prize.quoteId) || QUOTES[0];
+        const styleKey = prize.style || 'cinema';
+        const stObj = STYLE_LIST.find((s) => s.key === styleKey) || STYLE_LIST[0];
+        const ratioKey = styleKey === 'receipt' ? '3:4' : (prize.ratio || stObj.defaultRatio);
+        const { w, h } = RATIO_DIMS[ratioKey] || RATIO_DIMS['3:4'];
+
+        offscreen.width = w; offscreen.height = h;
+        const ctx = offscreen.getContext('2d'); ctx.clearRect(0, 0, w, h);
+        const serif = '"Gowun Batang", "Noto Serif KR", Georgia, serif';
+        const sans = '"Pretendard Variable", "Inter", -apple-system, sans-serif';
+        const mono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+        const isTall = h > w;
+        const nickTag = prize.nickname ? `FOR. ${prize.nickname}` : '';
+
+        if (styleKey === 'obsidian') {
+          ctx.fillStyle = '#09090B'; ctx.fillRect(0, 0, w, h);
+          const rad = ctx.createRadialGradient(w * 0.24, h * 0.16, 20, w * 0.32, h * 0.25, Math.max(w, h) * 0.72);
+          rad.addColorStop(0, 'rgba(255,255,255,0.055)'); rad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = rad; ctx.fillRect(0, 0, w, h);
+          drawGrain(ctx, w, h, 0.05);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.5; ctx.strokeRect(42, 42, w - 84, h - 84);
+
+          const mx = isTall ? 118 : 150, fs = isTall ? 44 : 42, lh = Math.round(fs * 1.76);
+          ctx.fillStyle = 'rgba(246,247,249,0.94)'; ctx.font = `400 ${fs}px ${serif}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          const lines = wrapText(ctx, q.text, w - mx * 2);
+          let y = Math.round(h * (isTall ? 0.44 : 0.48) - (lines.length * lh) / 2);
+          lines.forEach((l) => { ctx.fillText(l, mx, y); y += lh; });
+          if (prize.question) { ctx.fillStyle = 'rgba(246,247,249,0.42)'; ctx.font = `400 22px ${sans}`; ctx.fillText(`Q. ${prize.question}`, mx, y + 36); y += 42; }
+          ctx.fillStyle = 'rgba(246,247,249,0.42)'; ctx.font = `400 21px ${mono}`;
+          ctx.fillText(nickTag ? `— ${nickTag} · NO.${q.num} · ${prize.dateStr}` : `— MOLLA. ORACLE NO.${q.num} · ${prize.dateStr}`, mx, y + 48);
+
+        } else if (styleKey === 'receipt') {
+          ctx.fillStyle = '#E5E8EE'; ctx.fillRect(0, 0, w, h);
+          const px = 86, py = 78, pw = w - 172, ph = h - 156, teeth = 28, tw = pw / teeth;
+          ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.10)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 12; ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.moveTo(px, py + 12);
+          for (let i = 0; i < teeth; i++) { ctx.lineTo(px + i * tw + tw * 0.5, py); ctx.lineTo(px + (i + 1) * tw, py + 12); }
+          ctx.lineTo(px + pw, py + ph - 12);
+          for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
+          ctx.closePath(); ctx.fill(); ctx.restore();
+          drawGrain(ctx, w, h, 0.032);
+          const left = px + 68, right = px + pw - 68, innerW = right - left;
+          ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `600 32px ${mono}`; ctx.fillText('MOLLA. ORACLE', left, py + 108);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `400 22px ${mono}`; ctx.fillText(prize.dateStr, right, py + 106);
+          ctx.strokeStyle = '#D0D4DC'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, py + 148); ctx.lineTo(right, py + 148); ctx.stroke(); ctx.setLineDash([]);
+          ctx.textAlign = 'left'; ctx.fillStyle = '#6C727F'; ctx.font = `400 21px ${mono}`;
+          let my = py + 196;
+          if (prize.nickname) { ctx.fillText(`FOR      : ${prize.nickname}`, left, my); my += 36; }
+          ctx.fillText(`CATEGORY : ${q.cat}`, left, my); ctx.fillText(`SERIAL   : ${prize.serial}`, left, my + 36);
+          let cy = my + 120;
+          if (prize.question) { ctx.fillStyle = '#6C727F'; ctx.font = `500 25px ${sans}`; wrapText(ctx, `Q. ${prize.question}`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 40; }); cy += 36; }
+          ctx.fillStyle = '#111215'; ctx.font = q.mood === 'deep' ? `400 42px ${serif}` : `600 40px ${sans}`;
+          wrapText(ctx, q.text, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 68; });
+          const fy = py + ph - 208;
+          ctx.strokeStyle = '#D0D4DC'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, fy); ctx.lineTo(right, fy); ctx.stroke(); ctx.setLineDash([]);
+          ctx.fillStyle = '#111215'; let bx = left, seed = parseInt(q.num, 10) * 41 + 19;
+          while (bx < left + 360) { seed = (seed * 16807) % 2147483647; const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3; if (bx + bw <= left + 360) ctx.fillRect(bx, fy + 46, bw, 74); bx += bw + gap; }
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(`NO.${q.num}`, right, fy + 90); ctx.fillText('₩300', right, fy + 120);
+
+        } else {
+          const isCinema = styleKey === 'cinema', isAnime = styleKey === 'anime', isSnap = styleKey === 'snap';
+          const src = isAnime ? q.animeImg : (isSnap ? (q.defaultStyle === 'anime' ? q.animeImg : q.cinemaImg) : q.cinemaImg);
+          const bgImg = customImg || (await loadImg(src));
+          if (bgImg) drawCover(ctx, bgImg, 0, 0, w, h);
+          else { const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#2A313A'); g.addColorStop(1, '#121418'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+          const ss = isTall ? h * 0.56 : h * 0.54;
+          const scrim = ctx.createLinearGradient(0, ss, 0, h);
+          scrim.addColorStop(0, 'rgba(10,12,16,0)'); scrim.addColorStop(0.55, 'rgba(10,12,16,0.34)'); scrim.addColorStop(1, 'rgba(10,12,16,0.68)');
+          ctx.fillStyle = scrim; ctx.fillRect(0, ss, w, h - ss);
+          drawGrain(ctx, w, h, 0.055);
+          if (isSnap) {
+            ctx.save(); ctx.textAlign = 'right'; ctx.fillStyle = 'rgba(248,249,251,0.78)'; ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 8; ctx.font = `500 21px ${mono}`;
+            ctx.fillText(nickTag ? `${nickTag} · ${prize.dateStr}` : `ARCHIVE ${prize.dateStr}`, w - 62, 74); ctx.restore();
+            const fs = isTall ? 38 : 36, lh = Math.round(fs * 1.56);
+            ctx.font = `400 ${fs}px ${serif}`; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+            const lines = wrapText(ctx, q.text, w - 136);
+            let y = h - (isTall ? 136 : 96) - (lines.length - 1) * lh;
+            lines.forEach((l) => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 10; ctx.fillStyle = '#F8F9FB'; ctx.fillText(l, 68, y); ctx.restore(); y += lh; });
+            ctx.fillStyle = 'rgba(248,249,251,0.64)'; ctx.font = `400 19px ${mono}`; ctx.fillText(`MOLLA. NO.${q.num}`, 68, h - (isTall ? 68 : 42));
+          } else {
+            ctx.save(); ctx.font = `500 18px ${mono}`; ctx.fillStyle = 'rgba(248,249,251,0.56)'; ctx.textBaseline = 'top';
+            ctx.textAlign = 'left'; ctx.fillText(nickTag ? `NO.${q.num} · ${nickTag}` : `NO.${q.num}`, isTall ? 58 : 48, isTall ? 78 : 38);
+            ctx.textAlign = 'right'; ctx.fillText('MOLLA.', w - (isTall ? 58 : 48), isTall ? 78 : 38); ctx.restore();
+            const fs = isCinema ? (isTall ? 40 : 44) : (isTall ? 38 : 39), lh = Math.round(fs * 1.46);
+            ctx.font = isCinema ? `500 ${fs}px ${sans}` : `400 ${fs}px ${serif}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+            const lines = wrapText(ctx, q.text, w * 0.8), bp = isTall ? 186 : 72;
+            let y = h - bp - (lines.length - 1) * lh;
+            lines.forEach((l) => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = isCinema ? 7 : 13; ctx.shadowOffsetY = 2; ctx.lineWidth = isCinema ? 3.4 : 2.6; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(10,12,16,0.78)'; ctx.strokeText(l, w / 2, y); ctx.fillStyle = '#F9FAFC'; ctx.fillText(l, w / 2, y); ctx.restore(); y += lh; });
+            if (prize.question) { ctx.save(); ctx.textAlign = 'center'; ctx.font = `400 ${isTall ? 21 : 19}px ${sans}`; ctx.fillStyle = 'rgba(248,249,251,0.65)'; ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 8; ctx.fillText(`“${prize.question}”`, w / 2, h - bp + 40); ctx.restore(); }
+          }
+        }
+        return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
+      }
+
+      async function renderLumeria2Blob(receipt) {
+        await ensureFontsOnce();
+        const w = 1080, h = 1640; offscreen.width = w; offscreen.height = h;
+        const ctx = offscreen.getContext('2d');
+        const sans = '"Pretendard Variable", "Inter", -apple-system, sans-serif';
+        const serif = '"Gowun Batang", "Noto Serif KR", Georgia, serif';
+        const mono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+        ctx.fillStyle = '#E5E8EE'; ctx.fillRect(0, 0, w, h);
+        const px = 84, py = 72, pw = w - 168, ph = h - 144, teeth = 28, tw = pw / teeth;
+        ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.10)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 12; ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(px, py + 12);
+        for (let i = 0; i < teeth; i++) { ctx.lineTo(px + i * tw + tw * 0.5, py); ctx.lineTo(px + (i + 1) * tw, py + 12); }
+        ctx.lineTo(px + pw, py + ph - 12);
+        for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+
+        const left = px + 64, right = px + pw - 64, innerW = right - left;
+        ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `600 30px ${mono}`; ctx.fillText('LUMERIA ARCHIVE', left, py + 102);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `400 22px ${mono}`; ctx.fillText(String(receipt.day || '').replace(/-/g, '.'), right, py + 100);
+        ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, py + 136); ctx.lineTo(right, py + 136); ctx.stroke(); ctx.setLineDash([]);
+
+        const artX = left, artY = py + 170, artW = innerW, artH = 604;
+        const artImg = (await loadImg(String(receipt.image || '').replace(/\.png$/i, '.jpg'))) || (await loadImg(receipt.image));
+        ctx.save(); ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.clip();
+        if (artImg) drawCover(ctx, artImg, artX, artY, artW, artH);
+        else { ctx.fillStyle = '#F5F6F8'; ctx.fillRect(artX, artY, artW, artH); }
+        ctx.restore();
+        ctx.strokeStyle = '#E4E7EE'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.stroke();
+
+        let cy = artY + artH + 64;
+        ctx.textAlign = 'left'; ctx.fillStyle = '#6C727F'; ctx.font = `500 24px ${sans}`; ctx.fillText(receipt.profileLabelKr || receipt.profileLabel || '', left, cy);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#111215'; ctx.font = `600 22px ${sans}`; ctx.fillText(receipt.title || '', right, cy);
+        cy += 68;
+        if (receipt.quickLine) { ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = `600 36px ${sans}`; wrapText(ctx, `“${receipt.quickLine}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 54; }); cy += 22; }
+        ctx.textAlign = 'left'; ctx.fillStyle = '#2B2D33'; ctx.font = `400 33px ${serif}`; wrapText(ctx, receipt.footerLine || '', innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 54; });
+
+        const fy = py + ph - 196;
+        ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, fy); ctx.lineTo(right, fy); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#111215'; let bx = left, seed = String(receipt.cardId || 'lumeria').split('').reduce((a, ch) => a + ch.charCodeAt(0) * 17, 11);
+        while (bx < left + 360) { seed = (seed * 16807) % 2147483647; const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3; if (bx + bw <= left + 360) ctx.fillRect(bx, fy + 42, bw, 72); bx += bw + gap; }
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`; ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, fy + 84); ctx.fillText('MOLLA. NO.02', right, fy + 114);
+        return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
+      }
+
+      // ── 7. Gacha Showroom Logic (Exact v7 Hardware + Living Rolling Capsules + Free→₩300) ──
+      let domeAnimId = null, isHatching = false, pendingHatch = null;
+
+      function isMachineFreeNext(mId) {
+        if (mId === 0) return !state.gacha.g1FreeUsed;
+        if (mId === 1) return !state.gacha.g2FreeUsed;
+        return false;
+      }
+
+      function pickQuote() {
+        const seen = new Set(state.gacha.g1SeenIds), next = state.gacha.g1TotalDraws + 1;
+        const pool = state.gacha.g1Category === '아무거나' ? QUOTES : QUOTES.filter((q) => q.cat === state.gacha.g1Category);
+        const unCat = pool.filter((q) => !seen.has(q.id)), unAll = QUOTES.filter((q) => !seen.has(q.id));
+        if (next <= 5) { if (unCat.length) return unCat[Math.floor(Math.random() * unCat.length)]; if (unAll.length) return unAll[Math.floor(Math.random() * unAll.length)]; }
+        else if (next <= 10 && Math.random() < 0.85) { if (unCat.length) return unCat[Math.floor(Math.random() * unCat.length)]; if (unAll.length) return unAll[Math.floor(Math.random() * unAll.length)]; }
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      async function generatePrize(mIdx, isFree) {
+        const d = new Date();
+        const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+        const serial = 'ML-' + Math.floor(100000 + Math.random() * 899999);
+        if (mIdx === 0) {
+          const q = pickQuote();
+          state.gacha.g1TotalDraws += 1;
+          if (!state.gacha.g1SeenIds.includes(q.id)) state.gacha.g1SeenIds.push(q.id);
+          const ds = q.defaultStyle || 'cinema', dso = STYLE_LIST.find((s) => s.key === ds) || STYLE_LIST[0];
+          loadImg(q.cinemaImg); loadImg(q.animeImg);
+          return {
+            kind: 'oracle1', unlocked: !isFree, rarity: isFree ? 'FREE TEXT' : (q.mood === 'deep' ? 'DEEP EDITION' : 'WITTY EDITION'),
+            serial, dateStr, quoteId: q.id, num: q.num, cat: q.cat, pairLabel: q.pairLabel, style: ds, ratio: dso.defaultRatio,
+            nickname: (state.gacha.g1Nickname || '').trim(), question: (state.gacha.g1Question || '').trim(),
+            title: `NO.${q.num} ${q.text.split('\n')[0]}`
+          };
+        }
+        if (mIdx === 1) {
+          let eng = window.__MOLLA_G2__;
+          if (!eng) { eng = await import('./js/gacha2-engine.bundle.js'); window.__MOLLA_G2__ = eng; }
+          const [lat, lng] = String(state.gacha.g2City).split(',').map(Number);
+          const bt = state.gacha.g2UnknownTime ? undefined : (state.gacha.g2BirthTime || undefined);
+          const receipt = eng.issueReceipt({ birthDate: state.gacha.g2BirthDate || '1997-08-22', birthTime: bt, birthUtcOffsetMinutes: 540, correctionMinutes: -30, location: bt ? { latitude: lat, longitude: lng } : undefined }, { day: state.gacha.g2Day || kstToday });
+          loadImg(String(receipt.image || '').replace(/\.png$/i, '.jpg'));
+          return { kind: 'lumeria2', unlocked: !isFree, rarity: isFree ? 'FREE TEXT' : 'LUMERIA ARCHIVE', serial: receipt.cardId.toUpperCase(), dateStr: receipt.day.replace(/-/g, '.'), receipt, title: `${receipt.title} — ${receipt.quickLine || receipt.footerLine}` };
+        }
+        const mood = state.gacha.lpMood;
+        const titles = { '새벽 산책': '3AM CROSSWALK', '비 오는 카페': 'WINDOW CONDENSATION', '퇴근길 지하철': 'LINE 2 AFTERGLOW', '혼자 있는 밤': 'STILL ROOM TAPE' };
+        const bands = ['THE MIDNIGHT SLATS', 'POND & STATIC', 'SEOUL LO-FI CLUB', 'CHROME VELVET'];
+        return {
+          kind: 'lp', unlocked: true, rarity: Math.random() > 0.72 ? 'RARE' : 'STANDARD', serial, dateStr, mood,
+          bpm: Math.floor(74 + Math.random() * 40), band: bands[Math.floor(Math.random() * bands.length)],
+          title: titles[mood] || 'AFTER HOURS', quote: '소리 볼륨을 한 칸만 낮추면 밤이 더 선명해진다.',
+          tracks: ['01. Intro (Ambient Rain)', `02. ${titles[mood] || 'Night Walk'}`, '03. Outro (Tape Hiss)']
+        };
+      }
+
+      function openShowroom(idx = 0) {
+        state.gacha.machine = idx;
+        state.gacha.droppedCapsule = null;
+        syncBalancesAndBadges();
+        $('gachaShowroomModal').classList.add('open');
+        renderShowroom();
+      }
+
+      document.querySelectorAll('[data-open-machine]').forEach((b) => b.addEventListener('click', () => {
+        ASMR.playKeySwitch();
+        openShowroom(Number(b.dataset.openMachine));
+      }));
+
+      function renderShowroom() {
+        if (domeAnimId) { cancelAnimationFrame(domeAnimId); domeAnimId = null; }
+        const root = $('gachaShowroomRoot');
+        const m = MACHINES[state.gacha.machine];
+        const freeNow = isMachineFreeNext(m.id);
+
+        let formHtml = '';
+        if (m.id === 0) {
+          formHtml = `
+            <div class="personal-box">
+              <div style="display:grid;grid-template-columns:5fr 7fr;gap:6px;">
+                <input id="g1NickIn" type="text" maxlength="12" value="${state.gacha.g1Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="ios-input" />
+                <input id="g1QIn" type="text" maxlength="36" value="${state.gacha.g1Question.replace(/"/g, '&quot;')}" placeholder="지금 고민/기분 한 줄" class="ios-input" />
+              </div>
+              <div class="cat-row no-scrollbar">
+                ${['아무거나', '일·돈', '인간관계', '연애·마음', '멘탈·무기력'].map((c) => `<button type="button" data-g1cat="${c}" class="cat-chip ${state.gacha.g1Category === c ? 'active' : ''}">${c}</button>`).join('')}
+              </div>
+            </div>`;
+        } else if (m.id === 1) {
+          formHtml = `
+            <div class="personal-box">
+              <div style="display:flex;align-items:flex-end;gap:8px;">
+                <div style="flex:1;min-width:0;">
+                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">생년월일</label>
+                  <input id="g2BD" type="date" value="${state.gacha.g2BirthDate}" class="ios-input" />
+                </div>
+                <div style="width:88px;flex-shrink:0;">
+                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">출생 지역</label>
+                  <select id="g2City" class="ios-input">${CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
+                </div>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:8px;">
+                <div style="flex:1;min-width:0;">
+                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">태어난 시각</label>
+                  <input id="g2BT" type="time" value="${state.gacha.g2BirthTime}" ${state.gacha.g2UnknownTime ? 'disabled' : ''} class="ios-input" />
+                </div>
+                <button id="g2Unk" type="button" style="width:88px;height:36px;flex-shrink:0;border-radius:10px;border:1px solid ${state.gacha.g2UnknownTime ? 'var(--ink)' : 'var(--hairline)'};background:${state.gacha.g2UnknownTime ? 'var(--ink)' : 'var(--surface)'};color:${state.gacha.g2UnknownTime ? '#fff' : 'var(--muted)'};font-size:11.5px;font-weight:600;">시각 모름</button>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px solid var(--hairline);">
+                <label style="font-size:10.5px;color:var(--muted);flex-shrink:0;">발행 기준일</label>
+                <input id="g2Day" type="date" value="${state.gacha.g2Day}" class="ios-input" style="width:154px;height:32px;font-size:12px;" />
+              </div>
+            </div>`;
+        } else {
+          formHtml = `
+            <div class="personal-box" style="flex-direction:row;flex-wrap:wrap;gap:6px;">
+              ${['새벽 산책', '비 오는 카페', '퇴근길 지하철', '혼자 있는 밤'].map((md) => `<button type="button" data-mood="${md}" class="cat-chip ${state.gacha.lpMood === md ? 'active' : ''}">${md}</button>`).join('')}
+            </div>`;
+        }
+
+        root.innerHTML = `
+          <div class="machine-tabs">
+            <button id="btnPrevM" type="button" class="m-arrow">‹</button>
+            <div class="m-tab-grid">
+              ${MACHINES.map((x) => `<button type="button" data-mid="${x.id}" class="m-tab ${x.id === m.id ? 'active' : ''}">${x.tab}</button>`).join('')}
+            </div>
+            <button id="btnNextM" type="button" class="m-arrow">›</button>
+          </div>
+
+          ${formHtml}
+
+          <div class="gacha-chassis" data-m="${m.id}">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div>
+                <div class="mono" style="font-size:9px;letter-spacing:0.14em;opacity:0.62;">${m.code}</div>
+                <div style="font-size:15px;font-weight:700;letter-spacing:-0.02em;margin-top:2px;">${m.title}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="width:8px;height:8px;border-radius:999px;background:${m.led};box-shadow:0 0 8px ${m.led};"></span>
+                <span id="machinePriceLabel" class="mono" style="font-size:10px;font-weight:700;opacity:0.86;">${freeNow ? '첫 1회 무료' : '₩300'}</span>
+              </div>
+            </div>
+
+            <div class="acrylic-dome">
+              <canvas id="domeCanvas" style="width:100%;height:100%;display:block;cursor:pointer;"></canvas>
+              <div class="dome-reflection"></div>
+              <div class="mono" style="position:absolute;top:8px;left:12px;font-size:8px;letter-spacing:0.15em;opacity:0.55;pointer-events:none;">MOLLA HARDWARE · SERIES 0${m.id + 1}</div>
+            </div>
+
+            <div class="metal-trim">
+              <span class="mono" style="font-size:9px;letter-spacing:0.13em;font-weight:600;opacity:0.75;">TURN 360° CLOCKWISE</span>
+              <div id="ratchetLeds" style="display:flex;gap:4px;">
+                ${Array.from({ length: 8 }).map(() => `<span style="width:6px;height:6px;border-radius:999px;background:currentColor;opacity:0.2;transition:opacity 0.12s;"></span>`).join('')}
+              </div>
+            </div>
+
+            <div class="lower-deck">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div style="position:relative;display:flex;align-items:center;justify-content:center;padding:6px;">
+                  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0.35;" viewBox="0 0 120 120">
+                    <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                      <line x1="60" y1="2" x2="60" y2="7"/><line x1="60" y1="113" x2="60" y2="118"/>
+                      <line x1="2" y1="60" x2="7" y2="60"/><line x1="113" y1="60" x2="118" y2="60"/>
+                      <line x1="19" y1="19" x2="23" y2="23"/><line x1="97" y1="97" x2="101" y2="101"/>
+                      <line x1="101" y1="19" x2="97" y2="23"/><line x1="23" y1="97" x2="19" y2="101"/>
+                    </g>
+                  </svg>
+                  <div id="dialWell" class="dial-well" role="button" tabindex="0" aria-label="가챠 다이얼 돌리기">
+                    <div id="dialKnob" class="dial-knob">
+                      <div class="dial-bar">
+                        <span style="width:6px;height:6px;border-radius:999px;background:rgba(0,0,0,0.3);"></span>
+                        <span style="width:8px;height:8px;border-radius:999px;border:1px solid rgba(0,0,0,0.3);"></span>
+                        <span style="width:6px;height:6px;border-radius:999px;background:rgba(0,0,0,0.3);"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <button id="btnAutoTurn" type="button" class="mono" style="font-size:9px;letter-spacing:0.08em;opacity:0.75;text-decoration:underline;text-underline-offset:4px;">DRAG OR TAP TO TURN</button>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div class="mono" style="display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:0.13em;opacity:0.6;padding:0 2px;">
+                  <span>DISPENSE TRAY</span>
+                  <span id="trayStatusLabel">EMPTY</span>
+                </div>
+                <div class="dispense-chute">
+                  <span id="chuteEmptyCue" class="mono" style="font-size:8.5px;letter-spacing:0.16em;color:rgba(255,255,255,0.3);pointer-events:none;">OUTLET</span>
+                  <button id="dispensedCapsuleBtn" type="button" class="hidden" style="position:relative;width:48px;height:48px;border-radius:999px;" aria-label="캡슐 열기">
+                    <div id="trayCapTop" style="width:48px;height:24px;border-radius:48px 48px 0 0;border:1px solid rgba(255,255,255,0.4);border-bottom-color:rgba(0,0,0,0.3);"></div>
+                    <div id="trayCapBottom" style="width:48px;height:24px;border-radius:0 0 48px 48px;border:1px solid rgba(255,255,255,0.25);border-top-color:rgba(255,255,255,0.4);"></div>
+                    <div style="position:absolute;top:5px;left:9px;width:12px;height:6px;border-radius:999px;background:rgba(255,255,255,0.6);transform:rotate(-25deg);pointer-events:none;"></div>
+                  </button>
+                </div>
+                <button id="openCapsuleCta" type="button" disabled class="open-cta">WAITING FOR CAPSULE</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        $('btnPrevM').addEventListener('click', () => { state.gacha.machine = (state.gacha.machine + 2) % 3; state.gacha.droppedCapsule = null; ASMR.playKeySwitch(); renderShowroom(); });
+        $('btnNextM').addEventListener('click', () => { state.gacha.machine = (state.gacha.machine + 1) % 3; state.gacha.droppedCapsule = null; ASMR.playKeySwitch(); renderShowroom(); });
+        root.querySelectorAll('[data-mid]').forEach((b) => b.addEventListener('click', () => { state.gacha.machine = Number(b.dataset.mid); state.gacha.droppedCapsule = null; ASMR.playKeySwitch(); renderShowroom(); }));
+
+        if ($('g1NickIn')) $('g1NickIn').addEventListener('input', (e) => { state.gacha.g1Nickname = e.target.value; });
+        if ($('g1QIn')) $('g1QIn').addEventListener('input', (e) => { state.gacha.g1Question = e.target.value; });
+        root.querySelectorAll('[data-g1cat]').forEach((b) => b.addEventListener('click', () => { state.gacha.g1Category = b.dataset.g1cat; ASMR.playKeySwitch(); renderShowroom(); }));
+        if ($('g2BD')) $('g2BD').addEventListener('change', (e) => { state.gacha.g2BirthDate = e.target.value; });
+        if ($('g2BT')) $('g2BT').addEventListener('change', (e) => { state.gacha.g2BirthTime = e.target.value; });
+        if ($('g2Unk')) $('g2Unk').addEventListener('click', () => { state.gacha.g2UnknownTime = !state.gacha.g2UnknownTime; ASMR.playKeySwitch(); renderShowroom(); });
+        if ($('g2City')) $('g2City').addEventListener('change', (e) => { state.gacha.g2City = e.target.value; });
+        if ($('g2Day')) $('g2Day').addEventListener('change', (e) => { state.gacha.g2Day = e.target.value; });
+        root.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('click', () => { state.gacha.lpMood = b.dataset.mood; ASMR.playKeySwitch(); renderShowroom(); }));
+
+        // Living Gently Rolling 3D Capsules inside Acrylic Dome
+        const domeCanvas = $('domeCanvas');
+        const dCtx = domeCanvas.getContext('2d');
+        const dr = domeCanvas.getBoundingClientRect();
+        const dw = Math.max(240, Math.round(dr.width)), dh = Math.max(160, Math.round(dr.height));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        domeCanvas.width = dw * dpr; domeCanvas.height = dh * dpr;
+
+        const caps = Array.from({ length: 12 }, (_, i) => {
+          const c = m.capsules[i % m.capsules.length];
+          return {
+            x: 34 + (i % 4) * ((dw - 68) / 3) + (Math.random() - 0.5) * 14,
+            y: dh - 24 - Math.floor(i / 4) * 34 - Math.random() * 8,
+            vx: (Math.random() - 0.5) * 1.4, vy: (Math.random() - 0.5) * 0.8,
+            r: 20 + (i % 2) * 2, a: Math.random() * Math.PI * 2, va: (Math.random() - 0.5) * 0.04,
+            phase: i * 1.37 + Math.random() * 2, top: c.top, bottom: c.bottom
+          };
+        });
+        function jostle(power = 0.7) {
+          for (const c of caps) {
+            c.vx = Math.max(-4.4, Math.min(4.4, c.vx + (Math.random() - 0.5) * 4.2 * power));
+            c.vy = Math.max(-5.0, c.vy - (1.8 + Math.random() * 2.8) * power);
+            c.va += (Math.random() - 0.5) * 0.18 * power;
+          }
+        }
+        domeCanvas.addEventListener('pointerdown', () => { jostle(0.75); ASMR.playCapsuleRattle(); });
+
+        let frame = 0;
+        function animateDome(ts = 0) {
+          frame++;
+          dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          dCtx.clearRect(0, 0, dw, dh);
+          if (frame % 38 === 0) {
+            const pk = caps[Math.floor(Math.random() * caps.length)];
+            pk.vx += (Math.random() - 0.5) * 2.4; pk.vy -= 1.5 + Math.random() * 1.4; pk.va += (Math.random() - 0.5) * 0.1;
+          }
+          for (let i = 0; i < caps.length; i++) {
+            const a = caps[i];
+            a.vx += Math.sin(ts * 0.0018 + a.phase) * 0.085;
+            a.vy += 0.28; a.vx *= 0.985; a.vy *= 0.975; a.va = a.va * 0.94 + a.vx * 0.004;
+            a.x += a.vx; a.y += a.vy; a.a += a.va + a.vx * 0.025;
+            if (a.x < a.r + 6) { a.x = a.r + 6; a.vx = Math.abs(a.vx) * 0.7 + 0.35; }
+            if (a.x > dw - a.r - 6) { a.x = dw - a.r - 6; a.vx = -Math.abs(a.vx) * 0.7 - 0.35; }
+            if (a.y < a.r + 8) { a.y = a.r + 8; a.vy *= -0.45; }
+            if (a.y > dh - a.r - 6) { a.y = dh - a.r - 6; a.vy *= -0.45; a.vx *= 0.96; }
+            for (let j = i + 1; j < caps.length; j++) {
+              const b = caps[j], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy) || 0.01, minD = a.r + b.r - 1;
+              if (dist < minD) {
+                const ov = (minD - dist) * 0.5, nx = dx / dist, ny = dy / dist;
+                a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+                const imp = ((b.vx - a.vx) * nx + (b.vy - a.vy) * ny) * 0.52;
+                if (imp < 0) { a.vx += nx * imp; a.vy += ny * imp; b.vx -= nx * imp; b.vy -= ny * imp; }
+              }
+            }
+          }
+          for (const cap of caps) {
+            dCtx.save(); dCtx.translate(cap.x, cap.y); dCtx.rotate(cap.a);
+            dCtx.beginPath(); dCtx.arc(0, 0, cap.r, Math.PI, 0); dCtx.closePath(); dCtx.fillStyle = cap.top; dCtx.fill();
+            dCtx.beginPath(); dCtx.arc(0, 0, cap.r, 0, Math.PI); dCtx.closePath(); dCtx.fillStyle = cap.bottom; dCtx.fill();
+            dCtx.strokeStyle = 'rgba(0,0,0,0.2)'; dCtx.lineWidth = 1.2;
+            dCtx.beginPath(); dCtx.moveTo(-cap.r, 0); dCtx.lineTo(cap.r, 0); dCtx.stroke();
+            const sh = dCtx.createRadialGradient(-cap.r * 0.3, -cap.r * 0.3, 2, 0, 0, cap.r);
+            sh.addColorStop(0, 'rgba(255,255,255,0.44)'); sh.addColorStop(0.6, 'rgba(255,255,255,0.02)'); sh.addColorStop(1, 'rgba(0,0,0,0.22)');
+            dCtx.fillStyle = sh; dCtx.beginPath(); dCtx.arc(0, 0, cap.r, 0, Math.PI * 2); dCtx.fill();
+            dCtx.fillStyle = 'rgba(255,255,255,0.62)';
+            dCtx.beginPath(); dCtx.ellipse(-cap.r * 0.34, -cap.r * 0.36, cap.r * 0.22, cap.r * 0.11, -0.5, 0, Math.PI * 2); dCtx.fill();
+            dCtx.restore();
+          }
+          domeAnimId = requestAnimationFrame(animateDome);
+        }
+        jostle(0.5);
+        animateDome();
+
+        // Dial & Tray
+        const dialWell = $('dialWell'), dialKnob = $('dialKnob');
+        const leds = Array.from($('ratchetLeds').children);
+        let deg = 0, lastN = 0, drag = false, autoTurn = false, lastA = 0, moved = false;
+
+        function updDial() {
+          dialKnob.style.transform = `rotate(${deg}deg)`;
+          const n = Math.floor(deg / 45);
+          leds.forEach((d, i) => { d.style.opacity = i < n ? '0.95' : '0.2'; });
+        }
+        function rstDial() { deg = 0; lastN = 0; updDial(); }
+        function canPay() {
+          if (isMachineFreeNext(m.id) || state.balance >= 300) return true;
+          showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
+          openChargeModal();
+          return false;
+        }
+        function advDial(delta) {
+          if (delta <= 0) return;
+          deg = Math.min(360, deg + delta); updDial();
+          const n = Math.floor(deg / 45);
+          if (n > lastN) { lastN = n; ASMR.playRatchetClick(n); if (n % 2 === 0) ASMR.playCapsuleRattle(); jostle(0.55); }
+          if (deg >= 360) { drag = false; autoTurn = false; dispenseNow(); }
+        }
+        async function dispenseNow() {
+          const isFree = isMachineFreeNext(m.id);
+          if (!isFree && state.balance < 300) { rstDial(); openChargeModal(); return; }
+          let prize;
+          try { prize = await generatePrize(m.id, isFree); }
+          catch (err) { showToast(err?.message || '입력값을 확인해 주세요.'); rstDial(); return; }
+          if (isFree) { if (m.id === 0) state.gacha.g1FreeUsed = true; if (m.id === 1) state.gacha.g2FreeUsed = true; }
+          else state.balance -= 300;
+          syncBalancesAndBadges();
+          ASMR.playChuteDrop();
+          jostle(0.95);
+          const colors = m.capsules[Math.floor(Math.random() * m.capsules.length)];
+          state.gacha.droppedCapsule = { mIdx: m.id, colors, prize };
+          $('trayCapTop').style.backgroundColor = colors.top;
+          $('trayCapBottom').style.backgroundColor = colors.bottom;
+          $('chuteEmptyCue').classList.add('hidden');
+          const btn = $('dispensedCapsuleBtn');
+          btn.classList.remove('hidden', 'capsule-dropped'); void btn.offsetWidth; btn.classList.add('capsule-dropped');
+          $('trayStatusLabel').textContent = 'READY';
+          const cta = $('openCapsuleCta'); cta.disabled = false; cta.textContent = 'TAP TO OPEN CAPSULE ↗';
+          setTimeout(rstDial, 450);
+        }
+        function spinAuto() {
+          if (autoTurn) return;
+          if (state.gacha.droppedCapsule) { enterHatch(); return; }
+          if (!canPay()) return;
+          autoTurn = true;
+          const tick = () => { if (!autoTurn) return; advDial(10); if (deg < 360) requestAnimationFrame(tick); };
+          requestAnimationFrame(tick);
+        }
+        const ptrAng = (e) => { const r = dialWell.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+        dialWell.addEventListener('pointerdown', (e) => {
+          if (autoTurn) return;
+          if (state.gacha.droppedCapsule) { enterHatch(); return; }
+          if (!canPay()) return;
+          dialWell.setPointerCapture(e.pointerId); drag = true; moved = false; lastA = ptrAng(e);
+        });
+        dialWell.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          let df = ptrAng(e) - lastA; if (df < -180) df += 360; if (df > 180) df -= 360;
+          lastA = ptrAng(e); if (Math.abs(df) > 2) moved = true;
+          if (df > 0 && df < 75) advDial(df);
+        });
+        const endD = () => { if (!drag) return; drag = false; if (!moved && deg < 360) spinAuto(); };
+        dialWell.addEventListener('pointerup', endD); dialWell.addEventListener('pointercancel', endD);
+        $('btnAutoTurn').addEventListener('click', spinAuto);
+        $('dispensedCapsuleBtn').addEventListener('click', enterHatch);
+        $('openCapsuleCta').addEventListener('click', enterHatch);
+      }
+
+      function clearTray() {
+        state.gacha.droppedCapsule = null;
+        if ($('dispensedCapsuleBtn')) { $('dispensedCapsuleBtn').classList.add('hidden'); $('dispensedCapsuleBtn').classList.remove('capsule-dropped'); }
+        if ($('chuteEmptyCue')) $('chuteEmptyCue').classList.remove('hidden');
+        if ($('trayStatusLabel')) $('trayStatusLabel').textContent = 'EMPTY';
+        if ($('openCapsuleCta')) { $('openCapsuleCta').disabled = true; $('openCapsuleCta').textContent = 'WAITING FOR CAPSULE'; }
+      }
+
+      // ── 8. Hatch Sequence & Prize Reveal ──
+      const burstCv = $('burstParticlesCanvas'), bCtx = burstCv.getContext('2d');
+      function fireBurst() {
+        const W = window.innerWidth, H = window.innerHeight; burstCv.width = W; burstCv.height = H;
+        const pts = Array.from({ length: 40 }, (_, i) => {
+          const ang = (Math.PI * 2 * i) / 40 + (Math.random() - 0.5) * 0.25, sp = 3.5 + Math.random() * 9.5;
+          return { x: W / 2, y: H * 0.45, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, s: 3 + Math.random() * 4.5, a: 1 };
+        });
+        const step = () => {
+          bCtx.clearRect(0, 0, W, H); let alive = false;
+          for (const p of pts) { p.x += p.vx; p.y += p.vy; p.vx *= 0.95; p.vy *= 0.95; p.a -= 0.022; if (p.a > 0.01) { alive = true; bCtx.fillStyle = `rgba(255,255,255,${p.a})`; bCtx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s); } }
+          if (alive) requestAnimationFrame(step); else bCtx.clearRect(0, 0, W, H);
+        };
+        requestAnimationFrame(step);
+      }
+
+      function enterHatch() {
+        const dr = state.gacha.droppedCapsule; if (!dr) return;
+        isHatching = false; pendingHatch = dr;
+        $('hatchMachineMeta').textContent = `${MACHINES[dr.mIdx].code} // CAPSULE`;
+        $('hatchCapTop').style.backgroundColor = dr.colors.top;
+        $('hatchCapBottom').style.backgroundColor = dr.colors.bottom;
+        $('hatchCapsuleEl').className = 'hatch-capsule';
+        $('hatchCrackSvg').style.opacity = '0';
+        $('hatchRays').classList.remove('active');
+        $('hatchPromptTitle').textContent = 'TAP CAPSULE TO HATCH';
+        $('hatchPromptSub').textContent = '캡슐을 탭하면 부화가 시작됩니다';
+        $('hatchCapsuleStage').classList.remove('hidden');
+        $('hatchPrizeStage').classList.add('hidden');
+        $('hatchOverlay').classList.add('open');
+      }
+
+      function startHatch() {
+        if (isHatching || !pendingHatch) return;
+        isHatching = true;
+        const capEl = $('hatchCapsuleEl'), cracks = $('hatchCrackSvg'), rays = $('hatchRays'), payload = pendingHatch;
+        $('hatchPromptTitle').textContent = 'SIGNAL DETECTED...'; $('hatchPromptSub').textContent = '캡슐 내부에서 반응이 느껴집니다';
+        capEl.classList.add('hatch-wobble-1'); ASMR.playEggWobble(1);
+        setTimeout(() => {
+          capEl.classList.remove('hatch-wobble-1'); void capEl.offsetWidth;
+          capEl.classList.add('hatch-wobble-2'); cracks.style.opacity = '0.78';
+          $('hatchPromptTitle').textContent = 'SHELL CRACKING...'; $('hatchPromptSub').textContent = '균열 사이로 빛이 새어 나옵니다';
+          ASMR.playEggWobble(2); ASMR.playCrackSnap();
+        }, 760);
+        setTimeout(() => {
+          capEl.classList.remove('hatch-wobble-2'); capEl.classList.add('hatch-shake-3'); cracks.style.opacity = '1'; rays.classList.add('active');
+          $('hatchPromptTitle').textContent = 'OPENING...'; $('hatchPromptSub').textContent = '결과물이 곧 공개됩니다';
+          ASMR.playEggWobble(3); ASMR.playCrackSnap();
+        }, 1600);
+        setTimeout(() => {
+          $('hatchFlash').classList.add('flash'); capEl.classList.remove('hatch-shake-3'); capEl.classList.add('hatch-popped'); rays.classList.remove('active');
+          const prize = payload.prize;
+          state.shelf.unshift(prize); syncBalancesAndBadges(); clearTray(); pendingHatch = null;
+          fireBurst(); ASMR.playHatchChime(prize.unlocked);
+          setTimeout(() => {
+            $('hatchCapsuleStage').classList.add('hidden');
+            $('hatchPrizeStage').classList.remove('hidden');
+            renderPrizeReveal(prize);
+            $('hatchFlash').classList.remove('flash'); isHatching = false;
+          }, 210);
+        }, 2420);
+      }
+
+      $('hatchCapsuleEl').addEventListener('click', startHatch);
+      function closeHatchOnly() { if (isHatching) return; $('hatchOverlay').classList.remove('open'); ASMR.playKeySwitch(); }
+      $('btnHatchTopClose').addEventListener('click', closeHatchOnly);
+
+      async function renderPrizeReveal(prize) {
+        if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+        activeBlob = null;
+        const stage = $('hatchPrizeStage');
+        const inRoom = $('gachaShowroomModal').classList.contains('open');
+        const retryLabel = inRoom ? '다시 뽑기' : '닫기';
+
+        if (prize.kind === 'oracle1') {
+          const q = QUOTES.find((x) => x.id === prize.quoteId) || QUOTES[0];
+          if (!prize.unlocked) {
+            stage.innerHTML = `
+              <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);color:#fff;font-size:10px;font-weight:700;">첫 1회 무료 맛보기 · NO.${q.num}</span>
+                <div style="width:100%;border-radius:22px;background:#fff;color:var(--ink);padding:22px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                  <div class="mono" style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:14px;">
+                    <span>${prize.nickname ? `FOR. ${prize.nickname} · ${q.cat}` : q.cat}</span><span>${prize.dateStr}</span>
+                  </div>
+                  <p class="serif" style="margin:0;font-size:20px;font-weight:600;line-height:1.65;white-space:pre-line;">${q.text}</p>
+                  ${prize.question ? `<div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--hairline);font-size:12px;color:var(--muted);">Q. ${prize.question}</div>` : ''}
+                  <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--hairline);font-size:11.5px;color:#4B5563;line-height:1.5;">
+                    이 문장을 <b style="color:var(--ink);">90s 영화 · 셀 애니 · 필름 스냅 · 딥 블랙 · 영수증</b> 5가지 스타일과 4가지 비율의 고화질 이미지 카드로 받아볼 수 있어요.
+                  </div>
+                </div>
+                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+                  <button id="btnUnlock1" type="button" class="cta-primary" style="width:100%;padding:13px;">₩300으로 이미지 버전 받기</button>
+                  <button id="btnRetry" type="button" class="cta-ghost" style="width:100%;">${retryLabel}</button>
+                </div>
+              </div>`;
+            $('btnUnlock1').addEventListener('click', () => {
+              if (state.balance < 300) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openChargeModal(); return; }
+              state.balance -= 300; prize.unlocked = true; syncBalancesAndBadges(); ASMR.playHatchChime(true); showToast('₩300 결제 완료 · 이미지 카드를 인화했어요!'); renderPrizeReveal(prize);
+            });
+            $('btnRetry').addEventListener('click', closeHatchOnly);
+            return;
+          }
+
+          state.gacha.g1CustomBgImg = null;
+          stage.innerHTML = `
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:10px;font-weight:700;">NO.${q.num} · ${q.cat} · ${q.pairLabel}</span>
+              <div style="width:100%;border-radius:20px;background:#fff;color:var(--ink);overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                <div style="padding:10px;background:#ECEFF4;display:flex;align-items:center;justify-content:center;min-height:190px;">
+                  <img id="oraclePreviewImg" alt="1호기 이미지 카드" class="develop-in" style="max-width:100%;max-height:38dvh;width:auto;height:auto;border-radius:12px;box-shadow:0 8px 20px rgba(17,18,21,0.18);" />
+                </div>
+                <div style="padding:12px;display:flex;flex-direction:column;gap:10px;">
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                      <span class="mono" style="font-size:9.5px;font-weight:700;color:var(--muted);">STYLE (5)</span>
+                      <div style="display:flex;gap:5px;">
+                        <label style="padding:3px 8px;border-radius:7px;background:var(--surface-soft);border:1px solid var(--hairline);font-size:10px;font-weight:600;cursor:pointer;">+ 내 사진<input id="customPhotoIn" type="file" accept="image/*" class="hidden" /></label>
+                        <button id="btnResetPhoto" type="button" class="hidden" style="padding:3px 8px;border-radius:7px;background:var(--accent-tint);color:var(--accent);font-size:10px;font-weight:600;">기본</button>
+                      </div>
+                    </div>
+                    <div class="opt-grid-5">${STYLE_LIST.map((s) => `<button type="button" data-st="${s.key}" class="opt-btn">${s.label}</button>`).join('')}</div>
+                  </div>
+                  <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+                      <span class="mono" style="font-size:9.5px;font-weight:700;color:var(--muted);">RATIO (4)</span>
+                      <span id="ratioNote" class="mono" style="font-size:9.5px;color:var(--muted);"></span>
+                    </div>
+                    <div class="opt-grid-4">${['16:9', '4:3', '3:4', '9:16'].map((r) => `<button type="button" data-rt="${r}" class="opt-btn mono">${r}</button>`).join('')}</div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;padding-top:2px;">
+                <button id="btnSavePng" type="button" class="cta-primary">고화질 PNG 저장</button>
+                <button id="btnRetry" type="button" class="cta-ghost">${retryLabel}</button>
+              </div>
+            </div>`;
+          const pImg = $('oraclePreviewImg'), rNote = $('ratioNote'), rBtn = $('btnResetPhoto');
+          async function refresh() {
+            const isRec = prize.style === 'receipt', effR = isRec ? '3:4' : (prize.ratio || '16:9');
+            const dims = RATIO_DIMS[effR] || RATIO_DIMS['3:4'];
+            rNote.textContent = isRec ? '영수증 전용 3:4 · 1080×1440' : `${dims.w}×${dims.h}px`;
+            stage.querySelectorAll('[data-st]').forEach((b) => b.classList.toggle('active', b.dataset.st === prize.style));
+            stage.querySelectorAll('[data-rt]').forEach((b) => { b.classList.toggle('active', b.dataset.rt === effR); b.disabled = isRec && b.dataset.rt !== '3:4'; });
+            const blob = await renderOracle1Blob(prize, state.gacha.g1CustomBgImg);
+            if (!blob) return;
+            if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+            activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob); pImg.src = activeBlobUrl; persist();
+          }
+          stage.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => { prize.style = b.dataset.st; const s = STYLE_LIST.find((x) => x.key === prize.style); if (s) prize.ratio = s.defaultRatio; ASMR.playKeySwitch(); refresh(); }));
+          stage.querySelectorAll('[data-rt]').forEach((b) => b.addEventListener('click', () => { if (prize.style === 'receipt') return; prize.ratio = b.dataset.rt; ASMR.playKeySwitch(); refresh(); }));
+          $('customPhotoIn').addEventListener('change', (e) => {
+            const f = e.target.files && e.target.files[0]; if (!f) return;
+            const rd = new FileReader(); rd.onload = () => { const im = new Image(); im.onload = () => { state.gacha.g1CustomBgImg = im; if (prize.style === 'obsidian' || prize.style === 'receipt') prize.style = 'snap'; rBtn.classList.remove('hidden'); showToast('내 사진이 적용되었어요!'); refresh(); }; im.src = rd.result; };
+            rd.readAsDataURL(f); e.target.value = '';
+          });
+          rBtn.addEventListener('click', () => { state.gacha.g1CustomBgImg = null; rBtn.classList.add('hidden'); ASMR.playKeySwitch(); refresh(); });
+          $('btnSavePng').addEventListener('click', () => shareOrDownload(activeBlob, `molla-oracle-no${q.num}-${prize.style}.png`));
+          $('btnRetry').addEventListener('click', closeHatchOnly);
+          await refresh();
+          return;
+        }
+
+        if (prize.kind === 'lumeria2') {
+          const rc = prize.receipt;
+          if (!prize.unlocked) {
+            stage.innerHTML = `
+              <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);color:#fff;font-size:10px;font-weight:700;">첫 1회 무료 맛보기 · LUMERIA ARCHIVE</span>
+                <div style="width:100%;border-radius:22px;background:#fff;color:var(--ink);padding:22px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:12px;">
+                    <span>${rc.profileLabelKr || rc.profileLabel}</span><b style="color:var(--ink);">${rc.title}</b>
+                  </div>
+                  ${rc.quickLine ? `<p style="margin:0 0 10px;font-size:19px;font-weight:700;line-height:1.45;">“${rc.quickLine}”</p>` : ''}
+                  <p class="serif" style="margin:0;font-size:15px;line-height:1.7;color:#2D313B;">${rc.footerLine}</p>
+                  <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--hairline);font-size:11.5px;color:#4B5563;">
+                    이 운세를 <b style="color:var(--ink);">실제 아트워크 일러스트 + 바코드</b>가 담긴 1080×1640 영수증으로 인화할 수 있어요.
+                  </div>
+                </div>
+                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+                  <button id="btnUnlock2" type="button" class="cta-primary" style="width:100%;padding:13px;">₩300으로 이미지 버전 받기</button>
+                  <button id="btnRetry" type="button" class="cta-ghost" style="width:100%;">${retryLabel}</button>
+                </div>
+              </div>`;
+            $('btnUnlock2').addEventListener('click', () => {
+              if (state.balance < 300) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openChargeModal(); return; }
+              state.balance -= 300; prize.unlocked = true; syncBalancesAndBadges(); ASMR.playHatchChime(true); showToast('₩300 결제 완료 · 일러스트 영수증을 출력했어요!'); renderPrizeReveal(prize);
+            });
+            $('btnRetry').addEventListener('click', closeHatchOnly);
+            return;
+          }
+
+          stage.innerHTML = `
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:10px;font-weight:700;">LUMERIA ARCHIVE · ${rc.profileLabelKr || rc.profileLabel}</span>
+              <div style="width:100%;max-width:330px;border-radius:20px;background:#E8EBF1;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,0.34);display:flex;justify-content:center;min-height:240px;">
+                <img id="lumeriaPreviewImg" alt="LUMERIA ARCHIVE 영수증" style="max-width:100%;max-height:60dvh;width:auto;height:auto;border-radius:12px;box-shadow:0 8px 20px rgba(17,18,21,0.16);" />
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button id="btnSavePng" type="button" class="cta-primary">고화질 PNG 저장</button>
+                <button id="btnRetry" type="button" class="cta-ghost">${retryLabel}</button>
+              </div>
+            </div>`;
+          const blob = await renderLumeria2Blob(rc);
+          if (blob) { activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob); $('lumeriaPreviewImg').src = activeBlobUrl; }
+          $('btnSavePng').addEventListener('click', () => shareOrDownload(activeBlob, `lumeria-${rc.day}-${rc.cardId}.png`));
+          $('btnRetry').addEventListener('click', closeHatchOnly);
+          return;
+        }
+
+        // 3호기: INDIE LP
+        stage.innerHTML = `
+          <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+            <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:10px;font-weight:700;">${prize.rarity} · INDIE VINYL</span>
+            <div style="width:100%;max-width:320px;border-radius:20px;background:#fff;color:var(--ink);padding:18px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+              <div style="display:flex;align-items:center;gap:14px;">
+                <div style="width:76px;height:76px;border-radius:999px;background:#111215;display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:spinSlow 5s linear infinite;">
+                  <div style="width:26px;height:26px;border-radius:999px;background:var(--accent);border:2px solid #fff;"></div>
+                </div>
+                <div style="min-width:0;">
+                  <div class="mono" style="font-size:9.5px;color:var(--muted);">MOLLA RECORDS · ${prize.bpm} BPM</div>
+                  <div style="font-size:15px;font-weight:800;margin-top:2px;">${prize.title}</div>
+                  <div class="mono" style="font-size:10px;color:var(--accent);margin-top:2px;">${prize.band}</div>
+                </div>
+              </div>
+              <p style="font-size:11.5px;color:var(--muted);margin:12px 0 0;font-style:italic;">"${prize.quote}"</p>
+              <div class="mono" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--hairline);font-size:10px;display:flex;flex-direction:column;gap:3px;">
+                ${prize.tracks.map((t) => `<div>${t}</div>`).join('')}
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button id="btnSavePng" type="button" class="cta-primary">고화질 PNG 저장</button>
+              <button id="btnRetry" type="button" class="cta-ghost">${retryLabel}</button>
+            </div>
+          </div>`;
+        $('btnSavePng').addEventListener('click', () => {
+          const c = document.createElement('canvas'); c.width = 1080; c.height = 1080; const ctx = c.getContext('2d');
+          ctx.fillStyle = '#F6F7F9'; ctx.fillRect(0, 0, 1080, 1080);
+          ctx.fillStyle = '#111215'; ctx.beginPath(); ctx.arc(540, 440, 260, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2B50FF';
+          ctx.beginPath(); ctx.arc(540, 440, 86, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(540, 440, 22, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#111215'; ctx.textAlign = 'center'; ctx.font = '800 54px Inter, sans-serif'; ctx.fillText(prize.title, 540, 820);
+          ctx.fillStyle = '#6C727F'; ctx.font = '600 28px IBM Plex Mono, monospace'; ctx.fillText(`${prize.band} · ${prize.bpm} BPM`, 540, 880);
+          c.toBlob((b) => shareOrDownload(b, `molla-lp-${prize.serial}.png`), 'image/png', 1.0);
+        });
+        $('btnRetry').addEventListener('click', closeHatchOnly);
+      }
+
+      // ── 9. Web Tools Lab & Mini Shop ──
+      $('btnOpenTools').addEventListener('click', () => {
+        ASMR.playKeySwitch();
+        $('toolsBody').innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <label style="display:block;padding:10px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--hairline);text-align:center;font-size:12px;font-weight:600;cursor:pointer;">
+              이미지 업로드 (픽셀↔원본 분할 변환기)
+              <input id="pixFile" type="file" accept="image/*" class="hidden" />
+            </label>
+            <canvas id="pixCv" width="360" height="210" style="width:100%;border-radius:12px;border:1px solid var(--hairline);background:var(--surface-soft);"></canvas>
+            <div style="display:flex;align-items:center;gap:8px;" class="mono"><span style="font-size:10px;width:44px;">SPLIT</span><input id="pixSplit" type="range" min="0" max="100" value="50" style="flex:1;" /></div>
+            <div style="display:flex;align-items:center;gap:8px;" class="mono"><span style="font-size:10px;width:44px;">PIXEL</span><input id="pixSize" type="range" min="4" max="24" value="10" style="flex:1;" /></div>
+            <button id="pixSave" type="button" class="cta-primary" style="width:100%;">변환 PNG 저장</button>
+          </div>`;
+        const cv = $('pixCv'), cx = cv.getContext('2d'); let im = null;
+        function drawP() {
+          const sp = Number($('pixSplit').value) / 100, sz = Number($('pixSize').value);
+          cx.clearRect(0, 0, cv.width, cv.height);
+          if (!im) { cx.fillStyle = '#6C727F'; cx.font = '600 11px IBM Plex Mono, monospace'; cx.textAlign = 'center'; cx.fillText('UPLOAD IMAGE TO PIXELATE', cv.width / 2, cv.height / 2); return; }
+          cx.drawImage(im, 0, 0, cv.width, cv.height);
+          const off = document.createElement('canvas'); off.width = Math.max(8, Math.round(cv.width / sz)); off.height = Math.max(8, Math.round(cv.height / sz));
+          off.getContext('2d').drawImage(im, 0, 0, off.width, off.height);
+          cx.save(); cx.beginPath(); cx.rect(0, 0, cv.width * sp, cv.height); cx.clip(); cx.imageSmoothingEnabled = false; cx.drawImage(off, 0, 0, cv.width, cv.height); cx.restore();
+          cx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim(); cx.fillRect(cv.width * sp - 1, 0, 2, cv.height);
+        }
+        drawP();
+        $('pixFile').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (!f) return; const img = new Image(); img.onload = () => { im = img; drawP(); }; img.src = URL.createObjectURL(f); });
+        $('pixSplit').addEventListener('input', drawP); $('pixSize').addEventListener('input', drawP);
+        $('pixSave').addEventListener('click', () => cv.toBlob((b) => shareOrDownload(b, 'molla-pixel.png'), 'image/png', 1.0));
+        $('toolsModal').classList.add('open');
+      });
+
+      $('btnOpenShop').addEventListener('click', () => {
+        ASMR.playKeySwitch();
+        $('shopBody').innerHTML = [
+          { name: 'MOLLA 90s 필름·애니 카드 번들 (12페어)', price: '₩3,900', tag: 'DIGITAL PACK' },
+          { name: 'LUMERIA 16종 아트워크 월페이퍼 팩', price: '₩2,900', tag: 'WALLPAPER' },
+          { name: '1:1 브랜드 미니몰라 좌판 커스텀 의뢰', price: '문의', tag: 'CUSTOM' }
+        ].map((it) => `
+          <div style="padding:13px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">${it.name}</div>
+              <div class="mono" style="font-size:10px;color:var(--muted);margin-top:3px;">${it.tag} · ${it.price}</div>
+            </div>
+            <button type="button" class="shop-add" style="padding:7px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;flex-shrink:0;">담기</button>
+          </div>`).join('');
+        $('shopBody').querySelectorAll('.shop-add').forEach((b) => b.addEventListener('click', () => { ASMR.playKeySwitch(); showToast('미니 숍 장바구니에 담겼습니다.'); }));
+        $('shopModal').classList.add('open');
+      });
+
+      // ── Init ──
+      $('heroTitleText').textContent = state.title;
+      $('heroBioText').textContent = state.bio;
+      $('heroCoverImg').src = state.cover;
+      applyAccent(state.accent);
+      syncBalancesAndBadges();
+    })();
+  </script>
+</body>
+</html>
