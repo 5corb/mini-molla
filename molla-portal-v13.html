@@ -1053,6 +1053,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      will-change: transform;
+    }
+    @keyframes capsuleShortWobble {
+      0%   { transform: rotate(0deg) translate3d(0, 0, 0) scale(1); }
+      22%  { transform: rotate(-9.5deg) translate3d(-4px, -2px, 0) scale(1.02); }
+      48%  { transform: rotate(8.5deg) translate3d(4px, -2px, 0) scale(1.03); }
+      74%  { transform: rotate(-4.5deg) translate3d(-2px, -1px, 0) scale(1.02); }
+      100% { transform: rotate(0deg) translate3d(0, 0, 0) scale(1.04); }
+    }
+    .calm-split-stage.is-wobbling {
+      animation: capsuleShortWobble 0.42s cubic-bezier(0.26, 0.88, 0.34, 1) forwards;
     }
     .split-half {
       position: absolute;
@@ -2882,11 +2893,11 @@
             }
           }
 
-          // Short 2-beat wobble (0.35s) -> soft pop (0.17s) = 0.52s total
+          // Short 2-beat wobble (0.42s) -> soft pop (0.18s) = 0.60s total
           if (droppedBall && droppedBall.state === 'popping') {
             const prevT = droppedBall.popT;
-            droppedBall.popT = Math.min(1, droppedBall.popT + dt / 0.52);
-            if (prevT < 0.34 && droppedBall.popT >= 0.34) {
+            droppedBall.popT = Math.min(1, droppedBall.popT + dt / 0.60);
+            if (prevT < 0.35 && droppedBall.popT >= 0.35) {
               ASMR.softTick();
             }
             if (droppedBall.popT >= 1 && droppedBall.onPopDone) {
@@ -2968,22 +2979,23 @@
           if (droppedBall) {
             const db = droppedBall;
             const popT = db.state === 'popping' ? db.popT : 0;
-            let scale = 1, alpha = 1, xOff = 0, rotOff = 0;
+            let scale = 1, alpha = 1, xOff = 0, yOff = 0, rotOff = 0;
             if (db.state === 'popping') {
-              if (popT < 0.68) {
-                const w = popT / 0.68;
-                const damp = 1 - w * 0.42;
+              if (popT < 0.70) {
+                const w = popT / 0.70;
+                const damp = 1 - w * 0.38;
                 const osc = Math.sin(w * Math.PI * 2.5);
-                rotOff = osc * 0.16 * damp;
-                xOff = osc * 2.8 * damp;
-                scale = 1 + 0.035 * Math.sin(w * Math.PI);
+                rotOff = osc * 0.28 * damp;
+                xOff = osc * 5.2 * damp;
+                yOff = -Math.abs(osc) * 3.4 * damp;
+                scale = 1 + 0.045 * Math.sin(w * Math.PI);
               } else {
-                const p = (popT - 0.68) / 0.32;
-                scale = 1 + 0.11 * Math.sin(p * Math.PI * 0.65) - 0.05 * p;
+                const p = (popT - 0.70) / 0.30;
+                scale = 1 + 0.13 * Math.sin(p * Math.PI * 0.65) - 0.05 * p;
                 alpha = Math.max(0, 1 - p * p);
               }
             }
-            const heightAbove = Math.max(0, geom.landY - db.y);
+            const heightAbove = Math.max(0, geom.landY - (db.y + yOff));
             const shadowFactor = Math.max(0.22, 1 - heightAbove / 140);
 
             // Delicate soft contact shadow on pure white floor (zero white disc/box!)
@@ -2999,7 +3011,7 @@
             ctx.fill();
             ctx.restore();
 
-            drawStudioSphere(db.x + xOff, db.y, db.r * 1.05, db.angle + rotOff, db.mat, scale, alpha);
+            drawStudioSphere(db.x + xOff, db.y + yOff, db.r * 1.05, db.angle + rotOff, db.mat, scale, alpha);
           }
         }
 
@@ -3545,11 +3557,11 @@
           return;
         }
 
-        // 1호기: 깔끔한 누끼 캡슐이 실제 이음새를 따라 조용히 반으로 미끄러져 열리는 미니멀 오픈
+        // 1호기: 누끼 캡슐이 톡-톡 짧게 흔들린 뒤 이음새를 따라 스윽 반으로 열리는 미니멀 오픈
         const cutoutSrc = './assets/v13/oracle-pill-cutout.png';
         const stage = $('hatchStage');
         stage.innerHTML = `
-          <div id="calmSplitStage" class="calm-split-stage" style="width:94px;height:124px;">
+          <div id="calmSplitStage" class="calm-split-stage is-wobbling" style="width:94px;height:124px;">
             <img src="${cutoutSrc}" alt="캡슐 상단" class="split-half split-half-top" />
             <img src="${cutoutSrc}" alt="캡슐 하단" class="split-half split-half-bot" />
             <div class="split-seam-glow"></div>
@@ -3557,15 +3569,20 @@
         $('hatchOverlay').classList.add('open');
         ASMR.softTick();
 
+        setTimeout(() => { ASMR.softTick(); }, 195);
+
         setTimeout(() => {
           const splitEl = $('calmSplitStage');
-          if (splitEl) splitEl.classList.add('is-opening');
+          if (splitEl) {
+            splitEl.classList.remove('is-wobbling');
+            splitEl.classList.add('is-opening');
+          }
           ASMR.chime();
-        }, 120);
+        }, 420);
 
         setTimeout(() => {
           commitAndReveal();
-        }, 560);
+        }, 840);
       }
 
       async function renderPrizeReveal(prize) {
