@@ -22678,13 +22678,6 @@ var cards = Object.freeze({
       label: "\uBC14\uB2F7\uAC00 \uAF43\uBC2D \uC704 \uC720\uB9AC\uAD6C\uC2AC",
       quick: "\uC624\uB298\uC740 \uD30C\uB3C4\uB3C4 \uC7AC\uCD09 \uC548 \uD574.",
       footer: "굳이 속도를 끌어올리지 않아도 하루는 잘 흘러갑니다. 지금의 잔잔한 리듬을 깨지 마세요."
-    },
-    {
-      id: "pace-tea",
-      file: "pace-tea.png",
-      label: "창가에서 천천히 우러나는 차와 모래시계",
-      quick: "우러날 시간은 줄여지지 않아.",
-      footer: "억지로 빨리 끝낸다고 더 잘 풀리진 않습니다. 오늘은 내 숨이 편한 속도를 그대로 유지해 보세요."
     }
   ],
   claim: [
@@ -22701,13 +22694,6 @@ var cards = Object.freeze({
       label: "\uCC3D\uAC00\uC758 \uD53D\uC140 \uC800\uC6B8",
       quick: "\uB098\uB3C4 \uC800\uC6B8 \uD55C\uCABD\uC5D0 \uC62C\uB824\uC918.",
       footer: "상대 사정만 얹어두면 저울은 금세 기웁니다. 오늘은 내 기준과 피로도도 같은 무게로 올려두세요."
-    },
-    {
-      id: "claim-seat",
-      file: "claim-seat.png",
-      label: "햇살 드는 카페 창가 자리의 커피와 노트",
-      quick: "여기, 내가 먼저 앉은 자리.",
-      footer: "늘 양보하다 보면 정작 내가 쉴 자리가 사라집니다. 오늘은 내가 먼저 앉고 싶은 쪽을 고르세요."
     }
   ],
   express: [
@@ -22724,13 +22710,6 @@ var cards = Object.freeze({
       label: "\uB864\uB7EC\uB97C \uD0C0\uACE0 \uB2EC\uB824\uAC00\uB294 \uC2A4\uD2F0\uCEE4",
       quick: "\uB9D8\uC5D0 \uB4E4\uBA74 \uC77C\uB2E8 \uBD99\uC774\uB294 \uAC70\uC57C.",
       footer: "\uB9C8\uC74C\uC774 \uAC00\uB294 \uAC83\uC744 \uAC00\uAE4C\uC6B4 \uACF3\uC5D0 \uD558\uB098 \uB4DC\uB7EC\uB0B4 \uBCF4\uC138\uC694. \uC791\uC740 \uCDE8\uD5A5\uB3C4 \uCDA9\uBD84\uD788 \uC790\uAE30\uC18C\uAC1C\uAC00 \uB429\uB2C8\uB2E4."
-    },
-    {
-      id: "express-ribbon",
-      file: "express-ribbon.png",
-      label: "캔버스 가방 손잡이의 빨간 벨벳 리본",
-      quick: "무채색이어도 리본 하나쯤은.",
-      footer: "전부 다 바꿀 필요는 없습니다. 오늘 내 취향이 묻어나는 작은 포인트 하나만 꺼내 보세요."
     }
   ],
   change: [
