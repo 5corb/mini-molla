@@ -637,9 +637,9 @@
       height: 92%;
       width: auto;
       object-fit: contain;
-      filter: blur(11.5px) saturate(1.22);
-      -webkit-filter: blur(11.5px) saturate(1.22);
-      opacity: 0.88;
+      filter: blur(16.5px) saturate(1.15);
+      -webkit-filter: blur(16.5px) saturate(1.15);
+      opacity: 0.62;
       transform: scale(1.02);
       user-select: none;
       pointer-events: none;
@@ -648,15 +648,16 @@
       position: absolute;
       inset: 0;
       background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.24) 100%),
         repeating-linear-gradient(
           90deg,
-          rgba(255, 255, 255, 0.52) 0px,
-          rgba(255, 255, 255, 0.06) 4px,
-          rgba(192, 202, 218, 0.18) 8px,
-          rgba(255, 255, 255, 0.40) 11px
+          rgba(255, 255, 255, 0.72) 0px,
+          rgba(255, 255, 255, 0.16) 4px,
+          rgba(190, 200, 216, 0.26) 8px,
+          rgba(255, 255, 255, 0.56) 11px
         );
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       pointer-events: none;
     }
 
@@ -2881,9 +2882,13 @@
             }
           }
 
-          // Pop-out micro-animation for ultra-clean 2호기 ball-only reveal
+          // Short 2-beat wobble (0.35s) -> soft pop (0.17s) = 0.52s total
           if (droppedBall && droppedBall.state === 'popping') {
-            droppedBall.popT = Math.min(1, droppedBall.popT + dt / 0.21);
+            const prevT = droppedBall.popT;
+            droppedBall.popT = Math.min(1, droppedBall.popT + dt / 0.52);
+            if (prevT < 0.34 && droppedBall.popT >= 0.34) {
+              ASMR.softTick();
+            }
             if (droppedBall.popT >= 1 && droppedBall.onPopDone) {
               const cb = droppedBall.onPopDone;
               droppedBall.onPopDone = null;
@@ -2959,29 +2964,42 @@
           ctx.stroke();
           ctx.restore();
 
-          // 4) Dropped pure 3D ball ONLY (NO white pedestal disc — just crisp contact shadow + pure rolling sphere!)
+          // 4) Dropped pure 3D ball ONLY (short 2-beat wobble then soft pop!)
           if (droppedBall) {
             const db = droppedBall;
             const popT = db.state === 'popping' ? db.popT : 0;
-            const scale = 1 + popT * 0.14;
-            const alpha = 1 - popT;
+            let scale = 1, alpha = 1, xOff = 0, rotOff = 0;
+            if (db.state === 'popping') {
+              if (popT < 0.68) {
+                const w = popT / 0.68;
+                const damp = 1 - w * 0.42;
+                const osc = Math.sin(w * Math.PI * 2.5);
+                rotOff = osc * 0.16 * damp;
+                xOff = osc * 2.8 * damp;
+                scale = 1 + 0.035 * Math.sin(w * Math.PI);
+              } else {
+                const p = (popT - 0.68) / 0.32;
+                scale = 1 + 0.11 * Math.sin(p * Math.PI * 0.65) - 0.05 * p;
+                alpha = Math.max(0, 1 - p * p);
+              }
+            }
             const heightAbove = Math.max(0, geom.landY - db.y);
             const shadowFactor = Math.max(0.22, 1 - heightAbove / 140);
 
             // Delicate soft contact shadow on pure white floor (zero white disc/box!)
             ctx.save();
             ctx.globalAlpha = 0.22 * shadowFactor * alpha;
-            const sg = ctx.createRadialGradient(db.x, geom.landY + db.r * 0.94, 1, db.x, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor);
+            const sg = ctx.createRadialGradient(db.x + xOff, geom.landY + db.r * 0.94, 1, db.x + xOff, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor);
             sg.addColorStop(0, 'rgba(20, 24, 34, 0.85)');
             sg.addColorStop(0.55, 'rgba(20, 24, 34, 0.22)');
             sg.addColorStop(1, 'rgba(20, 24, 34, 0)');
             ctx.fillStyle = sg;
             ctx.beginPath();
-            ctx.ellipse(db.x, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor, db.r * 0.3 * shadowFactor, 0, 0, Math.PI * 2);
+            ctx.ellipse(db.x + xOff, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor, db.r * 0.3 * shadowFactor, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.restore();
 
-            drawStudioSphere(db.x, db.y, db.r * 1.05, db.angle, db.mat, scale, alpha);
+            drawStudioSphere(db.x + xOff, db.y, db.r * 1.05, db.angle + rotOff, db.mat, scale, alpha);
           }
         }
 
