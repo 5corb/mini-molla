@@ -1195,17 +1195,19 @@
     }
     .rx-info-pop {
       position: absolute;
-      top: calc(100% + 8px);
+      top: calc(100% + 7px);
       left: 50%;
-      transform: translateX(-50%) translateY(-5px);
-      width: 268px;
-      padding: 12px 14px;
-      border-radius: 13px;
+      transform: translateX(-50%) translateY(-4px);
+      width: max-content;
+      min-width: 196px;
+      max-width: 244px;
+      padding: 8px 11px;
+      border-radius: 10px;
       background: rgba(22, 24, 30, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.44);
       text-align: left;
       opacity: 0;
       visibility: hidden;
@@ -3791,15 +3793,12 @@
                 <span class="rx-info-i" aria-hidden="true">i</span>
               </button>
               <div id="rxInfoPop" class="rx-info-pop" role="dialog" aria-label="처방 계산 기준">
-                <div class="mono" style="display:flex;align-items:center;justify-content:space-between;font-size:9px;color:rgba(255,255,255,0.48);letter-spacing:0.06em;margin-bottom:6px;">
+                <div class="mono" style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:8px;color:rgba(255,255,255,0.46);letter-spacing:0.06em;margin-bottom:4px;">
                   <span>TODAY'S CHART</span>
                   <span>${formulaHeaderRight}</span>
                 </div>
-                <div style="font-size:11.5px;font-weight:500;color:#FFFFFF;line-height:1.5;word-break:keep-all;">
+                <div style="font-size:10px;font-weight:400;color:rgba(255,255,255,0.92);line-height:1.45;word-break:keep-all;">
                   ${formulaChartLine}
-                </div>
-                <div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,0.14);font-size:10.5px;color:rgba(255,255,255,0.68);line-height:1.5;word-break:keep-all;">
-                  사주 4기둥 · 출생 차트 · 오늘의 일진과 트랜짓 반영
                 </div>
               </div>
             </div>`;
