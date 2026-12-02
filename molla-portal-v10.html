@@ -2379,10 +2379,10 @@
           const bdDisp = (state.gacha.g2BirthDate || '1997-08-22').replace(/-/g, '.');
           const btDisp = state.gacha.g2UnknownTime ? '시각 모름' : (state.gacha.g2BirthTime || '12:00');
           const cityObj = CITIES.find((c) => c.val === state.gacha.g2City) || CITIES[0];
-          const dayShort = (state.gacha.g2Day || kstToday).slice(5).replace('-', '.');
-          const dayPrefix = (state.gacha.g2Day === kstToday) ? '오늘' : '기준';
+          const todayDot = kstToday.replace(/-/g, '.');
+          state.gacha.g2Day = kstToday;
           formHtml = `
-            <div class="personal-box">
+            <div class="personal-box" style="gap:7px;">
               <div class="g2-row-top">
                 <div style="min-width:0;">
                   <div class="g2-label-bar">
@@ -2408,16 +2408,14 @@
               </div>
               <div class="g2-row-bot">
                 <input id="g2NickIn" type="text" maxlength="12" value="${(state.gacha.g2Nickname || '').replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="ios-input" style="flex:1;min-width:0;font-size:12.5px;" />
-                <div class="dt-field" style="width:64px;flex-shrink:0;padding:0 8px;">
+                <div class="dt-field" style="width:76px;flex-shrink:0;padding:0 9px;">
                   <span id="g2CityVal" class="dt-val sans">${cityObj.label}</span>
                   <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                   <select id="g2City" class="dt-native" aria-label="출생 지역">${CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
                 </div>
-                <div class="dt-field" style="width:100px;flex-shrink:0;padding:0 8px;" title="발행 기준일 변경">
-                  <span id="g2DayVal" class="dt-val" style="font-size:11px;"><span style="font-family:var(--font-sans);color:var(--muted);font-weight:500;margin-right:3px;">${dayPrefix}</span>${dayShort}</span>
-                  <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                  <input id="g2Day" type="date" value="${state.gacha.g2Day}" class="dt-native" aria-label="발행 기준일" />
-                </div>
+              </div>
+              <div class="mono" style="display:flex;justify-content:flex-end;font-size:10px;color:var(--muted);line-height:1;padding:1px 2px 0;">
+                발행일 ${todayDot}
               </div>
             </div>`;
         } else {
@@ -2536,15 +2534,6 @@
           const found = CITIES.find((c) => c.val === e.target.value);
           if ($('g2CityVal') && found) $('g2CityVal').textContent = found.label;
         });
-        if ($('g2Day')) {
-          $('g2Day').addEventListener('change', (e) => {
-            if (!e.target.value) return;
-            state.gacha.g2Day = e.target.value;
-            const p = e.target.value === kstToday ? '오늘' : '기준';
-            if ($('g2DayVal')) $('g2DayVal').innerHTML = `<span style="font-family:var(--font-sans);color:var(--muted);font-weight:500;margin-right:3px;">${p}</span>${e.target.value.slice(5).replace('-', '.')}`;
-          });
-          $('g2Day').addEventListener('click', (e) => { try { e.target.showPicker && e.target.showPicker(); } catch (err) {} });
-        }
         root.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('click', () => { state.gacha.lpMood = b.dataset.mood; ASMR.playKeySwitch(); renderShowroom(); }));
 
         // Living Gently Rolling 3D Capsules inside Acrylic Dome

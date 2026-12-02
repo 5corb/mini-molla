@@ -437,7 +437,7 @@
       <section class="bg-white border border-hairline rounded-2xl p-3 space-y-2">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[10px] font-semibold tracking-wider text-ink">DAILY RECEIPT · 오늘의 처방 영수증</span>
-          <span class="font-mono text-[10px] text-muted">일주 × 점성술</span>
+          <span id="issueDayText" class="font-mono text-[10px] text-muted">발행일</span>
         </div>
 
         <div class="g2-row-top">
@@ -469,7 +469,7 @@
 
         <div class="g2-row-bot">
           <input id="nicknameInput" type="text" maxlength="12" placeholder="닉네임 (선택)" class="flex-1 min-w-0 h-[36px] px-2.5 rounded-[10px] bg-coolBg border border-hairline text-[12.5px] text-ink outline-none focus:border-ink focus:bg-white" />
-          <div class="dt-field shrink-0" style="width:64px;padding:0 8px;">
+          <div class="dt-field shrink-0" style="width:76px;padding:0 9px;">
             <span id="cityVal" class="dt-val sans">서울</span>
             <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             <select id="citySelect" class="dt-native" aria-label="출생 지역">
@@ -481,11 +481,6 @@
               <option value="36.3504,127.3845">대전</option>
               <option value="33.4996,126.5312">제주</option>
             </select>
-          </div>
-          <div class="dt-field shrink-0" style="width:100px;padding:0 8px;" title="발행 기준일 변경">
-            <span id="issueDayVal" class="dt-val" style="font-size:11px;">오늘</span>
-            <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            <input id="issueDayInput" type="date" class="dt-native" aria-label="발행 기준일" />
           </div>
         </div>
       </section>
@@ -654,7 +649,7 @@
     };
 
     const kstToday = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul', dateStyle: 'short' }).format(new Date());
-    $('issueDayInput').value = kstToday;
+    $('issueDayText').textContent = `발행일 ${kstToday.replace(/-/g, '.')}`;
 
     function persist() {
       try {
@@ -1103,9 +1098,9 @@
         return;
       }
       const birthDate = $('birthDateInput').value;
-      const day = $('issueDayInput').value || kstToday;
+      const day = kstToday;
       if (!birthDate) { showToast('생년월일을 입력해 주세요.'); return; }
-      if (birthDate > day) { showToast('생년월일이 발행 기준일보다 늦을 수 없어요.'); return; }
+      if (birthDate > day) { showToast('생년월일이 오늘 날짜보다 늦을 수 없어요.'); return; }
 
       autoSpinning = true;
       const step = () => {
@@ -1158,7 +1153,7 @@
       const unknownTime = $('unknownTimeChk').checked;
       const birthTime = unknownTime ? undefined : ($('birthTimeInput').value || undefined);
       const [lat, lng] = $('citySelect').value.split(',').map(Number);
-      const day = $('issueDayInput').value || kstToday;
+      const day = kstToday;
 
       let receipt;
       try {
@@ -1307,7 +1302,6 @@
       const bd = $('birthDateInput').value || '1997-08-22';
       const bt = $('birthTimeInput').value || '12:00';
       const unk = $('unknownTimeChk').checked;
-      const dayVal = $('issueDayInput').value || kstToday;
       const citySel = $('citySelect');
       $('birthDateVal').textContent = bd.replace(/-/g, '.');
       $('birthTimeVal').textContent = unk ? '시각 모름' : bt;
@@ -1316,10 +1310,8 @@
       $('unknownTimePill').classList.toggle('active', unk);
       $('birthTimeInput').disabled = unk;
       $('cityVal').textContent = citySel.options[citySel.selectedIndex]?.text || '서울';
-      const pref = dayVal === kstToday ? '오늘' : '기준';
-      $('issueDayVal').innerHTML = `<span class="font-sans text-muted font-medium mr-1">${pref}</span>${dayVal.slice(5).replace('-', '.')}`;
     }
-    ['birthDateInput', 'birthTimeInput', 'issueDayInput'].forEach((id) => {
+    ['birthDateInput', 'birthTimeInput'].forEach((id) => {
       $(id).addEventListener('change', syncG2FormLabels);
       $(id).addEventListener('click', (e) => { try { e.target.showPicker && e.target.showPicker(); } catch (err) {} });
     });
