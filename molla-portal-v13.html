@@ -8,7 +8,7 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-pure: #FFFFFF;
@@ -280,18 +280,92 @@
     }
 
     /* ==========================================
-       SCREEN 2: EXACT IMG_3092.JPEG CIRCLED TABS
-       (With live Font A / Font B switcher!)
+       SCREEN 2: BIG PASTEL TITLE (IMG_3091) &
+       HOVER/TOUCH REVEAL MENU TRAY (IMG_3092)
     =========================================== */
+    .gacha-top-zone {
+      position: relative;
+      z-index: 25;
+      flex-shrink: 0;
+    }
+
+    .hero-title-trigger {
+      width: 100%;
+      padding: 6px 20px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .hero-pastel-title {
+      display: block;
+      height: 76px;
+      width: auto;
+      max-width: 248px;
+      object-fit: contain;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .hero-title-trigger:active .hero-pastel-title { transform: scale(0.97); }
+
+    .hover-menu-tray {
+      position: absolute;
+      top: 48px;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(20, 21, 24, 0.06);
+      box-shadow: 0 14px 32px rgba(18, 22, 32, 0.08);
+      padding: 8px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.22s ease;
+      z-index: 30;
+    }
+    .gacha-top-zone.menu-open .hover-menu-tray {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
     .tabs-strip {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 0 10px 2px;
-      flex-shrink: 0;
-      z-index: 5;
+      width: 100%;
     }
+
+    .tray-utility-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .tray-mini-btn {
+      height: 24px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid #E6E8EE;
+      background: #FAFAFC;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: #646A75;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .tray-mini-btn:active { transform: scale(0.95); }
 
     .doodle-tab {
       position: relative;
@@ -310,7 +384,7 @@
 
     .doodle-tab img {
       display: block;
-      height: 58px;
+      height: 56px;
       width: auto;
       object-fit: contain;
     }
@@ -322,7 +396,7 @@
       align-items: center;
       justify-content: center;
       font-family: 'Patrick Hand', 'Gaegu', cursive;
-      font-size: 21.5px;
+      font-size: 21px;
       font-weight: 600;
       color: #141518;
       letter-spacing: 0.01em;
@@ -334,7 +408,7 @@
     .tabs-strip.mode-hand .tab-hand-overlay { opacity: 1; }
 
     .whisper-row {
-      height: 22px;
+      height: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -345,16 +419,16 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 2.5px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 500;
-      color: #7D838E;
-      background: rgba(20, 21, 24, 0.035);
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 400;
+      color: #8D929C;
+      background: rgba(20, 21, 24, 0.03);
       transition: background 0.16s ease, color 0.16s ease;
     }
-    .whisper-pill:hover { background: rgba(20, 21, 24, 0.07); color: var(--ink); }
+    .whisper-pill:hover { background: rgba(20, 21, 24, 0.065); color: var(--ink); }
 
     /* ==========================================
        SCREEN 2: FRAMELESS REAL-ASSET DISPENSERS
@@ -371,7 +445,7 @@
     }
 
     .dispenser-mount {
-      height: 266px;
+      height: 244px;
       width: 100%;
       display: flex;
       align-items: center;
@@ -380,14 +454,14 @@
     }
 
     .asset-petri {
-      width: 244px;
-      height: 244px;
+      width: 234px;
+      height: 234px;
       object-fit: contain;
       will-change: transform;
     }
 
     .asset-tube {
-      height: 260px;
+      height: 242px;
       width: auto;
       object-fit: contain;
       transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
@@ -396,7 +470,7 @@
     .asset-tube.jostle-r { transform: translate(2.5px, -3px) rotate(1.2deg); }
 
     .asset-wire {
-      height: 256px;
+      height: 238px;
       width: auto;
       object-fit: contain;
       transition: transform 0.12s ease;
@@ -405,13 +479,13 @@
     .asset-wire.jostle-r { transform: translate(2px, -1.5px) rotate(0.8deg); }
 
     .drop-zone {
-      height: 98px;
+      height: 102px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      margin-top: -2px;
+      margin-top: 2px;
     }
 
     @keyframes heroDropPop {
@@ -424,33 +498,37 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
+      gap: 7px;
       animation: heroDropPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .drop-capsule-btn:active { transform: scale(0.95); }
 
     .drop-capsule-img {
       display: block;
-      height: 70px;
+      height: 68px;
       width: auto;
       object-fit: contain;
     }
 
     .tap-open-txt {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 500;
-      color: #464B54;
-      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 300;
+      color: #5C6069;
+      letter-spacing: 0.055em;
+      line-height: 1;
     }
 
     /* ==========================================
-       SCREEN 2: EXACT IMG_3084 360° BRUSHED CHROME DIAL
+       SCREEN 2: 1200px CNC BRUSHED CHROME DIAL (IMG_3091)
     =========================================== */
     .gacha-dial-dock {
       position: relative;
       width: 100%;
-      height: 198px;
+      height: 204px;
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -459,9 +537,9 @@
 
     .chrome-dial-wrap {
       position: absolute;
-      top: 14px;
-      width: 374px;
-      height: 374px;
+      top: 10px;
+      width: 398px;
+      height: 398px;
       border-radius: 50%;
       cursor: grab;
       touch-action: none;
@@ -480,18 +558,6 @@
       height: 100%;
       display: block;
       border-radius: 50%;
-    }
-    .chrome-orange-dot {
-      position: absolute;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 8.5px;
-      height: 8.5px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #FF8252 0%, #FF541C 62%, #BA2B02 100%);
-      box-shadow: inset 0 1px 1.5px rgba(0, 0, 0, 0.35), 0 1px 1.5px rgba(255, 255, 255, 0.8);
-      pointer-events: none;
     }
 
     .dial-hud-whisper {
@@ -848,17 +914,17 @@
         </button>
       </main>
 
-      <!-- Oversized Seamless 360° White-Silver Analog Wheel from IMG_3085 -->
+      <!-- Oversized 1200px CNC-Sharp White-Silver Analog Wheel (IMG_3085) -->
       <section class="home-wheel-dock" aria-label="메인 아날로그 휠">
         <div id="homeWheelWrap" class="home-wheel-wrap">
           <div id="homeWheelRotor" class="home-wheel-rotor">
-            <img src="./assets/v13/home-wheel-360.png" alt="아날로그 휠" />
-            <!-- Clean Circular Micro-Typography replacing AI gibberish -->
+            <img src="./assets/v13/home-wheel-hq.png" alt="아날로그 휠" />
+            <!-- Clean Circular Micro-Typography -->
             <svg class="home-wheel-arc-svg" viewBox="0 0 416 416" aria-hidden="true">
               <defs>
                 <path id="homeArcTextPath" d="M 73,208 A 135,135 0 1,1 343,208 A 135,135 0 1,1 73,208" />
               </defs>
-              <text font-family="'JetBrains Mono', monospace" font-size="8.4" font-weight="600" fill="#18191D" fill-opacity="0.72" letter-spacing="2.2">
+              <text font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="8.2" font-weight="500" fill="#18191D" fill-opacity="0.76" letter-spacing="2.2">
                 <textPath href="#homeArcTextPath" startOffset="7%">ORACLE · RECEIPT · STICKERS · MOLLA STUDIO · ANALOG DIAL · ARCHIVE ·</textPath>
               </text>
             </svg>
@@ -869,63 +935,73 @@
     </div>
 
     <!-- ======================================================
-         SCREEN 2: REAL-ASSET STUDIO GACHA PAGE
-         - Exact IMG_3092.jpeg circled menu tabs (Font A / B live toggle)
-         - Exact IMG_3091 / IMG_3084 / IMG_3083 studio dispensers & drops
-         - Exact IMG_3084 seamless 360° brushed stainless-steel gear dial
+         SCREEN 2: IMG_3091 GALLERY GACHA + HOVER/TOUCH MENU TRAY
     ======================================================= -->
     <div id="screenGacha" class="screen hidden-screen">
-      <header class="gacha-header">
-        <button id="btnBackHome" type="button" class="icon-btn" aria-label="메인으로 돌아가기">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
-        </button>
-
-        <div class="brand-wordmark" style="font-size:19.5px;">MOLLA.</div>
-
-        <div style="display:flex;align-items:center;gap:3px;">
-          <button id="btnFontCompare" type="button" class="font-toggle-btn" title="탭 글씨체 A(깔끔) / B(손글씨) 비교">Aa</button>
-          <button type="button" class="icon-btn sound-toggle-btn" style="width:30px;height:30px;" aria-label="사운드 토글">
-            <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            </svg>
-            <svg class="icon-sound-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <line x1="22" y1="9" x2="16" y2="15" />
-              <line x1="16" y1="9" x2="22" y2="15" />
+      <div id="gachaTopZone" class="gacha-top-zone">
+        <header class="gacha-header">
+          <button id="btnTopMenu" type="button" class="icon-btn" aria-label="메뉴 열기/닫기">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <line x1="4" y1="9.5" x2="20" y2="9.5" />
+              <line x1="4" y1="14.5" x2="20" y2="14.5" />
             </svg>
           </button>
-          <button type="button" class="icon-btn open-shelf-btn" style="width:30px;height:30px;" aria-label="보관함">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
-            </svg>
-            <span class="shelf-badge hidden">0</span>
-          </button>
+
+          <button id="btnBackHome" type="button" class="brand-wordmark" style="font-size:19.5px;" aria-label="메인으로">MOLLA.</button>
+
+          <div style="display:flex;align-items:center;gap:2px;">
+            <button type="button" class="icon-btn sound-toggle-btn" style="width:32px;height:32px;" aria-label="사운드 토글">
+              <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              </svg>
+              <svg class="icon-sound-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="22" y1="9" x2="16" y2="15" />
+                <line x1="16" y1="9" x2="22" y2="15" />
+              </svg>
+            </button>
+            <button type="button" class="icon-btn open-shelf-btn" style="width:32px;height:32px;" aria-label="보관함">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span class="shelf-badge hidden">0</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Hover / Touch Reveal Floating Menu Tray (Exact IMG_3092.jpeg Circled Tabs!) -->
+        <div id="hoverMenuTray" class="hover-menu-tray" aria-label="뽑기 메뉴">
+          <nav id="tabsStrip" class="tabs-strip">
+            <button type="button" class="doodle-tab active" data-tab="oracle">
+              <img id="tabImgOracle" src="./assets/v13/tab-oracle-sans.png" alt="oracle" />
+              <span class="tab-hand-overlay" style="padding-right:6px;">oracle</span>
+            </button>
+
+            <button type="button" class="doodle-tab" data-tab="receipt">
+              <img id="tabImgReceipt" src="./assets/v13/tab-receipt-sans.png" alt="receipt" />
+              <span class="tab-hand-overlay">receipt</span>
+            </button>
+
+            <button type="button" class="doodle-tab" data-tab="stickers">
+              <img id="tabImgStickers" src="./assets/v13/tab-stickers-sans.png" alt="stickers" />
+              <span class="tab-hand-overlay" style="padding-right:4px;">stickers</span>
+            </button>
+          </nav>
+
+          <div class="tray-utility-row">
+            <button id="btnTrayHome" type="button" class="tray-mini-btn">← 메인</button>
+            <button id="btnFontCompare" type="button" class="font-toggle-btn" title="탭 글씨체 A(깔끔) / B(손글씨) 비교">Aa·깔</button>
+          </div>
         </div>
-      </header>
 
-      <!-- Exact Circled IMG_3092.jpeg Menu Tabs (Live Font A/B Switchable!) -->
-      <nav id="tabsStrip" class="tabs-strip" aria-label="뽑기 메뉴">
-        <button type="button" class="doodle-tab active" data-tab="oracle">
-          <img id="tabImgOracle" src="./assets/v13/tab-oracle-sans.png" alt="oracle" />
-          <span class="tab-hand-overlay" style="padding-right:6px;">oracle</span>
+        <!-- Big Pastel Bubble Title right under MOLLA. (IMG_3091 style; hover/tap to peek menu!) -->
+        <button id="gachaTitleTrigger" type="button" class="hero-title-trigger" aria-label="메뉴 열기">
+          <img id="gachaHeroTitleImg" src="./assets/v13/title-oracle.png" alt="oracle" class="hero-pastel-title" />
         </button>
-
-        <button type="button" class="doodle-tab" data-tab="receipt">
-          <img id="tabImgReceipt" src="./assets/v13/tab-receipt-sans.png" alt="receipt" />
-          <span class="tab-hand-overlay">receipt</span>
-        </button>
-
-        <button type="button" class="doodle-tab" data-tab="stickers">
-          <img id="tabImgStickers" src="./assets/v13/tab-stickers-sans.png" alt="stickers" />
-          <span class="tab-hand-overlay" style="padding-right:4px;">stickers</span>
-        </button>
-      </nav>
+      </div>
 
       <!-- Whisper-quiet optional personalizer pill -->
       <div class="whisper-row">
@@ -941,13 +1017,12 @@
         <div id="dropZone" class="drop-zone"></div>
       </main>
 
-      <!-- Oversized Seamless 360° Brushed Stainless-Steel Serrated Gear Dial -->
+      <!-- Oversized 1200px CNC-Sharp Brushed Stainless-Steel Serrated Gear Dial (IMG_3091) -->
       <section class="gacha-dial-dock" aria-label="브러시드 크롬 기어 다이얼">
         <div id="dialHudWhisper" class="dial-hud-whisper">0%</div>
         <div id="chromeDialWrap" class="chrome-dial-wrap" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
           <div id="chromeDialRotor" class="chrome-dial-rotor">
-            <img src="./assets/v13/chrome-dial-360.png" alt="브러시드 크롬 기어 다이얼" />
-            <span class="chrome-orange-dot"></span>
+            <img src="./assets/v13/chrome-dial-hq.png" alt="브러시드 크롬 기어 다이얼" />
           </div>
         </div>
       </section>
@@ -1510,8 +1585,24 @@
         }
       }
 
+      const TITLE_ASSET_MAP = {
+        oracle:   { src: './assets/v13/title-oracle.png',   alt: 'oracle' },
+        receipt:  { src: './assets/v13/title-receipt.png',  alt: 'receipt' },
+        stickers: { src: './assets/v13/title-stickers.png', alt: 'stickers' }
+      };
+
+      const gachaTopZone = $('gachaTopZone');
+      function setTopMenuOpen(open) {
+        if (gachaTopZone) gachaTopZone.classList.toggle('menu-open', !!open);
+      }
+
       function renderDispenserAsset() {
         const mount = $('dispenserMount');
+        const tInfo = TITLE_ASSET_MAP[activeTab] || TITLE_ASSET_MAP.oracle;
+        if ($('gachaHeroTitleImg')) {
+          $('gachaHeroTitleImg').src = tInfo.src;
+          $('gachaHeroTitleImg').alt = tInfo.alt;
+        }
         if (activeTab === 'oracle') {
           mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/oracle-petri.png" alt="오라클 페트리 접시" class="asset-petri" />`;
         } else if (activeTab === 'receipt') {
@@ -1535,6 +1626,7 @@
       function enterGacha(tabName) {
         activeTab = tabName || TABS[selectedHomeIdx];
         document.querySelectorAll('.doodle-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
+        setTopMenuOpen(false);
         resetGachaStage();
         $('screenHome').classList.add('hidden-screen');
         $('screenGacha').classList.remove('hidden-screen');
@@ -1542,6 +1634,7 @@
       }
 
       function returnHome() {
+        setTopMenuOpen(false);
         $('screenGacha').classList.add('hidden-screen');
         $('screenHome').classList.remove('hidden-screen');
         ASMR.softTick();
@@ -1561,6 +1654,42 @@
       });
 
       $('btnBackHome').addEventListener('click', returnHome);
+      if ($('btnTrayHome')) $('btnTrayHome').addEventListener('click', returnHome);
+
+      // Seamless hover (desktop) + tap (mobile) reveal for top menu tray
+      let menuPinned = false;
+      let hoverOpenedAt = 0;
+      if (gachaTopZone) {
+        gachaTopZone.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse' && !gachaTopZone.classList.contains('menu-open')) {
+            setTopMenuOpen(true);
+            hoverOpenedAt = Date.now();
+          }
+        });
+        gachaTopZone.addEventListener('pointerleave', (e) => {
+          if (e.pointerType === 'mouse' && !menuPinned) setTopMenuOpen(false);
+        });
+      }
+      function toggleTopMenuFromClick(e) {
+        e.stopPropagation();
+        const isOpen = gachaTopZone.classList.contains('menu-open');
+        if (isOpen && Date.now() - hoverOpenedAt < 450) {
+          menuPinned = true;
+          return;
+        }
+        const next = !isOpen;
+        menuPinned = next;
+        setTopMenuOpen(next);
+        ASMR.softTick();
+      }
+      if ($('btnTopMenu')) $('btnTopMenu').addEventListener('click', toggleTopMenuFromClick);
+      if ($('gachaTitleTrigger')) $('gachaTitleTrigger').addEventListener('click', toggleTopMenuFromClick);
+      document.addEventListener('pointerdown', (e) => {
+        if (gachaTopZone && gachaTopZone.classList.contains('menu-open') && !e.target.closest('#gachaTopZone')) {
+          menuPinned = false;
+          setTopMenuOpen(false);
+        }
+      });
 
       document.querySelectorAll('.doodle-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1568,6 +1697,8 @@
           btn.classList.add('active');
           activeTab = btn.dataset.tab;
           ASMR.ratchet(3);
+          menuPinned = false;
+          setTopMenuOpen(false);
           resetGachaStage();
         });
       });
@@ -1728,7 +1859,13 @@
         dropZone.innerHTML = `
           <button id="btnOpenDropped" type="button" class="drop-capsule-btn">
             <img src="${dropAsset.src}" alt="떨어진 캡슐" class="drop-capsule-img" style="height:${dropAsset.h}px;" />
-            <span class="tap-open-txt">tap to open ↗</span>
+            <span class="tap-open-txt">
+              <span>tap to open</span>
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" style="margin-top:1px;">
+                <line x1="3" y1="9" x2="9" y2="3" />
+                <polyline points="4.5 3 9 3 9 7.5" />
+              </svg>
+            </span>
           </button>`;
         $('btnOpenDropped').addEventListener('click', () => startHatchSequence(droppedPrize));
 
