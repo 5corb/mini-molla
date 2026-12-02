@@ -623,29 +623,24 @@
 
     .stickers-frosted-case {
       position: relative;
-      height: 96%;
-      width: clamp(162px, 23.5dvh, 206px);
-      border-radius: 24px;
-      overflow: hidden;
+      height: 98%;
+      width: clamp(180px, 26dvh, 224px);
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #F8F9FB;
-      border: 1px solid rgba(212, 217, 226, 0.78);
-      box-shadow:
-        0 14px 32px rgba(20, 24, 34, 0.06),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 48%, transparent 95%);
+      mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 48%, transparent 95%);
       user-select: none;
       pointer-events: none;
     }
     .asset-wire {
-      height: 90%;
+      height: 92%;
       width: auto;
       object-fit: contain;
       filter: blur(11.5px) saturate(1.22);
       -webkit-filter: blur(11.5px) saturate(1.22);
-      opacity: 0.86;
-      transform: scale(1.04);
+      opacity: 0.88;
+      transform: scale(1.02);
       user-select: none;
       pointer-events: none;
     }
@@ -653,13 +648,12 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(128deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0.24) 100%),
         repeating-linear-gradient(
           90deg,
-          rgba(255, 255, 255, 0.46) 0px,
-          rgba(255, 255, 255, 0.08) 4px,
-          rgba(196, 205, 220, 0.16) 8px,
-          rgba(255, 255, 255, 0.36) 11px
+          rgba(255, 255, 255, 0.52) 0px,
+          rgba(255, 255, 255, 0.06) 4px,
+          rgba(192, 202, 218, 0.18) 8px,
+          rgba(255, 255, 255, 0.40) 11px
         );
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
