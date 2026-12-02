@@ -369,13 +369,13 @@
     .rx-cal-dot.is-locked { background: #C8CDD8; }
 
     @keyframes dialLockNudge {
-      0%, 100% { transform: rotate(0deg); }
-      24% { transform: rotate(1.6deg); }
-      56% { transform: rotate(-0.6deg); }
-      80% { transform: rotate(0.35deg); }
+      0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+      22% { transform: rotate(0.75deg) translate3d(1.1px, 0.4px, 0); }
+      48% { transform: rotate(0.15deg) translate3d(-0.7px, 0, 0); }
+      72% { transform: rotate(0.45deg) translate3d(0.4px, 0.2px, 0); }
     }
     .chrome-dial-rotor.lock-nudge {
-      animation: dialLockNudge 0.21s cubic-bezier(0.25, 0.9, 0.35, 1);
+      animation: dialLockNudge 0.155s cubic-bezier(0.3, 0.9, 0.4, 1);
     }
 
     .shelf-badge {
@@ -2465,7 +2465,7 @@
           rotor.classList.remove('lock-nudge');
           void rotor.offsetWidth;
           rotor.classList.add('lock-nudge');
-          setTimeout(() => rotor.classList.remove('lock-nudge'), 350);
+          setTimeout(() => rotor.classList.remove('lock-nudge'), 180);
         }
       }
 
