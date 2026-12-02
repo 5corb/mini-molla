@@ -94,7 +94,7 @@
     }
 
     /* ==========================================
-       MINIMAL GALLERY HEADERS
+       MINIMAL GALLERY HEADERS (IMG_3091 THIN MOLLA.)
     =========================================== */
     .home-header {
       height: 58px;
@@ -107,29 +107,47 @@
       border-bottom: 1px solid #F3F4F6;
     }
 
-    .brand-wordmark {
-      font-family: 'Inter', var(--font-sans);
-      font-size: 21px;
-      font-weight: 900;
-      letter-spacing: -0.055em;
+    .brand-wordmark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      transition: opacity 0.16s ease, transform 0.14s ease;
+    }
+    .brand-wordmark-btn:active {
+      opacity: 0.6;
+      transform: scale(0.96);
+    }
+
+    .brand-wordmark-svg {
+      display: block;
+      height: 19px;
+      width: auto;
       color: var(--ink);
-      line-height: 1;
     }
 
     .gacha-header {
       position: relative;
-      height: 52px;
+      height: 36px;
       flex-shrink: 0;
-      padding: 0 14px;
+      margin-top: calc(clamp(12px, 2.4dvh, 24px) + env(safe-area-inset-top));
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #FFFFFF;
+      background: transparent;
+      z-index: 32;
     }
-    .gacha-header .brand-wordmark {
+    .gacha-header .brand-wordmark-btn {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
+    }
+    .gacha-header .brand-wordmark-btn:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+    .gacha-header .brand-wordmark-svg {
+      height: clamp(16.5px, 2.35dvh, 19.5px);
     }
 
     .icon-btn {
@@ -141,44 +159,23 @@
       align-items: center;
       justify-content: center;
       color: var(--ink);
-      transition: transform 0.14s ease, background 0.16s ease;
+      transition: transform 0.14s ease, opacity 0.16s ease;
     }
     .icon-btn:active { transform: scale(0.88); }
 
-    .font-toggle-btn {
-      height: 24px;
-      padding: 0 8px;
-      border-radius: 999px;
-      border: 1px solid #E5E7EC;
-      background: #FAFAFC;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 600;
-      color: #555B66;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.16s ease;
-    }
-    .font-toggle-btn.is-hand {
-      background: var(--ink);
-      border-color: var(--ink);
-      color: #FFFFFF;
-    }
-
     .shelf-badge {
       position: absolute;
-      top: 1px;
-      right: 0;
-      min-width: 15px;
-      height: 15px;
-      padding: 0 4px;
+      top: 2px;
+      right: 1px;
+      min-width: 14px;
+      height: 14px;
+      padding: 0 3.5px;
       border-radius: 999px;
       background: var(--ink);
       color: #FFFFFF;
       font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: 700;
+      font-size: 8.5px;
+      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -225,7 +222,7 @@
     .home-wheel-dock {
       position: relative;
       width: 100%;
-      height: 222px;
+      height: clamp(188px, 26.5dvh, 232px);
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -235,8 +232,8 @@
     .home-wheel-wrap {
       position: absolute;
       top: 10px;
-      width: 416px;
-      height: 416px;
+      width: clamp(360px, 96vw, 418px);
+      height: clamp(360px, 96vw, 418px);
       border-radius: 50%;
       cursor: grab;
       touch-action: none;
@@ -280,58 +277,37 @@
     }
 
     /* ==========================================
-       SCREEN 2: FLOATING MINIMAL CORNER CONTROLS,
-       BIG PASTEL TITLE & SLIM HOVER MENU TRAY
+       SCREEN 2: BIG PASTEL TITLE & IN-PLACE HOVER TRAY
+       (EXACT IMG_3091 12%..22.8% VERTICAL SLOT)
     =========================================== */
-    .gacha-top-zone {
+    .gacha-title-zone {
       position: relative;
       z-index: 25;
       flex-shrink: 0;
-      padding-top: calc(10px + env(safe-area-inset-top));
-    }
-
-    .gacha-float-left {
-      position: absolute;
-      top: calc(10px + env(safe-area-inset-top));
-      left: 10px;
+      margin-top: clamp(16px, 4.4dvh, 42px);
+      height: clamp(68px, 10.6dvh, 92px);
       display: flex;
       align-items: center;
-      gap: 0;
-      z-index: 26;
-      opacity: 0.62;
-      transition: opacity 0.18s ease;
+      justify-content: center;
     }
-    .gacha-float-left:hover, .gacha-top-zone.menu-open .gacha-float-left { opacity: 1; }
-
-    .gacha-float-right {
-      position: absolute;
-      top: calc(10px + env(safe-area-inset-top));
-      right: 10px;
-      display: flex;
-      align-items: center;
-      gap: 0;
-      z-index: 26;
-      opacity: 0.62;
-      transition: opacity 0.18s ease;
-    }
-    .gacha-float-right:hover { opacity: 1; }
 
     .hero-title-trigger {
       width: 100%;
-      padding: 6px 68px 2px;
+      height: 100%;
+      padding: 0 24px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: opacity 0.16s ease;
     }
-    .gacha-top-zone.menu-open .hero-title-trigger { opacity: 0; pointer-events: none; }
+    .gacha-title-zone.menu-open .hero-title-trigger { opacity: 0; pointer-events: none; }
+
     .hero-pastel-title {
       display: block;
-      height: clamp(50px, 7.6dvh, 68px);
+      height: 100%;
       width: auto;
-      max-width: 224px;
+      max-width: 266px;
       object-fit: contain;
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
@@ -339,22 +315,20 @@
 
     .hover-menu-tray {
       position: absolute;
-      top: calc(38px + env(safe-area-inset-top));
-      left: 0;
-      right: 0;
+      inset: 0;
       background: rgba(255, 255, 255, 0.98);
-      padding: 4px 10px 6px;
+      padding: 0 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
       z-index: 30;
     }
-    .gacha-top-zone.menu-open .hover-menu-tray {
+    .gacha-title-zone.menu-open .hover-menu-tray {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
@@ -374,51 +348,25 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      opacity: 0.72;
-      transform: scale(0.95);
+      opacity: 0.76;
+      transform: scale(0.96);
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
     .doodle-tab.active {
       opacity: 1;
-      transform: scale(1.05);
+      transform: scale(1.06);
     }
     .doodle-tab:active { transform: scale(0.94); }
 
     .doodle-tab img {
       display: block;
-      height: 46px;
+      height: clamp(46px, 6.8dvh, 56px);
       width: auto;
       object-fit: contain;
     }
 
-    .whisper-row {
-      height: 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-      margin-bottom: 6px;
-    }
-
-    .whisper-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-family: 'IBM Plex Mono', var(--font-mono);
-      font-size: 9.5px;
-      font-weight: 400;
-      color: #8D929C;
-      background: rgba(20, 21, 24, 0.03);
-      transition: background 0.16s ease, color 0.16s ease;
-    }
-    .whisper-pill:hover { background: rgba(20, 21, 24, 0.065); color: var(--ink); }
-
     /* ==========================================
-       SCREEN 2: FRAMELESS REAL-ASSET DISPENSERS
-       (Zero overlap on short 620px iPhone Safari!)
+       SCREEN 2: EXACT IMG_3091 GALLERY PROPORTIONS
     =========================================== */
     .gacha-stage {
       flex: 1;
@@ -427,13 +375,13 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      padding: 6px 16px 4px;
-      gap: clamp(8px, 1.8dvh, 16px);
+      padding: clamp(4px, 1.2dvh, 14px) 16px clamp(4px, 1dvh, 12px);
+      gap: clamp(8px, 1.4dvh, 14px);
       min-height: 0;
     }
 
     .dispenser-mount {
-      height: clamp(160px, 26dvh, 212px);
+      height: clamp(198px, 30.2dvh, 266px);
       width: 100%;
       display: flex;
       align-items: center;
@@ -468,7 +416,7 @@
     .asset-wire.jostle-r { transform: translate(2px, -1.5px) rotate(0.8deg); }
 
     .drop-zone {
-      height: clamp(72px, 12.2dvh, 92px);
+      height: clamp(78px, 12.2dvh, 108px);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -493,7 +441,7 @@
 
     .drop-capsule-img {
       display: block;
-      height: clamp(44px, 7.2dvh, 60px);
+      height: clamp(56px, 9.1dvh, 79px);
       width: auto;
       object-fit: contain;
     }
@@ -503,20 +451,20 @@
       align-items: center;
       gap: 4px;
       font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 300;
-      color: #5C6069;
+      color: #555962;
       letter-spacing: 0.055em;
       line-height: 1;
     }
 
     /* ==========================================
-       SCREEN 2: 1200px CNC BRUSHED CHROME DIAL
+       SCREEN 2: CNC BRUSHED CHROME DIAL (IMG_3091 25.4%)
     =========================================== */
     .gacha-dial-dock {
       position: relative;
       width: 100%;
-      height: clamp(148px, 22dvh, 194px);
+      height: clamp(164px, 25.4dvh, 224px);
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -525,9 +473,9 @@
 
     .chrome-dial-wrap {
       position: absolute;
-      top: 10px;
-      width: clamp(320px, 88vw, 392px);
-      height: clamp(320px, 88vw, 392px);
+      top: 6px;
+      width: clamp(348px, 95vw, 412px);
+      height: clamp(348px, 95vw, 412px);
       border-radius: 50%;
       cursor: grab;
       touch-action: none;
@@ -555,7 +503,7 @@
       transform: translateX(-50%);
       font-family: var(--font-mono);
       font-size: 9.5px;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.12em;
       color: #8A8F98;
       opacity: 0;
@@ -855,29 +803,38 @@
     ======================================================= -->
     <div id="screenHome" class="screen">
       <header class="home-header">
-        <div class="brand-wordmark">MOLLA.</div>
+        <div class="brand-wordmark-btn" aria-label="MOLLA.">
+          <svg class="brand-wordmark-svg" viewBox="0 0 100 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2.4 21.8V2.5L9.1 13.8L15.8 2.5V21.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <rect x="23.0" y="2.6" width="11.2" height="19.1" rx="5.2" stroke="currentColor" stroke-width="2.45" />
+            <path d="M41.8 2.4V21.5H51.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M58.4 2.4V21.5H68.4" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M74.2 21.8L79.8 2.8H81.4L87.0 21.8M76.2 16.0H85.0" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <circle cx="95.0" cy="20.3" r="1.95" fill="currentColor" />
+          </svg>
+        </div>
         <div style="display:flex;align-items:center;gap:6px;">
           <button type="button" class="icon-btn sound-toggle-btn" aria-label="사운드 토글">
-            <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
-            <svg class="icon-sound-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="icon-sound-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <line x1="22" y1="9" x2="16" y2="15" />
               <line x1="16" y1="9" x2="22" y2="15" />
             </svg>
           </button>
           <button type="button" id="btnOpenCharge" class="icon-btn" aria-label="코인 잔액 및 충전">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9.2" />
               <path d="M14.5 9.2c-.5-1.1-1.6-1.7-2.8-1.7-1.5 0-2.6.9-2.6 2.1 0 1.3 1.1 1.8 2.8 2.2 1.7.4 2.8 1 2.8 2.3 0 1.4-1.2 2.3-2.9 2.3-1.5 0-2.6-.7-3.1-1.9" />
               <line x1="12" y1="6.2" x2="12" y2="17.8" />
             </svg>
           </button>
           <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <path d="M16 10a4 4 0 0 1-8 0" />
@@ -902,7 +859,7 @@
         </button>
       </main>
 
-      <!-- Oversized 1200px CNC-Sharp White-Silver Analog Wheel (IMG_3085) -->
+      <!-- Oversized CNC-Sharp White-Silver Analog Wheel (IMG_3085) -->
       <section class="home-wheel-dock" aria-label="메인 아날로그 휠">
         <div id="homeWheelWrap" class="home-wheel-wrap">
           <div id="homeWheelRotor" class="home-wheel-rotor">
@@ -923,48 +880,49 @@
     </div>
 
     <!-- ======================================================
-         SCREEN 2: ZERO-CLUTTER GALLERY GACHA + SLIM HOVER TRAY
+         SCREEN 2: EXACT IMG_3091 GALLERY GACHA (NO BACK BUTTON)
     ======================================================= -->
     <div id="screenGacha" class="screen hidden-screen">
-      <div id="gachaTopZone" class="gacha-top-zone">
-        <!-- Floating minimal corner buttons (0px vertical height!) -->
-        <div class="gacha-float-left">
-          <button id="btnBackHome" type="button" class="icon-btn" style="width:30px;height:30px;" aria-label="메인으로 돌아가기">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-          <button id="btnTopMenu" type="button" class="icon-btn" style="width:30px;height:30px;" aria-label="메뉴 열기/닫기">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round">
-              <line x1="4" y1="9.5" x2="20" y2="9.5" />
-              <line x1="4" y1="14.5" x2="20" y2="14.5" />
-            </svg>
-          </button>
-        </div>
+      <!-- IMG_3091 Minimal Top Bar: thin = | thin MOLLA. (tap -> Home) | thin tag & shelf icons -->
+      <header class="gacha-header">
+        <button id="btnTopMenu" type="button" class="icon-btn" aria-label="메뉴 열기/닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+            <line x1="3.5" y1="9.2" x2="20.5" y2="9.2" />
+            <line x1="3.5" y1="14.8" x2="20.5" y2="14.8" />
+          </svg>
+        </button>
 
-        <div class="gacha-float-right">
-          <button type="button" class="icon-btn sound-toggle-btn" style="width:30px;height:30px;" aria-label="사운드 토글">
-            <svg class="icon-sound-on" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            </svg>
-            <svg class="icon-sound-off hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <line x1="22" y1="9" x2="16" y2="15" />
-              <line x1="16" y1="9" x2="22" y2="15" />
+        <button id="btnBrandHome" type="button" class="brand-wordmark-btn" aria-label="MOLLA 메인으로">
+          <svg class="brand-wordmark-svg" viewBox="0 0 100 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2.4 21.8V2.5L9.1 13.8L15.8 2.5V21.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <rect x="23.0" y="2.6" width="11.2" height="19.1" rx="5.2" stroke="currentColor" stroke-width="2.45" />
+            <path d="M41.8 2.4V21.5H51.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M58.4 2.4V21.5H68.4" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M74.2 21.8L79.8 2.8H81.4L87.0 21.8M76.2 16.0H85.0" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <circle cx="95.0" cy="20.3" r="1.95" fill="currentColor" />
+          </svg>
+        </button>
+
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button id="btnWhisperConfig" type="button" class="icon-btn" aria-label="뽑기 옵션 설정">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+              <circle cx="7.5" cy="7.5" r="1.2" />
             </svg>
           </button>
-          <button type="button" class="icon-btn open-shelf-btn" style="width:30px;height:30px;" aria-label="보관함">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
-              <line x1="3" y1="6" x2="21" y2="6" />
-              <path d="M16 10a4 4 0 0 1-8 0" />
+          <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.2" />
+              <ellipse cx="12" cy="12" rx="4.2" ry="9.2" />
+              <line x1="2.8" y1="12" x2="21.2" y2="12" />
             </svg>
             <span class="shelf-badge hidden">0</span>
           </button>
         </div>
+      </header>
 
-        <!-- Hover / Touch Reveal Slim Floating Menu Tray (ONLY the 3 IMG_3092 circled tabs!) -->
+      <!-- Big Pastel Title (IMG_3091 12%..22.8%) — hover/tap or click '=' reveals the 3 IMG_3092 circled tabs in-place -->
+      <div id="gachaTitleZone" class="gacha-title-zone">
         <div id="hoverMenuTray" class="hover-menu-tray" aria-label="뽑기 메뉴">
           <nav id="tabsStrip" class="tabs-strip">
             <button type="button" class="doodle-tab active" data-tab="oracle">
@@ -981,27 +939,18 @@
           </nav>
         </div>
 
-        <!-- Big Pastel Bubble Title right at top (hover/tap to peek menu!) -->
         <button id="gachaTitleTrigger" type="button" class="hero-title-trigger" aria-label="메뉴 열기">
           <img id="gachaHeroTitleImg" src="./assets/v13/title-oracle.png" alt="oracle" class="hero-pastel-title" />
         </button>
       </div>
 
-      <!-- Whisper-quiet optional personalizer pill -->
-      <div class="whisper-row">
-        <button id="btnWhisperConfig" type="button" class="whisper-pill">
-          <span id="whisperLabel">아무거나 · 첫 1회 무료</span>
-          <span style="opacity:0.65;">✎</span>
-        </button>
-      </div>
-
-      <!-- Pure White Frameless Real-Asset Studio Stage -->
+      <!-- Pure White Frameless Real-Asset Studio Stage (EXACT IMG_3091 proportions) -->
       <main class="gacha-stage">
         <div id="dispenserMount" class="dispenser-mount"></div>
         <div id="dropZone" class="drop-zone"></div>
       </main>
 
-      <!-- Oversized 1200px CNC-Sharp Brushed Stainless-Steel Serrated Gear Dial (IMG_3091) -->
+      <!-- Oversized CNC-Sharp Brushed Stainless-Steel Serrated Gear Dial (IMG_3091) -->
       <section class="gacha-dial-dock" aria-label="브러시드 크롬 기어 다이얼">
         <div id="dialHudWhisper" class="dial-hud-whisper">0%</div>
         <div id="chromeDialWrap" class="chrome-dial-wrap" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
@@ -1530,21 +1479,14 @@
       }
 
       function updateWhisperBar() {
-        const lbl = $('whisperLabel');
         const btn = $('btnWhisperConfig');
-        if (!lbl || !btn) return;
+        if (!btn) return;
         if (activeTab === 'oracle') {
-          btn.classList.remove('hidden');
-          const priceTxt = !state.g1FreeUsed ? '첫 1회 무료' : '₩300';
-          lbl.textContent = `${state.g1Category} · ${priceTxt}`;
+          btn.setAttribute('aria-label', `한줄점괘 설정 (${state.g1Category})`);
         } else if (activeTab === 'receipt') {
-          btn.classList.remove('hidden');
-          const cityObj = CITIES.find((c) => c.val === state.g2City) || CITIES[0];
-          const tStr = state.g2UnknownTime ? '시각모름' : state.g2BirthTime;
-          const priceTxt = !state.g2FreeUsed ? '무료' : '₩300';
-          lbl.textContent = `${state.g2BirthDate.replace(/-/g, '.')} · ${tStr} · ${cityObj.label} · ${priceTxt}`;
+          btn.setAttribute('aria-label', '오늘의 처방전 생년월일 설정');
         } else {
-          btn.classList.add('hidden');
+          btn.setAttribute('aria-label', '코인 및 이용 안내');
         }
       }
 
@@ -1554,9 +1496,9 @@
         stickers: { src: './assets/v13/title-stickers.png', alt: 'stickers' }
       };
 
-      const gachaTopZone = $('gachaTopZone');
+      const gachaTitleZone = $('gachaTitleZone');
       function setTopMenuOpen(open) {
-        if (gachaTopZone) gachaTopZone.classList.toggle('menu-open', !!open);
+        if (gachaTitleZone) gachaTitleZone.classList.toggle('menu-open', !!open);
       }
 
       function renderDispenserAsset() {
@@ -1597,6 +1539,7 @@
       }
 
       function returnHome() {
+        menuPinned = false;
         setTopMenuOpen(false);
         $('screenGacha').classList.add('hidden-screen');
         $('screenHome').classList.remove('hidden-screen');
@@ -1616,26 +1559,26 @@
         enterGacha(TABS[selectedHomeIdx]);
       });
 
-      $('btnBackHome').addEventListener('click', returnHome);
-      if ($('btnTrayHome')) $('btnTrayHome').addEventListener('click', returnHome);
+      if ($('btnBrandHome')) $('btnBrandHome').addEventListener('click', returnHome);
 
-      // Seamless hover (desktop) + tap (mobile) reveal for top menu tray
+      // Seamless hover (desktop) + tap (mobile) reveal for pastel title menu tray
       let menuPinned = false;
       let hoverOpenedAt = 0;
-      if (gachaTopZone) {
-        gachaTopZone.addEventListener('pointerenter', (e) => {
-          if (e.pointerType === 'mouse' && !gachaTopZone.classList.contains('menu-open')) {
+      if (gachaTitleZone) {
+        gachaTitleZone.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse' && !gachaTitleZone.classList.contains('menu-open')) {
             setTopMenuOpen(true);
             hoverOpenedAt = Date.now();
           }
         });
-        gachaTopZone.addEventListener('pointerleave', (e) => {
+        gachaTitleZone.addEventListener('pointerleave', (e) => {
           if (e.pointerType === 'mouse' && !menuPinned) setTopMenuOpen(false);
         });
       }
       function toggleTopMenuFromClick(e) {
         e.stopPropagation();
-        const isOpen = gachaTopZone.classList.contains('menu-open');
+        if (!gachaTitleZone) return;
+        const isOpen = gachaTitleZone.classList.contains('menu-open');
         if (isOpen && Date.now() - hoverOpenedAt < 450) {
           menuPinned = true;
           return;
@@ -1648,7 +1591,7 @@
       if ($('btnTopMenu')) $('btnTopMenu').addEventListener('click', toggleTopMenuFromClick);
       if ($('gachaTitleTrigger')) $('gachaTitleTrigger').addEventListener('click', toggleTopMenuFromClick);
       document.addEventListener('pointerdown', (e) => {
-        if (gachaTopZone && gachaTopZone.classList.contains('menu-open') && !e.target.closest('#gachaTopZone')) {
+        if (gachaTitleZone && gachaTitleZone.classList.contains('menu-open') && !e.target.closest('#gachaTitleZone') && !e.target.closest('#btnTopMenu')) {
           menuPinned = false;
           setTopMenuOpen(false);
         }
@@ -2158,6 +2101,11 @@
       document.querySelectorAll('.open-shelf-btn').forEach((b) => b.addEventListener('click', openShelf));
 
       $('btnWhisperConfig').addEventListener('click', () => {
+        if (activeTab === 'stickers') {
+          openModal('chargeSheet');
+          ASMR.softTick();
+          return;
+        }
         const body = $('configSheetBody');
         if (activeTab === 'oracle') {
           $('configSheetEyebrow').textContent = 'NO.01 · ORACLE';
