@@ -3477,8 +3477,12 @@
               const si = H_STEMS.indexOf(gz[0]), bi = H_BRANCHES.indexOf(gz[1]);
               return (si >= 0 && bi >= 0) ? `${K_STEMS[si]}${K_BRANCHES[bi]}` : '';
             };
-            const pOrder = ['year', 'month', 'day', 'hour'];
-            const pillars = pOrder.map((k) => toKr(analysis.birth?.[k])).filter(Boolean);
+            const pOrder = ['hour', 'day', 'month', 'year'];
+            const pillars = pOrder.map((k) => {
+              const v = toKr(analysis.birth?.[k]);
+              if (v) return v;
+              return k === 'hour' ? '—' : '';
+            }).filter(Boolean);
             const dailyKr = toKr(analysis.dailyPillar);
             const ascKr = (bt && Number.isFinite(analysis.ascendant))
               ? ZODIAC_KR[Math.floor((((analysis.ascendant % 360) + 360) % 360) / 30)]
