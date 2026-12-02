@@ -1371,6 +1371,7 @@
           g1SeenIds: Array.isArray(persisted?.g1SeenIds) ? persisted.g1SeenIds : [],
           g1TotalDraws: typeof persisted?.g1TotalDraws === 'number' ? persisted.g1TotalDraws : 0,
           g1CustomBgImg: null,
+          g2Nickname: '',
           g2FreeUsed: Boolean(persisted?.g2FreeUsed),
           g2BirthDate: '1997-08-22',
           g2BirthTime: '12:00',
@@ -2296,24 +2297,22 @@
       // 10. v7 EXACT HARDWARE GACHA SHOWROOM + 1호기/2호기 1회무료→₩300 ENGINE
       // ==========================================
       const V9_SCENE_PAIRS = {
-        rainy_window:        { label: '비 오는 창가',   cinemaImg: './assets/cards/pairs/01-rainy-window/film.jpg',       animeImg: './assets/cards/pairs/01-rainy-window/anime.jpg' },
-        crt_dinner:          { label: '저녁 식탁',      cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',         animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg' },
-        glass_marble:        { label: '유리구슬',       cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',       animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg' },
-        kitchen_talk:        { label: '부엌의 대화',    cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',       animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg' },
-        ajar_door:           { label: '닫히는 문',      cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg' },
-        winter_seawall:      { label: '겨울 방파제',    cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',     animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg' },
-        train_umbrella:      { label: '비 오는 기차',   cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',     animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg' },
-        cassette_rewind:     { label: '카세트 되감기',  cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',    animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg' },
-        cat_curtain:         { label: '커튼 옆 고양이', cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',     animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg' },
-        rooftop_laundry:     { label: '옥상 빨래',      cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',    animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg' },
-        stairway_cushions:   { label: '계단의 오후',    cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',  animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg' },
-        after_school_gym:    { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
-        rain_station_keep:   { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' },
-        balcony_window_keep: { label: '비 온 뒤 창문',  cinemaImg: './assets/cards/still_window.jpg',                     animeImg: './assets/cards/anime_balcony.jpg' }
+        crt_dinner:        { label: '저녁 식탁',      cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',         animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg' },
+        glass_marble:      { label: '유리구슬',       cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',       animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg' },
+        kitchen_talk:      { label: '부엌의 대화',    cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',       animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg' },
+        ajar_door:         { label: '닫히는 문',      cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg' },
+        winter_seawall:    { label: '겨울 방파제',    cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',     animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg' },
+        train_umbrella:    { label: '비 오는 기차',   cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',     animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg' },
+        cassette_rewind:   { label: '카세트 되감기',  cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',    animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg' },
+        cat_curtain:       { label: '커튼 옆 고양이', cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',     animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg' },
+        rooftop_laundry:   { label: '옥상 빨래',      cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',    animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg' },
+        stairway_cushions: { label: '계단의 오후',    cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',  animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg' },
+        after_school_gym:  { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
+        rain_station_keep: { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' }
       };
 
       function makeV9Quote(id, num, cat, mood, defaultStyle, pairKey, text) {
-        const pair = V9_SCENE_PAIRS[pairKey] || V9_SCENE_PAIRS.rainy_window;
+        const pair = V9_SCENE_PAIRS[pairKey] || V9_SCENE_PAIRS.winter_seawall;
         return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, text };
       }
 
@@ -2331,18 +2330,29 @@
         makeV9Quote('o11', '11', '연애·마음', 'witty', 'cinema', 'ajar_door', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
         makeV9Quote('o12', '12', '연애·마음', 'witty', 'cinema', 'cassette_rewind', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
         makeV9Quote('o13', '13', '연애·마음', 'deep', 'anime', 'glass_marble', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
-        makeV9Quote('o14', '14', '연애·마음', 'deep', 'cinema', 'rainy_window', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
+        makeV9Quote('o14', '14', '연애·마음', 'deep', 'cinema', 'winter_seawall', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
         makeV9Quote('o15', '15', '연애·마음', 'deep', 'anime', 'cassette_rewind', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
         makeV9Quote('o16', '16', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
         makeV9Quote('o17', '17', '멘탈·무기력', 'witty', 'anime', 'crt_dinner', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
         makeV9Quote('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'train_umbrella', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
-        makeV9Quote('o19', '19', '멘탈·무기력', 'deep', 'anime', 'rainy_window', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
+        makeV9Quote('o19', '19', '멘탈·무기력', 'deep', 'anime', 'stairway_cushions', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
         makeV9Quote('o20', '20', '멘탈·무기력', 'deep', 'anime', 'train_umbrella', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
         makeV9Quote('o21', '21', '아무거나', 'witty', 'cinema', 'rooftop_laundry', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
         makeV9Quote('o22', '22', '아무거나', 'witty', 'anime', 'cat_curtain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
-        makeV9Quote('o23', '23', '아무거나', 'deep', 'anime', 'balcony_window_keep', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
+        makeV9Quote('o23', '23', '아무거나', 'deep', 'anime', 'cat_curtain', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
         makeV9Quote('o24', '24', '아무거나', 'deep', 'cinema', 'glass_marble', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
       ];
+
+      const V9_RX_PRESCRIPTIONS = {
+        pace:    [['마음 환기 산책', '10 MIN'], ['비교 탭 모두 닫기', '1 EA'], ['내 속도 유지 필터', 'MAX']],
+        claim:   [['내 몫 먼저 챙기기', '1 EA'], ['애매한 부탁 정중히 거절', '1 EA'], ['단 음식 소량 보급', '2 EA']],
+        express: [['좋아하는 것 하나 꺼내기', '1 EA'], ['미뤄둔 말 짧게 전하기', '1 EA'], ['취향 필터 100% 개방', 'MAX']],
+        change:  [['익숙한 동선 반대로 걷기', '1 EA'], ['막힌 작업 방법 바꾸기', '15 MIN'], ['고정관념 리셋 스위치', 'ON']],
+        ground:  [['눈앞의 작은 일 1개 착수', '10 MIN'], ['책상·가방 한 구석 정리', '1 EA'], ['불안 차단 필터', 'MAX']],
+        finish:  [['열어둔 일 하나 마침표', '1 EA'], ['미완성 탭 3개 닫기', '3 EA'], ['마무리 집중 타이머', '25 MIN']],
+        help:    [['혼자 끙끙 금지 모드', 'ON'], ['믿는 사람에게 안부 1통', '1 EA'], ['어깨 힘 빼고 심호흡', '3 EA']],
+        review:  [['보내기 전 한 번 더 읽기', '1 EA'], ['오늘 일정 3줄 재점검', '5 MIN'], ['서두름 방지 브레이크', 'ON']]
+      };
 
       const V9_STYLE_LIST = [
         { key: 'cinema',   label: '90s 영화', defaultRatio: '16:9' },
@@ -2686,9 +2696,13 @@
         return new Promise((resolve) => v9Offscreen.toBlob((blob) => resolve(blob), 'image/png', 1.0));
       }
 
-      async function renderLumeria2Blob(receipt) {
+      function getV9RxList(meaning) {
+        return V9_RX_PRESCRIPTIONS[meaning] || V9_RX_PRESCRIPTIONS.ground;
+      }
+
+      async function renderDailyReceiptBlob(receipt, nickname = '') {
         await v9EnsureFontsOnce();
-        const w = 1080, h = 1640;
+        const w = 1080, h = 1720;
         v9Offscreen.width = w; v9Offscreen.height = h;
         const ctx = v9Offscreen.getContext('2d');
         const sans = '"Pretendard Variable", "Pretendard", -apple-system, "Apple SD Gothic Neo", sans-serif';
@@ -2698,12 +2712,12 @@
         ctx.fillStyle = '#E5E8EE';
         ctx.fillRect(0, 0, w, h);
 
-        const px = 84, py = 72, pw = w - 168, ph = h - 144;
+        const px = 80, py = 66, pw = w - 160, ph = h - 132;
         const teeth = 28, tw = pw / teeth;
         ctx.save();
-        ctx.shadowColor = 'rgba(20, 21, 24, 0.10)';
-        ctx.shadowBlur = 32;
-        ctx.shadowOffsetY = 12;
+        ctx.shadowColor = 'rgba(20, 21, 24, 0.11)';
+        ctx.shadowBlur = 34;
+        ctx.shadowOffsetY = 14;
         ctx.fillStyle = '#FFFFFF';
         ctx.beginPath();
         ctx.moveTo(px, py + 12);
@@ -2719,18 +2733,21 @@
         ctx.closePath();
         ctx.fill();
         ctx.restore();
+        v9DrawGrain(ctx, w, h, 0.022);
 
         const left = px + 64, right = px + pw - 64, innerW = right - left;
-        ctx.fillStyle = '#141518'; ctx.textAlign = 'left'; ctx.font = `600 30px ${mono}`;
-        ctx.fillText('LUMERIA ARCHIVE', left, py + 102);
-        ctx.textAlign = 'right'; ctx.fillStyle = '#6B6F78'; ctx.font = `400 22px ${mono}`;
-        ctx.fillText(String(receipt.day || '').replace(/-/g, '.'), right, py + 100);
+        const drawDash = (y) => {
+          ctx.save(); ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke(); ctx.restore();
+        };
 
-        ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
-        ctx.beginPath(); ctx.moveTo(left, py + 136); ctx.lineTo(right, py + 136); ctx.stroke();
-        ctx.setLineDash([]);
+        ctx.fillStyle = '#141518'; ctx.textAlign = 'left'; ctx.font = `700 30px ${mono}`;
+        ctx.fillText('DAILY RECEIPT', left, py + 94);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6B6F78'; ctx.font = `500 22px ${mono}`;
+        ctx.fillText(String(receipt.day || '').replace(/-/g, '.'), right, py + 92);
+        drawDash(py + 126);
 
-        const artX = left, artY = py + 170, artW = innerW, artH = 604;
+        const artX = left, artY = py + 154, artW = innerW, artH = 540;
         const jpgPath = String(receipt.image || '').replace(/\.png$/i, '.jpg');
         const artImg = (await v9LoadImage(jpgPath)) || (await v9LoadImage(receipt.image));
         ctx.save();
@@ -2742,47 +2759,66 @@
         } else {
           ctx.fillStyle = '#F5F6F8'; ctx.fillRect(artX, artY, artW, artH);
           ctx.textAlign = 'center'; ctx.fillStyle = '#141518'; ctx.font = `500 32px ${serif}`;
-          ctx.fillText(receipt.imageAlt || 'LUMERIA', artX + artW / 2, artY + artH / 2);
+          ctx.fillText(receipt.imageAlt || 'DAILY RECEIPT', artX + artW / 2, artY + artH / 2);
         }
         ctx.restore();
         ctx.strokeStyle = '#E4E6EB'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.stroke();
 
-        let curY = artY + artH + 64;
-        ctx.textAlign = 'left'; ctx.fillStyle = '#6B6F78'; ctx.font = `500 24px ${sans}`;
-        ctx.fillText(receipt.profileLabelKr || receipt.profileLabel || '', left, curY);
-        ctx.textAlign = 'right'; ctx.fillStyle = '#141518'; ctx.font = `600 22px ${sans}`;
-        ctx.fillText(receipt.title || '', right, curY);
+        let curY = artY + artH + 30;
+        drawDash(curY);
+        curY += 46;
+        const valX = left + 166;
+        const drawRow = (label, val, valColor = '#141518', isMonoVal = false) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#6B6F78'; ctx.font = `500 23px ${mono}`; ctx.fillText(label, left, curY);
+          ctx.fillStyle = valColor; ctx.font = isMonoVal ? `700 25px ${mono}` : `700 25px ${sans}`; ctx.fillText(val, valX, curY);
+          curY += 42;
+        };
+        if (nickname) drawRow('NAME   :', nickname, '#141518', false);
+        drawRow('CHART  :', receipt.profileLabelKr || receipt.dayPillarKr || receipt.profileLabel || '', '#141518', false);
+        drawRow('THEME  :', receipt.title || '', '#141518', false);
+        drawRow('INDEX  :', `${receipt.fortuneScore || 88} / 100`, '#3B5BFF', true);
 
-        curY += 68;
+        curY += 6;
+        drawDash(curY);
+        curY += 48;
+        getV9RxList(receipt.meaning).forEach(([itemLabel, dosage]) => {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `500 26px ${sans}`; ctx.fillText(itemLabel, left, curY);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6B6F78'; ctx.font = `500 24px ${mono}`; ctx.fillText(dosage, right, curY);
+          curY += 48;
+        });
+
+        curY += 6;
+        drawDash(curY);
+        curY += 48;
         if (receipt.quickLine) {
-          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `600 36px ${sans}`;
-          v9WrapText(ctx, `“${receipt.quickLine}”`, innerW).forEach((l) => { ctx.fillText(l, left, curY); curY += 54; });
-          curY += 22;
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `700 30px ${sans}`;
+          v9WrapText(ctx, `RX: “${receipt.quickLine}”`, innerW).forEach((l) => { ctx.fillText(l, left, curY); curY += 46; });
+          curY += 8;
+          ctx.fillStyle = '#2B2D33'; ctx.font = `400 26px ${serif}`;
+          v9WrapText(ctx, receipt.footerLine || '', innerW).forEach((l) => { ctx.fillText(l, left, curY); curY += 42; });
+        } else {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `700 28px ${sans}`;
+          v9WrapText(ctx, `RX: “${receipt.footerLine || ''}”`, innerW).forEach((l) => { ctx.fillText(l, left, curY); curY += 46; });
         }
 
-        ctx.textAlign = 'left'; ctx.fillStyle = '#2B2D33'; ctx.font = `400 33px ${serif}`;
-        v9WrapText(ctx, receipt.footerLine || '', innerW).forEach((l) => { ctx.fillText(l, left, curY); curY += 54; });
-
-        const footY = py + ph - 196;
-        ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
-        ctx.beginPath(); ctx.moveTo(left, footY); ctx.lineTo(right, footY); ctx.stroke();
-        ctx.setLineDash([]);
-
+        const footY = py + ph - 178;
+        drawDash(footY);
         ctx.fillStyle = '#141518';
         let bx = left;
-        let seed = String(receipt.cardId || 'lumeria').split('').reduce((a, ch) => a + ch.charCodeAt(0) * 17, 11);
+        let seed = String(receipt.cardId || 'daily').split('').reduce((a, ch) => a + ch.charCodeAt(0) * 17, 11);
         const barW = 360;
         while (bx < left + barW) {
           seed = (seed * 16807) % 2147483647;
           const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2);
           const gap = (seed % 3 === 0) ? 5 : 3;
-          if (bx + bw <= left + barW) ctx.fillRect(bx, footY + 42, bw, 72);
+          if (bx + bw <= left + barW) ctx.fillRect(bx, footY + 38, bw, 68);
           bx += bw + gap;
         }
         ctx.textAlign = 'right'; ctx.fillStyle = '#6B6F78'; ctx.font = `500 20px ${mono}`;
-        ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, footY + 84);
-        ctx.fillText('MINI MOLLA · NO.02', right, footY + 114);
+        ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, footY + 76);
+        ctx.fillText('NO.02 · ₩300', right, footY + 106);
 
         return new Promise((resolve) => v9Offscreen.toBlob((blob) => resolve(blob), 'image/png', 1.0));
       }
@@ -2799,7 +2835,7 @@
           ]
         },
         {
-          id: 1, tab: 'NO.02 오늘한줄', code: 'NO.02 / LUMERIA ARCHIVE', title: '오늘의 한줄 영수증', led: '#A78BFA',
+          id: 1, tab: 'NO.02 영수증', code: 'NO.02 / DAILY RECEIPT', title: '오늘의 처방 영수증', led: '#A78BFA',
           capsules: [
             { top: '#FFFFFF', bottom: '#818CF8' },
             { top: '#FFFFFF', bottom: '#F472B6' },
@@ -2889,11 +2925,12 @@
 
           v9LoadImage(String(receipt.image || '').replace(/\.png$/i, '.jpg'));
           return {
-            kind: 'lumeria2',
+            kind: 'receipt2',
             unlocked: !isFreeDraw,
-            rarity: isFreeDraw ? 'FREE TEXT' : 'LUMERIA ARCHIVE',
+            rarity: isFreeDraw ? 'FREE TEXT' : 'DAILY RECEIPT',
             serial: receipt.cardId.toUpperCase(),
             dateStr: receipt.day.replace(/-/g, '.'),
+            nickname: (state.gacha.g2Nickname || '').trim(),
             receipt,
             title: `${receipt.title} — ${receipt.quickLine || receipt.footerLine}`
           };
@@ -3006,8 +3043,8 @@
             <div class="p-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] flex flex-col gap-2">
               <div class="flex items-end gap-2">
                 <div class="flex-1 min-w-0">
-                  <label class="block text-[10px] font-medium text-[#6B7280] mb-1">생년월일</label>
-                  <input id="g2BirthDate" type="date" value="${state.gacha.g2BirthDate}" class="v9-ios-input w-full h-9 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[13px] text-[#141518] outline-none focus:border-[#141518]" />
+                  <label class="block text-[10px] font-medium text-[#6B7280] mb-1">닉네임 (선택)</label>
+                  <input id="g2NickInput" type="text" maxlength="12" value="${(state.gacha.g2Nickname || '').replace(/"/g, '&quot;')}" placeholder="영수증에 적힐 이름" class="v9-ios-input w-full h-9 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[13px] text-[#141518] outline-none focus:border-[#141518]" />
                 </div>
                 <div class="w-[88px] shrink-0">
                   <label class="block text-[10px] font-medium text-[#6B7280] mb-1">출생 지역</label>
@@ -3015,6 +3052,10 @@
                     ${V9_CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}
                   </select>
                 </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-medium text-[#6B7280] mb-1">생년월일</label>
+                <input id="g2BirthDate" type="date" value="${state.gacha.g2BirthDate}" class="v9-ios-input w-full h-9 px-2.5 rounded-lg border border-[#E4E6EB] bg-white text-[13px] text-[#141518] outline-none focus:border-[#141518]" />
               </div>
               <div class="flex items-end gap-2">
                 <div class="flex-1 min-w-0">
@@ -3156,6 +3197,8 @@
           ASMR.playKeySwitch(); renderGachaShowroom();
         }));
 
+        const g2Nick = document.getElementById('g2NickInput');
+        if (g2Nick) g2Nick.addEventListener('input', (e) => { state.gacha.g2Nickname = e.target.value; });
         const g2BD = document.getElementById('g2BirthDate');
         if (g2BD) g2BD.addEventListener('change', (e) => { state.gacha.g2BirthDate = e.target.value; });
         const g2BT = document.getElementById('g2BirthTime');
@@ -3719,32 +3762,49 @@
           return;
         }
 
-        // ── 2호기: 오늘의 한줄 (첫 1회 무료 텍스트 → ₩300 일러스트 영수증 업그레이드 OR 바로 1080×1640 영수증) ──
-        if (prize.kind === 'lumeria2') {
+        // ── 2호기: 오늘의 처방 영수증 (첫 1회 무료 텍스트 → ₩300 일러스트 영수증 업그레이드 OR 바로 1080×1720 영수증) ──
+        if (prize.kind === 'receipt2' || prize.kind === 'lumeria2') {
           const receipt = prize.receipt;
+          const rxItems = getV9RxList(receipt.meaning);
+          const nickStr = (prize.nickname || '').trim();
+          const chartStr = receipt.profileLabelKr || receipt.dayPillarKr || receipt.profileLabel || '';
+          const scoreStr = `${receipt.fortuneScore || 88} / 100`;
+          const dateFmt = String(receipt.day || '').replace(/-/g, '.');
 
           if (!prize.unlocked) {
             hatchPrizeStage.innerHTML = `
               <div class="flex flex-col items-center gap-3.5">
-                <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/25">첫 1회 무료 맛보기 · LUMERIA ARCHIVE</span>
-                <div class="w-full rounded-[22px] bg-white text-[#141518] p-6 shadow-2xl text-left space-y-3.5">
-                  <div class="flex items-center justify-between text-[11px] text-[#6B7280]">
-                    <span>${receipt.profileLabelKr || receipt.profileLabel}</span>
-                    <span class="font-semibold text-[#141518]">${receipt.title}</span>
+                <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/25">첫 1회 무료 맛보기 · DAILY RECEIPT</span>
+                <div class="w-full max-w-[334px] rounded-[18px] bg-white text-[#141518] p-5 shadow-2xl text-left">
+                  <div class="flex items-center justify-between pb-2.5 border-b border-dashed border-[#D5D9E2] font-mono-tech">
+                    <span class="text-[12px] font-bold tracking-[0.04em]">DAILY RECEIPT</span>
+                    <span class="text-[11px] text-[#6B7280]">${dateFmt}</span>
                   </div>
-                  ${receipt.quickLine ? `<p class="text-[20px] font-bold leading-snug text-[#141518]">“${receipt.quickLine}”</p>` : ''}
-                  <p class="text-[15px] leading-[1.7] text-[#2B2D33]" style="font-family:'Gowun Batang','Noto Serif KR',serif;">${receipt.footerLine}</p>
-                  <div class="p-3 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[11.5px] text-[#4B5563]">
-                    이 운세를 <b class="text-[#141518]">실제 아트워크 일러스트 + 바코드</b>가 들어간 1080×1640 고화질 영수증으로 인화할 수 있어요.
+                  <div class="py-2.5 border-b border-dashed border-[#D5D9E2] space-y-1 font-mono-tech text-[11.5px]">
+                    ${nickStr ? `<div class="flex gap-2"><span class="text-[#6B7280] min-w-[60px]">NAME  :</span><b class="font-sans text-[#141518]">${nickStr}</b></div>` : ''}
+                    <div class="flex gap-2"><span class="text-[#6B7280] min-w-[60px]">CHART :</span><b class="font-sans text-[#141518]">${chartStr}</b></div>
+                    <div class="flex gap-2"><span class="text-[#6B7280] min-w-[60px]">THEME :</span><b class="font-sans text-[#141518]">${receipt.title}</b></div>
+                    <div class="flex gap-2"><span class="text-[#6B7280] min-w-[60px]">INDEX :</span><b class="text-[#3B5BFF]">${scoreStr}</b></div>
+                  </div>
+                  <div class="py-2.5 border-b border-dashed border-[#D5D9E2] space-y-1.5 text-[12.5px]">
+                    ${rxItems.map(([lbl, qty]) => `<div class="flex items-center justify-between"><span>${lbl}</span><span class="font-mono-tech text-[11px] text-[#6B7280]">${qty}</span></div>`).join('')}
+                  </div>
+                  <div class="pt-3">
+                    ${receipt.quickLine
+                      ? `<p class="text-[14px] font-bold leading-snug text-[#141518] mb-1.5">RX: “${receipt.quickLine}”</p><p class="text-[12.5px] leading-[1.65] text-[#2B2D33]" style="font-family:'Gowun Batang','Noto Serif KR',serif;">${receipt.footerLine}</p>`
+                      : `<p class="text-[13.5px] font-bold leading-relaxed text-[#141518]">RX: “${receipt.footerLine}”</p>`}
+                  </div>
+                  <div class="mt-3.5 p-2.5 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-[11px] text-[#4B5563] leading-relaxed">
+                    이 처방 영수증을 <b class="text-[#141518]">실제 아트워크 일러스트 + 바코드</b>가 들어간 1080×1720 고화질 PNG로 인화할 수 있어요.
                   </div>
                 </div>
-                <div class="w-full flex flex-col gap-2">
-                  <button id="btnUnlockLumeria2" type="button" class="w-full py-3 rounded-full bg-[#3B5BFF] text-white text-[13px] font-bold hover:bg-[#2845E0] shadow-lg">₩300으로 이미지 버전 받기</button>
+                <div class="w-full max-w-[334px] flex flex-col gap-2">
+                  <button id="btnUnlockReceipt2" type="button" class="w-full py-3 rounded-full bg-[#3B5BFF] text-white text-[13px] font-bold hover:bg-[#2845E0] shadow-lg">₩300으로 일러스트 영수증 받기</button>
                   <button id="btnRetryGacha" type="button" class="w-full py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12.5px] font-semibold hover:bg-white/25">${retryLabel}</button>
                 </div>
               </div>
             `;
-            document.getElementById('btnUnlockLumeria2').addEventListener('click', () => {
+            document.getElementById('btnUnlockReceipt2').addEventListener('click', () => {
               if (state.balance < 300) {
                 showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
                 openChargeModal();
@@ -3752,11 +3812,11 @@
               }
               state.balance -= 300;
               prize.unlocked = true;
-              prize.rarity = 'LUMERIA ARCHIVE';
+              prize.rarity = 'DAILY RECEIPT';
               updateCoinsUI();
               saveShelf();
               ASMR.playHatchChime(true);
-              showToast('₩300 결제 완료 · 일러스트 영수증을 출력했어요!');
+              showToast('₩300 결제 완료 · 일러스트 처방 영수증을 출력했어요!');
               renderPrizeReveal(prize);
             });
             document.getElementById('btnRetryGacha').addEventListener('click', closeHatchOverlayOnly);
@@ -3765,24 +3825,24 @@
 
           hatchPrizeStage.innerHTML = `
             <div class="flex flex-col items-center gap-3">
-              <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/20">LUMERIA ARCHIVE · ${receipt.profileLabelKr || receipt.profileLabel}</span>
+              <span class="px-3 py-1 rounded-full font-mono-tech text-[10px] font-bold bg-white/15 text-white border border-white/20">DAILY RECEIPT · ${chartStr}</span>
               <div class="w-full max-w-[330px] rounded-[20px] bg-[#E8EBF1] p-2.5 shadow-2xl flex items-center justify-center min-h-[240px]">
-                <img id="v9LumeriaPreview" alt="LUMERIA ARCHIVE 운세 영수증" class="max-w-full max-h-[60dvh] w-auto h-auto rounded-xl shadow-md block" />
+                <img id="v9ReceiptPreview" alt="오늘의 처방 영수증" class="max-w-full max-h-[62dvh] w-auto h-auto rounded-xl shadow-md block" />
               </div>
               <div class="flex items-center gap-2 pt-0.5">
-                <button id="btnExportLumeriaPng" type="button" class="px-5 py-2.5 rounded-full bg-[#3B5BFF] text-white text-[12px] font-bold hover:bg-[#2845E0]">고화질 PNG 저장</button>
+                <button id="btnExportReceiptPng" type="button" class="px-5 py-2.5 rounded-full bg-[#3B5BFF] text-white text-[12px] font-bold hover:bg-[#2845E0]">고화질 PNG 저장</button>
                 <button id="btnRetryGacha" type="button" class="px-5 py-2.5 rounded-full bg-white/15 text-white border border-white/30 text-[12px] font-semibold hover:bg-white/25">${retryLabel}</button>
               </div>
             </div>
           `;
-          const blob = await renderLumeria2Blob(receipt);
+          const blob = await renderDailyReceiptBlob(receipt, nickStr);
           if (blob) {
             v9ActiveBlob = blob;
             v9ActiveBlobUrl = URL.createObjectURL(blob);
-            document.getElementById('v9LumeriaPreview').src = v9ActiveBlobUrl;
+            document.getElementById('v9ReceiptPreview').src = v9ActiveBlobUrl;
           }
-          document.getElementById('btnExportLumeriaPng').addEventListener('click', () => {
-            v9ShareOrDownloadPng(v9ActiveBlob, `lumeria-${receipt.day}-${receipt.cardId}.png`);
+          document.getElementById('btnExportReceiptPng').addEventListener('click', () => {
+            v9ShareOrDownloadPng(v9ActiveBlob, `daily-receipt-${receipt.day}-${receipt.cardId}.png`);
           });
           document.getElementById('btnRetryGacha').addEventListener('click', closeHatchOverlayOnly);
           return;
@@ -3848,7 +3908,7 @@
           return;
         }
         body.innerHTML = state.shelf.map((item, idx) => {
-          const kindLabel = item.kind === 'oracle1' ? 'NO.01 촌철살인' : item.kind === 'lumeria2' ? 'NO.02 오늘한줄' : 'NO.03 인디 LP';
+          const kindLabel = item.kind === 'oracle1' ? 'NO.01 촌철살인' : (item.kind === 'receipt2' || item.kind === 'lumeria2') ? 'NO.02 처방영수증' : 'NO.03 인디 LP';
           const statusTag = item.unlocked === false ? '무료 텍스트' : '이미지 버전';
           return `
             <button type="button" data-sidx="${idx}" class="shelf-item-btn p-3 rounded-xl bg-[#F5F6F8] border border-[#E4E6EB] text-left hover:border-[#141518] flex items-center justify-between gap-2">

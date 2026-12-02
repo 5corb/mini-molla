@@ -1127,7 +1127,7 @@
       <!-- 1. HIGH-END LITTL-Y EDITORIAL CREATOR HERO -->
       <section class="hero-card" aria-label="크리에이터 프로필">
         <div class="hero-cover">
-          <img id="heroCoverImg" src="./assets/cards/pairs/01-rainy-window/film.jpg" alt="MOLLA 스튜디오 커버" />
+          <img id="heroCoverImg" src="./assets/cards/pairs/06-winter-seawall/film.jpg" alt="MOLLA 스튜디오 커버" />
           <div class="hero-cover-meta">
             <span class="glass-tag">SEOUL · OBJECT STAND</span>
             <span class="glass-tag">EDITION 10</span>
@@ -1193,24 +1193,24 @@
             <div class="obj-info">
               <span class="obj-num">NO.01 · ORACLE</span>
               <span class="obj-title">촌철살인 한줄점괘</span>
-              <span class="obj-desc">영화·애니 12페어 · 5×4 옵션</span>
+              <span class="obj-desc">영화·애니 페어 · 5×4 옵션</span>
             </div>
           </button>
 
-          <!-- OBJECT 02: 오늘의 한줄 영수증 (Miniature Real Artwork Receipt Object) -->
+          <!-- OBJECT 02: 오늘의 처방 영수증 (Miniature Real Artwork Receipt Object) -->
           <button type="button" class="obj-card" data-open-machine="1">
             <div class="obj-stage mini-receipt-stage">
               <span id="standTag1" class="obj-tag accent">첫 1회 무료</span>
               <div class="mini-receipt-paper">
-                <img src="./assets/art/ground-resin.jpg" alt="LUMERIA 아트워크" />
+                <img src="./assets/art/ground-resin.jpg" alt="오늘의 처방 영수증 아트워크" />
                 <div class="mini-receipt-line"></div>
                 <div class="mini-receipt-line sub"></div>
               </div>
             </div>
             <div class="obj-info">
-              <span class="obj-num">NO.02 · LUMERIA</span>
-              <span class="obj-title">오늘의 한줄 영수증</span>
-              <span class="obj-desc">사주×점성술 · 일러스트 16종</span>
+              <span class="obj-num">NO.02 · RECEIPT</span>
+              <span class="obj-title">오늘의 처방 영수증</span>
+              <span class="obj-desc">일주×점성술 · 처방 + 일러스트</span>
             </div>
           </button>
 
@@ -1382,8 +1382,8 @@
         <div>
           <div class="mono" style="font-size:9.5px;color:var(--muted);margin-bottom:6px;letter-spacing:0.1em;">HERO COVER SCENE</div>
           <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;">
-            <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/01-rainy-window/film.jpg">비오는창</button>
             <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/06-winter-seawall/film.jpg">방파제</button>
+            <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/12-after-school-gym/film.jpg">체육관</button>
             <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/08-cassette-rewind/anime.jpg">카세트</button>
             <button type="button" class="opt-btn" data-cover="./assets/cards/pairs/10-rooftop-laundry/film.jpg">옥상</button>
           </div>
@@ -1611,13 +1611,16 @@
         forest:   { main: '#0F766E', hover: '#115E59', tint: '#F0FDFA', rgb: '15, 118, 110' }
       };
 
+      const DEFAULT_COVER = './assets/cards/pairs/06-winter-seawall/film.jpg';
+      const safeSavedCover = saved?.cover && !String(saved.cover).includes('01-rainy-window') ? saved.cover : DEFAULT_COVER;
+
       const state = {
         balance: typeof saved?.balance === 'number' ? saved.balance : 1000,
         shelf: Array.isArray(saved?.shelf) ? saved.shelf : [],
         accent: saved?.accent || 'cobalt',
         title: saved?.title || 'MOLLA',
         bio: saved?.bio || '창문 너머로 들어오세요. 오늘의 작은 오브제들을 꺼내두었습니다.',
-        cover: saved?.cover || './assets/cards/pairs/01-rainy-window/film.jpg',
+        cover: safeSavedCover,
         viewMode: 'stand',
         gacha: {
           machine: 0,
@@ -1628,6 +1631,7 @@
           g1SeenIds: Array.isArray(saved?.g1SeenIds) ? saved.g1SeenIds : [],
           g1TotalDraws: typeof saved?.g1TotalDraws === 'number' ? saved.g1TotalDraws : 0,
           g1CustomBgImg: null,
+          g2Nickname: '',
           g2FreeUsed: Boolean(saved?.g2FreeUsed),
           g2BirthDate: '1997-08-22',
           g2BirthTime: '12:00',
@@ -1646,7 +1650,7 @@
             accent: state.accent,
             title: state.title,
             bio: state.bio,
-            cover: state.cover.startsWith('blob:') ? './assets/cards/pairs/01-rainy-window/film.jpg' : state.cover,
+            cover: state.cover.startsWith('blob:') ? DEFAULT_COVER : state.cover,
             g1FreeUsed: state.gacha.g1FreeUsed,
             g1SeenIds: state.gacha.g1SeenIds,
             g1TotalDraws: state.gacha.g1TotalDraws,
@@ -1814,7 +1818,7 @@
           body.innerHTML = `<div class="mono" style="padding:38px 0;text-align:center;font-size:11px;color:var(--muted);">EMPTY SHELF · 좌판에서 오브제를 뽑아보세요.</div>`;
         } else {
           body.innerHTML = state.shelf.map((item, idx) => {
-            const k = item.kind === 'oracle1' ? 'NO.01 촌철살인' : item.kind === 'lumeria2' ? 'NO.02 오늘한줄' : 'NO.03 인디 LP';
+            const k = item.kind === 'oracle1' ? 'NO.01 촌철살인' : (item.kind === 'receipt2' || item.kind === 'lumeria2') ? 'NO.02 처방영수증' : 'NO.03 인디 LP';
             const st = item.unlocked === false ? '무료 텍스트' : '이미지 버전';
             return `
               <button type="button" data-sidx="${idx}" style="width:100%;padding:12px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;">
@@ -1843,25 +1847,23 @@
       $('btnHeaderShelf').addEventListener('click', () => { ASMR.playKeySwitch(); openShelfModal(); });
       $('btnShowroomShelf').addEventListener('click', () => { ASMR.playKeySwitch(); openShelfModal(); });
 
-      // ── 5. Gacha 1 (12 Pairs + 24 Quotes + 5×4 Studio) & Gacha 2 (LUMERIA 16 Artworks) Data ──
+      // ── 5. Gacha 1 (Scene Pairs + 24 Quotes + 5×4 Studio) & Gacha 2 (Daily Receipt 16 Artworks + RX) Data ──
       const SCENE_PAIRS = {
-        rainy_window:        { label: '비 오는 창가',   cinemaImg: './assets/cards/pairs/01-rainy-window/film.jpg',       animeImg: './assets/cards/pairs/01-rainy-window/anime.jpg' },
-        crt_dinner:          { label: '저녁 식탁',      cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',         animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg' },
-        glass_marble:        { label: '유리구슬',       cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',       animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg' },
-        kitchen_talk:        { label: '부엌의 대화',    cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',       animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg' },
-        ajar_door:           { label: '닫히는 문',      cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg' },
-        winter_seawall:      { label: '겨울 방파제',    cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',     animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg' },
-        train_umbrella:      { label: '비 오는 기차',   cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',     animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg' },
-        cassette_rewind:     { label: '카세트 되감기',  cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',    animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg' },
-        cat_curtain:         { label: '커튼 옆 고양이', cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',     animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg' },
-        rooftop_laundry:     { label: '옥상 빨래',      cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',    animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg' },
-        stairway_cushions:   { label: '계단의 오후',    cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',  animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg' },
-        after_school_gym:    { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
-        rain_station_keep:   { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' },
-        balcony_window_keep: { label: '비 온 뒤 창문',  cinemaImg: './assets/cards/still_window.jpg',                     animeImg: './assets/cards/anime_balcony.jpg' }
+        crt_dinner:        { label: '저녁 식탁',      cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',         animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg' },
+        glass_marble:      { label: '유리구슬',       cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',       animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg' },
+        kitchen_talk:      { label: '부엌의 대화',    cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',       animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg' },
+        ajar_door:         { label: '닫히는 문',      cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg' },
+        winter_seawall:    { label: '겨울 방파제',    cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',     animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg' },
+        train_umbrella:    { label: '비 오는 기차',   cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',     animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg' },
+        cassette_rewind:   { label: '카세트 되감기',  cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',    animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg' },
+        cat_curtain:       { label: '커튼 옆 고양이', cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',     animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg' },
+        rooftop_laundry:   { label: '옥상 빨래',      cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',    animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg' },
+        stairway_cushions: { label: '계단의 오후',    cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',  animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg' },
+        after_school_gym:  { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
+        rain_station_keep: { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' }
       };
       const mkQ = (id, num, cat, mood, defaultStyle, pairKey, text) => {
-        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.rainy_window;
+        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.winter_seawall;
         return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, text };
       };
       const QUOTES = [
@@ -1878,18 +1880,28 @@
         mkQ('o11', '11', '연애·마음', 'witty', 'cinema', 'ajar_door', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
         mkQ('o12', '12', '연애·마음', 'witty', 'cinema', 'cassette_rewind', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
         mkQ('o13', '13', '연애·마음', 'deep', 'anime', 'glass_marble', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
-        mkQ('o14', '14', '연애·마음', 'deep', 'cinema', 'rainy_window', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
+        mkQ('o14', '14', '연애·마음', 'deep', 'cinema', 'winter_seawall', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
         mkQ('o15', '15', '연애·마음', 'deep', 'anime', 'cassette_rewind', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
         mkQ('o16', '16', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
         mkQ('o17', '17', '멘탈·무기력', 'witty', 'anime', 'crt_dinner', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
         mkQ('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'train_umbrella', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
-        mkQ('o19', '19', '멘탈·무기력', 'deep', 'anime', 'rainy_window', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
+        mkQ('o19', '19', '멘탈·무기력', 'deep', 'anime', 'stairway_cushions', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
         mkQ('o20', '20', '멘탈·무기력', 'deep', 'anime', 'train_umbrella', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
         mkQ('o21', '21', '아무거나', 'witty', 'cinema', 'rooftop_laundry', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
         mkQ('o22', '22', '아무거나', 'witty', 'anime', 'cat_curtain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
-        mkQ('o23', '23', '아무거나', 'deep', 'anime', 'balcony_window_keep', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
+        mkQ('o23', '23', '아무거나', 'deep', 'anime', 'cat_curtain', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
         mkQ('o24', '24', '아무거나', 'deep', 'cinema', 'glass_marble', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
       ];
+      const RX_PRESCRIPTIONS = {
+        pace:    [['마음 환기 산책', '10 MIN'], ['비교 탭 모두 닫기', '1 EA'], ['내 속도 유지 필터', 'MAX']],
+        claim:   [['내 몫 먼저 챙기기', '1 EA'], ['애매한 부탁 정중히 거절', '1 EA'], ['단 음식 소량 보급', '2 EA']],
+        express: [['좋아하는 것 하나 꺼내기', '1 EA'], ['미뤄둔 말 짧게 전하기', '1 EA'], ['취향 필터 100% 개방', 'MAX']],
+        change:  [['익숙한 동선 반대로 걷기', '1 EA'], ['막힌 작업 방법 바꾸기', '15 MIN'], ['고정관념 리셋 스위치', 'ON']],
+        ground:  [['눈앞의 작은 일 1개 착수', '10 MIN'], ['책상·가방 한 구석 정리', '1 EA'], ['불안 차단 필터', 'MAX']],
+        finish:  [['열어둔 일 하나 마침표', '1 EA'], ['미완성 탭 3개 닫기', '3 EA'], ['마무리 집중 타이머', '25 MIN']],
+        help:    [['혼자 끙끙 금지 모드', 'ON'], ['믿는 사람에게 안부 1통', '1 EA'], ['어깨 힘 빼고 심호흡', '3 EA']],
+        review:  [['보내기 전 한 번 더 읽기', '1 EA'], ['오늘 일정 3줄 재점검', '5 MIN'], ['서두름 방지 브레이크', 'ON']]
+      };
       const STYLE_LIST = [
         { key: 'cinema', label: '90s 영화', defaultRatio: '16:9' },
         { key: 'anime', label: '셀 애니', defaultRatio: '4:3' },
@@ -1910,7 +1922,7 @@
           capsules: [{ top: '#FFFFFF', bottom: '#2B50FF' }, { top: '#FFFFFF', bottom: '#F472B6' }, { top: '#FFFFFF', bottom: '#14B8A6' }, { top: '#F1F5F9', bottom: '#334155' }]
         },
         {
-          id: 1, tab: 'NO.02 오늘한줄', code: 'NO.02 / LUMERIA ARCHIVE', title: '오늘의 한줄 영수증', led: '#A78BFA',
+          id: 1, tab: 'NO.02 영수증', code: 'NO.02 / DAILY RECEIPT', title: '오늘의 처방 영수증', led: '#A78BFA',
           capsules: [{ top: '#FFFFFF', bottom: '#818CF8' }, { top: '#FFFFFF', bottom: '#F472B6' }, { top: '#FFFFFF', bottom: '#38BDF8' }, { top: '#FFFFFF', bottom: '#FBBF24' }]
         },
         {
@@ -2089,28 +2101,42 @@
         return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
       }
 
-      async function renderLumeria2Blob(receipt) {
+      function getRxList(meaning) {
+        return RX_PRESCRIPTIONS[meaning] || RX_PRESCRIPTIONS.ground;
+      }
+
+      async function renderDailyReceiptBlob(receipt, nickname = '') {
         await ensureFontsOnce();
-        const w = 1080, h = 1640; offscreen.width = w; offscreen.height = h;
+        const w = 1080, h = 1720; offscreen.width = w; offscreen.height = h;
         const ctx = offscreen.getContext('2d');
         const sans = '"Pretendard Variable", "Inter", -apple-system, sans-serif';
         const serif = '"Gowun Batang", "Noto Serif KR", Georgia, serif';
         const mono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+        const accentColor = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#2B50FF';
+
         ctx.fillStyle = '#E5E8EE'; ctx.fillRect(0, 0, w, h);
-        const px = 84, py = 72, pw = w - 168, ph = h - 144, teeth = 28, tw = pw / teeth;
-        ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.10)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 12; ctx.fillStyle = '#FFFFFF';
+        const px = 80, py = 66, pw = w - 160, ph = h - 132, teeth = 28, tw = pw / teeth;
+        ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.11)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14; ctx.fillStyle = '#FFFFFF';
         ctx.beginPath(); ctx.moveTo(px, py + 12);
         for (let i = 0; i < teeth; i++) { ctx.lineTo(px + i * tw + tw * 0.5, py); ctx.lineTo(px + (i + 1) * tw, py + 12); }
         ctx.lineTo(px + pw, py + ph - 12);
         for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
         ctx.closePath(); ctx.fill(); ctx.restore();
+        drawGrain(ctx, w, h, 0.022);
 
         const left = px + 64, right = px + pw - 64, innerW = right - left;
-        ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `600 30px ${mono}`; ctx.fillText('LUMERIA ARCHIVE', left, py + 102);
-        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `400 22px ${mono}`; ctx.fillText(String(receipt.day || '').replace(/-/g, '.'), right, py + 100);
-        ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, py + 136); ctx.lineTo(right, py + 136); ctx.stroke(); ctx.setLineDash([]);
+        const drawDash = (y) => {
+          ctx.save(); ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke(); ctx.restore();
+        };
 
-        const artX = left, artY = py + 170, artW = innerW, artH = 604;
+        // 1. Header
+        ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `700 30px ${mono}`; ctx.fillText('DAILY RECEIPT', left, py + 94);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(String(receipt.day || '').replace(/-/g, '.'), right, py + 92);
+        drawDash(py + 126);
+
+        // 2. Real 16 Artwork Frame
+        const artX = left, artY = py + 154, artW = innerW, artH = 540;
         const artImg = (await loadImg(String(receipt.image || '').replace(/\.png$/i, '.jpg'))) || (await loadImg(receipt.image));
         ctx.save(); ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.clip();
         if (artImg) drawCover(ctx, artImg, artX, artY, artW, artH);
@@ -2118,18 +2144,63 @@
         ctx.restore();
         ctx.strokeStyle = '#E4E7EE'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.stroke();
 
-        let cy = artY + artH + 64;
-        ctx.textAlign = 'left'; ctx.fillStyle = '#6C727F'; ctx.font = `500 24px ${sans}`; ctx.fillText(receipt.profileLabelKr || receipt.profileLabel || '', left, cy);
-        ctx.textAlign = 'right'; ctx.fillStyle = '#111215'; ctx.font = `600 22px ${sans}`; ctx.fillText(receipt.title || '', right, cy);
-        cy += 68;
-        if (receipt.quickLine) { ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = `600 36px ${sans}`; wrapText(ctx, `“${receipt.quickLine}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 54; }); cy += 22; }
-        ctx.textAlign = 'left'; ctx.fillStyle = '#2B2D33'; ctx.font = `400 33px ${serif}`; wrapText(ctx, receipt.footerLine || '', innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 54; });
+        // 3. Structured Chart & Index Meta (IMG_3070 Pharmacy Style)
+        let cy = artY + artH + 30;
+        drawDash(cy);
+        cy += 46;
+        const valX = left + 166;
+        const drawRow = (label, val, valColor = '#111215', isMonoVal = false) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#6C727F'; ctx.font = `500 23px ${mono}`; ctx.fillText(label, left, cy);
+          ctx.fillStyle = valColor; ctx.font = isMonoVal ? `700 25px ${mono}` : `700 25px ${sans}`; ctx.fillText(val, valX, cy);
+          cy += 42;
+        };
+        if (nickname) drawRow('NAME   :', nickname, '#111215', false);
+        drawRow('CHART  :', receipt.profileLabelKr || receipt.dayPillarKr || receipt.profileLabel || '', '#111215', false);
+        drawRow('THEME  :', receipt.title || '', '#111215', false);
+        drawRow('INDEX  :', `${receipt.fortuneScore || 88} / 100`, accentColor, true);
 
-        const fy = py + ph - 196;
-        ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, fy); ctx.lineTo(right, fy); ctx.stroke(); ctx.setLineDash([]);
-        ctx.fillStyle = '#111215'; let bx = left, seed = String(receipt.cardId || 'lumeria').split('').reduce((a, ch) => a + ch.charCodeAt(0) * 17, 11);
-        while (bx < left + 360) { seed = (seed * 16807) % 2147483647; const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3; if (bx + bw <= left + 360) ctx.fillRect(bx, fy + 42, bw, 72); bx += bw + gap; }
-        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`; ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, fy + 84); ctx.fillText('MOLLA. NO.02', right, fy + 114);
+        // 4. Tailored 3 Prescription Items ("오늘의 처방 / 할 일")
+        cy += 6;
+        drawDash(cy);
+        cy += 48;
+        const rxItems = getRxList(receipt.meaning);
+        rxItems.forEach(([itemLabel, dosage]) => {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = `500 26px ${sans}`; ctx.fillText(itemLabel, left, cy);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 24px ${mono}`; ctx.fillText(dosage, right, cy);
+          cy += 48;
+        });
+
+        // 5. RX Prescription Note
+        cy += 6;
+        drawDash(cy);
+        cy += 48;
+        if (receipt.quickLine) {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = `700 30px ${sans}`;
+          wrapText(ctx, `RX: “${receipt.quickLine}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 46; });
+          cy += 8;
+          ctx.fillStyle = '#374151'; ctx.font = `400 26px ${serif}`;
+          wrapText(ctx, receipt.footerLine || '', innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 42; });
+        } else {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = `700 28px ${sans}`;
+          wrapText(ctx, `RX: “${receipt.footerLine || ''}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 46; });
+        }
+
+        // 6. Footer Barcode
+        const fy = py + ph - 178;
+        drawDash(fy);
+        ctx.fillStyle = '#111215';
+        let bx = left, seed = String(receipt.cardId || 'daily').split('').reduce((a, ch) => a + ch.charCodeAt(0) * 17, 11);
+        while (bx < left + 360) {
+          seed = (seed * 16807) % 2147483647;
+          const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3;
+          if (bx + bw <= left + 360) ctx.fillRect(bx, fy + 38, bw, 68);
+          bx += bw + gap;
+        }
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`;
+        ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, fy + 76);
+        ctx.fillText('NO.02 · ₩300', right, fy + 106);
+
         return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
       }
 
@@ -2175,7 +2246,7 @@
           const bt = state.gacha.g2UnknownTime ? undefined : (state.gacha.g2BirthTime || undefined);
           const receipt = eng.issueReceipt({ birthDate: state.gacha.g2BirthDate || '1997-08-22', birthTime: bt, birthUtcOffsetMinutes: 540, correctionMinutes: -30, location: bt ? { latitude: lat, longitude: lng } : undefined }, { day: state.gacha.g2Day || kstToday });
           loadImg(String(receipt.image || '').replace(/\.png$/i, '.jpg'));
-          return { kind: 'lumeria2', unlocked: !isFree, rarity: isFree ? 'FREE TEXT' : 'LUMERIA ARCHIVE', serial: receipt.cardId.toUpperCase(), dateStr: receipt.day.replace(/-/g, '.'), receipt, title: `${receipt.title} — ${receipt.quickLine || receipt.footerLine}` };
+          return { kind: 'receipt2', unlocked: !isFree, rarity: isFree ? 'FREE TEXT' : 'DAILY RECEIPT', serial: receipt.cardId.toUpperCase(), dateStr: receipt.day.replace(/-/g, '.'), nickname: (state.gacha.g2Nickname || '').trim(), receipt, title: `${receipt.title} — ${receipt.quickLine || receipt.footerLine}` };
         }
         const mood = state.gacha.lpMood;
         const titles = { '새벽 산책': '3AM CROSSWALK', '비 오는 카페': 'WINDOW CONDENSATION', '퇴근길 지하철': 'LINE 2 AFTERGLOW', '혼자 있는 밤': 'STILL ROOM TAPE' };
@@ -2224,13 +2295,17 @@
             <div class="personal-box">
               <div style="display:flex;align-items:flex-end;gap:8px;">
                 <div style="flex:1;min-width:0;">
-                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">생년월일</label>
-                  <input id="g2BD" type="date" value="${state.gacha.g2BirthDate}" class="ios-input" />
+                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">닉네임 (선택)</label>
+                  <input id="g2NickIn" type="text" maxlength="12" value="${(state.gacha.g2Nickname || '').replace(/"/g, '&quot;')}" placeholder="영수증에 적힐 이름" class="ios-input" />
                 </div>
                 <div style="width:88px;flex-shrink:0;">
                   <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">출생 지역</label>
                   <select id="g2City" class="ios-input">${CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
                 </div>
+              </div>
+              <div>
+                <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">생년월일</label>
+                <input id="g2BD" type="date" value="${state.gacha.g2BirthDate}" class="ios-input" />
               </div>
               <div style="display:flex;align-items:flex-end;gap:8px;">
                 <div style="flex:1;min-width:0;">
@@ -2337,6 +2412,7 @@
         if ($('g1NickIn')) $('g1NickIn').addEventListener('input', (e) => { state.gacha.g1Nickname = e.target.value; });
         if ($('g1QIn')) $('g1QIn').addEventListener('input', (e) => { state.gacha.g1Question = e.target.value; });
         root.querySelectorAll('[data-g1cat]').forEach((b) => b.addEventListener('click', () => { state.gacha.g1Category = b.dataset.g1cat; ASMR.playKeySwitch(); renderShowroom(); }));
+        if ($('g2NickIn')) $('g2NickIn').addEventListener('input', (e) => { state.gacha.g2Nickname = e.target.value; });
         if ($('g2BD')) $('g2BD').addEventListener('change', (e) => { state.gacha.g2BirthDate = e.target.value; });
         if ($('g2BT')) $('g2BT').addEventListener('change', (e) => { state.gacha.g2BirthTime = e.target.value; });
         if ($('g2Unk')) $('g2Unk').addEventListener('click', () => { state.gacha.g2UnknownTime = !state.gacha.g2UnknownTime; ASMR.playKeySwitch(); renderShowroom(); });
@@ -2661,30 +2737,48 @@
           return;
         }
 
-        if (prize.kind === 'lumeria2') {
+        if (prize.kind === 'receipt2' || prize.kind === 'lumeria2') {
           const rc = prize.receipt;
+          const rxItems = getRxList(rc.meaning);
+          const nickStr = (prize.nickname || '').trim();
+          const chartStr = rc.profileLabelKr || rc.dayPillarKr || rc.profileLabel || '';
+          const scoreStr = `${rc.fortuneScore || 88} / 100`;
+          const dateFmt = String(rc.day || '').replace(/-/g, '.');
           if (!prize.unlocked) {
             stage.innerHTML = `
               <div style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);color:#fff;font-size:10px;font-weight:700;">첫 1회 무료 맛보기 · LUMERIA ARCHIVE</span>
-                <div style="width:100%;border-radius:22px;background:#fff;color:var(--ink);padding:22px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
-                  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:12px;">
-                    <span>${rc.profileLabelKr || rc.profileLabel}</span><b style="color:var(--ink);">${rc.title}</b>
+                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);color:#fff;font-size:10px;font-weight:700;">첫 1회 무료 맛보기 · DAILY RECEIPT</span>
+                <div style="width:100%;max-width:334px;border-radius:18px;background:#fff;color:var(--ink);padding:20px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                  <div class="mono" style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px dashed #D5D9E2;">
+                    <span style="font-size:12px;font-weight:700;letter-spacing:0.04em;">DAILY RECEIPT</span>
+                    <span style="font-size:11px;color:var(--muted);">${dateFmt}</span>
                   </div>
-                  ${rc.quickLine ? `<p style="margin:0 0 10px;font-size:19px;font-weight:700;line-height:1.45;">“${rc.quickLine}”</p>` : ''}
-                  <p class="serif" style="margin:0;font-size:15px;line-height:1.7;color:#2D313B;">${rc.footerLine}</p>
-                  <div style="margin-top:16px;padding:12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--hairline);font-size:11.5px;color:#4B5563;">
-                    이 운세를 <b style="color:var(--ink);">실제 아트워크 일러스트 + 바코드</b>가 담긴 1080×1640 영수증으로 인화할 수 있어요.
+                  <div class="mono" style="padding:10px 0;border-bottom:1px dashed #D5D9E2;display:flex;flex-direction:column;gap:5px;font-size:11.5px;">
+                    ${nickStr ? `<div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">NAME  :</span><b style="font-family:var(--font-sans);color:var(--ink);">${nickStr}</b></div>` : ''}
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">CHART :</span><b style="font-family:var(--font-sans);color:var(--ink);">${chartStr}</b></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">THEME :</span><b style="font-family:var(--font-sans);color:var(--ink);">${rc.title}</b></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">INDEX :</span><b style="color:var(--accent);">${scoreStr}</b></div>
+                  </div>
+                  <div style="padding:10px 0;border-bottom:1px dashed #D5D9E2;display:flex;flex-direction:column;gap:6px;font-size:12.5px;">
+                    ${rxItems.map(([lbl, qty]) => `<div style="display:flex;justify-content:space-between;align-items:center;"><span>${lbl}</span><span class="mono" style="font-size:11px;color:var(--muted);">${qty}</span></div>`).join('')}
+                  </div>
+                  <div style="padding-top:11px;">
+                    ${rc.quickLine
+                      ? `<p style="margin:0 0 6px;font-size:14px;font-weight:700;line-height:1.45;">RX: “${rc.quickLine}”</p><p class="serif" style="margin:0;font-size:12.5px;line-height:1.65;color:#374151;">${rc.footerLine}</p>`
+                      : `<p style="margin:0;font-size:13.5px;font-weight:700;line-height:1.55;">RX: “${rc.footerLine}”</p>`}
+                  </div>
+                  <div style="margin-top:14px;padding:10px 12px;border-radius:11px;background:var(--surface-soft);border:1px solid var(--hairline);font-size:11px;color:#4B5563;line-height:1.5;">
+                    이 처방 영수증을 <b style="color:var(--ink);">실제 아트워크 일러스트 + 바코드</b>가 담긴 1080×1720 고화질 PNG로 인화할 수 있어요.
                   </div>
                 </div>
-                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-                  <button id="btnUnlock2" type="button" class="cta-primary" style="width:100%;padding:13px;">₩300으로 이미지 버전 받기</button>
+                <div style="width:100%;max-width:334px;display:flex;flex-direction:column;gap:8px;">
+                  <button id="btnUnlock2" type="button" class="cta-primary" style="width:100%;padding:13px;">₩300으로 일러스트 영수증 받기</button>
                   <button id="btnRetry" type="button" class="cta-ghost" style="width:100%;">${retryLabel}</button>
                 </div>
               </div>`;
             $('btnUnlock2').addEventListener('click', () => {
               if (state.balance < 300) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openChargeModal(); return; }
-              state.balance -= 300; prize.unlocked = true; syncBalancesAndBadges(); ASMR.playHatchChime(true); showToast('₩300 결제 완료 · 일러스트 영수증을 출력했어요!'); renderPrizeReveal(prize);
+              state.balance -= 300; prize.unlocked = true; prize.rarity = 'DAILY RECEIPT'; syncBalancesAndBadges(); ASMR.playHatchChime(true); showToast('₩300 결제 완료 · 일러스트 처방 영수증을 인화했어요!'); renderPrizeReveal(prize);
             });
             $('btnRetry').addEventListener('click', closeHatchOnly);
             return;
@@ -2692,18 +2786,18 @@
 
           stage.innerHTML = `
             <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
-              <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:10px;font-weight:700;">LUMERIA ARCHIVE · ${rc.profileLabelKr || rc.profileLabel}</span>
+              <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.22);color:#fff;font-size:10px;font-weight:700;">DAILY RECEIPT · ${chartStr}</span>
               <div style="width:100%;max-width:330px;border-radius:20px;background:#E8EBF1;padding:10px;box-shadow:0 24px 50px rgba(0,0,0,0.34);display:flex;justify-content:center;min-height:240px;">
-                <img id="lumeriaPreviewImg" alt="LUMERIA ARCHIVE 영수증" style="max-width:100%;max-height:60dvh;width:auto;height:auto;border-radius:12px;box-shadow:0 8px 20px rgba(17,18,21,0.16);" />
+                <img id="dailyReceiptImg" alt="오늘의 처방 영수증" style="max-width:100%;max-height:62dvh;width:auto;height:auto;border-radius:12px;box-shadow:0 8px 20px rgba(17,18,21,0.16);" />
               </div>
               <div style="display:flex;gap:8px;">
                 <button id="btnSavePng" type="button" class="cta-primary">고화질 PNG 저장</button>
                 <button id="btnRetry" type="button" class="cta-ghost">${retryLabel}</button>
               </div>
             </div>`;
-          const blob = await renderLumeria2Blob(rc);
-          if (blob) { activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob); $('lumeriaPreviewImg').src = activeBlobUrl; }
-          $('btnSavePng').addEventListener('click', () => shareOrDownload(activeBlob, `lumeria-${rc.day}-${rc.cardId}.png`));
+          const blob = await renderDailyReceiptBlob(rc, nickStr);
+          if (blob) { activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob); $('dailyReceiptImg').src = activeBlobUrl; }
+          $('btnSavePng').addEventListener('click', () => shareOrDownload(activeBlob, `daily-receipt-${rc.day}-${rc.cardId}.png`));
           $('btnRetry').addEventListener('click', closeHatchOnly);
           return;
         }
@@ -2782,8 +2876,8 @@
       $('btnOpenShop').addEventListener('click', () => {
         ASMR.playKeySwitch();
         $('shopBody').innerHTML = [
-          { name: 'MOLLA 90s 필름·애니 카드 번들 (12페어)', price: '₩3,900', tag: 'DIGITAL PACK' },
-          { name: 'LUMERIA 16종 아트워크 월페이퍼 팩', price: '₩2,900', tag: 'WALLPAPER' },
+          { name: 'MOLLA 90s 필름·애니 카드 번들', price: '₩3,900', tag: 'DIGITAL PACK' },
+          { name: '오늘의 처방 영수증 16종 아트워크 팩', price: '₩2,900', tag: 'WALLPAPER' },
           { name: '1:1 브랜드 미니몰라 좌판 커스텀 의뢰', price: '문의', tag: 'CUSTOM' }
         ].map((it) => `
           <div style="padding:13px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:space-between;gap:10px;">

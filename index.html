@@ -641,14 +641,9 @@
       'use strict';
 
       // ==========================================
-      // 1. PAIRED SCENE TWINS (12종 GPT 1:1 영화판 ↔ 셀 애니판 짝꿍 + 보존 2종)
+      // 1. PAIRED SCENE TWINS (영화판 ↔ 셀 애니판 짝꿍)
       // ==========================================
       const SCENE_PAIRS = {
-        rainy_window: {
-          label: '비 오는 창문',
-          cinemaImg: './assets/cards/pairs/01-rainy-window/film.jpg',
-          animeImg: './assets/cards/pairs/01-rainy-window/anime.jpg'
-        },
         crt_dinner: {
           label: '저녁 식탁',
           cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',
@@ -708,16 +703,11 @@
           label: '비 오는 정류장',
           cinemaImg: './assets/cards/still_train.jpg',
           animeImg: './assets/cards/anime_platform.jpg'
-        },
-        balcony_window_keep: {
-          label: '비 온 뒤 창문',
-          cinemaImg: './assets/cards/still_window.jpg',
-          animeImg: './assets/cards/anime_balcony.jpg'
         }
       };
 
       function makeQuote(id, num, cat, mood, defaultStyle, pairKey, text) {
-        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.rainy_window;
+        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.winter_seawall;
         return {
           id, num, cat, mood, defaultStyle,
           pairKey,
@@ -747,20 +737,20 @@
         makeQuote('o11', '11', '연애·마음', 'witty', 'cinema', 'ajar_door', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
         makeQuote('o12', '12', '연애·마음', 'witty', 'cinema', 'cassette_rewind', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
         makeQuote('o13', '13', '연애·마음', 'deep', 'anime', 'glass_marble', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
-        makeQuote('o14', '14', '연애·마음', 'deep', 'cinema', 'rainy_window', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
+        makeQuote('o14', '14', '연애·마음', 'deep', 'cinema', 'winter_seawall', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
         makeQuote('o15', '15', '연애·마음', 'deep', 'anime', 'cassette_rewind', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
 
         // --- 멘탈·무기력 ---
         makeQuote('o16', '16', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
         makeQuote('o17', '17', '멘탈·무기력', 'witty', 'anime', 'crt_dinner', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
         makeQuote('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'train_umbrella', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
-        makeQuote('o19', '19', '멘탈·무기력', 'deep', 'anime', 'rainy_window', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
+        makeQuote('o19', '19', '멘탈·무기력', 'deep', 'anime', 'stairway_cushions', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
         makeQuote('o20', '20', '멘탈·무기력', 'deep', 'anime', 'train_umbrella', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
 
         // --- 아무거나 ---
         makeQuote('o21', '21', '아무거나', 'witty', 'cinema', 'rooftop_laundry', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
         makeQuote('o22', '22', '아무거나', 'witty', 'anime', 'cat_curtain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
-        makeQuote('o23', '23', '아무거나', 'deep', 'anime', 'balcony_window_keep', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
+        makeQuote('o23', '23', '아무거나', 'deep', 'anime', 'cat_curtain', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
         makeQuote('o24', '24', '아무거나', 'deep', 'cinema', 'glass_marble', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
       ];
 
