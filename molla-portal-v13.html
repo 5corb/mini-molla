@@ -202,13 +202,13 @@
       68%  { transform: scale(1.18); }
       100% { transform: scale(1.06); }
     }
-    .config-btn.is-lit {
+    .icon-btn.is-lit {
       color: var(--signal);
       background: rgba(255, 84, 28, 0.12);
       filter: drop-shadow(0 0 6px rgba(255, 84, 28, 0.72)) drop-shadow(0 0 14px rgba(255, 120, 62, 0.45));
       animation: tagLampGlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .config-btn.is-lit svg {
+    .icon-btn.is-lit svg {
       stroke-width: 1.65;
     }
 
@@ -237,6 +237,9 @@
       transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
       z-index: 40;
     }
+    .config-hint-bubble.to-shelf {
+      right: 0;
+    }
     .config-hint-bubble.show {
       opacity: 1;
       visibility: visible;
@@ -247,6 +250,35 @@
       color: var(--signal);
       display: inline-flex;
       align-items: center;
+    }
+
+    .issued-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .issued-picker-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #ECEEF2;
+      background: #FAFAFC;
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      color: #7D838E;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .issued-picker-pill:hover { border-color: #CFD4DD; color: var(--ink); }
+    .issued-picker-pill.is-future {
+      border-color: rgba(255, 84, 28, 0.32);
+      background: rgba(255, 84, 28, 0.04);
+      color: var(--ink);
     }
 
     @keyframes dialLockNudge {
@@ -1168,7 +1200,7 @@
               <line x1="12" y1="6.2" x2="12" y2="17.8" />
             </svg>
           </button>
-          <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
+          <button id="btnGachaShelf" type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
             <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -1340,6 +1372,19 @@
         }
       }
 
+      function addKstDays(isoStr, offsetDays) {
+        const [y, m, d] = String(isoStr).split('-').map(Number);
+        const dt = new Date(Date.UTC(y, (m || 1) - 1, (d || 1) + offsetDays));
+        return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+      }
+      function getValidTargetDay() {
+        const today = getTodayKstIso();
+        const maxDay = addKstDays(today, 6);
+        const cur = state.g2TargetDay || today;
+        if (cur < today || cur > maxDay) { state.g2TargetDay = today; return today; }
+        return cur;
+      }
+
       const defaultState = {
         sound: true,
         tabFontMode: 'sans',
@@ -1357,6 +1402,7 @@
         g2UnknownTime: false,
         g2City: '37.5665,126.978',
         g2Nickname: '',
+        g2TargetDay: '',
         shelf: []
       };
 
@@ -1393,34 +1439,70 @@
       // 2. PROCEDURAL WEB AUDIO ASMR ENGINE
       // ======================================================
       let audioCtx = null;
-      function playTone(type, f1, f2, dur, vol = 0.08, delay = 0) {
-        if (!state.sound) return;
+      function ensureAudio() {
+        if (!state.sound) return null;
         try {
           if (!audioCtx) {
             const Ctx = window.AudioContext || window.webkitAudioContext;
             if (Ctx) audioCtx = new Ctx();
           }
           if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-          const t = audioCtx.currentTime + delay;
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      function playTone(type, f1, f2, dur, vol = 0.08, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
           osc.type = type;
           osc.frequency.setValueAtTime(f1, t);
           if (f2) osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
           gain.gain.setValueAtTime(vol, t);
           gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
           osc.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.connect(ctx.destination);
           osc.start(t);
           osc.stop(t + dur);
+        } catch (e) {}
+      }
+      function playMetalClick(freq, dur, vol, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime + delay;
+          const len = Math.max(128, Math.floor(ctx.sampleRate * dur));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filt = ctx.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(freq, t);
+          filt.Q.setValueAtTime(2.6, t);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          src.connect(filt);
+          filt.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(t);
         } catch (e) {}
       }
 
       const ASMR = {
         softTick: () => playTone('triangle', 540, 220, 0.022, 0.042),
+        // Crisp mechanical detent "딸-딱!" when locked dial refuses to turn
         lockedTap: () => {
-          playTone('triangle', 175, 105, 0.045, 0.07);
-          playTone('triangle', 140, 92, 0.04, 0.055, 0.065);
+          playMetalClick(1850, 0.028, 0.24, 0);
+          playTone('square', 320, 140, 0.028, 0.085, 0);
+          playMetalClick(1150, 0.036, 0.28, 0.072);
+          playTone('triangle', 220, 82, 0.055, 0.14, 0.072);
         },
         ratchet: (n) => playTone('square', 270 + (n % 8) * 24, 115, 0.022, 0.045),
         rattle: () => {
@@ -1785,7 +1867,7 @@
         }
         ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`;
         ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, fy + 76);
-        ctx.fillText('MOLLA. · ₩300', right, fy + 106);
+        ctx.fillText('MOLLA. DAILY RX', right, fy + 106);
 
         return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
       }
@@ -1808,6 +1890,19 @@
       }
 
       let configHintTimer = null;
+      let hintActionMode = 'config'; // 'config' | 'shelf'
+      let hintDuplicateItem = null;
+
+      function getReceiptComboKey() {
+        const day = getValidTargetDay();
+        const t = state.g2UnknownTime ? 'UNK' : (state.g2BirthTime || '12:00');
+        return `${state.g2BirthDate || '1997-08-22'}|${t}|${state.g2City || '37.5665,126.978'}|${day}`;
+      }
+
+      function findExistingReceipt() {
+        const key = getReceiptComboKey();
+        return state.shelf.find((it) => it && it.kind === 'receipt' && it.comboKey === key) || null;
+      }
 
       function needsConfigBeforeSpin(tab = activeTab) {
         if (tab === 'receipt') return !state.g2Configured;
@@ -1818,17 +1913,19 @@
       function clearConfigAttention() {
         clearTimeout(configHintTimer);
         const btn = $('btnWhisperConfig');
+        const shelfBtn = $('btnGachaShelf');
         const bubble = $('configHintBubble');
         if (btn) btn.classList.remove('is-lit');
-        if (bubble) bubble.classList.remove('show');
+        if (shelfBtn) shelfBtn.classList.remove('is-lit');
+        if (bubble) {
+          bubble.classList.remove('show', 'to-shelf');
+        }
+        hintActionMode = 'config';
+        hintDuplicateItem = null;
       }
 
-      function triggerConfigAttention() {
+      function playLockedDialNudge() {
         const rotor = $('chromeDialRotor');
-        const btn = $('btnWhisperConfig');
-        const bubble = $('configHintBubble');
-        const txt = $('configHintText');
-
         ASMR.lockedTap();
         if (rotor) {
           rotor.classList.remove('lock-nudge');
@@ -1836,6 +1933,16 @@
           rotor.classList.add('lock-nudge');
           setTimeout(() => rotor.classList.remove('lock-nudge'), 350);
         }
+      }
+
+      function triggerConfigAttention() {
+        clearConfigAttention();
+        hintActionMode = 'config';
+        const btn = $('btnWhisperConfig');
+        const bubble = $('configHintBubble');
+        const txt = $('configHintText');
+
+        playLockedDialNudge();
         if (txt) {
           txt.textContent = activeTab === 'receipt' ? '생년월일 먼저 입력' : '고민·주제 먼저 선택';
         }
@@ -1850,6 +1957,31 @@
         configHintTimer = setTimeout(() => {
           clearConfigAttention();
         }, 3400);
+      }
+
+      function triggerDuplicateAttention(existingItem) {
+        clearConfigAttention();
+        hintActionMode = 'shelf';
+        hintDuplicateItem = existingItem;
+        const shelfBtn = $('btnGachaShelf');
+        const bubble = $('configHintBubble');
+        const txt = $('configHintText');
+
+        playLockedDialNudge();
+        if (txt) txt.textContent = '이미 뽑았어요 · 보관함 보기';
+        if (shelfBtn) {
+          shelfBtn.classList.remove('is-lit');
+          void shelfBtn.offsetWidth;
+          shelfBtn.classList.add('is-lit');
+        }
+        if (bubble) {
+          bubble.classList.add('to-shelf', 'show');
+        }
+
+        clearTimeout(configHintTimer);
+        configHintTimer = setTimeout(() => {
+          clearConfigAttention();
+        }, 3800);
       }
 
       function updateWhisperBar() {
@@ -2618,6 +2750,13 @@
           triggerConfigAttention();
           return false;
         }
+        if (activeTab === 'receipt') {
+          const existing = findExistingReceipt();
+          if (existing) {
+            triggerDuplicateAttention(existing);
+            return false;
+          }
+        }
         if (isCurrentFree() || state.balance >= 300) return true;
         showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
         openModal('chargeSheet');
@@ -2651,16 +2790,18 @@
           if (!eng) { eng = await import('./js/gacha2-engine.bundle.js'); window.__MOLLA_G2__ = eng; }
           const [lat, lng] = String(state.g2City).split(',').map(Number);
           const bt = state.g2UnknownTime ? undefined : (state.g2BirthTime || undefined);
+          const targetDay = getValidTargetDay();
+          const comboKey = getReceiptComboKey();
           const rc = eng.issueReceipt({
             birthDate: state.g2BirthDate || '1997-08-22',
             birthTime: bt,
             birthUtcOffsetMinutes: 540,
             correctionMinutes: -30,
             location: bt ? { latitude: lat, longitude: lng } : undefined
-          }, { day: getTodayKstIso() });
+          }, { day: targetDay });
           loadImg(String(rc.image || '').replace(/\.png$/i, '.jpg'));
           return {
-            kind: 'receipt', unlocked: !isFree, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || '').replace(/-/g, '.'), receipt: rc,
+            kind: 'receipt', unlocked: !isFree, comboKey, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || targetDay).replace(/-/g, '.'), receipt: rc,
             nickname: state.g2Nickname.trim(),
             title: `${rc.title} (${rc.profileLabelKr || rc.dayPillarKr || ''})`
           };
@@ -3109,7 +3250,15 @@
           const bdDisp = state.g2BirthDate.replace(/-/g, '.');
           const btDisp = state.g2UnknownTime ? '모름' : state.g2BirthTime;
           const cityObj = CITIES.find((c) => c.val === state.g2City) || CITIES[0];
-          const todayDot = getTodayKstIso().replace(/-/g, '.');
+          const todayIso = getTodayKstIso();
+          const maxIso = addKstDays(todayIso, 6);
+          const curTarget = getValidTargetDay();
+          const formatIssuedLabel = (iso) => {
+            const dot = iso.replace(/-/g, '.');
+            if (iso === todayIso) return `발행일 ${dot} · 오늘`;
+            const diff = Math.round((new Date(iso + 'T00:00:00Z') - new Date(todayIso + 'T00:00:00Z')) / 86400000);
+            return `발행일 ${dot} · D+${diff}`;
+          };
           body.innerHTML = `
             <div style="display:flex;flex-direction:column;gap:11px;">
               <div class="g2-row-top">
@@ -3141,7 +3290,13 @@
                   <select id="cfgCity" class="dt-native">${CITIES.map((c) => `<option value="${c.val}" ${state.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
                 </div>
               </div>
-              <div class="mono" style="text-align:right;font-size:9.5px;color:#9BA0AA;letter-spacing:0.06em;">ISSUED ${todayDot}</div>
+              <div class="issued-picker-row">
+                <div id="cfgIssuedPill" class="issued-picker-pill ${curTarget !== todayIso ? 'is-future' : ''}">
+                  <span id="cfgIssuedLabel">${formatIssuedLabel(curTarget)}</span>
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  <input id="cfgTargetDay" type="date" value="${curTarget}" min="${todayIso}" max="${maxIso}" class="dt-native" aria-label="처방전 발행일 (오늘부터 일주일 이내)" />
+                </div>
+              </div>
             </div>`;
           $('cfgBD').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthDate = e.target.value; $('cfgBDVal').textContent = e.target.value.replace(/-/g, '.'); } });
           $('cfgBT').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthTime = e.target.value; $('cfgBTVal').textContent = e.target.value; } });
@@ -3159,6 +3314,16 @@
             const c = CITIES.find((x) => x.val === e.target.value);
             if (c) $('cfgCityVal').textContent = c.label;
           });
+          $('cfgTargetDay').addEventListener('change', (e) => {
+            let v = e.target.value || todayIso;
+            if (v < todayIso) v = todayIso;
+            if (v > maxIso) v = maxIso;
+            state.g2TargetDay = v;
+            e.target.value = v;
+            $('cfgIssuedLabel').textContent = formatIssuedLabel(v);
+            $('cfgIssuedPill').classList.toggle('is-future', v !== todayIso);
+            ASMR.softTick();
+          });
         }
         ASMR.softTick();
         openModal('configSheet');
@@ -3168,7 +3333,20 @@
         b.addEventListener('click', () => openConfigSheet());
       });
       if ($('configHintBubble')) {
-        $('configHintBubble').addEventListener('click', () => openConfigSheet());
+        $('configHintBubble').addEventListener('click', () => {
+          if (hintActionMode === 'shelf') {
+            const targetItem = hintDuplicateItem;
+            clearConfigAttention();
+            if (targetItem) {
+              $('hatchOverlay').classList.add('open');
+              renderPrizeReveal(targetItem);
+            } else {
+              openShelf();
+            }
+            return;
+          }
+          openConfigSheet();
+        });
       }
 
       $('btnApplyConfig').addEventListener('click', () => {
