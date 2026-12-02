@@ -538,6 +538,12 @@
       height: 100%;
       width: auto;
       object-fit: contain;
+      filter: blur(9px) saturate(0.72) brightness(1.05);
+      -webkit-filter: blur(9px) saturate(0.72) brightness(1.05);
+      opacity: 0.44;
+      transform: scale(0.96);
+      user-select: none;
+      pointer-events: none;
     }
 
     #receiptPhysicsCanvas {
@@ -1561,13 +1567,15 @@
         const saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
         if (saved && typeof saved === 'object') state = { ...defaultState, ...saved };
       } catch (e) {}
+      try {
+        if (new URLSearchParams(window.location.search).get('future') === '1') {
+          state.enableFutureRxModule = true;
+        }
+      } catch (e) {}
 
       // Self-contained Future RX Pass Module (₩400 1일 / ₩1,500 7일 팩)
       const FutureRxModule = {
         isEnabled() {
-          try {
-            if (new URLSearchParams(window.location.search).get('future') === '1') return true;
-          } catch (e) {}
           return Boolean(MOLLA_FEATURES.futureRxPass || state.enableFutureRxModule);
         },
         isFutureDay(iso) {
@@ -2068,13 +2076,47 @@
           ctx.lineTo(px + pw, py + ph - 12);
           for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
           ctx.closePath(); ctx.fill(); ctx.restore();
+          drawGrain(ctx, w, h, 0.02);
           const left = px + 68, right = px + pw - 68, innerW = right - left;
-          ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `600 32px ${mono}`; ctx.fillText('MOLLA. ORACLE', left, py + 108);
-          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `400 22px ${mono}`; ctx.fillText(prize.dateStr, right, py + 106);
-          ctx.strokeStyle = '#D0D4DC'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, py + 148); ctx.lineTo(right, py + 148); ctx.stroke(); ctx.setLineDash([]);
-          let cy = py + 240;
+          const drawDash = (dy) => {
+            ctx.save(); ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+            ctx.beginPath(); ctx.moveTo(left, dy); ctx.lineTo(right, dy); ctx.stroke(); ctx.restore();
+          };
+          ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `700 32px ${mono}`; ctx.fillText('MOLLA. ORACLE', left, py + 108);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(prize.dateStr, right, py + 106);
+          drawDash(py + 144);
+
+          let cy = py + 196;
+          const metaRows = [];
+          if (prize.nickname) metaRows.push(['TO    :', prize.nickname]);
+          metaRows.push(['NO    :', `NO.${q.num} · ${q.cat}`]);
+          if (prize.question) metaRows.push(['NOTE  :', prize.question]);
+          metaRows.forEach(([k, v]) => {
+            ctx.textAlign = 'left'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(k, left, cy);
+            ctx.fillStyle = '#141518'; ctx.font = `500 24px ${sans}`;
+            const vLines = wrapText(ctx, v, innerW - 140);
+            vLines.forEach((vl, idx) => { ctx.fillText(vl, left + 136, cy + idx * 36); });
+            cy += Math.max(42, vLines.length * 36 + 10);
+          });
+          drawDash(cy + 8);
+          cy += 84;
+
           ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = q.mood === 'deep' ? `400 42px ${serif}` : `600 40px ${sans}`;
           wrapText(ctx, q.text, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 68; });
+
+          const fy = py + ph - 178;
+          drawDash(fy);
+          ctx.fillStyle = '#141518';
+          let bx = left, seed = String(prize.serial || q.num).split('').reduce((a, ch) => a + ch.charCodeAt(0) * 19, 13);
+          while (bx < left + 320) {
+            seed = (seed * 16807) % 2147483647;
+            const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3;
+            if (bx + bw <= left + 320) ctx.fillRect(bx, fy + 38, bw, 64);
+            bx += bw + gap;
+          }
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`;
+          ctx.fillText(nickTag || `ORACLE NO.${q.num}`, right, fy + 74);
+          ctx.fillText('MOLLA. ORACLE', right, fy + 104);
         } else {
           const isCinema = styleKey === 'cinema', isAnime = styleKey === 'anime', isSnap = styleKey === 'snap';
           const src = isAnime ? q.animeImg : (isSnap ? (q.defaultStyle === 'anime' ? q.animeImg : q.cinemaImg) : q.cinemaImg);
@@ -2088,9 +2130,18 @@
           drawGrain(ctx, w, h, 0.05);
           const fs = isCinema ? (isTall ? 40 : 44) : (isTall ? 38 : 39), lh = Math.round(fs * 1.46);
           ctx.font = isCinema ? `500 ${fs}px ${sans}` : `400 ${fs}px ${serif}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-          const lines = wrapText(ctx, q.text, w * 0.8), bp = isTall ? 186 : 72;
+          const lines = wrapText(ctx, q.text, w * 0.8), bp = isTall ? 186 : 94;
           let y = h - bp - (lines.length - 1) * lh;
           lines.forEach((l) => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 8; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(10,12,16,0.78)'; ctx.strokeText(l, w / 2, y); ctx.fillStyle = '#F9FAFC'; ctx.fillText(l, w / 2, y); ctx.restore(); y += lh; });
+          if (nickTag) {
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.font = `400 ${isTall ? 20 : 19}px ${mono}`;
+            ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 6;
+            ctx.fillStyle = 'rgba(249,250,252,0.78)';
+            ctx.fillText(`${nickTag} · NO.${q.num}`, w / 2, y + (isTall ? 20 : 18));
+            ctx.restore();
+          }
         }
         return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
       }
@@ -3340,6 +3391,7 @@
                       ${stamp.svg}
                     </div>
                     <div class="mono" style="font-size:9px;color:#8D939E;letter-spacing:0.14em;">${stamp.code}</div>
+                    ${prize.nickname ? `<div class="mono" style="font-size:10px;color:#3A3E48;letter-spacing:0.08em;margin-top:2px;">FOR. ${prize.nickname}</div>` : ''}
                   </div>
                   <p class="serif" style="margin:0;font-size:16.5px;line-height:1.85;word-break:keep-all;color:#141518;">${q.text.replace(/\n/g, '<br/>')}</p>
                   ${prize.question ? `<p style="margin:14px 0 0;font-size:11px;color:#8A8F98;">Q. ${prize.question}</p>` : ''}
