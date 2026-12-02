@@ -740,6 +740,91 @@
     .ios-input:focus { border-color: var(--ink); }
     .ios-input:disabled { opacity: 0.4; }
 
+    /* Sleek 2-row iOS-safe Gacha 2 Editorial Form */
+    .g2-row-top {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 7px;
+    }
+    .g2-row-bot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .g2-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      height: 16px;
+    }
+    .g2-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: -0.01em;
+    }
+    .mini-unk-btn {
+      height: 17px;
+      padding: 0 6px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 9.5px;
+      font-weight: 600;
+      line-height: 1;
+      transition: all 0.14s ease;
+    }
+    .mini-unk-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .dt-field {
+      position: relative;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+    .dt-field:focus-within { border-color: var(--ink); }
+    .dt-field.is-disabled { opacity: 0.46; background: #F0F2F6; }
+    .dt-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      letter-spacing: -0.02em;
+    }
+    .dt-val.sans { font-family: var(--font-sans); font-size: 12px; font-weight: 600; }
+    .dt-val.muted { font-family: var(--font-sans); font-size: 11.5px; font-weight: 500; color: var(--muted); }
+    .dt-icon { color: var(--muted); flex-shrink: 0; pointer-events: none; }
+    .dt-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      z-index: 2;
+      font-size: 16px;
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+    .dt-native:disabled { pointer-events: none; }
+
     .machine-tabs {
       display: flex;
       align-items: center;
@@ -2291,32 +2376,48 @@
               </div>
             </div>`;
         } else if (m.id === 1) {
+          const bdDisp = (state.gacha.g2BirthDate || '1997-08-22').replace(/-/g, '.');
+          const btDisp = state.gacha.g2UnknownTime ? '시각 모름' : (state.gacha.g2BirthTime || '12:00');
+          const cityObj = CITIES.find((c) => c.val === state.gacha.g2City) || CITIES[0];
+          const dayShort = (state.gacha.g2Day || kstToday).slice(5).replace('-', '.');
+          const dayPrefix = (state.gacha.g2Day === kstToday) ? '오늘' : '기준';
           formHtml = `
             <div class="personal-box">
-              <div style="display:flex;align-items:flex-end;gap:8px;">
-                <div style="flex:1;min-width:0;">
-                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">닉네임 (선택)</label>
-                  <input id="g2NickIn" type="text" maxlength="12" value="${(state.gacha.g2Nickname || '').replace(/"/g, '&quot;')}" placeholder="영수증에 적힐 이름" class="ios-input" />
+              <div class="g2-row-top">
+                <div style="min-width:0;">
+                  <div class="g2-label-bar">
+                    <span class="g2-label">생년월일</span>
+                  </div>
+                  <div class="dt-field">
+                    <span id="g2BDVal" class="dt-val">${bdDisp}</span>
+                    <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <input id="g2BD" type="date" value="${state.gacha.g2BirthDate}" class="dt-native" aria-label="생년월일" />
+                  </div>
                 </div>
-                <div style="width:88px;flex-shrink:0;">
-                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">출생 지역</label>
-                  <select id="g2City" class="ios-input">${CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
+                <div style="min-width:0;">
+                  <div class="g2-label-bar">
+                    <span class="g2-label">태어난 시각</span>
+                    <button id="g2Unk" type="button" class="mini-unk-btn ${state.gacha.g2UnknownTime ? 'active' : ''}">모름</button>
+                  </div>
+                  <div class="dt-field ${state.gacha.g2UnknownTime ? 'is-disabled' : ''}">
+                    <span id="g2BTVal" class="dt-val ${state.gacha.g2UnknownTime ? 'muted' : ''}">${btDisp}</span>
+                    <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    <input id="g2BT" type="time" value="${state.gacha.g2BirthTime}" ${state.gacha.g2UnknownTime ? 'disabled' : ''} class="dt-native" aria-label="태어난 시각" />
+                  </div>
                 </div>
               </div>
-              <div>
-                <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">생년월일</label>
-                <input id="g2BD" type="date" value="${state.gacha.g2BirthDate}" class="ios-input" />
-              </div>
-              <div style="display:flex;align-items:flex-end;gap:8px;">
-                <div style="flex:1;min-width:0;">
-                  <label style="display:block;font-size:10px;color:var(--muted);margin-bottom:4px;">태어난 시각</label>
-                  <input id="g2BT" type="time" value="${state.gacha.g2BirthTime}" ${state.gacha.g2UnknownTime ? 'disabled' : ''} class="ios-input" />
+              <div class="g2-row-bot">
+                <input id="g2NickIn" type="text" maxlength="12" value="${(state.gacha.g2Nickname || '').replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="ios-input" style="flex:1;min-width:0;font-size:12.5px;" />
+                <div class="dt-field" style="width:64px;flex-shrink:0;padding:0 8px;">
+                  <span id="g2CityVal" class="dt-val sans">${cityObj.label}</span>
+                  <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  <select id="g2City" class="dt-native" aria-label="출생 지역">${CITIES.map((c) => `<option value="${c.val}" ${state.gacha.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
                 </div>
-                <button id="g2Unk" type="button" style="width:88px;height:36px;flex-shrink:0;border-radius:10px;border:1px solid ${state.gacha.g2UnknownTime ? 'var(--ink)' : 'var(--hairline)'};background:${state.gacha.g2UnknownTime ? 'var(--ink)' : 'var(--surface)'};color:${state.gacha.g2UnknownTime ? '#fff' : 'var(--muted)'};font-size:11.5px;font-weight:600;">시각 모름</button>
-              </div>
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;border-top:1px solid var(--hairline);">
-                <label style="font-size:10.5px;color:var(--muted);flex-shrink:0;">발행 기준일</label>
-                <input id="g2Day" type="date" value="${state.gacha.g2Day}" class="ios-input" style="width:154px;height:32px;font-size:12px;" />
+                <div class="dt-field" style="width:100px;flex-shrink:0;padding:0 8px;" title="발행 기준일 변경">
+                  <span id="g2DayVal" class="dt-val" style="font-size:11px;"><span style="font-family:var(--font-sans);color:var(--muted);font-weight:500;margin-right:3px;">${dayPrefix}</span>${dayShort}</span>
+                  <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  <input id="g2Day" type="date" value="${state.gacha.g2Day}" class="dt-native" aria-label="발행 기준일" />
+                </div>
               </div>
             </div>`;
         } else {
@@ -2413,11 +2514,37 @@
         if ($('g1QIn')) $('g1QIn').addEventListener('input', (e) => { state.gacha.g1Question = e.target.value; });
         root.querySelectorAll('[data-g1cat]').forEach((b) => b.addEventListener('click', () => { state.gacha.g1Category = b.dataset.g1cat; ASMR.playKeySwitch(); renderShowroom(); }));
         if ($('g2NickIn')) $('g2NickIn').addEventListener('input', (e) => { state.gacha.g2Nickname = e.target.value; });
-        if ($('g2BD')) $('g2BD').addEventListener('change', (e) => { state.gacha.g2BirthDate = e.target.value; });
-        if ($('g2BT')) $('g2BT').addEventListener('change', (e) => { state.gacha.g2BirthTime = e.target.value; });
+        if ($('g2BD')) {
+          $('g2BD').addEventListener('change', (e) => {
+            if (!e.target.value) return;
+            state.gacha.g2BirthDate = e.target.value;
+            if ($('g2BDVal')) $('g2BDVal').textContent = e.target.value.replace(/-/g, '.');
+          });
+          $('g2BD').addEventListener('click', (e) => { try { e.target.showPicker && e.target.showPicker(); } catch (err) {} });
+        }
+        if ($('g2BT')) {
+          $('g2BT').addEventListener('change', (e) => {
+            if (!e.target.value) return;
+            state.gacha.g2BirthTime = e.target.value;
+            if ($('g2BTVal') && !state.gacha.g2UnknownTime) $('g2BTVal').textContent = e.target.value;
+          });
+          $('g2BT').addEventListener('click', (e) => { try { e.target.showPicker && e.target.showPicker(); } catch (err) {} });
+        }
         if ($('g2Unk')) $('g2Unk').addEventListener('click', () => { state.gacha.g2UnknownTime = !state.gacha.g2UnknownTime; ASMR.playKeySwitch(); renderShowroom(); });
-        if ($('g2City')) $('g2City').addEventListener('change', (e) => { state.gacha.g2City = e.target.value; });
-        if ($('g2Day')) $('g2Day').addEventListener('change', (e) => { state.gacha.g2Day = e.target.value; });
+        if ($('g2City')) $('g2City').addEventListener('change', (e) => {
+          state.gacha.g2City = e.target.value;
+          const found = CITIES.find((c) => c.val === e.target.value);
+          if ($('g2CityVal') && found) $('g2CityVal').textContent = found.label;
+        });
+        if ($('g2Day')) {
+          $('g2Day').addEventListener('change', (e) => {
+            if (!e.target.value) return;
+            state.gacha.g2Day = e.target.value;
+            const p = e.target.value === kstToday ? '오늘' : '기준';
+            if ($('g2DayVal')) $('g2DayVal').innerHTML = `<span style="font-family:var(--font-sans);color:var(--muted);font-weight:500;margin-right:3px;">${p}</span>${e.target.value.slice(5).replace('-', '.')}`;
+          });
+          $('g2Day').addEventListener('click', (e) => { try { e.target.showPicker && e.target.showPicker(); } catch (err) {} });
+        }
         root.querySelectorAll('[data-mood]').forEach((b) => b.addEventListener('click', () => { state.gacha.lpMood = b.dataset.mood; ASMR.playKeySwitch(); renderShowroom(); }));
 
         // Living Gently Rolling 3D Capsules inside Acrylic Dome

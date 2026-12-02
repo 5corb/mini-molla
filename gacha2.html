@@ -377,6 +377,22 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     #receiptImgPreview { -webkit-touch-callout: default; user-select: none; }
+
+    .g2-row-top { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 7px; }
+    .g2-row-bot { display: flex; align-items: center; gap: 6px; }
+    .g2-label-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; height: 16px; }
+    .g2-label { font-size: 10px; font-weight: 600; color: #6B7280; }
+    .mini-unk-btn { height: 17px; padding: 0 6px; border-radius: 999px; border: 1px solid #E4E6EB; background: #FFFFFF; color: #6B7280; font-size: 9.5px; font-weight: 600; line-height: 1; }
+    .mini-unk-btn.active { background: #141518; border-color: #141518; color: #FFFFFF; }
+    .dt-field { position: relative; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid #E4E6EB; background: #F5F6F8; display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow: hidden; }
+    .dt-field:focus-within { border-color: #141518; background: #FFFFFF; }
+    .dt-field.is-disabled { opacity: 0.46; }
+    .dt-val { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; color: #141518; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.02em; }
+    .dt-val.sans { font-family: 'Pretendard Variable', -apple-system, sans-serif; font-size: 12px; font-weight: 600; }
+    .dt-val.muted { font-family: 'Pretendard Variable', -apple-system, sans-serif; font-size: 11.5px; font-weight: 500; color: #6B7280; }
+    .dt-icon { color: #6B7280; flex-shrink: 0; pointer-events: none; }
+    .dt-native { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; z-index: 2; font-size: 16px; border: 0; margin: 0; padding: 0; }
+    .dt-native:disabled { pointer-events: none; }
   </style>
 </head>
 <body>
@@ -417,21 +433,46 @@
     </nav>
 
     <main class="px-4 pt-3.5 flex flex-col gap-3 flex-1">
-      <!-- Compact Birth Chart Input Strip -->
-      <section class="bg-white border border-hairline rounded-2xl p-3.5 space-y-2.5">
+      <!-- Compact Birth Chart Input Strip (2-row iOS-safe editorial layout) -->
+      <section class="bg-white border border-hairline rounded-2xl p-3 space-y-2">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[10px] font-semibold tracking-wider text-ink">DAILY RECEIPT · 오늘의 처방 영수증</span>
           <span class="font-mono text-[10px] text-muted">일주 × 점성술</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <label for="nicknameInput" class="block text-[10.5px] font-medium text-muted mb-1">닉네임 (선택)</label>
-            <input id="nicknameInput" type="text" maxlength="12" placeholder="영수증에 적힐 이름" class="w-full h-[36px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[13px] text-ink outline-none focus:border-ink" />
+        <div class="g2-row-top">
+          <div class="min-w-0">
+            <div class="g2-label-bar">
+              <span class="g2-label">생년월일</span>
+            </div>
+            <div class="dt-field">
+              <span id="birthDateVal" class="dt-val">1997.08.22</span>
+              <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <input id="birthDateInput" type="date" value="1997-08-22" class="dt-native" aria-label="생년월일" />
+            </div>
           </div>
-          <div>
-            <label for="citySelect" class="block text-[10.5px] font-medium text-muted mb-1">출생 지역</label>
-            <select id="citySelect" class="w-full h-[36px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[13px] text-ink outline-none focus:border-ink">
+          <div class="min-w-0">
+            <div class="g2-label-bar">
+              <span class="g2-label">태어난 시각</span>
+              <label class="inline-flex items-center cursor-pointer">
+                <input id="unknownTimeChk" type="checkbox" class="sr-only" />
+                <span id="unknownTimePill" class="mini-unk-btn inline-flex items-center">모름</span>
+              </label>
+            </div>
+            <div id="birthTimeField" class="dt-field">
+              <span id="birthTimeVal" class="dt-val">12:00</span>
+              <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+              <input id="birthTimeInput" type="time" value="12:00" class="dt-native" aria-label="태어난 시각" />
+            </div>
+          </div>
+        </div>
+
+        <div class="g2-row-bot">
+          <input id="nicknameInput" type="text" maxlength="12" placeholder="닉네임 (선택)" class="flex-1 min-w-0 h-[36px] px-2.5 rounded-[10px] bg-coolBg border border-hairline text-[12.5px] text-ink outline-none focus:border-ink focus:bg-white" />
+          <div class="dt-field shrink-0" style="width:64px;padding:0 8px;">
+            <span id="cityVal" class="dt-val sans">서울</span>
+            <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <select id="citySelect" class="dt-native" aria-label="출생 지역">
               <option value="37.5665,126.978">서울</option>
               <option value="35.1796,129.0756">부산</option>
               <option value="35.8714,128.6014">대구</option>
@@ -441,27 +482,10 @@
               <option value="33.4996,126.5312">제주</option>
             </select>
           </div>
-        </div>
-
-        <div>
-          <label for="birthDateInput" class="block text-[10.5px] font-medium text-muted mb-1">생년월일</label>
-          <input id="birthDateInput" type="date" value="1997-08-22" class="w-full h-[38px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[14px] text-ink outline-none focus:border-ink" />
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <label for="birthTimeInput" class="text-[10.5px] font-medium text-muted">태어난 시각</label>
-              <label class="inline-flex items-center gap-1 text-[10px] text-muted cursor-pointer">
-                <input id="unknownTimeChk" type="checkbox" class="accent-ink" />
-                <span>모름</span>
-              </label>
-            </div>
-            <input id="birthTimeInput" type="time" value="12:00" class="w-full h-[38px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[14px] text-ink outline-none focus:border-ink disabled:opacity-40" />
-          </div>
-          <div>
-            <label for="issueDayInput" class="block text-[10.5px] font-medium text-muted mb-1">발행 기준일</label>
-            <input id="issueDayInput" type="date" class="w-full h-[38px] px-2.5 rounded-xl bg-coolBg border border-hairline text-[13px] text-ink outline-none focus:border-ink" />
+          <div class="dt-field shrink-0" style="width:100px;padding:0 8px;" title="발행 기준일 변경">
+            <span id="issueDayVal" class="dt-val" style="font-size:11px;">오늘</span>
+            <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            <input id="issueDayInput" type="date" class="dt-native" aria-label="발행 기준일" />
           </div>
         </div>
       </section>
@@ -1279,9 +1303,29 @@
 
     $('hatchCapsuleEl').addEventListener('click', startHatchSequence);
 
-    $('unknownTimeChk').addEventListener('change', (e) => {
-      $('birthTimeInput').disabled = e.target.checked;
+    function syncG2FormLabels() {
+      const bd = $('birthDateInput').value || '1997-08-22';
+      const bt = $('birthTimeInput').value || '12:00';
+      const unk = $('unknownTimeChk').checked;
+      const dayVal = $('issueDayInput').value || kstToday;
+      const citySel = $('citySelect');
+      $('birthDateVal').textContent = bd.replace(/-/g, '.');
+      $('birthTimeVal').textContent = unk ? '시각 모름' : bt;
+      $('birthTimeVal').classList.toggle('muted', unk);
+      $('birthTimeField').classList.toggle('is-disabled', unk);
+      $('unknownTimePill').classList.toggle('active', unk);
+      $('birthTimeInput').disabled = unk;
+      $('cityVal').textContent = citySel.options[citySel.selectedIndex]?.text || '서울';
+      const pref = dayVal === kstToday ? '오늘' : '기준';
+      $('issueDayVal').innerHTML = `<span class="font-sans text-muted font-medium mr-1">${pref}</span>${dayVal.slice(5).replace('-', '.')}`;
+    }
+    ['birthDateInput', 'birthTimeInput', 'issueDayInput'].forEach((id) => {
+      $(id).addEventListener('change', syncG2FormLabels);
+      $(id).addEventListener('click', (e) => { try { e.target.showPicker && e.target.showPicker(); } catch (err) {} });
     });
+    $('citySelect').addEventListener('change', syncG2FormLabels);
+    $('unknownTimeChk').addEventListener('change', syncG2FormLabels);
+    syncG2FormLabels();
 
     $('btnMute').addEventListener('click', () => {
       state.sound = !state.sound;
