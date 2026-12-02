@@ -635,20 +635,24 @@
       height: 100%;
       width: auto;
       object-fit: contain;
-      filter: blur(13.5px) saturate(0.68) brightness(1.05);
-      -webkit-filter: blur(13.5px) saturate(0.68) brightness(1.05);
-      opacity: 0.42;
-      transform: scale(0.95);
+      filter: blur(24px) saturate(2.1) brightness(1.02);
+      -webkit-filter: blur(24px) saturate(2.1) brightness(1.02);
+      opacity: 0.58;
+      transform: scale(0.92);
       user-select: none;
       pointer-events: none;
     }
     .stickers-mist-veil {
       position: absolute;
-      inset: -6px;
+      inset: 8px;
       border-radius: 50%;
       background:
-        radial-gradient(ellipse 66% 72% at 50% 48%, rgba(244, 248, 255, 0.34) 0%, rgba(255, 255, 255, 0.56) 56%, rgba(255, 255, 255, 0) 86%),
-        radial-gradient(circle at 38% 34%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%);
+        radial-gradient(circle at 36% 30%, rgba(164, 210, 248, 0.52) 0%, rgba(164, 210, 248, 0) 56%),
+        radial-gradient(circle at 66% 46%, rgba(251, 232, 146, 0.50) 0%, rgba(251, 232, 146, 0) 54%),
+        radial-gradient(circle at 44% 68%, rgba(212, 192, 246, 0.44) 0%, rgba(212, 192, 246, 0) 56%),
+        radial-gradient(circle at 62% 72%, rgba(186, 232, 224, 0.42) 0%, rgba(186, 232, 224, 0) 52%);
+      filter: blur(18px);
+      -webkit-filter: blur(18px);
       pointer-events: none;
     }
     .stickers-dew-layer {
@@ -657,7 +661,7 @@
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: 0.72;
+      opacity: 0.84;
     }
 
     #receiptPhysicsCanvas {
