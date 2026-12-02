@@ -131,7 +131,7 @@
       height: 36px;
       flex-shrink: 0;
       margin-top: calc(clamp(12px, 2.4dvh, 24px) + env(safe-area-inset-top));
-      padding: 0 16px;
+      padding: 0 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -150,23 +150,118 @@
       height: clamp(16.5px, 2.35dvh, 19.5px);
     }
 
+    .header-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .gacha-header .header-actions {
+      gap: 1px;
+    }
+
     .icon-btn {
       position: relative;
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: var(--ink);
-      transition: transform 0.14s ease, opacity 0.16s ease;
+      transition: transform 0.14s ease, opacity 0.16s ease, color 0.22s ease, background 0.22s ease, filter 0.22s ease;
+    }
+    .gacha-header .header-actions .icon-btn {
+      width: 27px;
+      height: 27px;
     }
     .icon-btn:active { transform: scale(0.88); }
 
+    /* LED indicator on top-right tag icon when input is required (2호기) */
+    .config-btn.needs-input::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 6px rgba(255, 84, 28, 0.7);
+      animation: dotSoftPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes dotSoftPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes tagLampGlow {
+      0%   { transform: scale(1); }
+      22%  { transform: scale(1.22); }
+      45%  { transform: scale(1.04); }
+      68%  { transform: scale(1.18); }
+      100% { transform: scale(1.06); }
+    }
+    .config-btn.is-lit {
+      color: var(--signal);
+      background: rgba(255, 84, 28, 0.12);
+      filter: drop-shadow(0 0 6px rgba(255, 84, 28, 0.72)) drop-shadow(0 0 14px rgba(255, 120, 62, 0.45));
+      animation: tagLampGlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .config-btn.is-lit svg {
+      stroke-width: 1.65;
+    }
+
+    .config-hint-bubble {
+      position: absolute;
+      top: calc(100% + 7px);
+      right: 68px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(20, 21, 24, 0.9);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(20, 21, 24, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-4px) scale(0.96);
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+      z-index: 40;
+    }
+    .config-hint-bubble.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .config-hint-bubble .hint-arrow {
+      color: #FF8A65;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    @keyframes dialLockNudge {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(4.2deg); }
+      55% { transform: rotate(-2.8deg); }
+      80% { transform: rotate(1.4deg); }
+    }
+    .chrome-dial-rotor.lock-nudge {
+      animation: dialLockNudge 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     .shelf-badge {
       position: absolute;
-      top: 2px;
-      right: 1px;
+      top: 1px;
+      right: 0;
       min-width: 14px;
       height: 14px;
       padding: 0 3.5px;
@@ -897,28 +992,34 @@
             <circle cx="95.0" cy="20.3" r="1.95" fill="currentColor" />
           </svg>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;">
+        <div class="header-actions">
+          <button type="button" class="icon-btn config-btn open-config-btn" aria-label="내 정보 및 옵션 설정">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+              <circle cx="7.5" cy="7.5" r="1.2" />
+            </svg>
+          </button>
           <button type="button" class="icon-btn sound-toggle-btn" aria-label="사운드 토글">
-            <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
             </svg>
-            <svg class="icon-sound-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="icon-sound-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
               <line x1="22" y1="9" x2="16" y2="15" />
               <line x1="16" y1="9" x2="22" y2="15" />
             </svg>
           </button>
-          <button type="button" id="btnOpenCharge" class="icon-btn" aria-label="코인 잔액 및 충전">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="icon-btn open-charge-btn" aria-label="코인 잔액 및 충전">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9.2" />
               <path d="M14.5 9.2c-.5-1.1-1.6-1.7-2.8-1.7-1.5 0-2.6.9-2.6 2.1 0 1.3 1.1 1.8 2.8 2.2 1.7.4 2.8 1 2.8 2.3 0 1.4-1.2 2.3-2.9 2.3-1.5 0-2.6-.7-3.1-1.9" />
               <line x1="12" y1="6.2" x2="12" y2="17.8" />
             </svg>
           </button>
           <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <path d="M16 10a4 4 0 0 1-8 0" />
@@ -964,10 +1065,10 @@
     </div>
 
     <!-- ======================================================
-         SCREEN 2: EXACT IMG_3091 GALLERY GACHA (NO BACK BUTTON)
+         SCREEN 2: EXACT IMG_3091 GALLERY GACHA (UNIFIED HEADER)
     ======================================================= -->
     <div id="screenGacha" class="screen hidden-screen">
-      <!-- IMG_3091 Minimal Top Bar: thin = | thin MOLLA. (tap -> Home) | thin tag & shelf icons -->
+      <!-- Unified Minimal Top Bar: thin = | thin MOLLA. (tap -> Home) | same 4 icons as Home -->
       <header class="gacha-header">
         <button id="btnTopMenu" type="button" class="icon-btn" aria-label="메뉴 열기/닫기">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -987,20 +1088,45 @@
           </svg>
         </button>
 
-        <div style="display:flex;align-items:center;gap:4px;">
-          <button id="btnWhisperConfig" type="button" class="icon-btn" aria-label="뽑기 옵션 설정">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+        <div class="header-actions">
+          <button id="btnWhisperConfig" type="button" class="icon-btn config-btn open-config-btn" aria-label="뽑기 옵션 설정">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
               <circle cx="7.5" cy="7.5" r="1.2" />
             </svg>
           </button>
-          <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="icon-btn sound-toggle-btn" aria-label="사운드 토글">
+            <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn open-charge-btn" aria-label="코인 잔액 및 충전">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="9.2" />
-              <ellipse cx="12" cy="12" rx="4.2" ry="9.2" />
-              <line x1="2.8" y1="12" x2="21.2" y2="12" />
+              <path d="M14.5 9.2c-.5-1.1-1.6-1.7-2.8-1.7-1.5 0-2.6.9-2.6 2.1 0 1.3 1.1 1.8 2.8 2.2 1.7.4 2.8 1 2.8 2.3 0 1.4-1.2 2.3-2.9 2.3-1.5 0-2.6-.7-3.1-1.9" />
+              <line x1="12" y1="6.2" x2="12" y2="17.8" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
             </svg>
             <span class="shelf-badge hidden">0</span>
+          </button>
+
+          <!-- Slim floating arrow hint pointing up to the glowing tag icon -->
+          <button id="configHintBubble" type="button" class="config-hint-bubble" aria-label="생년월일 먼저 입력하기">
+            <span id="configHintText">생년월일 먼저 입력</span>
+            <span class="hint-arrow">↗</span>
           </button>
         </div>
       </header>
@@ -1136,10 +1262,12 @@
 
       const defaultState = {
         sound: true,
-        tabFontMode: 'sans', // 'sans' (IMG_3086/3092) or 'hand' (IMG_3084/3083)
+        tabFontMode: 'sans',
         balance: 1000,
         g1FreeUsed: false,
         g2FreeUsed: false,
+        g1Configured: false,
+        g2Configured: false,
         g1Category: '아무거나',
         g1Nickname: '',
         g1Question: '',
@@ -1210,6 +1338,10 @@
 
       const ASMR = {
         softTick: () => playTone('triangle', 540, 220, 0.022, 0.042),
+        lockedTap: () => {
+          playTone('triangle', 175, 105, 0.045, 0.07);
+          playTone('triangle', 140, 92, 0.04, 0.055, 0.065);
+        },
         ratchet: (n) => playTone('square', 270 + (n % 8) * 24, 115, 0.022, 0.045),
         rattle: () => {
           playTone('sine', 410, 240, 0.036, 0.042);
@@ -1240,6 +1372,7 @@
           state.sound = !state.sound;
           syncSoundIcons();
           if (state.sound) ASMR.softTick();
+          showToast(state.sound ? '사운드 ON' : '사운드 OFF');
           persist();
         });
       });
@@ -1563,15 +1696,67 @@
         });
       }
 
+      let configHintTimer = null;
+
+      function needsConfigBeforeSpin(tab = activeTab) {
+        if (tab === 'receipt') return !state.g2Configured;
+        if (tab === 'oracle') return state.g1FreeUsed && !state.g1Configured;
+        return false;
+      }
+
+      function clearConfigAttention() {
+        clearTimeout(configHintTimer);
+        const btn = $('btnWhisperConfig');
+        const bubble = $('configHintBubble');
+        if (btn) btn.classList.remove('is-lit');
+        if (bubble) bubble.classList.remove('show');
+      }
+
+      function triggerConfigAttention() {
+        const rotor = $('chromeDialRotor');
+        const btn = $('btnWhisperConfig');
+        const bubble = $('configHintBubble');
+        const txt = $('configHintText');
+
+        ASMR.lockedTap();
+        if (rotor) {
+          rotor.classList.remove('lock-nudge');
+          void rotor.offsetWidth;
+          rotor.classList.add('lock-nudge');
+          setTimeout(() => rotor.classList.remove('lock-nudge'), 350);
+        }
+        if (txt) {
+          txt.textContent = activeTab === 'receipt' ? '생년월일 먼저 입력' : '고민·주제 먼저 선택';
+        }
+        if (btn) {
+          btn.classList.remove('is-lit');
+          void btn.offsetWidth;
+          btn.classList.add('is-lit');
+        }
+        if (bubble) bubble.classList.add('show');
+
+        clearTimeout(configHintTimer);
+        configHintTimer = setTimeout(() => {
+          clearConfigAttention();
+        }, 3400);
+      }
+
       function updateWhisperBar() {
         const btn = $('btnWhisperConfig');
+        const homeCfg = document.querySelector('#screenHome .open-config-btn');
+        if (homeCfg) {
+          homeCfg.classList.toggle('needs-input', !state.g2Configured);
+        }
         if (!btn) return;
+        const needed = needsConfigBeforeSpin(activeTab);
+        btn.classList.toggle('needs-input', needed);
+        if (!needed) clearConfigAttention();
         if (activeTab === 'oracle') {
           btn.setAttribute('aria-label', `한줄점괘 설정 (${state.g1Category})`);
         } else if (activeTab === 'receipt') {
           btn.setAttribute('aria-label', '오늘의 처방전 생년월일 설정');
         } else {
-          btn.setAttribute('aria-label', '코인 및 이용 안내');
+          btn.setAttribute('aria-label', '내 정보 및 옵션 설정');
         }
       }
 
@@ -2318,6 +2503,10 @@
           showToast('3호기 스티커는 준비 중이에요 · 곧 오픈 예정!');
           return false;
         }
+        if (needsConfigBeforeSpin(activeTab)) {
+          triggerConfigAttention();
+          return false;
+        }
         if (isCurrentFree() || state.balance >= 300) return true;
         showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
         openModal('chargeSheet');
@@ -2727,7 +2916,9 @@
       document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
       document.querySelectorAll('.sheet-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); }));
 
-      $('btnOpenCharge').addEventListener('click', () => { ASMR.softTick(); syncBadges(); openModal('chargeSheet'); });
+      document.querySelectorAll('.open-charge-btn').forEach((b) => {
+        b.addEventListener('click', () => { ASMR.softTick(); syncBadges(); openModal('chargeSheet'); });
+      });
       document.querySelectorAll('.charge-add-btn').forEach((b) => b.addEventListener('click', () => {
         const amt = Number(b.dataset.amt);
         state.balance += amt; syncBadges(); ASMR.chime(); showToast(`₩${amt.toLocaleString()} 충전 완료!`); closeModal('chargeSheet');
@@ -2758,14 +2949,15 @@
       }
       document.querySelectorAll('.open-shelf-btn').forEach((b) => b.addEventListener('click', openShelf));
 
-      $('btnWhisperConfig').addEventListener('click', () => {
-        if (activeTab === 'stickers') {
-          openModal('chargeSheet');
-          ASMR.softTick();
-          return;
-        }
+      let configModalTarget = 'receipt';
+      function openConfigSheet(targetOverride) {
+        clearConfigAttention();
+        const isHome = !$('screenHome').classList.contains('hidden-screen');
+        const resolved = targetOverride || (isHome ? (TABS[selectedHomeIdx] === 'oracle' ? 'oracle' : 'receipt') : (activeTab === 'oracle' ? 'oracle' : 'receipt'));
+        configModalTarget = resolved;
         const body = $('configSheetBody');
-        if (activeTab === 'oracle') {
+
+        if (resolved === 'oracle') {
           $('configSheetEyebrow').textContent = 'NO.01 · ORACLE';
           $('configSheetTitle').textContent = '한줄점괘 설정';
           body.innerHTML = `
@@ -2842,9 +3034,28 @@
         }
         ASMR.softTick();
         openModal('configSheet');
-      });
+      }
 
-      $('btnApplyConfig').addEventListener('click', () => { syncBadges(); closeModal('configSheet'); ASMR.softTick(); });
+      document.querySelectorAll('.open-config-btn').forEach((b) => {
+        b.addEventListener('click', () => openConfigSheet());
+      });
+      if ($('configHintBubble')) {
+        $('configHintBubble').addEventListener('click', () => openConfigSheet());
+      }
+
+      $('btnApplyConfig').addEventListener('click', () => {
+        if (configModalTarget === 'oracle') {
+          state.g1Configured = true;
+        } else {
+          if (!state.g2BirthDate) { showToast('생년월일을 입력해 주세요.'); return; }
+          state.g2Configured = true;
+        }
+        clearConfigAttention();
+        syncBadges();
+        closeModal('configSheet');
+        ASMR.chime();
+        showToast(configModalTarget === 'oracle' ? '고민 설정 완료 · 이제 다이얼을 돌려보세요!' : '생년월일 저장 완료 · 이제 다이얼을 돌려보세요!');
+      });
 
       // Init
       syncBadges();
