@@ -281,14 +281,101 @@
       color: var(--ink);
     }
 
+    /* 숙소 예약 스타일 7일 한정 미니 캘린더 (미래 모듈 ON 전용) */
+    .rx-cal-box {
+      padding: 11px 11px 10px;
+      border-radius: 13px;
+      border: 1px solid #ECEEF3;
+      background: #FAFAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rx-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+    .rx-cal-month {
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .rx-cal-hint {
+      font-size: 10px;
+      color: #8F95A1;
+    }
+    .rx-cal-dow, .rx-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .rx-cal-dow span {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: #A4AAB5;
+      padding-bottom: 2px;
+    }
+    .rx-cal-cell {
+      position: relative;
+      height: 31px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .rx-cal-cell.is-disabled {
+      color: #D2D6DF;
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .rx-cal-cell.is-avail {
+      color: var(--ink);
+      font-weight: 500;
+      background: #FFFFFF;
+      border: 1px solid #E5E8EF;
+      box-shadow: 0 1px 2px rgba(20, 21, 24, 0.03);
+    }
+    .rx-cal-cell.is-avail:active { transform: scale(0.94); }
+    .rx-cal-cell.is-avail.is-selected {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(20, 21, 24, 0.16);
+    }
+    .rx-cal-cell.is-avail.is-future-locked:not(.is-selected) {
+      color: #363A43;
+      border-color: #E7E9F0;
+    }
+    .rx-cal-dot {
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      margin-top: 2px;
+      background: var(--signal);
+    }
+    .rx-cal-cell.is-selected .rx-cal-dot { background: #FF8E7A; }
+    .rx-cal-dot.is-unlocked { background: #4F9A68; }
+    .rx-cal-dot.is-locked { background: #C8CDD8; }
+
     @keyframes dialLockNudge {
       0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(4.2deg); }
-      55% { transform: rotate(-2.8deg); }
-      80% { transform: rotate(1.4deg); }
+      24% { transform: rotate(1.6deg); }
+      56% { transform: rotate(-0.6deg); }
+      80% { transform: rotate(0.35deg); }
     }
     .chrome-dial-rotor.lock-nudge {
-      animation: dialLockNudge 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: dialLockNudge 0.21s cubic-bezier(0.25, 0.9, 0.35, 1);
     }
 
     .shelf-badge {
@@ -534,16 +621,43 @@
     .asset-tube.jostle-l { transform: translate(-2.5px, -4px) rotate(-1.2deg); }
     .asset-tube.jostle-r { transform: translate(2.5px, -3px) rotate(1.2deg); }
 
+    .stickers-mist-stage {
+      position: relative;
+      height: 100%;
+      width: 224px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      pointer-events: none;
+    }
     .asset-wire {
       height: 100%;
       width: auto;
       object-fit: contain;
-      filter: blur(9px) saturate(0.72) brightness(1.05);
-      -webkit-filter: blur(9px) saturate(0.72) brightness(1.05);
-      opacity: 0.44;
-      transform: scale(0.96);
+      filter: blur(13.5px) saturate(0.68) brightness(1.05);
+      -webkit-filter: blur(13.5px) saturate(0.68) brightness(1.05);
+      opacity: 0.42;
+      transform: scale(0.95);
       user-select: none;
       pointer-events: none;
+    }
+    .stickers-mist-veil {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse 66% 72% at 50% 48%, rgba(244, 248, 255, 0.34) 0%, rgba(255, 255, 255, 0.56) 56%, rgba(255, 255, 255, 0) 86%),
+        radial-gradient(circle at 38% 34%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 48%);
+      pointer-events: none;
+    }
+    .stickers-dew-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.72;
     }
 
     #receiptPhysicsCanvas {
@@ -1639,6 +1753,46 @@
           const tag = this.isDayUnlocked(iso) ? '해금됨' : '잠금';
           return `발행일 ${dot} · D+${diff} · ${tag}`;
         },
+        renderCalendarGrid(todayIso, maxIso, selectedIso) {
+          const [ty, tm, td] = todayIso.split('-').map(Number);
+          const todayDate = new Date(Date.UTC(ty, tm - 1, td));
+          const startOffset = -todayDate.getUTCDay(); // Sunday of current week
+          const cells = [];
+          const monthSet = new Set();
+          for (let i = 0; i < 21; i++) {
+            const iso = addKstDays(todayIso, startOffset + i);
+            const [y, m, d] = iso.split('-').map(Number);
+            const avail = iso >= todayIso && iso <= maxIso;
+            if (avail) monthSet.add(`${y}.${String(m).padStart(2, '0')}`);
+            const isToday = iso === todayIso;
+            const isSel = iso === selectedIso;
+            const isFuture = avail && !isToday;
+            const unlocked = this.isDayUnlocked(iso);
+            const dotHtml = isToday
+              ? `<span class="rx-cal-dot"></span>`
+              : (isFuture ? `<span class="rx-cal-dot ${unlocked ? 'is-unlocked' : 'is-locked'}"></span>` : '');
+            const cls = avail
+              ? `rx-cal-cell is-avail${isSel ? ' is-selected' : ''}${isFuture && !unlocked ? ' is-future-locked' : ''}`
+              : 'rx-cal-cell is-disabled';
+            cells.push(
+              avail
+                ? `<button type="button" class="${cls}" data-cal-iso="${iso}" aria-label="${iso}">${d}${dotHtml}</button>`
+                : `<span class="${cls}" aria-disabled="true">${d}</span>`
+            );
+          }
+          const monthLabel = Array.from(monthSet).join(' — ');
+          return `
+            <div class="rx-cal-box">
+              <div class="rx-cal-head">
+                <span class="rx-cal-month">${monthLabel}</span>
+                <span class="rx-cal-hint">오늘 포함 7일 이내만 선택 가능</span>
+              </div>
+              <div class="rx-cal-dow">
+                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+              </div>
+              <div class="rx-cal-grid">${cells.join('')}</div>
+            </div>`;
+        },
         renderConfigRow(todayIso, maxIso, curTarget) {
           if (!this.isEnabled()) {
             return `
@@ -1650,11 +1804,13 @@
           const diff = Math.max(1, this.diffFromToday(curTarget));
           return `
             <div class="issued-picker-row">
-              <div id="cfgIssuedPill" class="issued-picker-pill ${curTarget !== todayIso ? 'is-future' : ''}">
+              <button id="cfgIssuedPill" type="button" class="issued-picker-pill ${curTarget !== todayIso ? 'is-future' : ''}" aria-expanded="false">
                 <span id="cfgIssuedLabel">${this.formatIssuedLabel(curTarget)}</span>
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                <input id="cfgTargetDay" type="date" value="${curTarget}" min="${todayIso}" max="${maxIso}" class="dt-native" aria-label="처방전 발행일 (오늘부터 일주일 이내)" />
-              </div>
+                <svg id="cfgIssuedArrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.16s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div id="cfgCalWrap" class="hidden">
+              ${this.renderCalendarGrid(todayIso, maxIso, curTarget)}
             </div>
             <div id="cfgFuturePassWrap" class="${isLockedFuture ? '' : 'hidden'}">
               <div class="future-rx-card">
@@ -1677,22 +1833,39 @@
         },
         bindConfigEvents(todayIso, maxIso) {
           if (!this.isEnabled()) return;
-          const dateEl = $('cfgTargetDay');
           const syncFutureCard = (iso) => {
             if ($('cfgIssuedLabel')) $('cfgIssuedLabel').textContent = this.formatIssuedLabel(iso);
             if ($('cfgIssuedPill')) $('cfgIssuedPill').classList.toggle('is-future', iso !== todayIso);
             const locked = this.isFutureDay(iso) && !this.isDayUnlocked(iso);
             if ($('cfgFuturePassWrap')) $('cfgFuturePassWrap').classList.toggle('hidden', !locked);
             if ($('cfgFutureDayTitle')) $('cfgFutureDayTitle').textContent = `D+${Math.max(1, this.diffFromToday(iso))} 미래 처방전 잠금`;
+            if ($('cfgCalWrap')) {
+              $('cfgCalWrap').innerHTML = this.renderCalendarGrid(todayIso, maxIso, iso);
+              bindCalCells();
+            }
           };
-          if (dateEl) {
-            dateEl.addEventListener('change', (e) => {
-              let v = e.target.value || todayIso;
-              if (v < todayIso) v = todayIso;
-              if (v > maxIso) v = maxIso;
-              state.g2TargetDay = v;
-              e.target.value = v;
-              syncFutureCard(v);
+          const bindCalCells = () => {
+            const wrap = $('cfgCalWrap');
+            if (!wrap) return;
+            wrap.querySelectorAll('[data-cal-iso]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const v = btn.dataset.calIso;
+                if (!v || v < todayIso || v > maxIso) return;
+                state.g2TargetDay = v;
+                syncFutureCard(v);
+                ASMR.softTick();
+              });
+            });
+          };
+          bindCalCells();
+          if ($('cfgIssuedPill')) {
+            $('cfgIssuedPill').addEventListener('click', () => {
+              const wrap = $('cfgCalWrap');
+              if (!wrap) return;
+              const willOpen = wrap.classList.contains('hidden');
+              wrap.classList.toggle('hidden', !willOpen);
+              $('cfgIssuedPill').setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+              if ($('cfgIssuedArrow')) $('cfgIssuedArrow').style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
               ASMR.softTick();
             });
           }
@@ -2952,7 +3125,42 @@
           });
         } else {
           ReceiptTubePhysics.stop();
-          mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/stickers-wire.png" alt="스티커 마블 와이어 트랙" class="asset-wire" />`;
+          mount.innerHTML = `
+            <div class="stickers-mist-stage" aria-hidden="true">
+              <img id="activeDispenserEl" src="./assets/v13/stickers-wire.png" alt="스티커 마블 와이어 트랙" class="asset-wire" />
+              <div class="stickers-mist-veil"></div>
+              <svg class="stickers-dew-layer" viewBox="0 0 224 260" fill="none">
+                <defs>
+                  <radialGradient id="dewG" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                    <stop offset="55%" stop-color="#EDF3FA" stop-opacity="0.48"/>
+                    <stop offset="100%" stop-color="#B9C7DA" stop-opacity="0.32"/>
+                  </radialGradient>
+                  <filter id="dewS" x="-30%" y="-30%" width="160%" height="160%">
+                    <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#7B8BA1" flood-opacity="0.22"/>
+                  </filter>
+                </defs>
+                <g filter="url(#dewS)">
+                  <ellipse cx="92" cy="64" rx="4.2" ry="5.1" fill="url(#dewG)"/><circle cx="90.7" cy="62.2" r="1.15" fill="#FFFFFF"/>
+                  <circle cx="134" cy="52" r="2.6" fill="url(#dewG)"/><circle cx="133.2" cy="51.1" r="0.75" fill="#FFFFFF"/>
+                  <ellipse cx="148" cy="96" rx="5.0" ry="6.2" fill="url(#dewG)"/><circle cx="146.4" cy="93.8" r="1.4" fill="#FFFFFF"/>
+                  <circle cx="78" cy="108" r="3.4" fill="url(#dewG)"/><circle cx="76.9" cy="106.8" r="0.95" fill="#FFFFFF"/>
+                  <circle cx="114" cy="118" r="2.2" fill="url(#dewG)"/><circle cx="113.3" cy="117.2" r="0.65" fill="#FFFFFF"/>
+                  <ellipse cx="101" cy="146" rx="4.6" ry="5.8" fill="url(#dewG)"/><circle cx="99.5" cy="144" r="1.25" fill="#FFFFFF"/>
+                  <circle cx="152" cy="144" r="2.9" fill="url(#dewG)"/><circle cx="151.1" cy="143" r="0.8" fill="#FFFFFF"/>
+                  <circle cx="82" cy="166" r="2.1" fill="url(#dewG)"/><circle cx="81.4" cy="165.3" r="0.6" fill="#FFFFFF"/>
+                  <ellipse cx="132" cy="176" rx="3.8" ry="4.9" fill="url(#dewG)"/><circle cx="130.8" cy="174.3" r="1.05" fill="#FFFFFF"/>
+                  <circle cx="94" cy="202" r="3.1" fill="url(#dewG)"/><circle cx="93" cy="200.9" r="0.85" fill="#FFFFFF"/>
+                  <circle cx="122" cy="212" r="2.3" fill="url(#dewG)"/><circle cx="121.3" cy="211.2" r="0.65" fill="#FFFFFF"/>
+                  <circle cx="118" cy="78" r="1.7" fill="url(#dewG)"/>
+                  <circle cx="68" cy="134" r="1.8" fill="url(#dewG)"/>
+                  <circle cx="162" cy="120" r="1.6" fill="url(#dewG)"/>
+                  <circle cx="142" cy="198" r="1.7" fill="url(#dewG)"/>
+                  <circle cx="76" cy="84" r="1.5" fill="url(#dewG)"/>
+                  <circle cx="110" cy="186" r="1.6" fill="url(#dewG)"/>
+                </g>
+              </svg>
+            </div>`;
           dropZone.innerHTML = `
             <div class="coming-soon-zone" aria-label="3호기 스티커 오픈 예정">
               <span class="coming-soon-pill"><span class="coming-soon-dot"></span>COMING SOON</span>
