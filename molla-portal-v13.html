@@ -1146,6 +1146,7 @@
 
     /* 2호기 영수증 전용 비율·버튼 (카드 너비에 정확히 정렬) */
     .rx-reveal-col {
+      position: relative;
       width: 100%;
       max-width: 298px;
       margin: 0 auto;
@@ -1153,6 +1154,77 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
+    }
+    .rx-info-anchor {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      z-index: 16;
+    }
+    .rx-info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.92);
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .rx-info-chip:active, .rx-info-chip.is-open {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .rx-info-i {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8.5px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+    }
+    .rx-info-pop {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-5px);
+      width: 268px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: rgba(22, 24, 30, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.48);
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
+    }
+    .rx-info-pop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .rx-formula-note {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #969CA8;
+      text-align: center;
+      letter-spacing: -0.01em;
+      padding-top: 2px;
     }
     .rx-preview-frame {
       width: 100%;
@@ -3382,16 +3454,43 @@
           const targetDay = getValidTargetDay();
           const prepaid = FutureRxModule.isDayPrepaid(targetDay);
           const comboKey = getReceiptComboKey();
-          const rc = eng.issueReceipt({
+          const rxInput = {
             birthDate: state.g2BirthDate || '1997-08-22',
             birthTime: bt,
             birthUtcOffsetMinutes: 540,
             correctionMinutes: -30,
             location: bt ? { latitude: lat, longitude: lng } : undefined
-          }, { day: targetDay });
+          };
+          const rc = eng.issueReceipt(rxInput, { day: targetDay });
+          let rxMeta = null;
+          try {
+            const analysis = eng.analyzeArchive(rxInput, targetDay);
+            const H_STEMS = '甲乙丙丁戊己庚辛壬癸';
+            const K_STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+            const H_BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+            const K_BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+            const ZODIAC_KR = ['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
+            const toKr = (gz) => {
+              if (!gz || gz.length < 2) return '';
+              const si = H_STEMS.indexOf(gz[0]), bi = H_BRANCHES.indexOf(gz[1]);
+              return (si >= 0 && bi >= 0) ? `${K_STEMS[si]}${K_BRANCHES[bi]}` : '';
+            };
+            const pOrder = ['year', 'month', 'day', 'hour'];
+            const pillars = pOrder.map((k) => toKr(analysis.birth?.[k])).filter(Boolean);
+            const dailyKr = toKr(analysis.dailyPillar);
+            const ascKr = (bt && Number.isFinite(analysis.ascendant))
+              ? ZODIAC_KR[Math.floor((((analysis.ascendant % 360) + 360) % 360) / 30)]
+              : '';
+            rxMeta = {
+              pillarsKr: pillars.join(' · '),
+              dailyPillarKr: dailyKr ? `${dailyKr}일` : '',
+              ascSignKr: ascKr,
+              hasTime: Boolean(bt)
+            };
+          } catch (e) {}
           loadImg(String(rc.image || '').replace(/\.png$/i, '.jpg'));
           return {
-            kind: 'receipt', unlocked: prepaid || !isFree, comboKey, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || targetDay).replace(/-/g, '.'), receipt: rc,
+            kind: 'receipt', unlocked: prepaid || !isFree, comboKey, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || targetDay).replace(/-/g, '.'), receipt: rc, rxMeta,
             nickname: state.g2Nickname.trim(),
             title: `${rc.title} (${rc.profileLabelKr || rc.dayPillarKr || ''})`
           };
@@ -3680,10 +3779,54 @@
           const nickStr = prize.nickname || '';
           const rxStamp = SYMBOL_STAMPS[RX_MEANING_STAMPS[rc.meaning] || 'pebble'] || SYMBOL_STAMPS.pebble;
 
+          const meta = prize.rxMeta || null;
+          const formulaHeaderRight = meta?.dailyPillarKr ? `${meta.dailyPillarKr} · 트랜짓 반영` : '오늘의 일진 · 트랜짓';
+          const formulaChartLine = meta?.pillarsKr
+            ? `${meta.pillarsKr}${meta.ascSignKr ? ` × 상승궁 ${meta.ascSignKr}` : ''}`
+            : `${chartStr} · 출생 차트`;
+          const renderInfoChip = (label) => `
+            <div class="rx-info-anchor">
+              <button id="btnRxInfoChip" type="button" class="rx-info-chip" aria-expanded="false" aria-label="처방 계산 기준 보기">
+                <span>${label}</span>
+                <span class="rx-info-i" aria-hidden="true">i</span>
+              </button>
+              <div id="rxInfoPop" class="rx-info-pop" role="dialog" aria-label="처방 계산 기준">
+                <div class="mono" style="display:flex;align-items:center;justify-content:space-between;font-size:9px;color:rgba(255,255,255,0.48);letter-spacing:0.06em;margin-bottom:6px;">
+                  <span>TODAY'S CHART</span>
+                  <span>${formulaHeaderRight}</span>
+                </div>
+                <div style="font-size:11.5px;font-weight:500;color:#FFFFFF;line-height:1.5;word-break:keep-all;">
+                  ${formulaChartLine}
+                </div>
+                <div style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(255,255,255,0.14);font-size:10.5px;color:rgba(255,255,255,0.68);line-height:1.5;word-break:keep-all;">
+                  사주 4기둥 · 출생 차트 · 오늘의 일진과 트랜짓 반영
+                </div>
+              </div>
+            </div>`;
+          const bindInfoChip = () => {
+            const chip = $('btnRxInfoChip');
+            const pop = $('rxInfoPop');
+            if (!chip || !pop) return;
+            chip.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const open = pop.classList.toggle('open');
+              chip.classList.toggle('is-open', open);
+              chip.setAttribute('aria-expanded', open ? 'true' : 'false');
+              ASMR.softTick();
+            });
+            stage.addEventListener('click', (e) => {
+              if (!pop.classList.contains('open')) return;
+              if (e.target.closest('.rx-info-anchor')) return;
+              pop.classList.remove('open');
+              chip.classList.remove('is-open');
+              chip.setAttribute('aria-expanded', 'false');
+            });
+          };
+
           if (!prize.unlocked) {
             stage.innerHTML = `
               <div class="develop-in rx-reveal-col" style="max-width:306px;">
-                <span class="mono" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);color:rgba(255,255,255,0.86);font-size:9.5px;letter-spacing:0.08em;">FREE SLIP · DAILY RX</span>
+                ${renderInfoChip(`FREE SLIP · ${chartStr}`)}
                 <div style="width:100%;border-radius:16px;background:#FAFAFB;color:var(--ink);padding:18px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
                   <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px dashed #DDE0E7;">
                     <div>
@@ -3713,6 +3856,7 @@
                   <button id="btnRetryGacha" type="button" class="rx-btn-ghost" style="width:100%;">닫고 다시 돌리기</button>
                 </div>
               </div>`;
+            bindInfoChip();
             $('btnUnlockRx').addEventListener('click', () => {
               const price = MOLLA_PRICING.receiptTodayPng;
               if (state.balance < price) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
@@ -3724,7 +3868,7 @@
 
           stage.innerHTML = `
             <div id="rxRevealCol" class="develop-in rx-reveal-col">
-              <span class="mono" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:9.5px;letter-spacing:0.06em;">DAILY RX · ${chartStr}</span>
+              ${renderInfoChip(`DAILY RX · ${chartStr}`)}
               <div id="rxPreviewFrame" class="rx-preview-frame">
                 <span id="rxLoader" class="mono" style="font-size:11px;color:#6C727F;letter-spacing:0.06em;">PRINTING DAILY RX...</span>
                 <img id="dailyReceiptImg" alt="오늘의 처방전" class="hidden" style="width:auto;max-width:100%;max-height:60dvh;border-radius:11px;" />
@@ -3734,6 +3878,7 @@
                 <button id="btnRetryGacha" type="button" class="rx-btn-ghost">다시 뽑기</button>
               </div>
             </div>`;
+          bindInfoChip();
           const blob = await renderDailyReceiptBlob(rc, nickStr);
           if (blob && $('dailyReceiptImg')) {
             activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob);
@@ -3892,6 +4037,7 @@
                 </div>
               </div>
               ${FutureRxModule.renderConfigRow(todayIso, maxIso, curTarget)}
+              <div class="rx-formula-note">사주 4기둥 · 출생 차트 · 오늘의 일진과 트랜짓 반영</div>
             </div>`;
           $('cfgBD').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthDate = e.target.value; $('cfgBDVal').textContent = e.target.value.replace(/-/g, '.'); } });
           $('cfgBT').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthTime = e.target.value; $('cfgBTVal').textContent = e.target.value; } });
