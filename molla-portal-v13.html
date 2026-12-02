@@ -621,47 +621,49 @@
     .asset-tube.jostle-l { transform: translate(-2.5px, -4px) rotate(-1.2deg); }
     .asset-tube.jostle-r { transform: translate(2.5px, -3px) rotate(1.2deg); }
 
-    .stickers-mist-stage {
+    .stickers-frosted-case {
       position: relative;
-      height: 100%;
-      width: 224px;
+      height: 96%;
+      width: clamp(162px, 23.5dvh, 206px);
+      border-radius: 24px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #F8F9FB;
+      border: 1px solid rgba(212, 217, 226, 0.78);
+      box-shadow:
+        0 14px 32px rgba(20, 24, 34, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
       user-select: none;
       pointer-events: none;
     }
     .asset-wire {
-      height: 100%;
+      height: 90%;
       width: auto;
       object-fit: contain;
-      filter: blur(24px) saturate(2.1) brightness(1.02);
-      -webkit-filter: blur(24px) saturate(2.1) brightness(1.02);
-      opacity: 0.58;
-      transform: scale(0.92);
+      filter: blur(11.5px) saturate(1.22);
+      -webkit-filter: blur(11.5px) saturate(1.22);
+      opacity: 0.86;
+      transform: scale(1.04);
       user-select: none;
       pointer-events: none;
     }
-    .stickers-mist-veil {
-      position: absolute;
-      inset: 8px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle at 36% 30%, rgba(164, 210, 248, 0.52) 0%, rgba(164, 210, 248, 0) 56%),
-        radial-gradient(circle at 66% 46%, rgba(251, 232, 146, 0.50) 0%, rgba(251, 232, 146, 0) 54%),
-        radial-gradient(circle at 44% 68%, rgba(212, 192, 246, 0.44) 0%, rgba(212, 192, 246, 0) 56%),
-        radial-gradient(circle at 62% 72%, rgba(186, 232, 224, 0.42) 0%, rgba(186, 232, 224, 0) 52%);
-      filter: blur(18px);
-      -webkit-filter: blur(18px);
-      pointer-events: none;
-    }
-    .stickers-dew-layer {
+    .stickers-fluted-glass {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
+      background:
+        linear-gradient(128deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(255, 255, 255, 0.24) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.46) 0px,
+          rgba(255, 255, 255, 0.08) 4px,
+          rgba(196, 205, 220, 0.16) 8px,
+          rgba(255, 255, 255, 0.36) 11px
+        );
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
       pointer-events: none;
-      opacity: 0.84;
     }
 
     #receiptPhysicsCanvas {
@@ -3130,40 +3132,9 @@
         } else {
           ReceiptTubePhysics.stop();
           mount.innerHTML = `
-            <div class="stickers-mist-stage" aria-hidden="true">
+            <div class="stickers-frosted-case" aria-hidden="true">
               <img id="activeDispenserEl" src="./assets/v13/stickers-wire.png" alt="스티커 마블 와이어 트랙" class="asset-wire" />
-              <div class="stickers-mist-veil"></div>
-              <svg class="stickers-dew-layer" viewBox="0 0 224 260" fill="none">
-                <defs>
-                  <radialGradient id="dewG" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-                    <stop offset="55%" stop-color="#EDF3FA" stop-opacity="0.48"/>
-                    <stop offset="100%" stop-color="#B9C7DA" stop-opacity="0.32"/>
-                  </radialGradient>
-                  <filter id="dewS" x="-30%" y="-30%" width="160%" height="160%">
-                    <feDropShadow dx="0" dy="1.4" stdDeviation="1.4" flood-color="#7B8BA1" flood-opacity="0.22"/>
-                  </filter>
-                </defs>
-                <g filter="url(#dewS)">
-                  <ellipse cx="92" cy="64" rx="4.2" ry="5.1" fill="url(#dewG)"/><circle cx="90.7" cy="62.2" r="1.15" fill="#FFFFFF"/>
-                  <circle cx="134" cy="52" r="2.6" fill="url(#dewG)"/><circle cx="133.2" cy="51.1" r="0.75" fill="#FFFFFF"/>
-                  <ellipse cx="148" cy="96" rx="5.0" ry="6.2" fill="url(#dewG)"/><circle cx="146.4" cy="93.8" r="1.4" fill="#FFFFFF"/>
-                  <circle cx="78" cy="108" r="3.4" fill="url(#dewG)"/><circle cx="76.9" cy="106.8" r="0.95" fill="#FFFFFF"/>
-                  <circle cx="114" cy="118" r="2.2" fill="url(#dewG)"/><circle cx="113.3" cy="117.2" r="0.65" fill="#FFFFFF"/>
-                  <ellipse cx="101" cy="146" rx="4.6" ry="5.8" fill="url(#dewG)"/><circle cx="99.5" cy="144" r="1.25" fill="#FFFFFF"/>
-                  <circle cx="152" cy="144" r="2.9" fill="url(#dewG)"/><circle cx="151.1" cy="143" r="0.8" fill="#FFFFFF"/>
-                  <circle cx="82" cy="166" r="2.1" fill="url(#dewG)"/><circle cx="81.4" cy="165.3" r="0.6" fill="#FFFFFF"/>
-                  <ellipse cx="132" cy="176" rx="3.8" ry="4.9" fill="url(#dewG)"/><circle cx="130.8" cy="174.3" r="1.05" fill="#FFFFFF"/>
-                  <circle cx="94" cy="202" r="3.1" fill="url(#dewG)"/><circle cx="93" cy="200.9" r="0.85" fill="#FFFFFF"/>
-                  <circle cx="122" cy="212" r="2.3" fill="url(#dewG)"/><circle cx="121.3" cy="211.2" r="0.65" fill="#FFFFFF"/>
-                  <circle cx="118" cy="78" r="1.7" fill="url(#dewG)"/>
-                  <circle cx="68" cy="134" r="1.8" fill="url(#dewG)"/>
-                  <circle cx="162" cy="120" r="1.6" fill="url(#dewG)"/>
-                  <circle cx="142" cy="198" r="1.7" fill="url(#dewG)"/>
-                  <circle cx="76" cy="84" r="1.5" fill="url(#dewG)"/>
-                  <circle cx="110" cy="186" r="1.6" fill="url(#dewG)"/>
-                </g>
-              </svg>
+              <div class="stickers-fluted-glass"></div>
             </div>`;
           dropZone.innerHTML = `
             <div class="coming-soon-zone" aria-label="3호기 스티커 오픈 예정">
