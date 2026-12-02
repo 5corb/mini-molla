@@ -1012,6 +1012,141 @@
       font-weight: 400;
     }
 
+    /* 2호기 영수증 전용 비율·버튼 (카드 너비에 정확히 정렬) */
+    .rx-reveal-col {
+      width: 100%;
+      max-width: 298px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rx-preview-frame {
+      width: 100%;
+      border-radius: 16px;
+      background: #ECEEF2;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
+    }
+    .rx-preview-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 60dvh;
+      object-fit: contain;
+      border-radius: 11px;
+      display: block;
+    }
+    .rx-btn-row {
+      width: 100%;
+      display: flex;
+      gap: 7px;
+    }
+    .rx-btn-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rx-btn-primary {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .rx-btn-primary:active { transform: scale(0.98); opacity: 0.92; }
+    .rx-btn-ghost {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 11.5px;
+      font-weight: 400;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .rx-btn-ghost:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.13); }
+
+    /* 미래 7일 팩 / 1일 미리보기 모듈 카드 (ON일 때만 렌더) */
+    .future-rx-card {
+      margin-top: 2px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #ECEEF3;
+      background: #FAFAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .future-rx-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #6B707B;
+    }
+    .future-rx-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .future-rx-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #E4E6EC;
+      background: #FFFFFF;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+    .future-rx-btn:active { transform: scale(0.98); }
+    .future-rx-btn.is-pack {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .future-rx-btn .frx-top {
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .future-rx-btn .frx-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      opacity: 0.72;
+    }
+    .future-rx-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(255, 92, 69, 0.22);
+      color: #FF9485;
+    }
+
     .opt-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .opt-btn {
@@ -1300,17 +1435,21 @@
         </button>
       </div>
       <p style="margin:0;font-size:12px;font-weight:400;color:#6E737D;line-height:1.6;">
-        1·2호기 첫 1회는 무료 맛보기로 열리고, 고화질 PNG 인화 및 추가 뽑기는 회당 <span class="mono" style="color:var(--ink);">₩300</span>입니다.
+        1·2호기 첫 1회는 무료 맛보기로 열리고, 고화질 PNG 인화는 1호기 <span class="mono" style="color:var(--ink);">₩200</span> · 2호기 <span class="mono" style="color:var(--ink);">₩300</span>입니다.
       </p>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <button type="button" class="opt-btn charge-add-btn" data-amt="1000" style="padding:11px 6px;font-size:12px;">+₩1,000</button>
         <button type="button" class="opt-btn charge-add-btn" data-amt="3000" style="padding:11px 6px;font-size:12px;">+₩3,000</button>
         <button type="button" class="opt-btn charge-add-btn" data-amt="5000" style="padding:11px 6px;font-size:12px;">+₩5,000</button>
       </div>
-      <div style="padding-top:10px;border-top:1px solid #F1F2F5;display:flex;justify-content:center;">
-        <button type="button" class="reset-first-visit-btn" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:400;color:#8A8F98;border:1px solid #ECEEF2;background:#FAFAFC;">
+      <div style="padding-top:10px;border-top:1px solid #F1F2F5;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+        <button id="btnToggleFutureModule" type="button" style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:400;color:#8A8F98;border:1px solid #ECEEF2;background:#FAFAFC;">
+          <span id="futureModDot" style="width:6px;height:6px;border-radius:999px;background:#D0D4DC;"></span>
+          <span id="futureModLabel">미래 7일 팩 모듈 OFF</span>
+        </button>
+        <button type="button" class="reset-first-visit-btn" style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:400;color:#8A8F98;border:1px solid #ECEEF2;background:#FAFAFC;">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
-          <span>처음 온 것처럼 전체 초기화</span>
+          <span>처음 온 것처럼 초기화</span>
         </button>
       </div>
     </div>
@@ -1359,6 +1498,21 @@
       const $ = (id) => document.getElementById(id);
 
       // ======================================================
+      // 0. PRICING & MODULAR FEATURE FLAGS (붙였다 뗐다 모듈)
+      // ======================================================
+      const MOLLA_PRICING = {
+        oraclePng: 200,         // 1호기 문장 스튜디오 PNG
+        receiptTodayPng: 300,   // 2호기 당일 처방전 PNG
+        receiptFutureDay: 400,  // 2호기 미래 1일 미리보기 / 선물 (D+1 ~ D+6)
+        receiptWeekPack: 1500   // 2호기 미래 7일 처방 팩 (오늘 ~ D+6 전체)
+      };
+      const MOLLA_FEATURES = {
+        // 기본 OFF: 런칭 초기에는 '당일 처방전'만 운영합니다.
+        // true로 켜면 미래 1일(₩400) / 7일 팩(₩1,500) 모듈이 즉시 활성화됩니다.
+        futureRxPass: false
+      };
+
+      // ======================================================
       // 1. PERSISTENT STATE
       // ======================================================
       const STATE_KEY = 'molla_v13_real_assets_v1';
@@ -1376,13 +1530,6 @@
         const [y, m, d] = String(isoStr).split('-').map(Number);
         const dt = new Date(Date.UTC(y, (m || 1) - 1, (d || 1) + offsetDays));
         return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
-      }
-      function getValidTargetDay() {
-        const today = getTodayKstIso();
-        const maxDay = addKstDays(today, 6);
-        const cur = state.g2TargetDay || today;
-        if (cur < today || cur > maxDay) { state.g2TargetDay = today; return today; }
-        return cur;
       }
 
       const defaultState = {
@@ -1403,6 +1550,9 @@
         g2City: '37.5665,126.978',
         g2Nickname: '',
         g2TargetDay: '',
+        enableFutureRxModule: false,
+        rxWeekPackUntil: '',
+        rxUnlockedFutureDays: [],
         shelf: []
       };
 
@@ -1411,6 +1561,159 @@
         const saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
         if (saved && typeof saved === 'object') state = { ...defaultState, ...saved };
       } catch (e) {}
+
+      // Self-contained Future RX Pass Module (₩400 1일 / ₩1,500 7일 팩)
+      const FutureRxModule = {
+        isEnabled() {
+          try {
+            if (new URLSearchParams(window.location.search).get('future') === '1') return true;
+          } catch (e) {}
+          return Boolean(MOLLA_FEATURES.futureRxPass || state.enableFutureRxModule);
+        },
+        isFutureDay(iso) {
+          return Boolean(iso && iso > getTodayKstIso());
+        },
+        diffFromToday(iso) {
+          const todayIso = getTodayKstIso();
+          return Math.round((new Date(iso + 'T00:00:00Z') - new Date(todayIso + 'T00:00:00Z')) / 86400000);
+        },
+        hasWeekPack(iso) {
+          const todayIso = getTodayKstIso();
+          return Boolean(state.rxWeekPackUntil && iso >= todayIso && iso <= state.rxWeekPackUntil);
+        },
+        isDayPrepaid(iso) {
+          if (!this.isEnabled()) return false;
+          if (this.hasWeekPack(iso)) return true;
+          return Array.isArray(state.rxUnlockedFutureDays) && state.rxUnlockedFutureDays.includes(iso);
+        },
+        isDayUnlocked(iso) {
+          if (!this.isFutureDay(iso)) return true;
+          if (!this.isEnabled()) return false;
+          return this.isDayPrepaid(iso);
+        },
+        unlockSingleDay(iso) {
+          const price = MOLLA_PRICING.receiptFutureDay;
+          if (state.balance < price) {
+            showToast(`잔액이 부족합니다 · ₩${price.toLocaleString()} 필요 (₩1,000 단위 충전)`);
+            openModal('chargeSheet');
+            return false;
+          }
+          state.balance -= price;
+          if (!Array.isArray(state.rxUnlockedFutureDays)) state.rxUnlockedFutureDays = [];
+          if (!state.rxUnlockedFutureDays.includes(iso)) state.rxUnlockedFutureDays.push(iso);
+          syncBadges();
+          ASMR.chime();
+          const d = this.diffFromToday(iso);
+          showToast(`D+${d} 1일 미리보기 해금 완료 (₩${price.toLocaleString()} · 풀컬러 PNG 포함)`);
+          return true;
+        },
+        unlockWeekPack() {
+          const price = MOLLA_PRICING.receiptWeekPack;
+          if (state.balance < price) {
+            showToast(`잔액이 부족합니다 · 7일 팩은 ₩${price.toLocaleString()}입니다`);
+            openModal('chargeSheet');
+            return false;
+          }
+          state.balance -= price;
+          state.rxWeekPackUntil = addKstDays(getTodayKstIso(), 6);
+          syncBadges();
+          ASMR.chime();
+          showToast(`7일 처방 팩 해금 완료! 오늘~D+6 전체 풀컬러 포함 (₩${price.toLocaleString()})`);
+          return true;
+        },
+        formatIssuedLabel(iso) {
+          const todayIso = getTodayKstIso();
+          const dot = iso.replace(/-/g, '.');
+          if (iso === todayIso) {
+            return this.hasWeekPack(iso) ? `발행일 ${dot} · 오늘 · 7일팩` : `발행일 ${dot} · 오늘`;
+          }
+          const diff = this.diffFromToday(iso);
+          const tag = this.isDayUnlocked(iso) ? '해금됨' : '잠금';
+          return `발행일 ${dot} · D+${diff} · ${tag}`;
+        },
+        renderConfigRow(todayIso, maxIso, curTarget) {
+          if (!this.isEnabled()) {
+            return `
+              <div class="issued-picker-row">
+                <span class="mono" style="font-size:10px;color:#9BA1AC;letter-spacing:0.06em;">ISSUED · ${todayIso.replace(/-/g, '.')} · 오늘</span>
+              </div>`;
+          }
+          const isLockedFuture = this.isFutureDay(curTarget) && !this.isDayUnlocked(curTarget);
+          const diff = Math.max(1, this.diffFromToday(curTarget));
+          return `
+            <div class="issued-picker-row">
+              <div id="cfgIssuedPill" class="issued-picker-pill ${curTarget !== todayIso ? 'is-future' : ''}">
+                <span id="cfgIssuedLabel">${this.formatIssuedLabel(curTarget)}</span>
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                <input id="cfgTargetDay" type="date" value="${curTarget}" min="${todayIso}" max="${maxIso}" class="dt-native" aria-label="처방전 발행일 (오늘부터 일주일 이내)" />
+              </div>
+            </div>
+            <div id="cfgFuturePassWrap" class="${isLockedFuture ? '' : 'hidden'}">
+              <div class="future-rx-card">
+                <div class="future-rx-head">
+                  <span id="cfgFutureDayTitle">D+${diff} 미래 처방전 잠금</span>
+                  <span class="mono" style="font-size:9.5px;color:#9BA1AC;">풀컬러 PNG 포함</span>
+                </div>
+                <div class="future-rx-btns">
+                  <button id="btnBuyFutureDay" type="button" class="future-rx-btn">
+                    <span class="frx-top">1일 미리보기</span>
+                    <span class="frx-price">₩${MOLLA_PRICING.receiptFutureDay.toLocaleString()}</span>
+                  </button>
+                  <button id="btnBuyWeekPack" type="button" class="future-rx-btn is-pack">
+                    <span class="frx-top">7일 처방 팩 <span class="future-rx-badge">44%↓</span></span>
+                    <span class="frx-price">₩${MOLLA_PRICING.receiptWeekPack.toLocaleString()} · 7일 전체</span>
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        },
+        bindConfigEvents(todayIso, maxIso) {
+          if (!this.isEnabled()) return;
+          const dateEl = $('cfgTargetDay');
+          const syncFutureCard = (iso) => {
+            if ($('cfgIssuedLabel')) $('cfgIssuedLabel').textContent = this.formatIssuedLabel(iso);
+            if ($('cfgIssuedPill')) $('cfgIssuedPill').classList.toggle('is-future', iso !== todayIso);
+            const locked = this.isFutureDay(iso) && !this.isDayUnlocked(iso);
+            if ($('cfgFuturePassWrap')) $('cfgFuturePassWrap').classList.toggle('hidden', !locked);
+            if ($('cfgFutureDayTitle')) $('cfgFutureDayTitle').textContent = `D+${Math.max(1, this.diffFromToday(iso))} 미래 처방전 잠금`;
+          };
+          if (dateEl) {
+            dateEl.addEventListener('change', (e) => {
+              let v = e.target.value || todayIso;
+              if (v < todayIso) v = todayIso;
+              if (v > maxIso) v = maxIso;
+              state.g2TargetDay = v;
+              e.target.value = v;
+              syncFutureCard(v);
+              ASMR.softTick();
+            });
+          }
+          if ($('btnBuyFutureDay')) {
+            $('btnBuyFutureDay').addEventListener('click', () => {
+              const target = getValidTargetDay();
+              if (this.unlockSingleDay(target)) syncFutureCard(target);
+            });
+          }
+          if ($('btnBuyWeekPack')) {
+            $('btnBuyWeekPack').addEventListener('click', () => {
+              const target = getValidTargetDay();
+              if (this.unlockWeekPack()) syncFutureCard(target);
+            });
+          }
+        }
+      };
+
+      function getValidTargetDay() {
+        const today = getTodayKstIso();
+        if (!FutureRxModule.isEnabled()) {
+          state.g2TargetDay = today;
+          return today;
+        }
+        const maxDay = addKstDays(today, 6);
+        const cur = state.g2TargetDay || today;
+        if (cur < today || cur > maxDay) { state.g2TargetDay = today; return today; }
+        return cur;
+      }
 
       function persist() {
         try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
@@ -1425,12 +1728,19 @@
         toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
       }
 
+      function syncFutureModUI() {
+        const on = FutureRxModule.isEnabled();
+        if ($('futureModLabel')) $('futureModLabel').textContent = on ? '미래 7일 팩 모듈 ON' : '미래 7일 팩 모듈 OFF';
+        if ($('futureModDot')) $('futureModDot').style.background = on ? '#FF5C45' : '#D0D4DC';
+      }
+
       function syncBadges() {
         document.querySelectorAll('.shelf-badge').forEach((b) => {
           b.textContent = String(state.shelf.length);
           b.classList.toggle('hidden', state.shelf.length === 0);
         });
         if ($('chargeBalDisplay')) $('chargeBalDisplay').textContent = `₩${state.balance.toLocaleString()}`;
+        syncFutureModUI();
         updateWhisperBar();
         persist();
       }
@@ -2736,13 +3046,26 @@
 
       function isCurrentFree() {
         if (activeTab === 'oracle') return !state.g1FreeUsed;
-        if (activeTab === 'receipt') return !state.g2FreeUsed;
+        if (activeTab === 'receipt') {
+          if (FutureRxModule.isDayPrepaid(getValidTargetDay())) return false;
+          return !state.g2FreeUsed;
+        }
         return true;
+      }
+
+      function getCurrentSpinCost() {
+        if (activeTab === 'oracle') return isCurrentFree() ? 0 : MOLLA_PRICING.oraclePng;
+        if (activeTab === 'receipt') {
+          const targetDay = getValidTargetDay();
+          if (FutureRxModule.isDayPrepaid(targetDay)) return 0;
+          return !state.g2FreeUsed ? 0 : MOLLA_PRICING.receiptTodayPng;
+        }
+        return 0;
       }
 
       function canSpinNow() {
         if (activeTab === 'stickers') {
-          ASMR.softTick();
+          playLockedDialNudge();
           showToast('3호기 스티커는 준비 중이에요 · 곧 오픈 예정!');
           return false;
         }
@@ -2751,14 +3074,22 @@
           return false;
         }
         if (activeTab === 'receipt') {
+          const targetDay = getValidTargetDay();
+          if (!FutureRxModule.isDayUnlocked(targetDay)) {
+            playLockedDialNudge();
+            showToast('미래 날짜 처방전은 1일 미리보기(₩400) 또는 7일 팩(₩1,500)으로 열 수 있어요.');
+            openConfigSheet('receipt');
+            return false;
+          }
           const existing = findExistingReceipt();
           if (existing) {
             triggerDuplicateAttention(existing);
             return false;
           }
         }
-        if (isCurrentFree() || state.balance >= 300) return true;
-        showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
+        const cost = getCurrentSpinCost();
+        if (cost === 0 || state.balance >= cost) return true;
+        showToast(`잔액이 부족합니다 · ₩${cost.toLocaleString()} 필요 (₩1,000 단위 충전)`);
         openModal('chargeSheet');
         return false;
       }
@@ -2791,6 +3122,7 @@
           const [lat, lng] = String(state.g2City).split(',').map(Number);
           const bt = state.g2UnknownTime ? undefined : (state.g2BirthTime || undefined);
           const targetDay = getValidTargetDay();
+          const prepaid = FutureRxModule.isDayPrepaid(targetDay);
           const comboKey = getReceiptComboKey();
           const rc = eng.issueReceipt({
             birthDate: state.g2BirthDate || '1997-08-22',
@@ -2801,7 +3133,7 @@
           }, { day: targetDay });
           loadImg(String(rc.image || '').replace(/\.png$/i, '.jpg'));
           return {
-            kind: 'receipt', unlocked: !isFree, comboKey, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || targetDay).replace(/-/g, '.'), receipt: rc,
+            kind: 'receipt', unlocked: prepaid || !isFree, comboKey, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || targetDay).replace(/-/g, '.'), receipt: rc,
             nickname: state.g2Nickname.trim(),
             title: `${rc.title} (${rc.profileLabelKr || rc.dayPillarKr || ''})`
           };
@@ -2849,16 +3181,17 @@
         $('dialHudWhisper').classList.remove('visible');
 
         const isFree = isCurrentFree();
-        if (!isFree && state.balance < 300) { resetGachaStage(); openModal('chargeSheet'); return; }
+        const cost = getCurrentSpinCost();
+        if (cost > 0 && state.balance < cost) { resetGachaStage(); openModal('chargeSheet'); return; }
 
         let prize;
         try { prize = await generatePrizeForTab(activeTab, isFree); }
         catch (err) { showToast(err?.message || '잠시 후 다시 시도해 주세요.'); resetGachaStage(); return; }
 
         if (activeTab === 'oracle') {
-          if (isFree) state.g1FreeUsed = true; else state.balance -= 300;
+          if (isFree) state.g1FreeUsed = true; else state.balance -= cost;
         } else if (activeTab === 'receipt') {
-          if (isFree) state.g2FreeUsed = true; else state.balance -= 300;
+          if (isFree) state.g2FreeUsed = true; else if (cost > 0) state.balance -= cost;
         }
         syncBadges();
         droppedPrize = { tab: activeTab, prize };
@@ -3013,13 +3346,14 @@
                   <div class="mono" style="font-size:9px;color:#A1A6B0;letter-spacing:0.12em;margin-top:20px;padding-top:12px;border-top:1px dashed #E5E8EE;">MOLLA. ORACLE · ${prize.serial}</div>
                 </div>
                 <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-                  <button id="btnUnlockOracle" type="button" class="cta-dark" style="width:100%;">₩300 · 풀컬러 영화·애니 스틸 카드 인화</button>
+                  <button id="btnUnlockOracle" type="button" class="cta-dark" style="width:100%;">₩${MOLLA_PRICING.oraclePng.toLocaleString()} · 풀컬러 영화·애니 스틸 카드 인화</button>
                   <button id="btnRetryGacha" type="button" class="cta-ghost" style="width:100%;">닫고 다시 돌리기</button>
                 </div>
               </div>`;
             $('btnUnlockOracle').addEventListener('click', () => {
-              if (state.balance < 300) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
-              state.balance -= 300; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast('₩300 결제 완료 · 카드 스튜디오가 열렸어요!'); renderPrizeReveal(prize);
+              const price = MOLLA_PRICING.oraclePng;
+              if (state.balance < price) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
+              state.balance -= price; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast(`₩${price.toLocaleString()} 결제 완료 · 카드 스튜디오가 열렸어요!`); renderPrizeReveal(prize);
             });
             $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
             return;
@@ -3084,9 +3418,9 @@
 
           if (!prize.unlocked) {
             stage.innerHTML = `
-              <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;">
+              <div class="develop-in rx-reveal-col" style="max-width:306px;">
                 <span class="mono" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);color:rgba(255,255,255,0.86);font-size:9.5px;letter-spacing:0.08em;">FREE SLIP · DAILY RX</span>
-                <div style="width:100%;border-radius:18px;background:#FAFAFB;color:var(--ink);padding:20px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                <div style="width:100%;border-radius:16px;background:#FAFAFB;color:var(--ink);padding:18px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
                   <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px dashed #DDE0E7;">
                     <div>
                       <div class="mono" style="font-size:11.5px;font-weight:600;letter-spacing:0.06em;">DAILY RX</div>
@@ -3110,29 +3444,30 @@
                     ${rc.quickLine ? `<p class="serif" style="margin:0;font-size:12px;line-height:1.68;color:#454B56;">${rc.footerLine}</p>` : ''}
                   </div>
                 </div>
-                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-                  <button id="btnUnlockRx" type="button" class="cta-dark" style="width:100%;">₩300 · 풀컬러 일러스트 처방전 PNG 받기</button>
-                  <button id="btnRetryGacha" type="button" class="cta-ghost" style="width:100%;">닫고 다시 돌리기</button>
+                <div class="rx-btn-stack">
+                  <button id="btnUnlockRx" type="button" class="rx-btn-primary" style="width:100%;">₩${MOLLA_PRICING.receiptTodayPng.toLocaleString()} · 풀컬러 일러스트 처방전 PNG 받기</button>
+                  <button id="btnRetryGacha" type="button" class="rx-btn-ghost" style="width:100%;">닫고 다시 돌리기</button>
                 </div>
               </div>`;
             $('btnUnlockRx').addEventListener('click', () => {
-              if (state.balance < 300) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
-              state.balance -= 300; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast('₩300 결제 완료 · 일러스트 처방전을 인화했어요!'); renderPrizeReveal(prize);
+              const price = MOLLA_PRICING.receiptTodayPng;
+              if (state.balance < price) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
+              state.balance -= price; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast(`₩${price.toLocaleString()} 결제 완료 · 일러스트 처방전을 인화했어요!`); renderPrizeReveal(prize);
             });
             $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
             return;
           }
 
           stage.innerHTML = `
-            <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;">
-              <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:10px;">DAILY RX · ${chartStr}</span>
-              <div style="width:100%;max-width:328px;border-radius:20px;background:#E8EBF0;padding:10px;display:flex;align-items:center;justify-content:center;min-height:280px;box-shadow:0 24px 50px rgba(0,0,0,0.34);">
+            <div id="rxRevealCol" class="develop-in rx-reveal-col">
+              <span class="mono" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.11);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:9.5px;letter-spacing:0.06em;">DAILY RX · ${chartStr}</span>
+              <div id="rxPreviewFrame" class="rx-preview-frame">
                 <span id="rxLoader" class="mono" style="font-size:11px;color:#6C727F;letter-spacing:0.06em;">PRINTING DAILY RX...</span>
-                <img id="dailyReceiptImg" alt="오늘의 처방전" class="hidden" style="max-width:100%;max-height:60dvh;border-radius:12px;" />
+                <img id="dailyReceiptImg" alt="오늘의 처방전" class="hidden" style="width:auto;max-width:100%;max-height:60dvh;border-radius:11px;" />
               </div>
-              <div style="display:flex;gap:8px;width:100%;">
-                <button id="btnSaveRx" type="button" class="cta-dark" style="flex:1;">고화질 PNG 저장</button>
-                <button id="btnRetryGacha" type="button" class="cta-ghost">다시 뽑기</button>
+              <div class="rx-btn-row">
+                <button id="btnSaveRx" type="button" class="rx-btn-primary" style="flex:1;">고화질 PNG 저장</button>
+                <button id="btnRetryGacha" type="button" class="rx-btn-ghost">다시 뽑기</button>
               </div>
             </div>`;
           const blob = await renderDailyReceiptBlob(rc, nickStr);
@@ -3143,6 +3478,14 @@
               if ($('rxLoader')) $('rxLoader').classList.add('hidden');
               img.classList.remove('hidden');
               img.classList.add('develop-in');
+              requestAnimationFrame(() => {
+                const col = $('rxRevealCol');
+                if (!col || !img) return;
+                const w = Math.round(img.getBoundingClientRect().width);
+                if (w > 120) {
+                  col.style.maxWidth = `${Math.max(244, Math.min(308, w + 12))}px`;
+                }
+              });
             };
             img.src = activeBlobUrl;
           }
@@ -3253,12 +3596,6 @@
           const todayIso = getTodayKstIso();
           const maxIso = addKstDays(todayIso, 6);
           const curTarget = getValidTargetDay();
-          const formatIssuedLabel = (iso) => {
-            const dot = iso.replace(/-/g, '.');
-            if (iso === todayIso) return `발행일 ${dot} · 오늘`;
-            const diff = Math.round((new Date(iso + 'T00:00:00Z') - new Date(todayIso + 'T00:00:00Z')) / 86400000);
-            return `발행일 ${dot} · D+${diff}`;
-          };
           body.innerHTML = `
             <div style="display:flex;flex-direction:column;gap:11px;">
               <div class="g2-row-top">
@@ -3290,13 +3627,7 @@
                   <select id="cfgCity" class="dt-native">${CITIES.map((c) => `<option value="${c.val}" ${state.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
                 </div>
               </div>
-              <div class="issued-picker-row">
-                <div id="cfgIssuedPill" class="issued-picker-pill ${curTarget !== todayIso ? 'is-future' : ''}">
-                  <span id="cfgIssuedLabel">${formatIssuedLabel(curTarget)}</span>
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                  <input id="cfgTargetDay" type="date" value="${curTarget}" min="${todayIso}" max="${maxIso}" class="dt-native" aria-label="처방전 발행일 (오늘부터 일주일 이내)" />
-                </div>
-              </div>
+              ${FutureRxModule.renderConfigRow(todayIso, maxIso, curTarget)}
             </div>`;
           $('cfgBD').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthDate = e.target.value; $('cfgBDVal').textContent = e.target.value.replace(/-/g, '.'); } });
           $('cfgBT').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthTime = e.target.value; $('cfgBTVal').textContent = e.target.value; } });
@@ -3314,16 +3645,7 @@
             const c = CITIES.find((x) => x.val === e.target.value);
             if (c) $('cfgCityVal').textContent = c.label;
           });
-          $('cfgTargetDay').addEventListener('change', (e) => {
-            let v = e.target.value || todayIso;
-            if (v < todayIso) v = todayIso;
-            if (v > maxIso) v = maxIso;
-            state.g2TargetDay = v;
-            e.target.value = v;
-            $('cfgIssuedLabel').textContent = formatIssuedLabel(v);
-            $('cfgIssuedPill').classList.toggle('is-future', v !== todayIso);
-            ASMR.softTick();
-          });
+          FutureRxModule.bindConfigEvents(todayIso, maxIso);
         }
         ASMR.softTick();
         openModal('configSheet');
@@ -3363,9 +3685,23 @@
         showToast(configModalTarget === 'oracle' ? '고민 설정 완료 · 이제 다이얼을 돌려보세요!' : '생년월일 저장 완료 · 이제 다이얼을 돌려보세요!');
       });
 
+      if ($('btnToggleFutureModule')) {
+        $('btnToggleFutureModule').addEventListener('click', () => {
+          state.enableFutureRxModule = !state.enableFutureRxModule;
+          if (!state.enableFutureRxModule) {
+            state.g2TargetDay = getTodayKstIso();
+          }
+          syncBadges();
+          ASMR.softTick();
+          showToast(state.enableFutureRxModule
+            ? '미래 7일 팩 모듈 ON (1일 ₩400 · 7일 팩 ₩1,500)'
+            : '미래 7일 팩 모듈 OFF (당일 처방전 전용)');
+        });
+      }
+
       function resetAsFirstVisitor() {
         try { localStorage.removeItem(STATE_KEY); } catch (e) {}
-        state = { ...defaultState, g1SeenIds: [], shelf: [] };
+        state = { ...defaultState, g1SeenIds: [], rxUnlockedFutureDays: [], shelf: [] };
         closeModal('chargeSheet');
         closeModal('shelfSheet');
         closeModal('configSheet');
