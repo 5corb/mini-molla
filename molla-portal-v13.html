@@ -410,12 +410,20 @@
       height: 100%;
       width: auto;
       object-fit: contain;
-      transition: transform 0.12s ease;
     }
-    .asset-wire.jostle-l { transform: translate(-2px, 1.5px) rotate(-0.8deg); }
-    .asset-wire.jostle-r { transform: translate(2px, -1.5px) rotate(0.8deg); }
+
+    #receiptPhysicsCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
 
     .drop-zone {
+      position: relative;
+      z-index: 5;
       height: clamp(78px, 12.2dvh, 108px);
       display: flex;
       flex-direction: column;
@@ -430,6 +438,10 @@
       74% { transform: translateY(-2px) scale(0.985); }
       100% { transform: translateY(0) scale(1); opacity: 1; }
     }
+    @keyframes fadeUpSoft {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
     .drop-capsule-btn {
       display: flex;
       flex-direction: column;
@@ -438,6 +450,19 @@
       animation: heroDropPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .drop-capsule-btn:active { transform: scale(0.95); }
+
+    .drop-capsule-btn.is-ball-only {
+      animation: fadeUpSoft 0.28s ease forwards;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 112px;
+      padding-bottom: 4px;
+    }
+    .drop-ball-spacer {
+      height: clamp(56px, 9.1dvh, 79px);
+      width: clamp(56px, 9.1dvh, 79px);
+      flex-shrink: 0;
+    }
 
     .drop-capsule-img {
       display: block;
@@ -458,6 +483,40 @@
       line-height: 1;
     }
 
+    .coming-soon-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: fadeUpSoft 0.32s ease forwards;
+    }
+    .coming-soon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #E5E7EC;
+      background: #FAFAFC;
+      font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: #555962;
+    }
+    .coming-soon-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #A8C8E8;
+    }
+    .coming-soon-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: #8E94A0;
+      letter-spacing: -0.01em;
+    }
+
     /* ==========================================
        SCREEN 2: CNC BRUSHED CHROME DIAL (IMG_3091 25.4%)
     =========================================== */
@@ -469,6 +528,13 @@
       display: flex;
       justify-content: center;
       flex-shrink: 0;
+      transition: opacity 0.25s ease;
+    }
+    .gacha-dial-dock.is-locked {
+      opacity: 0.42;
+    }
+    .gacha-dial-dock.is-locked .chrome-dial-wrap {
+      cursor: default;
     }
 
     .chrome-dial-wrap {
@@ -686,36 +752,54 @@
       pointer-events: auto;
     }
 
-    #hatchFlash {
-      position: fixed;
+    .calm-split-stage {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .split-half {
+      position: absolute;
       inset: 0;
-      z-index: 95;
-      background: #FFFFFF;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.36));
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+    .split-half-top { clip-path: inset(0 0 50% 0); }
+    .split-half-bot { clip-path: inset(50% 0 0 0); }
+    .calm-split-stage.is-opening .split-half-top {
+      transform: translate(-5px, -18px) rotate(-6deg);
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
     }
-    #hatchFlash.flash { opacity: 1; transition: opacity 0.08s ease; }
+    .calm-split-stage.is-opening .split-half-bot {
+      transform: translate(5px, 18px) rotate(6deg);
+      opacity: 0;
+    }
+    .split-seam-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 84px;
+      height: 1.5px;
+      transform: translate(-50%, -50%) scaleX(0.2);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .calm-split-stage.is-opening .split-seam-glow {
+      transform: translate(-50%, -50%) scaleX(1.25);
+      opacity: 0.9;
+    }
 
-    @keyframes eggWobble1 {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-11deg); }
-      75% { transform: rotate(11deg); }
-    }
-    @keyframes eggShake2 {
-      0%, 100% { transform: translate(0, 0) scale(1.06); }
-      20% { transform: translate(-5px, -2px) rotate(-13deg) scale(1.1); }
-      40% { transform: translate(5px, 2px) rotate(13deg) scale(1.12); }
-      60% { transform: translate(-4px, 2px) rotate(-9deg) scale(1.1); }
-      80% { transform: translate(4px, -2px) rotate(11deg) scale(1.14); }
-    }
     @keyframes developIn {
-      0% { opacity: 0; filter: blur(12px); transform: scale(0.985); }
-      100% { opacity: 1; filter: blur(0); transform: scale(1); }
+      0% { opacity: 0; filter: blur(6px); transform: translateY(6px) scale(0.985); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
     }
-    .anim-wobble-1 { animation: eggWobble1 0.4s ease-in-out 2; }
-    .anim-shake-2 { animation: eggShake2 0.24s ease-in-out 3; }
-    .develop-in { animation: developIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .develop-in { animation: developIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     .cta-dark {
       padding: 13px 20px;
@@ -945,13 +1029,14 @@
       </div>
 
       <!-- Pure White Frameless Real-Asset Studio Stage (EXACT IMG_3091 proportions) -->
-      <main class="gacha-stage">
+      <main id="gachaStage" class="gacha-stage">
+        <canvas id="receiptPhysicsCanvas" class="hidden"></canvas>
         <div id="dispenserMount" class="dispenser-mount"></div>
         <div id="dropZone" class="drop-zone"></div>
       </main>
 
       <!-- Oversized CNC-Sharp Brushed Stainless-Steel Serrated Gear Dial (IMG_3091) -->
-      <section class="gacha-dial-dock" aria-label="브러시드 크롬 기어 다이얼">
+      <section id="gachaDialDock" class="gacha-dial-dock" aria-label="브러시드 크롬 기어 다이얼">
         <div id="dialHudWhisper" class="dial-hud-whisper">0%</div>
         <div id="chromeDialWrap" class="chrome-dial-wrap" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
           <div id="chromeDialRotor" class="chrome-dial-rotor">
@@ -1501,19 +1586,589 @@
         if (gachaTitleZone) gachaTitleZone.classList.toggle('menu-open', !!open);
       }
 
+      // ======================================================
+      // 4B. REAL 60FPS ROLLING SPHERES PHYSICS FOR 2호기 (RECEIPT)
+      // ======================================================
+      const ReceiptTubePhysics = (() => {
+        const cv = $('receiptPhysicsCanvas');
+        const ctx = cv ? cv.getContext('2d') : null;
+        let rafId = null;
+        let running = false;
+        let lastTs = 0;
+        let dpr = 1;
+        let W = 390, H = 360;
+        let geom = { cx: 195, tubeTop: 10, tubeBot: 230, tubeW: 66, left: 162, right: 228, ry: 9, ballR: 18.5, landY: 292 };
+        let tubeBalls = [];
+        let droppedBall = null; // { x, y, vx, vy, r, angle, omega, mat, state, bounces, popT, onLanded, onPopDone }
+        let refillTimer = null;
+
+        const MAT_CYCLE = ['twotone', 'yellow', 'chrome', 'chrome', 'yellow', 'blue', 'chrome', 'yellow', 'blue'];
+
+        function measureGeometry() {
+          const stage = $('gachaStage');
+          const disp = $('dispenserMount');
+          const drop = $('dropZone');
+          if (!cv || !stage || !disp || !drop) return;
+          const sr = stage.getBoundingClientRect();
+          const dr = disp.getBoundingClientRect();
+          const zr = drop.getBoundingClientRect();
+          if (sr.width < 10 || sr.height < 10) return;
+
+          dpr = Math.min(window.devicePixelRatio || 1, 3);
+          W = sr.width;
+          H = sr.height;
+          cv.width = Math.round(W * dpr);
+          cv.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const cx = W * 0.5;
+          const tubeTop = Math.max(8, dr.top - sr.top + 8);
+          const tubeBot = Math.max(tubeTop + 120, dr.bottom - sr.top - 6);
+          const tubeH = tubeBot - tubeTop;
+          const tubeW = Math.max(54, Math.min(76, tubeH * 0.285));
+          const ry = tubeW * 0.135;
+          const ballR = tubeW * 0.278;
+          const landY = Math.min(H - ballR - 28, (zr.top - sr.top) + Math.max(ballR + 4, (zr.height - 28) * 0.44));
+          geom = { cx, tubeTop, tubeBot, tubeW, left: cx - tubeW * 0.5, right: cx + tubeW * 0.5, ry, ballR, landY };
+        }
+
+        function seedBalls() {
+          tubeBalls = [];
+          droppedBall = null;
+          clearTimeout(refillTimer);
+          const { cx, tubeBot, ballR, tubeW } = geom;
+          const halfSpan = Math.max(4, tubeW * 0.5 - ballR - 1.5);
+          for (let i = 0; i < 9; i++) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const x = cx + side * halfSpan * 0.84 + (Math.random() - 0.5) * 2.5;
+            const y = tubeBot - ballR - 2 - i * (ballR * 1.48);
+            tubeBalls.push({
+              x, y, vx: 0, vy: 0,
+              r: ballR,
+              angle: (Math.random() - 0.5) * 1.1 + (i === 0 ? -0.45 : 0),
+              omega: 0,
+              mat: MAT_CYCLE[i % MAT_CYCLE.length],
+              entered: true
+            });
+          }
+        }
+
+        function drawStudioSphere(x, y, r, angle, mat, scale = 1, alpha = 1) {
+          if (alpha <= 0.01 || scale <= 0.01) return;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(x, y);
+          if (scale !== 1) ctx.scale(scale, scale);
+
+          // Clip to perfect circle
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.clip();
+
+          // 1) ROTATING BASE SURFACE LAYER (rotates with ball.angle so real rolling is clearly visible!)
+          ctx.save();
+          ctx.rotate(angle);
+          if (mat === 'twotone') {
+            ctx.fillStyle = '#B8D4E8';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r + 2);
+            ctx.fillStyle = '#EAE09E';
+            ctx.fillRect(-r - 2, 0, r * 2 + 4, r + 2);
+            // Tactile center capsule seam groove
+            ctx.strokeStyle = 'rgba(54, 68, 84, 0.24)';
+            ctx.lineWidth = Math.max(1, r * 0.055);
+            ctx.beginPath();
+            ctx.moveTo(-r - 1, 0);
+            ctx.lineTo(r + 1, 0);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(-r - 1, r * 0.055);
+            ctx.lineTo(r + 1, r * 0.055);
+            ctx.stroke();
+          } else if (mat === 'blue') {
+            ctx.fillStyle = '#B6D2E6';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r * 2 + 4);
+            // Subtle matte capsule equator hairline so spin is visible
+            ctx.strokeStyle = 'rgba(72, 102, 128, 0.14)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+            ctx.beginPath(); ctx.moveTo(-r, 1.1); ctx.lineTo(r, 1.1); ctx.stroke();
+          } else if (mat === 'yellow') {
+            ctx.fillStyle = '#EAE09E';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r * 2 + 4);
+            ctx.strokeStyle = 'rgba(130, 114, 48, 0.14)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
+            ctx.beginPath(); ctx.moveTo(-r, 1.1); ctx.lineTo(r, 1.1); ctx.stroke();
+          } else {
+            // Chrome base with subtle spinning micro-seam
+            ctx.fillStyle = '#DCE0E6';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r * 2 + 4);
+            ctx.strokeStyle = 'rgba(70, 76, 88, 0.15)';
+            ctx.lineWidth = 0.85;
+            ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+          }
+          ctx.restore();
+
+          // 2) FIXED STUDIO SOFTBOX LIGHTING LAYER (locked to top-left gallery light!)
+          if (mat === 'chrome') {
+            // Metallic studio environment reflection matching IMG_3084 chrome balls
+            const envGrad = ctx.createLinearGradient(-r * 0.4, -r, r * 0.3, r);
+            envGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.88)');
+            envGrad.addColorStop(0.28, 'rgba(220, 224, 232, 0.35)');
+            envGrad.addColorStop(0.52, 'rgba(92, 98, 110, 0.54)');
+            envGrad.addColorStop(0.74, 'rgba(155, 162, 174, 0.32)');
+            envGrad.addColorStop(0.92, 'rgba(244, 246, 250, 0.72)');
+            envGrad.addColorStop(1.0, 'rgba(130, 136, 148, 0.45)');
+            ctx.fillStyle = envGrad;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Crisp studio softbox hotspot (top-left)
+            const spec = ctx.createRadialGradient(-r * 0.32, -r * 0.34, r * 0.04, -r * 0.28, -r * 0.3, r * 0.56);
+            spec.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+            spec.addColorStop(0.38, 'rgba(255, 255, 255, 0.52)');
+            spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = spec;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Spherical edge shading
+            const rim = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.45, 0, 0, r);
+            rim.addColorStop(0, 'rgba(0,0,0,0)');
+            rim.addColorStop(0.78, 'rgba(40,46,56,0.12)');
+            rim.addColorStop(1, 'rgba(30,34,42,0.34)');
+            ctx.fillStyle = rim;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+          } else {
+            // Soft velvet matte studio shading (pastel blue / yellow / two-tone)
+            const hl = ctx.createRadialGradient(-r * 0.34, -r * 0.34, r * 0.05, -r * 0.24, -r * 0.24, r * 0.82);
+            hl.addColorStop(0, 'rgba(255, 255, 255, 0.52)');
+            hl.addColorStop(0.45, 'rgba(255, 255, 255, 0.14)');
+            hl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = hl;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Lower-right soft form shadow
+            const sh = ctx.createRadialGradient(-r * 0.28, -r * 0.28, r * 0.36, 0, 0, r * 1.06);
+            sh.addColorStop(0, 'rgba(28, 36, 48, 0)');
+            sh.addColorStop(0.72, 'rgba(28, 36, 48, 0.11)');
+            sh.addColorStop(1, 'rgba(28, 36, 48, 0.25)');
+            ctx.fillStyle = sh;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Subtle white gallery bounce light on lower rim
+            const bounce = ctx.createRadialGradient(r * 0.18, r * 0.56, r * 0.05, r * 0.18, r * 0.56, r * 0.55);
+            bounce.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+            bounce.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = bounce;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+          }
+
+          ctx.restore();
+        }
+
+        function stepPhysics(dt) {
+          const { left, right, tubeTop, tubeBot, cx, landY } = geom;
+          const sub = 4;
+          const h = dt / sub;
+          const G = 1280;
+
+          for (let s = 0; s < sub; s++) {
+            // Update tube balls
+            for (let i = 0; i < tubeBalls.length; i++) {
+              const b = tubeBalls[i];
+              b.vy += G * h;
+              b.x += b.vx * h;
+              b.y += b.vy * h;
+              b.angle += b.omega * h;
+
+              // Air damping
+              b.vx *= 0.996;
+              b.vy *= 0.996;
+              b.omega *= 0.988;
+
+              // Left & right glass cylinder walls (wall friction converts vertical slip into rolling spin!)
+              const minX = left + b.r + 1.2;
+              const maxX = right - b.r - 1.2;
+              if (b.x < minX) {
+                b.x = minX;
+                if (b.vx < 0) {
+                  b.vx = -b.vx * 0.38;
+                  b.omega += (b.vy / Math.max(10, b.r)) * 0.16;
+                }
+              } else if (b.x > maxX) {
+                b.x = maxX;
+                if (b.vx > 0) {
+                  b.vx = -b.vx * 0.38;
+                  b.omega -= (b.vy / Math.max(10, b.r)) * 0.16;
+                }
+              }
+
+              // Bottom rim floor of cylinder
+              const maxY = tubeBot - b.r - 1;
+              if (b.y > maxY) {
+                b.y = maxY;
+                if (b.vy > 0) {
+                  b.vy = -b.vy * 0.28;
+                  if (Math.abs(b.vy) < 16) b.vy = 0;
+                }
+                b.vx *= 0.92;
+                b.omega = b.omega * 0.85 + (b.vx / Math.max(10, b.r)) * 0.15;
+              }
+
+              // Keep entered balls cleanly inside the glass cylinder ceiling (never fly out the top rim!)
+              const innerTop = tubeTop + b.r + geom.ry * 0.9;
+              if (!b.entered && b.y >= innerTop) b.entered = true;
+              if (b.entered && b.y < innerTop) {
+                b.y = innerTop;
+                if (b.vy < 0) b.vy = Math.abs(b.vy) * 0.25;
+              }
+            }
+
+            // Ball-to-ball rigid circle collisions + tangential rolling spin
+            for (let i = 0; i < tubeBalls.length; i++) {
+              const a = tubeBalls[i];
+              for (let j = i + 1; j < tubeBalls.length; j++) {
+                const b = tubeBalls[j];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const minD = a.r + b.r;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < minD * minD && d2 > 0.0001) {
+                  const d = Math.sqrt(d2);
+                  const nx = dx / d;
+                  const ny = dy / d;
+                  const overlap = (minD - d) * 0.52;
+                  a.x -= nx * overlap;
+                  a.y -= ny * overlap;
+                  b.x += nx * overlap;
+                  b.y += ny * overlap;
+
+                  const rvx = b.vx - a.vx;
+                  const rvy = b.vy - a.vy;
+                  const vn = rvx * nx + rvy * ny;
+                  if (vn < 0) {
+                    const imp = -(1 + 0.34) * vn * 0.5;
+                    a.vx -= imp * nx;
+                    a.vy -= imp * ny;
+                    b.vx += imp * nx;
+                    b.vy += imp * ny;
+
+                    // Tangential friction -> genuine rolling spin!
+                    const tx = -ny, ty = nx;
+                    const vt = rvx * tx + rvy * ty;
+                    const fric = vt * 0.16;
+                    a.vx += fric * tx;
+                    a.vy += fric * ty;
+                    b.vx -= fric * tx;
+                    b.vy -= fric * ty;
+                    const spinDelta = (vt / Math.max(12, a.r)) * 0.14;
+                    a.omega += spinDelta;
+                    b.omega += spinDelta;
+                  }
+                }
+              }
+            }
+
+            // Dropped ball rolling & bouncing cleanly onto the white studio floor
+            if (droppedBall && droppedBall.state !== 'popping') {
+              const db = droppedBall;
+              if (db.state === 'falling') {
+                db.vy += G * 1.15 * h;
+                db.x += db.vx * h;
+                db.y += db.vy * h;
+                db.angle += db.omega * h;
+
+                // Gently guide horizontally toward exact dropZone center
+                db.vx += (cx - db.x) * 4.2 * h;
+
+                if (db.y >= landY) {
+                  db.y = landY;
+                  if (db.bounces === 0) ASMR.chuteDrop();
+                  db.bounces += 1;
+                  if (Math.abs(db.vy) > 62 && db.bounces <= 2) {
+                    db.vy = -db.vy * 0.34;
+                    db.vx *= 0.65;
+                    db.omega = db.vx / Math.max(12, db.r) + (db.omega * 0.42);
+                  } else {
+                    db.vy = 0;
+                    db.state = 'rolling';
+                  }
+                }
+              } else if (db.state === 'rolling') {
+                // Smooth damped micro-roll to center rest
+                db.vx += (cx - db.x) * 18 * h;
+                db.vx *= 0.80;
+                db.x += db.vx * h;
+                db.omega = db.vx / Math.max(12, db.r);
+                db.angle += db.omega * h;
+                if (Math.abs(db.vx) < 9 && Math.abs(cx - db.x) < 4) {
+                  db.x = cx;
+                  db.vx = 0;
+                  db.omega = 0;
+                  db.state = 'settled';
+                  if (db.onLanded) {
+                    const cb = db.onLanded;
+                    db.onLanded = null;
+                    cb();
+                  }
+                }
+              }
+            }
+          }
+
+          // Pop-out micro-animation for ultra-clean 2호기 ball-only reveal
+          if (droppedBall && droppedBall.state === 'popping') {
+            droppedBall.popT = Math.min(1, droppedBall.popT + dt / 0.21);
+            if (droppedBall.popT >= 1 && droppedBall.onPopDone) {
+              const cb = droppedBall.onPopDone;
+              droppedBall.onPopDone = null;
+              droppedBall = null;
+              cb();
+            }
+          }
+        }
+
+        function render() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, W, H);
+          const { cx, tubeTop, tubeBot, tubeW, left, right, ry } = geom;
+
+          // 1) Subtle glass cylinder back rim arcs (behind balls)
+          ctx.save();
+          ctx.strokeStyle = 'rgba(28, 32, 40, 0.24)';
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeTop, tubeW * 0.5, ry, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeBot, tubeW * 0.5, ry, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // 2) Draw all rolling balls INSIDE the glass cylinder (clipped cleanly to tube width)
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(left - 2, tubeTop - ry * 2.5, tubeW + 4, (tubeBot - tubeTop) + ry * 3.8);
+          ctx.clip();
+          for (let i = 0; i < tubeBalls.length; i++) {
+            const b = tubeBalls[i];
+            // Soft cast AO shadow behind each ball for depth
+            ctx.save();
+            ctx.fillStyle = 'rgba(20, 24, 34, 0.08)';
+            ctx.beginPath();
+            ctx.arc(b.x + 2, b.y + 3, b.r * 0.96, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            drawStudioSphere(b.x, b.y, b.r, b.angle, b.mat, 1, 1);
+          }
+          ctx.restore();
+
+          // 3) Clear glass cylinder foreground specular sheen + crisp architectural ink outline (IMG_3084)
+          ctx.save();
+          const glassSheen = ctx.createLinearGradient(left, 0, right, 0);
+          glassSheen.addColorStop(0.0, 'rgba(255,255,255,0.22)');
+          glassSheen.addColorStop(0.14, 'rgba(255,255,255,0.42)');
+          glassSheen.addColorStop(0.24, 'rgba(255,255,255,0.0)');
+          glassSheen.addColorStop(0.84, 'rgba(255,255,255,0.0)');
+          glassSheen.addColorStop(0.93, 'rgba(255,255,255,0.26)');
+          glassSheen.addColorStop(1.0, 'rgba(200,210,224,0.12)');
+          ctx.fillStyle = glassSheen;
+          ctx.fillRect(left, tubeTop, tubeW, tubeBot - tubeTop);
+
+          // Ultra-crisp hairline vertical edges & front ellipses
+          ctx.strokeStyle = 'rgba(24, 26, 32, 0.68)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(left, tubeTop);
+          ctx.lineTo(left, tubeBot);
+          ctx.moveTo(right, tubeTop);
+          ctx.lineTo(right, tubeBot);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeTop, tubeW * 0.5, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeBot, tubeW * 0.5, ry, 0, 0, Math.PI);
+          ctx.stroke();
+          ctx.restore();
+
+          // 4) Dropped pure 3D ball ONLY (NO white pedestal disc — just crisp contact shadow + pure rolling sphere!)
+          if (droppedBall) {
+            const db = droppedBall;
+            const popT = db.state === 'popping' ? db.popT : 0;
+            const scale = 1 + popT * 0.14;
+            const alpha = 1 - popT;
+            const heightAbove = Math.max(0, geom.landY - db.y);
+            const shadowFactor = Math.max(0.22, 1 - heightAbove / 140);
+
+            // Delicate soft contact shadow on pure white floor (zero white disc/box!)
+            ctx.save();
+            ctx.globalAlpha = 0.22 * shadowFactor * alpha;
+            const sg = ctx.createRadialGradient(db.x, geom.landY + db.r * 0.94, 1, db.x, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor);
+            sg.addColorStop(0, 'rgba(20, 24, 34, 0.85)');
+            sg.addColorStop(0.55, 'rgba(20, 24, 34, 0.22)');
+            sg.addColorStop(1, 'rgba(20, 24, 34, 0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.ellipse(db.x, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor, db.r * 0.3 * shadowFactor, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            drawStudioSphere(db.x, db.y, db.r * 1.05, db.angle, db.mat, scale, alpha);
+          }
+        }
+
+        function loop(ts) {
+          if (!running) return;
+          const dt = Math.min(0.032, lastTs ? (ts - lastTs) / 1000 : 0.016);
+          lastTs = ts;
+          stepPhysics(dt);
+          render();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        return {
+          start() {
+            if (!cv) return;
+            cv.classList.remove('hidden');
+            measureGeometry();
+            if (!tubeBalls.length) seedBalls();
+            droppedBall = null;
+            if (!running) {
+              running = true;
+              lastTs = 0;
+              rafId = requestAnimationFrame(loop);
+            }
+          },
+          stop() {
+            running = false;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            clearTimeout(refillTimer);
+            droppedBall = null;
+            if (cv) cv.classList.add('hidden');
+          },
+          resize() {
+            if (!running) return;
+            measureGeometry();
+            seedBalls();
+          },
+          agitate(strength = 1) {
+            if (!running) return;
+            for (let i = 0; i < tubeBalls.length; i++) {
+              const b = tubeBalls[i];
+              // Weighty marble churn inside the glass cylinder (stays inside tube, rolls & swaps!)
+              const depthBoost = 1.15 - Math.min(0.55, i * 0.06);
+              b.vy = Math.max(-210, b.vy - (65 + Math.random() * 95) * strength * depthBoost);
+              b.vx += (Math.random() - 0.5) * 185 * strength * depthBoost;
+              b.omega += (Math.random() - 0.5) * 14 * strength;
+            }
+          },
+          releaseBottomBall(onLanded) {
+            if (!running || !tubeBalls.length) { if (onLanded) onLanded(); return; }
+            // Find the lowest ball inside the glass tube (prefer two-tone if among lowest 3)
+            const sortedIdx = tubeBalls.map((b, idx) => ({ idx, y: b.y, mat: b.mat })).sort((a, b) => b.y - a.y);
+            let pick = sortedIdx[0];
+            for (let k = 0; k < Math.min(3, sortedIdx.length); k++) {
+              if (sortedIdx[k].mat === 'twotone') { pick = sortedIdx[k]; break; }
+            }
+            const [released] = tubeBalls.splice(pick.idx, 1);
+            released.mat = 'twotone';
+
+            // Gently nudge remaining balls so they cascade & roll downward into the vacated space
+            tubeBalls.forEach((b) => {
+              b.vy += 45 + Math.random() * 55;
+              b.vx += (Math.random() - 0.5) * 65;
+              b.omega += (Math.random() - 0.5) * 6;
+            });
+
+            droppedBall = {
+              x: released.x,
+              y: Math.max(released.y, geom.tubeBot - released.r * 0.5),
+              vx: (geom.cx - released.x) * 1.4 + (Math.random() - 0.5) * 26,
+              vy: 95,
+              r: geom.ballR,
+              angle: released.angle,
+              omega: (Math.random() > 0.5 ? 1 : -1) * 7.8,
+              mat: 'twotone',
+              state: 'falling',
+              bounces: 0,
+              popT: 0,
+              onLanded,
+              onPopDone: null
+            };
+
+            // Replenish a fresh ball rolling in from the top opening of the cylinder
+            clearTimeout(refillTimer);
+            refillTimer = setTimeout(() => {
+              if (!running) return;
+              const nextMat = tubeBalls.some((b) => b.mat === 'twotone')
+                ? ['blue', 'yellow', 'chrome'][Math.floor(Math.random() * 3)]
+                : 'twotone';
+              tubeBalls.push({
+                x: geom.cx + (Math.random() - 0.5) * (geom.tubeW * 0.36),
+                y: geom.tubeTop - geom.ballR * 1.1,
+                vx: (Math.random() - 0.5) * 35,
+                vy: 40,
+                r: geom.ballR,
+                angle: Math.random() * Math.PI * 2,
+                omega: (Math.random() - 0.5) * 6,
+                mat: nextMat,
+                entered: false
+              });
+            }, 320);
+          },
+          popDroppedBall(onDone) {
+            if (!droppedBall) { if (onDone) onDone(); return; }
+            droppedBall.state = 'popping';
+            droppedBall.popT = 0;
+            droppedBall.onPopDone = onDone;
+          },
+          isDropping() {
+            return Boolean(droppedBall && (droppedBall.state === 'falling' || droppedBall.state === 'rolling'));
+          },
+          clearDroppedBall() {
+            droppedBall = null;
+          }
+        };
+      })();
+
+      window.addEventListener('resize', () => ReceiptTubePhysics.resize());
+
       function renderDispenserAsset() {
         const mount = $('dispenserMount');
+        const dropZone = $('dropZone');
+        const dialDock = $('gachaDialDock');
         const tInfo = TITLE_ASSET_MAP[activeTab] || TITLE_ASSET_MAP.oracle;
         if ($('gachaHeroTitleImg')) {
           $('gachaHeroTitleImg').src = tInfo.src;
           $('gachaHeroTitleImg').alt = tInfo.alt;
         }
+
+        if (dialDock) dialDock.classList.toggle('is-locked', activeTab === 'stickers');
+
         if (activeTab === 'oracle') {
+          ReceiptTubePhysics.stop();
           mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/oracle-petri.png" alt="오라클 페트리 접시" class="asset-petri" />`;
         } else if (activeTab === 'receipt') {
-          mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/receipt-tube.png" alt="처방전 유리 실린더" class="asset-tube" />`;
+          mount.innerHTML = '';
+          requestAnimationFrame(() => {
+            if (activeTab === 'receipt' && !$('screenGacha').classList.contains('hidden-screen')) {
+              ReceiptTubePhysics.start();
+            }
+          });
         } else {
+          ReceiptTubePhysics.stop();
           mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/stickers-wire.png" alt="스티커 마블 와이어 트랙" class="asset-wire" />`;
+          dropZone.innerHTML = `
+            <div class="coming-soon-zone" aria-label="3호기 스티커 오픈 예정">
+              <span class="coming-soon-pill"><span class="coming-soon-dot"></span>COMING SOON</span>
+              <span class="coming-soon-sub">3호기 스티커는 곧 오픈 예정이에요</span>
+            </div>`;
         }
       }
 
@@ -1524,6 +2179,7 @@
         $('chromeDialRotor').style.transform = 'rotate(0deg)';
         $('dropZone').innerHTML = '';
         $('dialHudWhisper').classList.remove('visible');
+        ReceiptTubePhysics.clearDroppedBall();
         updateWhisperBar();
         renderDispenserAsset();
       }
@@ -1532,15 +2188,16 @@
         activeTab = tabName || TABS[selectedHomeIdx];
         document.querySelectorAll('.doodle-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
         setTopMenuOpen(false);
-        resetGachaStage();
         $('screenHome').classList.add('hidden-screen');
         $('screenGacha').classList.remove('hidden-screen');
+        resetGachaStage();
         ASMR.softTick();
       }
 
       function returnHome() {
         menuPinned = false;
         setTopMenuOpen(false);
+        ReceiptTubePhysics.stop();
         $('screenGacha').classList.add('hidden-screen');
         $('screenHome').classList.remove('hidden-screen');
         ASMR.softTick();
@@ -1656,6 +2313,11 @@
       }
 
       function canSpinNow() {
+        if (activeTab === 'stickers') {
+          ASMR.softTick();
+          showToast('3호기 스티커는 준비 중이에요 · 곧 오픈 예정!');
+          return false;
+        }
         if (isCurrentFree() || state.balance >= 300) return true;
         showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
         openModal('chargeSheet');
@@ -1708,9 +2370,6 @@
 
       function updateChromeDial(deg) {
         $('chromeDialRotor').style.transform = `rotate(${deg}deg)`;
-        const pct = Math.min(100, Math.round((deg / 360) * 100));
-        $('dialHudWhisper').textContent = `${pct}%`;
-        $('dialHudWhisper').classList.toggle('visible', deg > 4 && deg < 360);
 
         const dispEl = $('activeDispenserEl');
         if (activeTab === 'oracle' && dispEl) {
@@ -1722,12 +2381,8 @@
           lastNotch = notch;
           ASMR.ratchet(notch);
           if (notch % 2 === 0) ASMR.rattle();
-          if ((activeTab === 'receipt' || activeTab === 'stickers') && dispEl) {
-            const cls = notch % 2 === 0 ? 'jostle-l' : 'jostle-r';
-            dispEl.classList.remove('jostle-l', 'jostle-r');
-            void dispEl.offsetWidth;
-            dispEl.classList.add(cls);
-            setTimeout(() => dispEl && dispEl.classList.remove(cls), 120);
+          if (activeTab === 'receipt') {
+            ReceiptTubePhysics.agitate(0.85 + (notch % 3) * 0.16);
           }
         }
         if (deg >= 360) dispenseCapsuleNow();
@@ -1738,6 +2393,12 @@
         receipt:  { src: './assets/v13/receipt-drop.png',  h: 64 },
         stickers: { src: './assets/v13/stickers-drop.png', h: 54 }
       };
+
+      const TAP_OPEN_ARROW_SVG = `
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" style="margin-top:1px;">
+          <line x1="3" y1="9" x2="9" y2="3" />
+          <polyline points="4.5 3 9 3 9 7.5" />
+        </svg>`;
 
       async function dispenseCapsuleNow() {
         autoSpinning = false;
@@ -1757,23 +2418,32 @@
           if (isFree) state.g2FreeUsed = true; else state.balance -= 300;
         }
         syncBadges();
-        ASMR.chuteDrop();
         droppedPrize = { tab: activeTab, prize };
 
-        const dropAsset = DROP_ASSET_MAP[activeTab];
         const dropZone = $('dropZone');
-        dropZone.innerHTML = `
-          <button id="btnOpenDropped" type="button" class="drop-capsule-btn">
-            <img src="${dropAsset.src}" alt="떨어진 캡슐" class="drop-capsule-img" />
-            <span class="tap-open-txt">
-              <span>tap to open</span>
-              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" style="margin-top:1px;">
-                <line x1="3" y1="9" x2="9" y2="3" />
-                <polyline points="4.5 3 9 3 9 7.5" />
-              </svg>
-            </span>
-          </button>`;
-        $('btnOpenDropped').addEventListener('click', () => startHatchSequence(droppedPrize));
+        if (activeTab === 'receipt') {
+          // 2호기: 실제 유리 실린더에서 투톤 볼이 굴러 떨어져 바닥에 통통 튀고 정지 -> 깔끔하게 알만 + tap to open
+          dropZone.innerHTML = '';
+          ReceiptTubePhysics.releaseBottomBall(() => {
+            if (!droppedPrize || droppedPrize.tab !== 'receipt') return;
+            dropZone.innerHTML = `
+              <button id="btnOpenDropped" type="button" class="drop-capsule-btn is-ball-only" aria-label="처방전 볼 열기">
+                <span class="drop-ball-spacer" aria-hidden="true"></span>
+                <span class="tap-open-txt"><span>tap to open</span>${TAP_OPEN_ARROW_SVG}</span>
+              </button>`;
+            $('btnOpenDropped').addEventListener('click', () => startHatchSequence(droppedPrize));
+          });
+        } else {
+          // 1호기: 시안 사진 캡슐(스튜디오 그림자 포함) + tap to open
+          ASMR.chuteDrop();
+          const dropAsset = DROP_ASSET_MAP[activeTab];
+          dropZone.innerHTML = `
+            <button id="btnOpenDropped" type="button" class="drop-capsule-btn">
+              <img src="${dropAsset.src}" alt="떨어진 캡슐" class="drop-capsule-img" />
+              <span class="tap-open-txt"><span>tap to open</span>${TAP_OPEN_ARROW_SVG}</span>
+            </button>`;
+          $('btnOpenDropped').addEventListener('click', () => startHatchSequence(droppedPrize));
+        }
 
         setTimeout(() => {
           dialAngle = 0; lastNotch = 0;
@@ -1782,7 +2452,7 @@
       }
 
       chromeDialWrap.addEventListener('pointerdown', (e) => {
-        if (autoSpinning) return;
+        if (autoSpinning || ReceiptTubePhysics.isDropping()) return;
         if (droppedPrize) { startHatchSequence(droppedPrize); return; }
         if (!canSpinNow()) return;
         isDragging = true;
@@ -1810,7 +2480,7 @@
           autoSpinning = true;
           const step = () => {
             if (!autoSpinning) return;
-            dialAngle = Math.min(360, dialAngle + 12);
+            dialAngle = Math.min(360, dialAngle + 10);
             updateChromeDial(dialAngle);
             if (dialAngle < 360) requestAnimationFrame(step);
           };
@@ -1820,72 +2490,60 @@
       chromeDialWrap.addEventListener('pointercancel', () => { isDragging = false; });
 
       // ======================================================
-      // 6. HATCHING ANIMATION & REAL STUDIO PRIZE REVEAL
+      // 6. CALM MINIMAL OPEN COMPARISON (1호기 vs 2호기) & REVEAL
+      //    - 1호기(oracle): 시안 캡슐 + 잔잔한 반갈라짐 스플릿 오픈 (투명 누끼)
+      //    - 2호기(receipt): 순수 알만 + 중간 깨짐 화면 없이 바로 스윽 오픈
       // ======================================================
-      function fireParticles() {
-        const cv = $('particleCanvas'), ctx = cv.getContext('2d');
-        cv.width = window.innerWidth; cv.height = window.innerHeight;
-        const cx = cv.width / 2, cy = cv.height * 0.46;
-        const cols = ['#FFFFFF', '#FF541C', '#C6F0DF', '#FCF0A8', '#FAD2E1'];
-        const pts = Array.from({ length: 42 }, () => {
-          const a = Math.random() * Math.PI * 2, sp = 3.5 + Math.random() * 9.5;
-          return { x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, s: 3 + Math.random() * 4.5, life: 1, c: cols[Math.floor(Math.random() * cols.length)] };
-        });
-        const tick = () => {
-          ctx.clearRect(0, 0, cv.width, cv.height);
-          let alive = false;
-          pts.forEach((p) => {
-            p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.024;
-            if (p.life > 0) { alive = true; ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); }
-          });
-          ctx.globalAlpha = 1;
-          if (alive) requestAnimationFrame(tick);
-        };
-        tick();
-      }
-
       let isHatching = false;
       function startHatchSequence(payload) {
         if (isHatching || !payload) return;
         isHatching = true;
         const { tab, prize } = payload;
-        $('hatchTopLabel').textContent = tab === 'oracle' ? 'NO.01 · ORACLE // CAPSULE' : (tab === 'receipt' ? 'NO.02 · DAILY RX // CAPSULE' : 'NO.03 · STICKERS // SAMPLE');
-        const dropSrc = DROP_ASSET_MAP[tab].src;
+        $('hatchTopLabel').textContent = tab === 'oracle' ? 'NO.01 · ORACLE' : 'NO.02 · DAILY RX';
 
-        const stage = $('hatchStage');
-        stage.innerHTML = `
-          <div id="hatchHeroWrap" class="anim-wobble-1" style="position:relative;width:154px;height:154px;display:flex;align-items:center;justify-content:center;">
-            <img src="${dropSrc}" alt="캡슐" style="max-width:136px;max-height:136px;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,0.45));" />
-            <svg id="hatchCrackSvg" viewBox="0 0 160 160" style="position:absolute;inset:0;width:154px;height:154px;opacity:0;pointer-events:none;transition:opacity 0.2s ease;">
-              <path d="M80 28 L66 64 L96 84 L64 114 L84 138" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <path d="M80 28 L66 64 L96 84 L64 114 L84 138" stroke="#FF541C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-            </svg>
-          </div>
-          <div class="mono" style="font-size:10.5px;color:rgba(255,255,255,0.72);letter-spacing:0.16em;margin-top:16px;">OPENING CAPSULE...</div>`;
-
-        $('hatchOverlay').classList.add('open');
-        ASMR.eggWobble();
-
-        setTimeout(() => {
-          const wrap = $('hatchHeroWrap'), crack = $('hatchCrackSvg');
-          if (wrap) { wrap.classList.remove('anim-wobble-1'); wrap.classList.add('anim-shake-2'); }
-          if (crack) crack.style.opacity = '1';
-          ASMR.eggCrack();
-        }, 680);
-
-        setTimeout(() => {
-          $('hatchFlash').classList.add('flash');
-          ASMR.chime();
-          fireParticles();
+        const commitAndReveal = () => {
           state.shelf.unshift(prize);
           if (state.shelf.length > 30) state.shelf.pop();
           syncBadges();
-          setTimeout(() => {
-            $('hatchFlash').classList.remove('flash');
-            isHatching = false;
-            renderPrizeReveal(prize);
-          }, 190);
-        }, 1420);
+          isHatching = false;
+          renderPrizeReveal(prize);
+        };
+
+        if (tab === 'receipt') {
+          // 2호기: 요란한 깨짐 화면 없이, 바닥의 순수 3D 볼이 살짝 팝하며 사라지고 바로 처방전 현상
+          ASMR.softTick();
+          const btn = $('btnOpenDropped');
+          if (btn) btn.style.opacity = '0';
+          ReceiptTubePhysics.popDroppedBall(() => {
+            $('hatchStage').innerHTML = '';
+            $('hatchOverlay').classList.add('open');
+            ASMR.chime();
+            commitAndReveal();
+          });
+          return;
+        }
+
+        // 1호기: 깔끔한 누끼 캡슐이 실제 이음새를 따라 조용히 반으로 미끄러져 열리는 미니멀 오픈
+        const cutoutSrc = './assets/v13/oracle-pill-cutout.png';
+        const stage = $('hatchStage');
+        stage.innerHTML = `
+          <div id="calmSplitStage" class="calm-split-stage" style="width:94px;height:124px;">
+            <img src="${cutoutSrc}" alt="캡슐 상단" class="split-half split-half-top" />
+            <img src="${cutoutSrc}" alt="캡슐 하단" class="split-half split-half-bot" />
+            <div class="split-seam-glow"></div>
+          </div>`;
+        $('hatchOverlay').classList.add('open');
+        ASMR.softTick();
+
+        setTimeout(() => {
+          const splitEl = $('calmSplitStage');
+          if (splitEl) splitEl.classList.add('is-opening');
+          ASMR.chime();
+        }, 120);
+
+        setTimeout(() => {
+          commitAndReveal();
+        }, 560);
       }
 
       async function renderPrizeReveal(prize) {
