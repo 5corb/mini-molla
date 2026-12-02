@@ -1195,19 +1195,18 @@
     }
     .rx-info-pop {
       position: absolute;
-      top: calc(100% + 7px);
+      top: calc(100% + 6px);
       left: 50%;
       transform: translateX(-50%) translateY(-4px);
       width: max-content;
-      min-width: 196px;
-      max-width: 244px;
-      padding: 8px 11px;
-      border-radius: 10px;
+      max-width: 224px;
+      padding: 6px 9px;
+      border-radius: 8px;
       background: rgba(22, 24, 30, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.44);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
       text-align: left;
       opacity: 0;
       visibility: hidden;
@@ -3797,11 +3796,11 @@
                 <span class="rx-info-i" aria-hidden="true">i</span>
               </button>
               <div id="rxInfoPop" class="rx-info-pop" role="dialog" aria-label="처방 계산 기준">
-                <div class="mono" style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:8px;color:rgba(255,255,255,0.46);letter-spacing:0.06em;margin-bottom:4px;">
-                  <span>TODAY'S CHART</span>
+                <div class="mono" style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:7px;color:rgba(255,255,255,0.44);letter-spacing:0.05em;margin-bottom:3px;white-space:nowrap;">
+                  <span>CHART</span>
                   <span>${formulaHeaderRight}</span>
                 </div>
-                <div style="font-size:10px;font-weight:400;color:rgba(255,255,255,0.92);line-height:1.45;word-break:keep-all;">
+                <div style="font-size:8.5px;font-weight:400;color:rgba(255,255,255,0.9);line-height:1.4;white-space:nowrap;">
                   ${formulaChartLine}
                 </div>
               </div>
