@@ -215,24 +215,25 @@
     .config-hint-bubble {
       position: absolute;
       top: calc(100% + 7px);
-      right: 68px;
+      right: 76px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(20, 21, 24, 0.9);
-      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #E3E6EC;
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: 11px;
-      font-weight: 500;
+      font-weight: 400;
       letter-spacing: -0.01em;
       white-space: nowrap;
-      box-shadow: 0 8px 20px rgba(20, 21, 24, 0.16);
+      box-shadow: 0 8px 22px rgba(20, 21, 24, 0.08);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(-4px) scale(0.96);
+      transform: translateY(-4px) scale(0.97);
       transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
       z-index: 40;
     }
@@ -243,9 +244,9 @@
       transform: translateY(0) scale(1);
     }
     .config-hint-bubble .hint-arrow {
-      color: #FF8A65;
-      font-family: var(--font-mono);
-      font-size: 11px;
+      color: var(--signal);
+      display: inline-flex;
+      align-items: center;
     }
 
     @keyframes dialLockNudge {
@@ -675,14 +676,14 @@
     .dial-hud-whisper.visible { opacity: 1; }
 
     /* ==========================================
-       SHEETS, MODALS & HATCH OVERLAY
+       MINIMAL GALLERY SHEETS, FORMS & BUTTONS
     =========================================== */
     .sheet-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(14, 15, 20, 0.42);
-      backdrop-filter: blur(8px);
+      background: rgba(18, 20, 26, 0.24);
+      backdrop-filter: blur(10px);
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -702,55 +703,91 @@
       max-width: 430px;
       max-height: 82dvh;
       background: #FFFFFF;
-      border-radius: 26px 26px 0 0;
-      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.16);
-      padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+      border-top: 1px solid #ECEEF2;
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -14px 44px rgba(18, 20, 26, 0.08);
+      padding: 12px 22px calc(24px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      transform: translateY(24px);
+      gap: 16px;
+      transform: translateY(20px);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       overflow-y: auto;
     }
     .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
 
+    .sheet-handle {
+      width: 30px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #E2E5EB;
+      margin: 0 auto 2px;
+      flex-shrink: 0;
+    }
+
     .sheet-head {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F2F5;
     }
-    .close-circle {
-      width: 30px;
-      height: 30px;
-      border-radius: 999px;
-      background: #F3F4F7;
+    .sheet-eyebrow {
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 400;
+      color: #9398A3;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .sheet-title {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
       color: var(--ink);
+    }
+
+    .close-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: transparent;
+      color: #7D838E;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      transition: color 0.15s ease, transform 0.14s ease;
     }
+    .close-circle:hover { color: var(--ink); }
+    .close-circle:active { transform: scale(0.88); }
 
-    /* Sleek 2-row iOS-Safe Form */
-    .g2-row-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .g2-row-bot { display: flex; gap: 8px; align-items: center; }
+    /* Sleek 2-row Gallery Form */
+    .g2-row-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g2-row-bot { display: flex; gap: 10px; align-items: center; }
     .g2-label-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       height: 18px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
       padding: 0 2px;
     }
-    .g2-label { font-size: 11px; font-weight: 600; color: #6B7280; }
+    .g2-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #888D97;
+      letter-spacing: 0.01em;
+    }
     .mini-unk-btn {
       padding: 2px 8px;
       border-radius: 999px;
       font-size: 10px;
-      font-weight: 600;
-      border: 1px solid #E3E6EC;
+      font-weight: 400;
+      border: 1px solid #E5E7EC;
       background: #FFFFFF;
-      color: #6B7280;
+      color: #7B808B;
+      transition: all 0.16s ease;
     }
     .mini-unk-btn.active {
       background: var(--ink);
@@ -760,28 +797,31 @@
 
     .dt-field {
       position: relative;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid #E4E6EC;
-      background: #F9FAFC;
+      height: 39px;
+      border-radius: 10px;
+      border: 1px solid #E6E8EE;
+      background: #FFFFFF;
       padding: 0 11px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
       overflow: hidden;
+      transition: border-color 0.16s ease;
     }
-    .dt-field.is-disabled { opacity: 0.45; }
+    .dt-field:focus-within { border-color: var(--ink); }
+    .dt-field.is-disabled { opacity: 0.42; background: #FAFAFC; }
     .dt-val {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 400;
       color: var(--ink);
       white-space: nowrap;
       pointer-events: none;
+      letter-spacing: 0.01em;
     }
-    .dt-val.sans { font-family: var(--font-sans); font-size: 13px; }
-    .dt-icon { flex-shrink: 0; color: #8A8F98; pointer-events: none; }
+    .dt-val.sans { font-family: var(--font-sans); font-size: 12.5px; font-weight: 400; }
+    .dt-icon { flex-shrink: 0; color: #9AA0AB; pointer-events: none; }
     .dt-native {
       position: absolute;
       inset: 0;
@@ -796,31 +836,37 @@
 
     .clean-input {
       width: 100%;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid #E4E6EC;
-      background: #F9FAFC;
+      height: 39px;
+      border-radius: 10px;
+      border: 1px solid #E6E8EE;
+      background: #FFFFFF;
       padding: 0 12px;
-      font-size: 13.5px;
+      font-size: 12.5px;
+      font-weight: 400;
       color: var(--ink);
       outline: none;
+      transition: border-color 0.16s ease;
     }
-    .clean-input:focus { border-color: var(--ink); background: #FFFFFF; }
+    .clean-input::placeholder { color: #A6ACB7; font-weight: 400; }
+    .clean-input:focus { border-color: var(--ink); }
 
     .cat-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .cat-chip {
       padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid #E4E6EC;
+      border: 1px solid #E6E8EE;
       background: #FFFFFF;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #5C616B;
+      letter-spacing: -0.01em;
+      transition: all 0.16s ease;
     }
     .cat-chip.active {
       background: var(--ink);
       border-color: var(--ink);
       color: #FFFFFF;
+      font-weight: 500;
     }
 
     /* Hatch Overlay */
@@ -897,49 +943,57 @@
     .develop-in { animation: developIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     .cta-dark {
-      padding: 13px 20px;
+      height: 44px;
+      padding: 0 20px;
       border-radius: 999px;
       background: #FFFFFF;
       color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
-      transition: transform 0.14s ease;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, opacity 0.15s ease;
     }
-    .cta-dark:active { transform: scale(0.96); }
+    .cta-dark:active { transform: scale(0.97); }
 
     .cta-accent {
-      padding: 13px 20px;
+      height: 42px;
+      padding: 0 20px;
       border-radius: 999px;
       background: var(--ink);
       color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 700;
-      transition: transform 0.14s ease;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: transform 0.14s ease, opacity 0.15s ease;
     }
-    .cta-accent:active { transform: scale(0.96); }
+    .cta-accent:active { transform: scale(0.97); opacity: 0.9; }
 
     .cta-ghost {
-      padding: 12px 18px;
+      height: 42px;
+      padding: 0 18px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #FFFFFF;
-      font-size: 12.5px;
-      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12px;
+      font-weight: 400;
     }
 
     .opt-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
     .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .opt-btn {
-      padding: 7px 2px;
+      padding: 8px 4px;
       border-radius: 10px;
-      border: 1px solid #E4E7EE;
+      border: 1px solid #E6E8EE;
       background: #FFFFFF;
       color: var(--ink);
-      font-size: 10.5px;
-      font-weight: 600;
+      font-family: 'IBM Plex Mono', var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      transition: all 0.15s ease;
     }
+    .opt-btn:active { transform: scale(0.97); }
     .opt-btn.active {
       background: var(--ink);
       border-color: var(--ink);
@@ -1123,10 +1177,15 @@
             <span class="shelf-badge hidden">0</span>
           </button>
 
-          <!-- Slim floating arrow hint pointing up to the glowing tag icon -->
-          <button id="configHintBubble" type="button" class="config-hint-bubble" aria-label="생년월일 먼저 입력하기">
+          <!-- Minimal hairline hint pill aligned right under the glowing tag icon -->
+          <button id="configHintBubble" type="button" class="config-hint-bubble" aria-label="내 정보 입력하기">
             <span id="configHintText">생년월일 먼저 입력</span>
-            <span class="hint-arrow">↗</span>
+            <span class="hint-arrow">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2.5" y1="9.5" x2="9.5" y2="2.5" />
+                <polyline points="4.5 2.5 9.5 2.5 9.5 7.5" />
+              </svg>
+            </span>
           </button>
         </div>
       </header>
@@ -1178,12 +1237,15 @@
   ======================================================= -->
   <div id="configSheet" class="sheet-backdrop">
     <div class="sheet-panel">
+      <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div id="configSheetEyebrow" class="mono" style="font-size:10px;color:var(--muted);letter-spacing:0.1em;">NO.02 · DAILY RX</div>
-          <h3 id="configSheetTitle" style="margin:2px 0 0;font-size:16px;font-weight:800;letter-spacing:-0.02em;">오늘의 처방전 정보</h3>
+          <div id="configSheetEyebrow" class="sheet-eyebrow">NO.02 · DAILY RX</div>
+          <h3 id="configSheetTitle" class="sheet-title">오늘의 처방전 정보</h3>
         </div>
-        <button type="button" class="close-circle" data-close="configSheet" aria-label="닫기">✕</button>
+        <button type="button" class="close-circle" data-close="configSheet" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
       </div>
       <div id="configSheetBody"></div>
       <button id="btnApplyConfig" type="button" class="cta-accent" style="width:100%;">적용하고 닫기</button>
@@ -1195,20 +1257,23 @@
   ======================================================= -->
   <div id="chargeSheet" class="sheet-backdrop">
     <div class="sheet-panel">
+      <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:0.1em;">MOLLA COIN</div>
-          <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">현재 잔액 <span id="chargeBalDisplay" class="mono">₩1,000</span></h3>
+          <div class="sheet-eyebrow">MOLLA COIN</div>
+          <h3 class="sheet-title">현재 잔액 <span id="chargeBalDisplay" class="mono" style="font-weight:500;">₩1,000</span></h3>
         </div>
-        <button type="button" class="close-circle" data-close="chargeSheet" aria-label="닫기">✕</button>
+        <button type="button" class="close-circle" data-close="chargeSheet" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
       </div>
-      <p style="margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.55;">
-        1·2호기 첫 1회는 무료로 맛볼 수 있고, 고화질 PNG 인화 및 추가 뽑기는 회당 <b>₩300</b>입니다. (데모 충전 ₩1,000 단위)
+      <p style="margin:0;font-size:12px;font-weight:400;color:#6E737D;line-height:1.6;">
+        1·2호기 첫 1회는 무료 맛보기로 열리고, 고화질 PNG 인화 및 추가 뽑기는 회당 <span class="mono" style="color:var(--ink);">₩300</span>입니다.
       </p>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-        <button type="button" class="opt-btn charge-add-btn" data-amt="1000" style="padding:12px 6px;font-size:12.5px;">+₩1,000</button>
-        <button type="button" class="opt-btn charge-add-btn" data-amt="3000" style="padding:12px 6px;font-size:12.5px;">+₩3,000</button>
-        <button type="button" class="opt-btn charge-add-btn" data-amt="5000" style="padding:12px 6px;font-size:12.5px;">+₩5,000</button>
+        <button type="button" class="opt-btn charge-add-btn" data-amt="1000" style="padding:11px 6px;font-size:12px;">+₩1,000</button>
+        <button type="button" class="opt-btn charge-add-btn" data-amt="3000" style="padding:11px 6px;font-size:12px;">+₩3,000</button>
+        <button type="button" class="opt-btn charge-add-btn" data-amt="5000" style="padding:11px 6px;font-size:12px;">+₩5,000</button>
       </div>
     </div>
   </div>
@@ -1218,12 +1283,15 @@
   ======================================================= -->
   <div id="shelfSheet" class="sheet-backdrop">
     <div class="sheet-panel">
+      <div class="sheet-handle"></div>
       <div class="sheet-head">
         <div>
-          <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:0.1em;">MY SHELF</div>
-          <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">뽑은 오브제 보관함</h3>
+          <div class="sheet-eyebrow">MY SHELF</div>
+          <h3 class="sheet-title">뽑은 오브제 보관함</h3>
         </div>
-        <button type="button" class="close-circle" data-close="shelfSheet" aria-label="닫기">✕</button>
+        <button type="button" class="close-circle" data-close="shelfSheet" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
       </div>
       <div id="shelfList" style="display:flex;flex-direction:column;gap:8px;max-height:52dvh;overflow-y:auto;"></div>
     </div>
@@ -1394,35 +1462,66 @@
         after_school_gym:  { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
         rain_station_keep: { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' }
       };
-      const mkQ = (id, num, cat, mood, defaultStyle, pairKey, text) => {
+      // 12 Monochrome Hairline Ink Mini-Symbol Stamps (for free tasting paper slips)
+      const SYMBOL_STAMPS = {
+        pebble:    { code: 'OBJ.01 · PEBBLE',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 23.5c-2.2-3.4-1.4-9.5 3.2-12.5 4.8-3.1 12.6-2.5 15.8 1.8 2.8 3.8 1.6 10.6-3.4 13.1-5.1 2.5-13.2 1.4-15.6-2.4Z"/><path d="M13 15.5c2.2-1.4 5.4-1.6 7.8-.6" stroke-opacity="0.5"/></svg>' },
+        match:     { code: 'OBJ.02 · MATCH',     svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><line x1="11" y1="27" x2="22.5" y2="15.5"/><ellipse cx="24.2" cy="13.8" rx="3.4" ry="2.4" transform="rotate(-45 24.2 13.8)"/><path d="M25.5 7.5c.6 1.6 2.1 2.1 2.1 3.7" stroke-opacity="0.6"/><line x1="21.5" y1="8.2" x2="21.5" y2="6.2" stroke-opacity="0.5"/></svg>' },
+        coin:      { code: 'OBJ.03 · COIN',      svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="10.5"/><circle cx="18" cy="18" r="7.2" stroke-dasharray="2.2 2.4" stroke-opacity="0.65"/><line x1="18" y1="14.2" x2="18" y2="21.8"/></svg>' },
+        marble:    { code: 'OBJ.04 · MARBLE',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="10.5"/><path d="M11.2 13.5c3.5 1.8 6.8 6.2 8.2 13.6" stroke-opacity="0.7"/><path d="M16.4 8.2c2.2 4.4 5.5 7.8 11.4 8.8" stroke-opacity="0.5"/></svg>' },
+        key:       { code: 'OBJ.05 · KEY',       svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="18" r="4.8"/><line x1="18.3" y1="18" x2="29" y2="18"/><line x1="25" y1="18" x2="25" y2="22.2"/><line x1="28.2" y1="18" x2="28.2" y2="21.2"/></svg>' },
+        moon:      { code: 'OBJ.06 · CRESCENT',  svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M23.5 23.8A9.5 9.5 0 0 1 13.8 9.2a9.6 9.6 0 1 0 13 13c-.9.8-2.1 1.3-3.3 1.6Z"/><circle cx="24.5" cy="12" r="1" fill="currentColor" stroke="none"/></svg>' },
+        ticket:    { code: 'OBJ.07 · TICKET',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 13a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V23a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2V13Z"/><line x1="21.5" y1="11.5" x2="21.5" y2="24.5" stroke-dasharray="2 2.2" stroke-opacity="0.6"/></svg>' },
+        can:       { code: 'OBJ.08 · CAN COFFEE',svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="12" height="17" rx="2.5"/><line x1="12" y1="14" x2="24" y2="14" stroke-opacity="0.5"/><path d="M15.5 7.5c.4 1-.4 1.6 0 2.5M20 7.5c.4 1-.4 1.6 0 2.5" stroke-opacity="0.55"/></svg>' },
+        umbrella:  { code: 'OBJ.09 · UMBRELLA',  svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19a10 10 0 0 1 20 0Z"/><line x1="18" y1="9" x2="18" y2="7"/><path d="M18 19v7.2a2.2 2.2 0 0 1-4.4 0"/></svg>' },
+        hourglass: { code: 'OBJ.10 · HOURGLASS', svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><line x1="11" y1="9" x2="25" y2="9"/><line x1="11" y1="27" x2="25" y2="27"/><path d="M12.5 9c0 5.5 5.5 6.8 5.5 9s-5.5 3.5-5.5 9"/><path d="M23.5 9c0 5.5-5.5 6.8-5.5 9s5.5 3.5 5.5 9"/></svg>' },
+        paper:     { code: 'OBJ.11 · PAPER NOTE',svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8.5h10.5L25.5 12.5v15h-14.5Z"/><polyline points="21.5 8.5 21.5 12.5 25.5 12.5"/><line x1="14.5" y1="17" x2="21.5" y2="17" stroke-opacity="0.55"/><line x1="14.5" y1="21" x2="19.5" y2="21" stroke-opacity="0.55"/></svg>' },
+        clover:    { code: 'OBJ.12 · CLOVER',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="14" r="3.4"/><circle cx="21" cy="14" r="3.4"/><circle cx="15" cy="20" r="3.4"/><circle cx="21" cy="20" r="3.4"/><path d="M18 20.5c0 3.2 1.2 5.4 3.4 7"/></svg>' }
+      };
+      const RX_MEANING_STAMPS = {
+        pace: 'hourglass', claim: 'coin', express: 'match', change: 'ticket',
+        ground: 'pebble', finish: 'paper', help: 'can', review: 'key'
+      };
+
+      const mkQ = (id, num, cat, mood, defaultStyle, pairKey, sym, ace, text) => {
         const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.winter_seawall;
-        return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, text };
+        return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, sym, ace, text };
       };
       const QUOTES = [
-        mkQ('o01', '01', '일·돈', 'witty', 'cinema', 'crt_dinner', '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'),
-        mkQ('o02', '02', '일·돈', 'witty', 'anime', 'rooftop_laundry', '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'),
-        mkQ('o03', '03', '일·돈', 'witty', 'cinema', 'stairway_cushions', '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'),
-        mkQ('o04', '04', '일·돈', 'deep', 'cinema', 'after_school_gym', '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'),
-        mkQ('o05', '05', '일·돈', 'deep', 'anime', 'winter_seawall', '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'),
-        mkQ('o06', '06', '인간관계', 'witty', 'cinema', 'kitchen_talk', '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'),
-        mkQ('o07', '07', '인간관계', 'witty', 'anime', 'kitchen_talk', '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'),
-        mkQ('o08', '08', '인간관계', 'witty', 'cinema', 'ajar_door', '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'),
-        mkQ('o09', '09', '인간관계', 'deep', 'cinema', 'winter_seawall', '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'),
-        mkQ('o10', '10', '인간관계', 'deep', 'anime', 'rain_station_keep', '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'),
-        mkQ('o11', '11', '연애·마음', 'witty', 'cinema', 'ajar_door', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
-        mkQ('o12', '12', '연애·마음', 'witty', 'cinema', 'cassette_rewind', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
-        mkQ('o13', '13', '연애·마음', 'deep', 'anime', 'glass_marble', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
-        mkQ('o14', '14', '연애·마음', 'deep', 'cinema', 'winter_seawall', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
-        mkQ('o15', '15', '연애·마음', 'deep', 'anime', 'cassette_rewind', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
-        mkQ('o16', '16', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
-        mkQ('o17', '17', '멘탈·무기력', 'witty', 'anime', 'crt_dinner', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
-        mkQ('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'train_umbrella', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
-        mkQ('o19', '19', '멘탈·무기력', 'deep', 'anime', 'stairway_cushions', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
-        mkQ('o20', '20', '멘탈·무기력', 'deep', 'anime', 'train_umbrella', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
-        mkQ('o21', '21', '아무거나', 'witty', 'cinema', 'rooftop_laundry', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
-        mkQ('o22', '22', '아무거나', 'witty', 'anime', 'cat_curtain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
-        mkQ('o23', '23', '아무거나', 'deep', 'anime', 'cat_curtain', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
-        mkQ('o24', '24', '아무거나', 'deep', 'cinema', 'glass_marble', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
+        // 첫 1회 무료 전용 에이스 풀 (누구에게나 바로 꽂히는 MOLLA 첫인상 6선)
+        mkQ('o01', '01', '아무거나', 'witty', 'cinema', 'rooftop_laundry',   'pebble',    true,  '답정너면서 왜 또 돌려봤어.\n마음은 이미 정해져 있잖아.'),
+        mkQ('o02', '02', '아무거나', 'witty', 'anime',  'crt_dinner',        'can',       true,  '미지근한 캔커피처럼 식기 전에\n미뤄둔 답장 하나만 지금 보내.'),
+        mkQ('o03', '03', '아무거나', 'witty', 'cinema', 'stairway_cushions', 'coin',      true,  '동전 던져서 앞면이 나왔는데 찝찝하다면,\n사실 네가 원한 건 뒷면이야.'),
+        mkQ('o04', '04', '아무거나', 'witty', 'anime',  'cat_curtain',       'hourglass', true,  '지금 머릿속 시뮬레이션의 구십 퍼센트는\n실제로 안 일어나. 어깨 힘 빼.'),
+        mkQ('o05', '05', '아무거나', 'deep',  'cinema', 'ajar_door',         'key',       true,  '문이 잠긴 게 아니라,\n네가 아직 손잡이를 안 돌린 쪽에 가깝다.'),
+        mkQ('o06', '06', '아무거나', 'deep',  'anime',  'rain_station_keep', 'ticket',    true,  '완벽한 타이밍은 끝내 오지 않는다.\n오늘 찢은 표가 결국 제일 좋은 자리다.'),
+        // 일·돈
+        mkQ('o07', '07', '일·돈', 'witty', 'cinema', 'crt_dinner',        'coin',   false, '아끼려다 시간 다 태우는 중 아니야?\n계산기 말고 시계를 먼저 봐.'),
+        mkQ('o08', '08', '일·돈', 'witty', 'anime',  'rooftop_laundry',   'match',  false, '칠십 퍼센트 됐으면 그냥 불 붙여.\n나머지 삼십은 던져놓고 고치는 거야.'),
+        mkQ('o09', '09', '일·돈', 'witty', 'cinema', 'stairway_cushions', 'ticket', false, '지금 안 고르면 반년 뒤 밤에\n꼭 그 자리로 돌아와서 후회하더라.'),
+        mkQ('o10', '10', '일·돈', 'deep',  'cinema', 'after_school_gym',  'key',    false, '남의 속도에 맞추다 보면\n내 방향표가 어디였는지도 잊어버린다.'),
+        mkQ('o11', '11', '일·돈', 'witty', 'anime',  'winter_seawall',    'pebble', false, '신발 속 작은 조약돌은 참을수록 아파.\n미뤄둔 그 일부터 오늘 털어내.'),
+        mkQ('o12', '12', '일·돈', 'deep',  'cinema', 'kitchen_talk',      'paper',  false, '거절을 못 해서 쌓인 일은\n성실함이 아니라 피로만 남긴다.'),
+        // 인간관계
+        mkQ('o13', '13', '인간관계', 'witty', 'cinema', 'kitchen_talk',      'marble',   false, '굳이 세 번 설명해야 통하는 사이면,\n원래 거기까지인 온도야.'),
+        mkQ('o14', '14', '인간관계', 'witty', 'anime',  'kitchen_talk',      'can',      false, '모두에게 착한 사람으로 남으려다\n너만 제일 만만한 자리로 밀리고 있지 않아?'),
+        mkQ('o15', '15', '인간관계', 'witty', 'cinema', 'ajar_door',         'moon',     false, '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있으면서 모른 척하는 거지.'),
+        mkQ('o16', '16', '인간관계', 'deep',  'cinema', 'train_umbrella',    'umbrella', false, '같이 쓸 우산이 작으면\n늘 먼저 젖는 쪽이 정해져 있다.'),
+        mkQ('o17', '17', '인간관계', 'deep',  'anime',  'winter_seawall',    'paper',    false, '오래된 인연이라고 다 오늘의 나한테 맞는 건 아니다.\n작아진 옷은 접어두는 게 예의다.'),
+        mkQ('o18', '18', '인간관계', 'deep',  'cinema', 'rain_station_keep', 'key',      false, '네 선을 지켰는데 멀어지는 사람은,\n애초에 그 선을 넘고 싶었을 뿐이다.'),
+        // 연애·마음
+        mkQ('o19', '19', '연애·마음', 'witty', 'cinema', 'ajar_door',       'match',    false, '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하는 마음은 생각보다 숨겨지지 않거든.'),
+        mkQ('o20', '20', '연애·마음', 'witty', 'cinema', 'cassette_rewind', 'ticket',   false, '추억 미화는 뇌가 만든 제일 달콤한 거짓말이야.\n그때 너 꽤 오래 혼자 울었잖아.'),
+        mkQ('o21', '21', '연애·마음', 'deep',  'cinema', 'winter_seawall',  'moon',     false, '아직 안 끝난 게 아니라,\n네가 마지막 장을 못 덮고 있는 거지.'),
+        mkQ('o22', '22', '연애·마음', 'deep',  'anime',  'glass_marble',    'marble',   false, '붙잡고 있는 게 그 사람인지,\n그 시절에 반짝이던 나인지 가만히 들여다봐.'),
+        mkQ('o23', '23', '연애·마음', 'deep',  'cinema', 'train_umbrella',  'umbrella', false, '누군가의 침묵까지 함께 견뎌줄 수 있을 때,\n비로소 마음이 같은 속도로 걷는다.'),
+        mkQ('o24', '24', '연애·마음', 'witty', 'anime',  'cassette_rewind', 'clover',   false, '괜찮은 척 웃는 데 쓰는 에너지를\n오늘 하루만 네 편 드는 데 써.'),
+        // 멘탈·무기력
+        mkQ('o25', '25', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain',       'pebble',    false, '오늘 아무것도 안 한 게 아니라,\n내일 버틸 배터리를 몰래 아껴둔 거지.'),
+        mkQ('o26', '26', '멘탈·무기력', 'witty', 'anime',  'crt_dinner',        'can',       false, '생각이 꼬리를 물 땐 답을 찾지 말고\n일단 따뜻한 국물부터 한 숟갈 먹어.'),
+        mkQ('o27', '27', '멘탈·무기력', 'deep',  'anime',  'stairway_cushions', 'hourglass', false, '지친 건 네가 약해서가 아니라,\n아무도 안 보는 데서 너무 오래 잘해내려 해서다.'),
+        mkQ('o28', '28', '멘탈·무기력', 'deep',  'cinema', 'train_umbrella',    'moon',      false, '어둠이 깊어야 비로소 선명해지는 불빛도 있다.\n오늘 밤을 너무 빨리 실패로 적지 마.'),
+        mkQ('o29', '29', '멘탈·무기력', 'witty', 'cinema', 'rooftop_laundry',   'paper',     false, '해야 할 일 열 개를 다 보지 말고,\n지금 손 닿는 것 딱 하나만 지워.'),
+        mkQ('o30', '30', '멘탈·무기력', 'deep',  'anime',  'glass_marble',      'clover',    false, '대충 흘러가는 것처럼 보여도,\n결국 네가 견딘 시간은 전부 네 편으로 돌아온다.')
       ];
 
       const RX_PRESCRIPTIONS = {
@@ -2520,14 +2619,16 @@
 
         if (tabName === 'oracle') {
           const seen = new Set(state.g1SeenIds);
-          const pool = state.g1Category === '아무거나' ? QUOTES : QUOTES.filter((q) => q.cat === state.g1Category);
+          const pool = (isFree && state.g1Category === '아무거나')
+            ? QUOTES.filter((q) => q.ace)
+            : (state.g1Category === '아무거나' ? QUOTES : QUOTES.filter((q) => q.cat === state.g1Category));
           const unseen = pool.filter((q) => !seen.has(q.id));
           const q = (unseen.length ? unseen : pool)[Math.floor(Math.random() * (unseen.length ? unseen.length : pool.length))];
           if (!state.g1SeenIds.includes(q.id)) state.g1SeenIds.push(q.id);
           const ds = q.defaultStyle || 'cinema', dso = STYLE_LIST.find((s) => s.key === ds) || STYLE_LIST[0];
           loadImg(q.cinemaImg); loadImg(q.animeImg);
           return {
-            kind: 'oracle', unlocked: !isFree, serial, dateStr, quoteId: q.id, num: q.num, cat: q.cat,
+            kind: 'oracle', unlocked: !isFree, serial, dateStr, quoteId: q.id, num: q.num, cat: q.cat, sym: q.sym || 'pebble',
             style: ds, ratio: dso.defaultRatio, nickname: state.g1Nickname.trim(), question: state.g1Question.trim(),
             title: `NO.${q.num} ${q.text.split('\n')[0]}`
           };
@@ -2742,18 +2843,24 @@
 
         if (prize.kind === 'oracle') {
           const q = QUOTES.find((x) => x.id === prize.quoteId) || QUOTES[0];
+          const stamp = SYMBOL_STAMPS[prize.sym || q.sym || 'pebble'] || SYMBOL_STAMPS.pebble;
           if (!prize.unlocked) {
             stage.innerHTML = `
               <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;">
-                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:10px;">첫 1회 무료 맛보기 · NO.${q.num}</span>
-                <div style="width:100%;background:#111216;border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:30px 24px;text-align:center;color:#F6F7F9;box-shadow:0 24px 50px rgba(0,0,0,0.4);">
-                  <div class="mono" style="font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:0.14em;margin-bottom:18px;">MOLLA · ONE-LINE ORACLE</div>
-                  <p class="serif" style="margin:0;font-size:17.5px;line-height:1.85;word-break:keep-all;">${q.text.replace(/\n/g, '<br/>')}</p>
-                  ${prize.question ? `<p style="margin:14px 0 0;font-size:11.5px;color:rgba(255,255,255,0.48);">Q. ${prize.question}</p>` : ''}
-                  <div class="mono" style="font-size:9.5px;color:rgba(255,255,255,0.36);margin-top:20px;">${prize.serial}</div>
+                <span class="mono" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);color:rgba(255,255,255,0.86);font-size:9.5px;letter-spacing:0.08em;">FREE SLIP · NO.${q.num}</span>
+                <div style="width:100%;background:#FAFAFB;border:1px solid rgba(255,255,255,0.22);border-radius:18px;padding:26px 24px 24px;text-align:center;color:var(--ink);box-shadow:0 24px 50px rgba(0,0,0,0.38);">
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px;">
+                    <div style="width:46px;height:46px;border-radius:999px;border:1px dashed #D7DBE3;display:flex;align-items:center;justify-content:center;color:#2A2D34;">
+                      ${stamp.svg}
+                    </div>
+                    <div class="mono" style="font-size:9px;color:#8D939E;letter-spacing:0.14em;">${stamp.code}</div>
+                  </div>
+                  <p class="serif" style="margin:0;font-size:16.5px;line-height:1.85;word-break:keep-all;color:#141518;">${q.text.replace(/\n/g, '<br/>')}</p>
+                  ${prize.question ? `<p style="margin:14px 0 0;font-size:11px;color:#8A8F98;">Q. ${prize.question}</p>` : ''}
+                  <div class="mono" style="font-size:9px;color:#A1A6B0;letter-spacing:0.12em;margin-top:20px;padding-top:12px;border-top:1px dashed #E5E8EE;">MOLLA. ORACLE · ${prize.serial}</div>
                 </div>
                 <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-                  <button id="btnUnlockOracle" type="button" class="cta-dark" style="width:100%;">₩300으로 90s 영화·애니 카드 인화</button>
+                  <button id="btnUnlockOracle" type="button" class="cta-dark" style="width:100%;">₩300 · 풀컬러 영화·애니 스틸 카드 인화</button>
                   <button id="btnRetryGacha" type="button" class="cta-ghost" style="width:100%;">닫고 다시 돌리기</button>
                 </div>
               </div>`;
@@ -2771,7 +2878,7 @@
                 <span id="oracleImgLoader" class="mono" style="font-size:10.5px;color:rgba(255,255,255,0.5);">DEVELOPING FILM...</span>
                 <img id="oracleCardImg" alt="한줄점괘 카드" class="hidden" style="max-width:100%;max-height:46dvh;border-radius:10px;" />
               </div>
-              <div style="width:100%;background:#FFFFFF;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+              <div style="width:100%;background:#FFFFFF;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
                 <div class="opt-grid-5">
                   ${STYLE_LIST.map((s) => `<button type="button" data-st="${s.key}" class="opt-btn ${prize.style === s.key ? 'active' : ''}">${s.label}</button>`).join('')}
                 </div>
@@ -2820,32 +2927,38 @@
           const scoreStr = `${rc.fortuneScore || 88} / 100`;
           const rxItems = RX_PRESCRIPTIONS[rc.meaning] || RX_PRESCRIPTIONS.ground;
           const nickStr = prize.nickname || '';
+          const rxStamp = SYMBOL_STAMPS[RX_MEANING_STAMPS[rc.meaning] || 'pebble'] || SYMBOL_STAMPS.pebble;
 
           if (!prize.unlocked) {
             stage.innerHTML = `
               <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;">
-                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:10px;">첫 1회 무료 맛보기 · DAILY RX</span>
-                <div style="width:100%;border-radius:20px;background:#FFFFFF;color:var(--ink);padding:20px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
-                  <div class="mono" style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dashed #D5D9E2;">
-                    <span style="font-size:12px;font-weight:700;">DAILY RX</span>
-                    <span style="font-size:11px;color:var(--muted);">${dateFmt}</span>
+                <span class="mono" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);color:rgba(255,255,255,0.86);font-size:9.5px;letter-spacing:0.08em;">FREE SLIP · DAILY RX</span>
+                <div style="width:100%;border-radius:18px;background:#FAFAFB;color:var(--ink);padding:20px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px dashed #DDE0E7;">
+                    <div>
+                      <div class="mono" style="font-size:11.5px;font-weight:600;letter-spacing:0.06em;">DAILY RX</div>
+                      <div class="mono" style="font-size:9.5px;color:#8F95A0;margin-top:2px;">${dateFmt} · ${rxStamp.code}</div>
+                    </div>
+                    <div style="width:38px;height:38px;border-radius:999px;border:1px dashed #D7DBE3;display:flex;align-items:center;justify-content:center;color:#2A2D34;flex-shrink:0;">
+                      ${rxStamp.svg}
+                    </div>
                   </div>
-                  <div class="mono" style="padding:10px 0;border-bottom:1px dashed #D5D9E2;display:flex;flex-direction:column;gap:5px;font-size:11.5px;">
-                    ${nickStr ? `<div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">NAME  :</span><b style="font-family:var(--font-sans);">${nickStr}</b></div>` : ''}
-                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">CHART :</span><b style="font-family:var(--font-sans);">${chartStr}</b></div>
-                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">THEME :</span><b style="font-family:var(--font-sans);">${rc.title}</b></div>
-                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">INDEX :</span><b style="color:var(--signal);">${scoreStr}</b></div>
+                  <div class="mono" style="padding:10px 0;border-bottom:1px dashed #DDE0E7;display:flex;flex-direction:column;gap:5px;font-size:11px;">
+                    ${nickStr ? `<div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">NAME  :</span><span style="font-family:var(--font-sans);font-weight:500;">${nickStr}</span></div>` : ''}
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">CHART :</span><span style="font-family:var(--font-sans);font-weight:500;">${chartStr}</span></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">THEME :</span><span style="font-family:var(--font-sans);font-weight:500;">${rc.title}</span></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">INDEX :</span><span style="color:var(--signal);font-weight:500;">${scoreStr}</span></div>
                   </div>
-                  <div style="padding:10px 0;border-bottom:1px dashed #D5D9E2;display:flex;flex-direction:column;gap:6px;font-size:12.5px;">
-                    ${rxItems.map(([l, q]) => `<div style="display:flex;justify-content:space-between;"><span>${l}</span><span class="mono" style="font-size:11px;color:var(--muted);">${q}</span></div>`).join('')}
+                  <div style="padding:10px 0;border-bottom:1px dashed #DDE0E7;display:flex;flex-direction:column;gap:6px;font-size:12px;">
+                    ${rxItems.map(([l, q]) => `<div style="display:flex;justify-content:space-between;"><span>${l}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">${q}</span></div>`).join('')}
                   </div>
                   <div style="padding-top:11px;">
-                    <p style="margin:0 0 6px;font-size:14px;font-weight:700;line-height:1.45;">RX: “${rc.quickLine || rc.footerLine}”</p>
-                    ${rc.quickLine ? `<p class="serif" style="margin:0;font-size:12.5px;line-height:1.65;color:#374151;">${rc.footerLine}</p>` : ''}
+                    <p style="margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.48;">RX: “${rc.quickLine || rc.footerLine}”</p>
+                    ${rc.quickLine ? `<p class="serif" style="margin:0;font-size:12px;line-height:1.68;color:#454B56;">${rc.footerLine}</p>` : ''}
                   </div>
                 </div>
                 <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-                  <button id="btnUnlockRx" type="button" class="cta-dark" style="width:100%;">₩300으로 일러스트 처방전 PNG 받기</button>
+                  <button id="btnUnlockRx" type="button" class="cta-dark" style="width:100%;">₩300 · 풀컬러 일러스트 처방전 PNG 받기</button>
                   <button id="btnRetryGacha" type="button" class="cta-ghost" style="width:100%;">닫고 다시 돌리기</button>
                 </div>
               </div>`;
@@ -2932,9 +3045,9 @@
           list.innerHTML = state.shelf.map((it, idx) => {
             const tag = it.kind === 'oracle' ? 'ORACLE' : (it.kind === 'receipt' ? 'DAILY RX' : 'STICKERS');
             return `
-              <button type="button" data-shelf-idx="${idx}" style="width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:#F7F8FA;border:1px solid #ECEEF2;">
-                <div class="mono" style="font-size:9.5px;color:var(--muted);">${tag} · ${it.serial || ''}</div>
-                <div style="font-size:13px;font-weight:700;color:var(--ink);margin-top:3px;">${it.title || ''}</div>
+              <button type="button" data-shelf-idx="${idx}" style="width:100%;text-align:left;padding:11px 14px;border-radius:12px;background:#FFFFFF;border:1px solid #EAECF0;">
+                <div class="mono" style="font-size:9px;color:#9398A3;letter-spacing:0.1em;">${tag} · ${it.serial || ''}</div>
+                <div style="font-size:12.5px;font-weight:500;color:var(--ink);margin-top:3px;">${it.title || ''}</div>
               </button>`;
           }).join('');
           list.querySelectorAll('[data-shelf-idx]').forEach((b) => b.addEventListener('click', () => {
@@ -2961,12 +3074,15 @@
           $('configSheetEyebrow').textContent = 'NO.01 · ORACLE';
           $('configSheetTitle').textContent = '한줄점괘 설정';
           body.innerHTML = `
-            <div style="display:flex;flex-direction:column;gap:10px;">
-              <div class="cat-row">
-                ${['아무거나', '일·돈', '인간관계', '연애·마음', '멘탈·무기력'].map((c) => `<button type="button" data-cfg-cat="${c}" class="cat-chip ${state.g1Category === c ? 'active' : ''}">${c}</button>`).join('')}
+            <div style="display:flex;flex-direction:column;gap:11px;">
+              <div>
+                <div class="g2-label-bar"><span class="g2-label">고민 주제</span></div>
+                <div class="cat-row">
+                  ${['아무거나', '일·돈', '인간관계', '연애·마음', '멘탈·무기력'].map((c) => `<button type="button" data-cfg-cat="${c}" class="cat-chip ${state.g1Category === c ? 'active' : ''}">${c}</button>`).join('')}
+                </div>
               </div>
               <input id="cfgG1Nick" type="text" maxlength="12" value="${state.g1Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="clean-input" />
-              <input id="cfgG1Q" type="text" maxlength="40" value="${state.g1Question.replace(/"/g, '&quot;')}" placeholder="지금 고민/기분 한 줄 (선택)" class="clean-input" />
+              <input id="cfgG1Q" type="text" maxlength="40" value="${state.g1Question.replace(/"/g, '&quot;')}" placeholder="지금 고민·기분 한 줄 (선택)" class="clean-input" />
             </div>`;
           body.querySelectorAll('[data-cfg-cat]').forEach((b) => b.addEventListener('click', () => {
             state.g1Category = b.dataset.cfgCat;
@@ -2983,13 +3099,13 @@
           const cityObj = CITIES.find((c) => c.val === state.g2City) || CITIES[0];
           const todayDot = getTodayKstIso().replace(/-/g, '.');
           body.innerHTML = `
-            <div style="display:flex;flex-direction:column;gap:9px;">
+            <div style="display:flex;flex-direction:column;gap:11px;">
               <div class="g2-row-top">
                 <div>
                   <div class="g2-label-bar"><span class="g2-label">생년월일</span></div>
                   <div class="dt-field">
                     <span id="cfgBDVal" class="dt-val">${bdDisp}</span>
-                    <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <svg class="dt-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                     <input id="cfgBD" type="date" value="${state.g2BirthDate}" class="dt-native" aria-label="생년월일" />
                   </div>
                 </div>
@@ -3000,7 +3116,7 @@
                   </div>
                   <div id="cfgBTBox" class="dt-field ${state.g2UnknownTime ? 'is-disabled' : ''}">
                     <span id="cfgBTVal" class="dt-val">${btDisp}</span>
-                    <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    <svg class="dt-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
                     <input id="cfgBT" type="time" value="${state.g2BirthTime}" ${state.g2UnknownTime ? 'disabled' : ''} class="dt-native" aria-label="태어난 시각" />
                   </div>
                 </div>
@@ -3009,11 +3125,11 @@
                 <input id="cfgNick" type="text" maxlength="12" value="${state.g2Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="clean-input" style="flex:1;" />
                 <div class="dt-field" style="width:82px;flex-shrink:0;">
                   <span id="cfgCityVal" class="dt-val sans">${cityObj.label}</span>
-                  <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                  <svg class="dt-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
                   <select id="cfgCity" class="dt-native">${CITIES.map((c) => `<option value="${c.val}" ${state.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
                 </div>
               </div>
-              <div class="mono" style="text-align:right;font-size:10px;color:var(--muted);">발행일 ${todayDot}</div>
+              <div class="mono" style="text-align:right;font-size:9.5px;color:#9BA0AA;letter-spacing:0.06em;">ISSUED ${todayDot}</div>
             </div>`;
           $('cfgBD').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthDate = e.target.value; $('cfgBDVal').textContent = e.target.value.replace(/-/g, '.'); } });
           $('cfgBT').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthTime = e.target.value; $('cfgBTVal').textContent = e.target.value; } });
