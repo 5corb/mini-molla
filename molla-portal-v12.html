@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MOLLA. — Analog Dial &amp; Tactile Gacha Studio</title>
+  <meta name="description" content="MOLLA. 핸드드로잉 파스텔 메뉴 & 브러시드 크롬 기어 다이얼 디지털 가챠 스튜디오" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Gaegu:wght@700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pure: #FFFFFF;
+      --ink: #141518;
+      --ink-soft: #4B505B;
+      --muted: #8A8F98;
+      --hairline: #EFEFF2;
+      --signal: #FF541C;
+      --accent: #2B50FF;
+      --font-sans: 'Pretendard Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+      --font-serif: 'Gowun Batang', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #F4F5F7;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+    .serif { font-family: var(--font-serif); }
+
+    /* ==========================================
+       CENTERED 430px PURE WHITE STUDIO SHELL
+    =========================================== */
+    .molla-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-pure);
+      overflow: hidden;
+      box-shadow: 0 0 64px rgba(15, 18, 28, 0.06);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-pure);
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.hidden-screen {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px) scale(0.992);
+    }
+
+    /* ==========================================
+       MINIMAL GALLERY HEADERS (IMG_3082 / 3083)
+    =========================================== */
+    .home-header {
+      height: 58px;
+      flex-shrink: 0;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .brand-wordmark {
+      font-family: 'Inter', var(--font-sans);
+      font-size: 21px;
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .gacha-header {
+      height: 52px;
+      flex-shrink: 0;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: transform 0.14s ease, background 0.16s ease;
+    }
+    .icon-btn:active { transform: scale(0.88); }
+
+    .shelf-badge {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================
+       SCREEN 1: HAND-DRAWN CRAYON MENU (IMG_3082)
+    =========================================== */
+    .home-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      padding: 4px 20px 8px;
+    }
+
+    .home-doodle-btn {
+      position: relative;
+      padding: 2px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.84;
+      transform: scale(0.985);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease;
+    }
+    .home-doodle-btn.is-selected {
+      opacity: 1;
+      transform: scale(1.045);
+    }
+    .home-doodle-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================
+       SCREEN 1: OVERSIZED WHITE-SILVER ANALOG WHEEL
+    =========================================== */
+    .home-wheel-dock {
+      position: relative;
+      width: 100%;
+      height: 222px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+      background: transparent;
+    }
+
+    .home-wheel-wrap {
+      position: absolute;
+      top: 12px;
+      width: 382px;
+      height: 382px;
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .home-wheel-wrap:active { cursor: grabbing; }
+
+    #homeWheelCanvas {
+      width: 382px;
+      height: 382px;
+      display: block;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .home-center-hit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 128px;
+      height: 128px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .home-center-hit:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    /* ==========================================
+       SCREEN 2: PASTEL HIGHLIGHTER TABS (IMG_3083/3084/3092)
+    =========================================== */
+    .tabs-strip {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 2px 14px 4px;
+      flex-shrink: 0;
+      z-index: 5;
+    }
+
+    .doodle-tab {
+      position: relative;
+      padding: 6px 15px 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.68;
+      transform: scale(0.96);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .doodle-tab.active {
+      opacity: 1;
+      transform: scale(1.06) rotate(-0.8deg);
+    }
+    .doodle-tab .brush-bg {
+      position: absolute;
+      inset: -3px -5px;
+      width: calc(100% + 10px);
+      height: calc(100% + 6px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .doodle-tab .tab-word {
+      position: relative;
+      z-index: 2;
+      font-family: 'Patrick Hand', 'Gaegu', cursive;
+      font-size: 21.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #141518;
+      line-height: 1;
+    }
+
+    .whisper-row {
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .whisper-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 500;
+      color: #7D838E;
+      background: rgba(20, 21, 24, 0.035);
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+    .whisper-pill:hover { background: rgba(20, 21, 24, 0.07); color: var(--ink); }
+
+    /* ==========================================
+       SCREEN 2: FRAMELESS STUDIO STAGE & DROP ZONE
+    =========================================== */
+    .gacha-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 0 16px;
+      min-height: 0;
+    }
+
+    #dispenserCanvas {
+      display: block;
+      width: 268px;
+      height: 256px;
+      flex-shrink: 0;
+    }
+
+    .drop-zone {
+      height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: -2px;
+    }
+
+    @keyframes heroDropPop {
+      0% { transform: translateY(-48px) scale(0.76); opacity: 0; }
+      52% { transform: translateY(5px) scale(1.04); opacity: 1; }
+      74% { transform: translateY(-3px) scale(0.985); }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .drop-capsule-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      animation: heroDropPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .drop-capsule-btn:active { transform: scale(0.95); }
+
+    .tap-open-txt {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: #464B54;
+      letter-spacing: 0.02em;
+    }
+
+    /* ==========================================
+       SCREEN 2: HUGE BRUSHED CHROME GEAR DIAL
+    =========================================== */
+    .gacha-dial-dock {
+      position: relative;
+      width: 100%;
+      height: 206px;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chrome-dial-wrap {
+      position: absolute;
+      top: 16px;
+      width: 382px;
+      height: 382px;
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .chrome-dial-wrap:active { cursor: grabbing; }
+
+    #chromeDialCanvas {
+      width: 382px;
+      height: 382px;
+      display: block;
+      border-radius: 50%;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .dial-hud-whisper {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #8A8F98;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .dial-hud-whisper.visible { opacity: 1; }
+
+    /* ==========================================
+       SHEETS, MODALS & HATCH OVERLAY
+    =========================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(14, 15, 20, 0.42);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 430px;
+      max-height: 82dvh;
+      background: #FFFFFF;
+      border-radius: 26px 26px 0 0;
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.16);
+      padding: 20px 20px calc(22px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(24px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .close-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #F3F4F7;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    /* Sleek 2-row iOS-Safe Form */
+    .g2-row-top { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g2-row-bot { display: flex; gap: 8px; align-items: center; }
+    .g2-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 18px;
+      margin-bottom: 4px;
+      padding: 0 2px;
+    }
+    .g2-label { font-size: 11px; font-weight: 600; color: #6B7280; }
+    .mini-unk-btn {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      border: 1px solid #E3E6EC;
+      background: #FFFFFF;
+      color: #6B7280;
+    }
+    .mini-unk-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .dt-field {
+      position: relative;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid #E4E6EC;
+      background: #F9FAFC;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+    }
+    .dt-field.is-disabled { opacity: 0.45; }
+    .dt-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+    .dt-val.sans { font-family: var(--font-sans); font-size: 13px; }
+    .dt-icon { flex-shrink: 0; color: #8A8F98; pointer-events: none; }
+    .dt-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      font-size: 16px;
+      cursor: pointer;
+      border: 0;
+      margin: 0;
+    }
+
+    .clean-input {
+      width: 100%;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid #E4E6EC;
+      background: #F9FAFC;
+      padding: 0 12px;
+      font-size: 13.5px;
+      color: var(--ink);
+      outline: none;
+    }
+    .clean-input:focus { border-color: var(--ink); background: #FFFFFF; }
+
+    .cat-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #E4E6EC;
+      background: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .cat-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Hatch Overlay */
+    #hatchOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(11, 12, 16, 0.92);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+      overflow-y: auto;
+    }
+    #hatchOverlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #hatchFlash {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: #FFFFFF;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    #hatchFlash.flash { opacity: 1; transition: opacity 0.08s ease; }
+
+    @keyframes eggWobble1 {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-11deg); }
+      75% { transform: rotate(11deg); }
+    }
+    @keyframes eggShake2 {
+      0%, 100% { transform: translate(0, 0) scale(1.06); }
+      20% { transform: translate(-5px, -2px) rotate(-13deg) scale(1.1); }
+      40% { transform: translate(5px, 2px) rotate(13deg) scale(1.12); }
+      60% { transform: translate(-4px, 2px) rotate(-9deg) scale(1.1); }
+      80% { transform: translate(4px, -2px) rotate(11deg) scale(1.14); }
+    }
+    @keyframes developIn {
+      0% { opacity: 0; filter: blur(12px); transform: scale(0.985); }
+      100% { opacity: 1; filter: blur(0); transform: scale(1); }
+    }
+    .anim-wobble-1 { animation: eggWobble1 0.4s ease-in-out 2; }
+    .anim-shake-2 { animation: eggShake2 0.24s ease-in-out 3; }
+    .develop-in { animation: developIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .cta-dark {
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      transition: transform 0.14s ease;
+    }
+    .cta-dark:active { transform: scale(0.96); }
+
+    .cta-accent {
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.14s ease;
+    }
+    .cta-accent:active { transform: scale(0.96); }
+
+    .cta-ghost {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .opt-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .opt-btn {
+      padding: 7px 2px;
+      border-radius: 10px;
+      border: 1px solid #E4E7EE;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .opt-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .opt-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+
+    /* Toast */
+    #toastBar {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translate(-50%, -10px);
+      background: rgba(20, 21, 24, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 110;
+      white-space: nowrap;
+    }
+    #toastBar.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <!-- Global SVG Soft Crayon & Pastel Brush Filters -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <filter id="crayonSoft" x="-12%" y="-12%" width="124%" height="124%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="3" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.1" xChannelSelector="R" yChannelSelector="G" result="disp" />
+        <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="11" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.28 1.06" result="chalkMask" />
+        <feComposite in="disp" in2="chalkMask" operator="in" />
+      </filter>
+      <filter id="brushFeather" x="-8%" y="-14%" width="116%" height="128%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.16 0.55" numOctaves="3" seed="3" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="toastBar" role="status" aria-live="polite"></div>
+  <div id="hatchFlash"></div>
+  <canvas id="offscreenCanvas" class="hidden"></canvas>
+
+  <div class="molla-shell">
+    <!-- ======================================================
+         SCREEN 1: MAIN HOME (IMG_3082 FAITHFUL)
+    ======================================================= -->
+    <div id="screenHome" class="screen">
+      <header class="home-header">
+        <div class="brand-wordmark">MOLLA.</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" class="icon-btn sound-toggle-btn" aria-label="사운드 토글">
+            <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <button type="button" id="btnOpenCharge" class="icon-btn" aria-label="코인 잔액 및 충전">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.2" />
+              <path d="M14.5 9.2c-.5-1.1-1.6-1.7-2.8-1.7-1.5 0-2.6.9-2.6 2.1 0 1.3 1.1 1.8 2.8 2.2 1.7.4 2.8 1 2.8 2.3 0 1.4-1.2 2.3-2.9 2.3-1.5 0-2.6-.7-3.1-1.9" />
+              <line x1="12" y1="6.2" x2="12" y2="17.8" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="shelf-badge hidden">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3 Hand-Drawn Pastel Crayon Menu Items (IMG_3082) -->
+      <main class="home-main">
+        <!-- 1) oracle -->
+        <button type="button" class="home-doodle-btn is-selected" data-home-item="oracle" aria-label="oracle 한줄점괘">
+          <svg width="256" height="80" viewBox="0 0 256 80" fill="none">
+            <!-- Tight black ink spiral bottom-left -->
+            <path d="M40 53 C35 51, 34 58, 39 59 C44 60, 46 52, 41 49 C35 46, 29 55, 36 62 C41 65, 48 60, 46 53" stroke="#18191D" stroke-width="1.25" stroke-linecap="round" />
+            <!-- Delicate lilac 4-point star top-right -->
+            <g stroke="#DAB2E6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayonSoft)">
+              <path d="M214 5 L217.5 18 L230 21.5 L217.5 25 L214 38 L210.5 25 L198 21.5 L210.5 18 Z" fill="none" />
+              <line x1="205" y1="13" x2="223" y2="30" stroke-width="1.1" opacity="0.8" />
+              <line x1="223" y1="13" x2="205" y2="30" stroke-width="1.1" opacity="0.8" />
+            </g>
+            <!-- Soft pastel lilac crayon word -->
+            <text x="124" y="56" text-anchor="middle" font-family="'Patrick Hand', 'Gaegu', cursive" font-size="62" font-weight="600" fill="#E3BBE9" stroke="#DCADE4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" letter-spacing="1.5" filter="url(#crayonSoft)">oracle</text>
+            <!-- Flowing sketchy double pencil underline -->
+            <path d="M48 67 C94 59, 148 59, 178 62 C152 65, 114 67, 134 69 C158 70, 196 63, 212 66" stroke="#18191D" stroke-width="1.15" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </button>
+
+        <!-- 2) receipt -->
+        <button type="button" class="home-doodle-btn" data-home-item="receipt" aria-label="receipt 오늘의 처방전">
+          <svg width="272" height="86" viewBox="0 0 272 86" fill="none">
+            <!-- Butter-yellow 6-ray crayon asterisk top-left -->
+            <g stroke="#F1E06C" stroke-width="2.1" stroke-linecap="round" filter="url(#crayonSoft)">
+              <line x1="36" y1="11" x2="36" y2="35" />
+              <line x1="24" y1="23" x2="48" y2="23" />
+              <line x1="28" y1="15" x2="44" y2="31" />
+              <line x1="44" y1="15" x2="28" y2="31" />
+            </g>
+            <!-- Soft butter-yellow crayon word -->
+            <text x="132" y="59" text-anchor="middle" font-family="'Patrick Hand', 'Gaegu', cursive" font-size="62" font-weight="600" fill="#F5E67E" stroke="#EEDB64" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" letter-spacing="1.2" filter="url(#crayonSoft)">receipt</text>
+            <!-- Tiny black 4-point sparkle + tilted hand-drawn thermal receipt right -->
+            <path d="M225 11 L227 16 L232 18 L227 20 L225 25 L223 20 L218 18 L223 16 Z" stroke="#18191D" stroke-width="1.15" stroke-linejoin="round" />
+            <g transform="translate(226, 36) rotate(14)">
+              <path d="M0 0 L19 0 L19 25 L16 22 L13 25 L10 22 L7 25 L4 22 L0 25 Z" fill="#FFFFFF" stroke="#18191D" stroke-width="1.2" stroke-linejoin="round" />
+              <line x1="4" y1="6.5" x2="15" y2="6.5" stroke="#18191D" stroke-width="1.1" stroke-linecap="round" />
+              <line x1="4" y1="11.5" x2="13.5" y2="11.5" stroke="#18191D" stroke-width="1.1" stroke-linecap="round" />
+              <line x1="4" y1="16.5" x2="11" y2="16.5" stroke="#18191D" stroke-width="1.1" stroke-linecap="round" />
+            </g>
+            <!-- Flowing sketchy pencil underline -->
+            <path d="M40 70 C88 73, 146 65, 198 67 C154 71, 108 75, 134 76 C168 77, 206 70, 224 73" stroke="#18191D" stroke-width="1.15" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </button>
+
+        <!-- 3) stickers -->
+        <button type="button" class="home-doodle-btn" data-home-item="stickers" aria-label="stickers 디지털 스티커">
+          <svg width="286" height="84" viewBox="0 0 286 84" fill="none">
+            <!-- Powder-blue 6-ray asterisk + black curly loop left -->
+            <g stroke="#9CC4E8" stroke-width="2" stroke-linecap="round" filter="url(#crayonSoft)">
+              <line x1="30" y1="12" x2="30" y2="34" />
+              <line x1="19" y1="23" x2="41" y2="23" />
+              <line x1="23" y1="16" x2="37" y2="30" />
+              <line x1="37" y1="16" x2="23" y2="30" />
+            </g>
+            <path d="M22 46 C27 42, 32 49, 27 53 C22 57, 29 63, 35 58 C38 55, 34 65, 42 64" stroke="#18191D" stroke-width="1.15" stroke-linecap="round" />
+            <!-- Soft powder-blue crayon word -->
+            <text x="136" y="58" text-anchor="middle" font-family="'Patrick Hand', 'Gaegu', cursive" font-size="60" font-weight="600" fill="#A6CBEB" stroke="#96C0E6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" letter-spacing="1" filter="url(#crayonSoft)">stickers</text>
+            <!-- Peeling smiley circle sticker + mini arrow + sparkle right -->
+            <g transform="translate(232, 13)">
+              <circle cx="12" cy="12" r="10.5" fill="#FFFFFF" stroke="#18191D" stroke-width="1.2" />
+              <circle cx="8.6" cy="9.8" r="1.1" fill="#18191D" />
+              <circle cx="15.2" cy="9.8" r="1.1" fill="#18191D" />
+              <path d="M8 14.2 Q12 17.6 16 14.2" stroke="#18191D" stroke-width="1.15" stroke-linecap="round" />
+              <path d="M18.5 3.8 C17 8, 18.2 9.4, 21.8 8.2" fill="#F2F4F7" stroke="#18191D" stroke-width="1.05" stroke-linejoin="round" />
+            </g>
+            <path d="M244 53 C248 48, 249 43, 247 39" stroke="#18191D" stroke-width="1.1" stroke-linecap="round" />
+            <path d="M243.5 42.5 L247 38.5 L251 41.8" stroke="#18191D" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M237 52 L238.4 55.6 L242 57 L238.4 58.4 L237 62 L235.6 58.4 L232 57 L235.6 55.6 Z" stroke="#18191D" stroke-width="1.05" stroke-linejoin="round" />
+            <!-- Flowing sketchy pencil underline -->
+            <path d="M50 69 C104 64, 168 62, 224 66 C184 70, 124 74, 96 74 C138 75, 194 71, 218 72" stroke="#18191D" stroke-width="1.15" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </button>
+      </main>
+
+      <!-- Bottom Oversized White-Silver Analog Radio Wheel (IMG_3082) -->
+      <section class="home-wheel-dock" aria-label="메인 아날로그 휠">
+        <div id="homeWheelWrap" class="home-wheel-wrap">
+          <canvas id="homeWheelCanvas"></canvas>
+          <button id="homeCenterKnob" type="button" class="home-center-hit" aria-label="선택한 뽑기방 입장"></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         SCREEN 2: FRAMELESS STUDIO GACHA STAGE (IMG_3091/3084/3083)
+    ======================================================= -->
+    <div id="screenGacha" class="screen hidden-screen">
+      <header class="gacha-header">
+        <button id="btnBackHome" type="button" class="icon-btn" aria-label="메인으로 돌아가기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+        </button>
+        <div class="brand-wordmark" style="font-size:19.5px;">MOLLA.</div>
+        <div style="display:flex;align-items:center;gap:2px;">
+          <button type="button" class="icon-btn sound-toggle-btn" aria-label="사운드 토글">
+            <svg class="icon-sound-on" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <svg class="icon-sound-off hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="shelf-badge hidden">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Pastel Highlighter Brush Tabs + Ink Micro-Doodles -->
+      <nav class="tabs-strip" aria-label="뽑기 탭">
+        <!-- Left tiny ink arcs & star -->
+        <svg style="position:absolute;left:16px;top:3px;pointer-events:none;opacity:0.75;" width="22" height="36" viewBox="0 0 22 36" fill="none">
+          <path d="M9 5 C5 7, 4 11, 5 14" stroke="#18191D" stroke-width="1.05" stroke-linecap="round" />
+          <path d="M12 7 C9 9, 8 12, 9 14" stroke="#18191D" stroke-width="1" stroke-linecap="round" />
+          <path d="M10 22 L11.5 26.2 L16 27 L12.4 29.6 L13.6 34 L10 31.4 L6.4 34 L7.6 29.6 L4 27 L8.5 26.2 Z" stroke="#18191D" stroke-width="1" stroke-linejoin="round" fill="#CBE6FA" fill-opacity="0.45" />
+        </svg>
+
+        <button type="button" class="doodle-tab active" data-tab="oracle">
+          <svg class="brush-bg" viewBox="0 0 118 40" preserveAspectRatio="none">
+            <path d="M10 9 C34 5, 86 6, 108 10 C115 14, 113 28, 104 32 C76 36, 28 35, 9 30 C2 26, 3 13, 10 9 Z" fill="#C9E5FA" filter="url(#brushFeather)" />
+          </svg>
+          <span class="tab-word">oracle</span>
+        </button>
+
+        <!-- Mid sparkle + curly loop -->
+        <svg style="position:absolute;left:38%;top:-2px;pointer-events:none;opacity:0.7;" width="14" height="14" viewBox="0 0 16 16" fill="none">
+          <path d="M8 1 L9.3 6.7 L15 8 L9.3 9.3 L8 15 L6.7 9.3 L1 8 L6.7 6.7 Z" stroke="#18191D" stroke-width="1.05" stroke-linejoin="round" />
+        </svg>
+
+        <button type="button" class="doodle-tab" data-tab="receipt">
+          <svg class="brush-bg" viewBox="0 0 122 40" preserveAspectRatio="none">
+            <path d="M8 10 C36 6, 88 7, 112 10 C118 15, 116 29, 108 32 C78 35, 28 35, 9 30 C2 25, 3 14, 8 10 Z" fill="#FCF0A8" filter="url(#brushFeather)" />
+          </svg>
+          <span class="tab-word">receipt</span>
+        </button>
+
+        <button type="button" class="doodle-tab" data-tab="stickers">
+          <svg class="brush-bg" viewBox="0 0 126 40" preserveAspectRatio="none">
+            <path d="M9 10 C38 6, 92 6, 116 10 C122 15, 120 29, 112 32 C82 35, 30 35, 9 30 C2 25, 3 14, 9 10 Z" fill="#FAD2E1" filter="url(#brushFeather)" />
+          </svg>
+          <span class="tab-word">stickers</span>
+        </button>
+
+        <!-- Right tiny stars & curly scribble -->
+        <svg style="position:absolute;right:14px;top:1px;pointer-events:none;opacity:0.75;" width="26" height="38" viewBox="0 0 26 38" fill="none">
+          <path d="M12 3 L13.4 7.2 L17.8 8 L14.4 10.6 L15.4 14.8 L12 12.4 L8.6 14.8 L9.6 10.6 L6.2 8 L10.6 7.2 Z" stroke="#18191D" stroke-width="1" stroke-linejoin="round" fill="#FAD2E1" fill-opacity="0.55" />
+          <path d="M4 28 C7 23, 11 32, 14 26 C17 21, 21 31, 24 25" stroke="#18191D" stroke-width="1.05" stroke-linecap="round" />
+        </svg>
+      </nav>
+
+      <!-- Whisper-quiet optional settings pill (zero clutter on white canvas) -->
+      <div class="whisper-row">
+        <button id="btnWhisperConfig" type="button" class="whisper-pill">
+          <span id="whisperLabel">아무거나 · 첫 1회 무료</span>
+          <span style="opacity:0.65;">✎</span>
+        </button>
+      </div>
+
+      <!-- Pure White Frameless 3D Studio Dispenser Stage -->
+      <main class="gacha-stage">
+        <canvas id="dispenserCanvas"></canvas>
+        <div id="dropZone" class="drop-zone"></div>
+      </main>
+
+      <!-- Bottom Oversized Brushed Stainless-Steel Serrated Gear Dial -->
+      <section class="gacha-dial-dock" aria-label="브러시드 크롬 기어 다이얼">
+        <div id="dialHudWhisper" class="dial-hud-whisper">0%</div>
+        <div id="chromeDialWrap" class="chrome-dial-wrap" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+          <canvas id="chromeDialCanvas"></canvas>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       SETTINGS SHEET (ORACLE / RECEIPT OPTIONS)
+  ======================================================= -->
+  <div id="configSheet" class="sheet-backdrop">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div>
+          <div id="configSheetEyebrow" class="mono" style="font-size:10px;color:var(--muted);letter-spacing:0.1em;">NO.02 · DAILY RX</div>
+          <h3 id="configSheetTitle" style="margin:2px 0 0;font-size:16px;font-weight:800;letter-spacing:-0.02em;">처방전 정보 입력</h3>
+        </div>
+        <button type="button" class="close-circle" data-close="configSheet" aria-label="닫기">✕</button>
+      </div>
+      <div id="configSheetBody"></div>
+      <button id="btnApplyConfig" type="button" class="cta-accent" style="width:100%;">적용하고 닫기</button>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       CHARGE SHEET (₩1,000 UNIT)
+  ======================================================= -->
+  <div id="chargeSheet" class="sheet-backdrop">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div>
+          <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:0.1em;">MOLLA COIN</div>
+          <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">현재 잔액 <span id="chargeBalDisplay" class="mono">₩1,000</span></h3>
+        </div>
+        <button type="button" class="close-circle" data-close="chargeSheet" aria-label="닫기">✕</button>
+      </div>
+      <p style="margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.55;">
+        1·2호기 첫 1회는 무료로 맛볼 수 있고, 고화질 PNG 인화 및 추가 뽑기는 회당 <b>₩300</b>입니다. (데모 충전 ₩1,000 단위)
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <button type="button" class="opt-btn charge-add-btn" data-amt="1000" style="padding:12px 6px;font-size:12.5px;">+₩1,000</button>
+        <button type="button" class="opt-btn charge-add-btn" data-amt="3000" style="padding:12px 6px;font-size:12.5px;">+₩3,000</button>
+        <button type="button" class="opt-btn charge-add-btn" data-amt="5000" style="padding:12px 6px;font-size:12.5px;">+₩5,000</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       SHELF SHEET (MY ARCHIVE)
+  ======================================================= -->
+  <div id="shelfSheet" class="sheet-backdrop">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <div>
+          <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:0.1em;">MY SHELF</div>
+          <h3 style="margin:2px 0 0;font-size:16px;font-weight:800;">뽑은 오브제 보관함</h3>
+        </div>
+        <button type="button" class="close-circle" data-close="shelfSheet" aria-label="닫기">✕</button>
+      </div>
+      <div id="shelfList" style="display:flex;flex-direction:column;gap:8px;max-height:52dvh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       HATCH & STUDIO PRIZE OVERLAY
+  ======================================================= -->
+  <div id="hatchOverlay">
+    <canvas id="particleCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+    <div style="position:fixed;top:16px;left:18px;right:18px;max-width:410px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;z-index:10;">
+      <span id="hatchTopLabel" class="mono" style="font-size:10px;letter-spacing:0.14em;color:rgba(255,255,255,0.58);">MOLLA. // CAPSULE</span>
+      <button id="btnHatchClose" type="button" class="mono" style="padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);color:rgba(255,255,255,0.85);font-size:10px;">CLOSE</button>
+    </div>
+    <div id="hatchStage" style="position:relative;z-index:5;width:100%;max-width:348px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:26px;"></div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      // ======================================================
+      // 1. PERSISTENT STATE
+      // ======================================================
+      const STATE_KEY = 'molla_v12_chrome_studio_v1';
+      function getTodayKstIso() {
+        try {
+          const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+          return `${parts.find(p => p.type === 'year').value}-${parts.find(p => p.type === 'month').value}-${parts.find(p => p.type === 'day').value}`;
+        } catch (e) {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+
+      const defaultState = {
+        sound: true,
+        balance: 1000,
+        g1FreeUsed: false,
+        g2FreeUsed: false,
+        g1Category: '아무거나',
+        g1Nickname: '',
+        g1Question: '',
+        g1SeenIds: [],
+        g2BirthDate: '1997-08-22',
+        g2BirthTime: '12:00',
+        g2UnknownTime: false,
+        g2City: '37.5665,126.978',
+        g2Nickname: '',
+        shelf: []
+      };
+
+      let state = { ...defaultState };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+        if (saved && typeof saved === 'object') state = { ...defaultState, ...saved };
+      } catch (e) {}
+
+      function persist() {
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toastBar');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function syncBadges() {
+        document.querySelectorAll('.shelf-badge').forEach((b) => {
+          b.textContent = String(state.shelf.length);
+          b.classList.toggle('hidden', state.shelf.length === 0);
+        });
+        if ($('chargeBalDisplay')) $('chargeBalDisplay').textContent = `₩${state.balance.toLocaleString()}`;
+        updateWhisperBar();
+        persist();
+      }
+
+      // ======================================================
+      // 2. PROCEDURAL WEB AUDIO ASMR ENGINE
+      // ======================================================
+      let audioCtx = null;
+      function playTone(type, f1, f2, dur, vol = 0.08, delay = 0) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          const t = audioCtx.currentTime + delay;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, t);
+          if (f2) osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+        } catch (e) {}
+      }
+
+      const ASMR = {
+        softTick: () => playTone('triangle', 540, 220, 0.022, 0.042),
+        ratchet: (n) => playTone('square', 270 + (n % 8) * 24, 115, 0.022, 0.045),
+        rattle: () => {
+          playTone('sine', 410, 240, 0.036, 0.042);
+          playTone('sine', 510, 320, 0.032, 0.034, 0.03);
+        },
+        chuteDrop: () => {
+          playTone('sine', 225, 64, 0.13, 0.14);
+          playTone('triangle', 175, 78, 0.085, 0.085, 0.12);
+          playTone('sine', 150, 92, 0.06, 0.05, 0.22);
+        },
+        eggWobble: () => playTone('sine', 270, 415, 0.11, 0.075),
+        eggCrack: () => {
+          playTone('sawtooth', 940, 210, 0.048, 0.08);
+          playTone('square', 610, 175, 0.04, 0.06, 0.04);
+        },
+        chime: () => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone('sine', f, f * 1.012, 0.26, 0.08, i * 0.055));
+        }
+      };
+
+      function syncSoundIcons() {
+        document.querySelectorAll('.icon-sound-on').forEach((el) => el.classList.toggle('hidden', !state.sound));
+        document.querySelectorAll('.icon-sound-off').forEach((el) => el.classList.toggle('hidden', state.sound));
+      }
+      syncSoundIcons();
+      document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sound = !state.sound;
+          syncSoundIcons();
+          if (state.sound) ASMR.softTick();
+          persist();
+        });
+      });
+
+      // ======================================================
+      // 3. PHOTOREALISTIC 2x RETINA DIAL RENDERERS
+      //    A) HOME WHITE-SILVER ANALOG WHEEL (IMG_3082)
+      //    B) GACHA BRUSHED STAINLESS-STEEL GEAR DIAL (IMG_3083/3084/3091)
+      // ======================================================
+      function renderHomeWheelCanvas() {
+        const cv = $('homeWheelCanvas');
+        const DPR = Math.min(window.devicePixelRatio || 2, 3);
+        const S = 382;
+        cv.width = S * DPR; cv.height = S * DPR;
+        const ctx = cv.getContext('2d');
+        ctx.scale(DPR, DPR);
+        const cx = S / 2, cy = S / 2;
+
+        // Soft studio ambient drop shadow under wheel
+        ctx.save();
+        ctx.shadowColor = 'rgba(18, 22, 32, 0.11)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = -4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 184, 0, Math.PI * 2);
+        ctx.fillStyle = '#E6E9EE';
+        ctx.fill();
+        ctx.restore();
+
+        // Outer metallic machined bevel rim
+        const outerGrad = ctx.createLinearGradient(0, 0, S, S);
+        outerGrad.addColorStop(0, '#FFFFFF');
+        outerGrad.addColorStop(0.25, '#E4E7EC');
+        outerGrad.addColorStop(0.55, '#CFD4DC');
+        outerGrad.addColorStop(0.85, '#EAECEF');
+        outerGrad.addColorStop(1, '#BCC2CC');
+        ctx.beginPath();
+        ctx.arc(cx, cy, 184, 0, Math.PI * 2);
+        ctx.fillStyle = outerGrad;
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = '#B8BEC8';
+        ctx.stroke();
+
+        // Main satin-white outer ring
+        const faceGrad = ctx.createRadialGradient(cx, cy - 55, 20, cx, cy, 182);
+        faceGrad.addColorStop(0, '#FFFFFF');
+        faceGrad.addColorStop(0.58, '#F4F5F8');
+        faceGrad.addColorStop(0.86, '#E8EBEE');
+        faceGrad.addColorStop(1, '#D7DCE3');
+        ctx.beginPath();
+        ctx.arc(cx, cy, 181, 0, Math.PI * 2);
+        ctx.fillStyle = faceGrad;
+        ctx.fill();
+
+        // 36 deeply sculpted 3D pill grooves around perimeter (IMG_3082)
+        for (let i = 0; i < 36; i++) {
+          const ang = (i * 10) * Math.PI / 180;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(ang);
+          const gx = -3.8, gy = -172, gw = 7.6, gh = 22, gr = 3.8;
+          // Recessed groove concave fill
+          const gFill = ctx.createLinearGradient(gx, gy, gx + gw, gy + gh);
+          gFill.addColorStop(0, '#AEB5BF');
+          gFill.addColorStop(0.32, '#CFD4DC');
+          gFill.addColorStop(0.75, '#EBEEF2');
+          gFill.addColorStop(1, '#FFFFFF');
+          ctx.beginPath();
+          ctx.roundRect(gx, gy, gw, gh, gr);
+          ctx.fillStyle = gFill;
+          ctx.fill();
+          // Crisp inner shadow rim
+          ctx.strokeStyle = 'rgba(110, 118, 132, 0.45)';
+          ctx.lineWidth = 0.85;
+          ctx.stroke();
+          // Specular bottom edge catchlight
+          ctx.beginPath();
+          ctx.moveTo(gx + 1.5, gy + gh + 0.6);
+          ctx.lineTo(gx + gw - 1.5, gy + gh + 0.6);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Inner hairline track ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, 141, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(20, 21, 24, 0.42)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        // Curved micro-typography along top arc (IMG_3082)
+        const arcText = 'ORACLE · RECEIPT · STICKERS · MOLLA STUDIO · ANALOG DIAL · ARCHIVE · ';
+        ctx.save();
+        ctx.font = '600 8.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = 'rgba(24, 26, 32, 0.72)';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const textR = 128;
+        const stepAng = (Math.PI * 2) / arcText.length;
+        for (let i = 0; i < arcText.length; i++) {
+          const a = -Math.PI * 0.82 + i * stepAng;
+          ctx.save();
+          ctx.translate(cx + Math.cos(a) * textR, cy + Math.sin(a) * textR);
+          ctx.rotate(a + Math.PI / 2);
+          ctx.fillText(arcText[i], 0, 0);
+          ctx.restore();
+        }
+        ctx.restore();
+
+        // Deep concave center recess bowl (IMG_3082)
+        const bowlGrad = ctx.createRadialGradient(cx, cy + 12, 34, cx, cy, 88);
+        bowlGrad.addColorStop(0, '#B9BFC9');
+        bowlGrad.addColorStop(0.68, '#D7DCE3');
+        bowlGrad.addColorStop(0.86, '#ECEFF3');
+        bowlGrad.addColorStop(1, '#FFFFFF');
+        ctx.beginPath();
+        ctx.arc(cx, cy, 86, 0, Math.PI * 2);
+        ctx.fillStyle = bowlGrad;
+        ctx.fill();
+
+        // Dark recessed groove around center metallic knob
+        ctx.beginPath();
+        ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+        ctx.fillStyle = '#8F96A2';
+        ctx.fill();
+
+        // Fine knurled rim on center knob
+        for (let k = 0; k < 72; k++) {
+          const ka = (k / 72) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ka) * 57, cy + Math.sin(ka) * 57);
+          ctx.lineTo(cx + Math.cos(ka) * 61.5, cy + Math.sin(ka) * 61.5);
+          ctx.strokeStyle = k % 2 === 0 ? 'rgba(255,255,255,0.75)' : 'rgba(60,66,76,0.65)';
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+
+        // Gleaming brushed-silver center cap
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+        ctx.clip();
+        drawConicMetal(ctx, cx, cy, 56, true);
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      function drawConicMetal(ctx, cx, cy, R, light = false) {
+        // High-contrast radial studio brushed stainless steel reflections
+        const slices = 360;
+        for (let i = 0; i < slices; i++) {
+          const a0 = (i / slices) * Math.PI * 2;
+          const a1 = ((i + 1.2) / slices) * Math.PI * 2;
+          // Studio anisotropic reflection waves (4 softbox highlights)
+          const wave =
+            0.5
+            + 0.28 * Math.cos(2 * a0 - 1.1)
+            + 0.16 * Math.cos(4 * a0 + 0.4)
+            + 0.08 * Math.sin(6 * a0 - 0.8);
+          const baseMin = light ? 196 : 138;
+          const baseMax = light ? 252 : 246;
+          const v = Math.round(baseMin + Math.max(0, Math.min(1, wave)) * (baseMax - baseMin));
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, R, a0, a1);
+          ctx.closePath();
+          ctx.fillStyle = `rgb(${v - 3}, ${v - 1}, ${Math.min(255, v + 3)})`;
+          ctx.fill();
+        }
+        // Fine radial anisotropic micro-brush streaks
+        let seed = 4219;
+        const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+        for (let s = 0; s < 520; s++) {
+          const a = rnd() * Math.PI * 2;
+          const rStart = R * (0.08 + rnd() * 0.15);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * rStart, cy + Math.sin(a) * rStart);
+          ctx.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+          const bright = rnd() > 0.48;
+          ctx.strokeStyle = bright ? `rgba(255,255,255,${(0.05 + rnd() * 0.12).toFixed(3)})` : `rgba(48,54,64,${(0.03 + rnd() * 0.08).toFixed(3)})`;
+          ctx.lineWidth = 0.65;
+          ctx.stroke();
+        }
+        // Subtle radial sheen vignette
+        const vig = ctx.createRadialGradient(cx, cy, R * 0.12, cx, cy, R);
+        vig.addColorStop(0, 'rgba(255,255,255,0.22)');
+        vig.addColorStop(0.75, 'rgba(255,255,255,0)');
+        vig.addColorStop(1, 'rgba(40,45,56,0.16)');
+        ctx.fillStyle = vig;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function renderChromeDialCanvas() {
+        const cv = $('chromeDialCanvas');
+        const DPR = Math.min(window.devicePixelRatio || 2, 3);
+        const S = 382;
+        cv.width = S * DPR; cv.height = S * DPR;
+        const ctx = cv.getContext('2d');
+        ctx.scale(DPR, DPR);
+        const cx = S / 2, cy = S / 2;
+
+        // 1. 64 Precision-Beveled Serrated Gear Teeth (IMG_3083/3084/3091)
+        const teeth = 64, rOuter = 186, rRoot = 175.5;
+        ctx.save();
+        ctx.shadowColor = 'rgba(18, 22, 30, 0.16)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = -2;
+        ctx.beginPath();
+        for (let i = 0; i < teeth; i++) {
+          const step = (Math.PI * 2) / teeth;
+          const a0 = i * step;
+          const a1 = a0 + step * 0.22;
+          const a2 = a0 + step * 0.54;
+          const a3 = a0 + step * 0.76;
+          if (i === 0) ctx.moveTo(cx + Math.cos(a0) * rRoot, cy + Math.sin(a0) * rRoot);
+          else ctx.lineTo(cx + Math.cos(a0) * rRoot, cy + Math.sin(a0) * rRoot);
+          ctx.lineTo(cx + Math.cos(a1) * rOuter, cy + Math.sin(a1) * rOuter);
+          ctx.lineTo(cx + Math.cos(a2) * rOuter, cy + Math.sin(a2) * rOuter);
+          ctx.lineTo(cx + Math.cos(a3) * rRoot, cy + Math.sin(a3) * rRoot);
+        }
+        ctx.closePath();
+        const toothGrad = ctx.createLinearGradient(0, 0, S, S);
+        toothGrad.addColorStop(0, '#E8EBF0');
+        toothGrad.addColorStop(0.28, '#959CA8');
+        toothGrad.addColorStop(0.55, '#5F6672');
+        toothGrad.addColorStop(0.78, '#C8CDD6');
+        toothGrad.addColorStop(1, '#7D8491');
+        ctx.fillStyle = toothGrad;
+        ctx.fill();
+        ctx.restore();
+
+        // Crisp bevel highlights on individual teeth
+        for (let i = 0; i < teeth; i++) {
+          const step = (Math.PI * 2) / teeth;
+          const a1 = i * step + step * 0.22;
+          const a2 = i * step + step * 0.54;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a1) * rOuter, cy + Math.sin(a1) * rOuter);
+          ctx.lineTo(cx + Math.cos(a2) * rOuter, cy + Math.sin(a2) * rOuter);
+          ctx.strokeStyle = 'rgba(255,255,255,0.58)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+
+        // 2. Outer chamfered steel bezel ring
+        const bezelGrad = ctx.createLinearGradient(0, 12, S, S - 12);
+        bezelGrad.addColorStop(0, '#FFFFFF');
+        bezelGrad.addColorStop(0.35, '#C4C9D2');
+        bezelGrad.addColorStop(0.65, '#8A919E');
+        bezelGrad.addColorStop(1, '#E2E6EC');
+        ctx.beginPath();
+        ctx.arc(cx, cy, 174, 0, Math.PI * 2);
+        ctx.fillStyle = bezelGrad;
+        ctx.fill();
+
+        // 3. Main Anisotropic Brushed Stainless Steel Face
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 169, 0, Math.PI * 2);
+        ctx.clip();
+        drawConicMetal(ctx, cx, cy, 169, false);
+        ctx.restore();
+
+        // Dark machined perimeter groove + inner specular ring
+        ctx.beginPath();
+        ctx.arc(cx, cy, 169, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(24, 26, 32, 0.72)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 167.2, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.72)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        // 4. Precision Laser-Etched Vernier Tick Marks (120 ticks)
+        for (let i = 0; i < 120; i++) {
+          const deg = i * 3;
+          const isMajor = deg % 15 === 0;
+          const isMid = deg % 30 === 0;
+          const rad = (deg - 90) * Math.PI / 180;
+          const r1 = 161;
+          const r2 = isMid ? 140 : (isMajor ? 145 : 152.5);
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(rad) * r1, cy + Math.sin(rad) * r1);
+          ctx.lineTo(cx + Math.cos(rad) * r2, cy + Math.sin(rad) * r2);
+          ctx.strokeStyle = isMajor ? 'rgba(18, 20, 26, 0.85)' : 'rgba(22, 24, 30, 0.48)';
+          ctx.lineWidth = isMid ? 1.5 : (isMajor ? 1.25 : 0.85);
+          ctx.lineCap = 'round';
+          ctx.stroke();
+        }
+
+        // 5. Recessed Signal-Orange Indicator Dot at 12 o'clock (IMG_3083)
+        const dotX = cx, dotY = cy - 120;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 6.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fill();
+        const dotGrad = ctx.createRadialGradient(dotX - 1.5, dotY - 1.5, 0.8, dotX, dotY, 5.6);
+        dotGrad.addColorStop(0, '#FF8354');
+        dotGrad.addColorStop(0.55, '#FF541C');
+        dotGrad.addColorStop(1, '#C42E04');
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, 5.4, 0, Math.PI * 2);
+        ctx.fillStyle = dotGrad;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(60, 18, 6, 0.42)';
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.restore();
+
+        // 6. Recessed Knurled Inner Brushed-Steel Center Knob (IMG_3084/3091)
+        const wellGrad = ctx.createRadialGradient(cx, cy, 56, cx, cy, 74);
+        wellGrad.addColorStop(0, 'rgba(30,34,42,0.55)');
+        wellGrad.addColorStop(0.6, 'rgba(60,65,75,0.22)');
+        wellGrad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.beginPath();
+        ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+        ctx.fillStyle = wellGrad;
+        ctx.fill();
+
+        // Knurled rim
+        ctx.beginPath();
+        ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+        ctx.fillStyle = '#6A717E';
+        ctx.fill();
+        for (let k = 0; k < 84; k++) {
+          const ka = (k / 84) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(ka) * 57.5, cy + Math.sin(ka) * 57.5);
+          ctx.lineTo(cx + Math.cos(ka) * 62, cy + Math.sin(ka) * 62);
+          ctx.strokeStyle = k % 2 === 0 ? 'rgba(255,255,255,0.75)' : 'rgba(28,32,38,0.75)';
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+        }
+
+        // Conical brushed-steel center cap
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 57, 0, Math.PI * 2);
+        ctx.clip();
+        drawConicMetal(ctx, cx, cy, 57, false);
+        ctx.restore();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 57, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255,255,255,0.82)';
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      renderHomeWheelCanvas();
+      renderChromeDialCanvas();
+
+      // ======================================================
+      // 4. STUDIO 3D CANVAS SHADERS FOR CAPSULES & SPHERES
+      //    (Zero flat CSS — real Blender/C4D studio lighting!)
+      // ======================================================
+      function draw3DSphere(ctx, x, y, r, mat, shadow = true) {
+        if (shadow) {
+          ctx.save();
+          const sg = ctx.createRadialGradient(x + r * 0.14, y + r * 0.36, r * 0.1, x + r * 0.12, y + r * 0.36, r * 1.15);
+          sg.addColorStop(0, 'rgba(20, 24, 34, 0.22)');
+          sg.addColorStop(0.55, 'rgba(20, 24, 34, 0.08)');
+          sg.addColorStop(1, 'rgba(20, 24, 34, 0)');
+          ctx.fillStyle = sg;
+          ctx.beginPath();
+          ctx.arc(x + r * 0.12, y + r * 0.36, r * 1.12, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.clip();
+
+        if (mat === 'chrome') {
+          // Airy liquid-mercury studio chrome reflection (IMG_3084)
+          const base = ctx.createRadialGradient(x - r * 0.34, y - r * 0.36, r * 0.06, x, y, r * 1.15);
+          base.addColorStop(0, '#FFFFFF');
+          base.addColorStop(0.28, '#F4F6F9');
+          base.addColorStop(0.52, '#C8CED7');
+          base.addColorStop(0.74, '#8A919E');
+          base.addColorStop(0.9, '#BAC0CA');
+          base.addColorStop(1, '#E6E9EF');
+          ctx.fillStyle = base;
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+
+          // Soft curved horizon band
+          ctx.beginPath();
+          ctx.ellipse(x + r * 0.08, y + r * 0.24, r * 0.96, r * 0.28, -0.22, 0, Math.PI * 2);
+          const band = ctx.createLinearGradient(x, y - r * 0.05, x, y + r * 0.48);
+          band.addColorStop(0, 'rgba(58, 64, 74, 0.24)');
+          band.addColorStop(0.5, 'rgba(42, 48, 58, 0.14)');
+          band.addColorStop(1, 'rgba(255, 255, 255, 0.56)');
+          ctx.fillStyle = band;
+          ctx.fill();
+
+          // Bright studio softbox reflection
+          ctx.beginPath();
+          ctx.ellipse(x - r * 0.3, y - r * 0.34, r * 0.34, r * 0.21, -0.52, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+          ctx.fill();
+
+          // Bottom bounce light crescent
+          ctx.beginPath();
+          ctx.ellipse(x + r * 0.16, y + r * 0.68, r * 0.52, r * 0.16, -0.15, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+          ctx.fill();
+        } else if (mat === 'blueYellow') {
+          // IMG_3084 Diagonal split sky-blue + butter-yellow matte sphere
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(-0.68);
+          ctx.fillStyle = '#A8CBEB';
+          ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r + 2);
+          ctx.fillStyle = '#EFE092';
+          ctx.fillRect(-r - 2, 0, r * 2 + 4, r + 2);
+          ctx.strokeStyle = 'rgba(32, 36, 44, 0.22)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(-r, 0); ctx.lineTo(r, 0);
+          ctx.stroke();
+          ctx.restore();
+
+          const sh = ctx.createRadialGradient(x - r * 0.32, y - r * 0.35, r * 0.1, x, y, r * 1.12);
+          sh.addColorStop(0, 'rgba(255, 255, 255, 0.48)');
+          sh.addColorStop(0.55, 'rgba(255, 255, 255, 0)');
+          sh.addColorStop(0.88, 'rgba(30, 36, 48, 0.18)');
+          sh.addColorStop(1, 'rgba(30, 36, 48, 0.28)');
+          ctx.fillStyle = sh;
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+        } else {
+          // Matte velvety pastel spheres (blue / yellow / pink / white)
+          const pal = {
+            blue:   ['#DCEEFD', '#ACCDE9', '#81AACE', '#6F98BC'],
+            yellow: ['#FFF7CE', '#F0DF8E', '#D5C06A', '#C3AD58'],
+            pink:   ['#FFF2F5', '#F3CFD9', '#D9AAB7', '#C796A4'],
+            white:  ['#FFFFFF', '#F3F4F7', '#D8DCE3', '#C5CBD4']
+          }[mat] || ['#FFFFFF', '#ECEEF2', '#CFD4DC', '#B8BFC9'];
+          const g = ctx.createRadialGradient(x - r * 0.34, y - r * 0.34, r * 0.08, x, y, r * 1.1);
+          g.addColorStop(0, pal[0]);
+          g.addColorStop(0.45, pal[1]);
+          g.addColorStop(0.82, pal[2]);
+          g.addColorStop(1, pal[3]);
+          ctx.fillStyle = g;
+          ctx.fillRect(x - r, y - r, r * 2, r * 2);
+
+          ctx.beginPath();
+          ctx.ellipse(x - r * 0.28, y - r * 0.3, r * 0.26, r * 0.15, -0.5, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function draw3DCapsule(ctx, x, y, w, h, angleRad, topMat, botMat, opts = {}) {
+        const { shadow = true, silverBand = false, ribbed = false } = opts;
+        const r = w / 2;
+
+        ctx.save();
+        ctx.translate(x, y);
+
+        // Soft diffused gallery floor shadow (IMG_3091)
+        if (shadow) {
+          ctx.save();
+          ctx.translate(5, 9);
+          ctx.rotate(angleRad);
+          ctx.shadowColor = 'rgba(18, 22, 32, 0.22)';
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = 'rgba(18, 22, 32, 0.06)';
+          ctx.beginPath();
+          ctx.roundRect(-w / 2 + 2, -h / 2 + 2, w - 4, h - 4, r);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.rotate(angleRad);
+
+        // Clip entire capsule pill
+        ctx.beginPath();
+        ctx.roundRect(-w / 2, -h / 2, w, h, r);
+        ctx.clip();
+
+        function fillHalf(mat, yStart, halfH) {
+          if (mat === 'chrome') {
+            const g = ctx.createLinearGradient(-w / 2, yStart, w / 2, yStart);
+            g.addColorStop(0, '#8A919E');
+            g.addColorStop(0.22, '#EFF2F6');
+            g.addColorStop(0.38, '#FFFFFF');
+            g.addColorStop(0.56, '#A0A7B4');
+            g.addColorStop(0.74, '#5B626E');
+            g.addColorStop(0.9, '#C9CFD8');
+            g.addColorStop(1, '#7D8491');
+            ctx.fillStyle = g;
+            ctx.fillRect(-w / 2, yStart, w, halfH);
+
+            // Vertical chrome specular + dark dome curve
+            const vg = ctx.createRadialGradient(-w * 0.18, yStart + halfH * 0.42, 2, 0, yStart + halfH * 0.5, w * 0.85);
+            vg.addColorStop(0, 'rgba(255,255,255,0.85)');
+            vg.addColorStop(0.55, 'rgba(255,255,255,0)');
+            vg.addColorStop(1, 'rgba(30,34,42,0.38)');
+            ctx.fillStyle = vg;
+            ctx.fillRect(-w / 2, yStart, w, halfH);
+          } else {
+            const pal = {
+              white:  ['#FFFFFF', '#F3F4F7', '#DCDFE6', '#C6CBD4'],
+              pink:   ['#FDF0F3', '#F2CFD8', '#DAAAB8', '#C692A2'],
+              blue:   ['#E2F1FD', '#A9CEEC', '#7FA9CE', '#6B95BA'],
+              yellow: ['#FFF8D4', '#F1E192', '#D4BF68', '#C0AA52']
+            }[mat] || ['#FFFFFF', '#F0F2F5', '#D6DAE2', '#BFC5D0'];
+
+            const g = ctx.createLinearGradient(-w / 2, yStart, w / 2, yStart);
+            g.addColorStop(0, pal[2]);
+            g.addColorStop(0.24, pal[0]);
+            g.addColorStop(0.45, pal[1]);
+            g.addColorStop(0.84, pal[2]);
+            g.addColorStop(1, pal[3]);
+            ctx.fillStyle = g;
+            ctx.fillRect(-w / 2, yStart, w, halfH);
+
+            // Soft dome top-bottom falloff
+            const domeY = yStart < 0 ? -h / 2 + r * 0.55 : h / 2 - r * 0.55;
+            const dg = ctx.createRadialGradient(-w * 0.18, domeY, 2, 0, domeY, w * 0.9);
+            dg.addColorStop(0, 'rgba(255,255,255,0.45)');
+            dg.addColorStop(0.7, 'rgba(255,255,255,0)');
+            dg.addColorStop(1, 'rgba(24,28,36,0.16)');
+            ctx.fillStyle = dg;
+            ctx.fillRect(-w / 2, yStart, w, halfH);
+          }
+        }
+
+        fillHalf(topMat, -h / 2, h / 2);
+        fillHalf(botMat, 0, h / 2);
+
+        // Seam detail (standard micro-seam, ribbed pink grip like IMG_3091, or silver waist ring like IMG_3092)
+        if (silverBand) {
+          const bg = ctx.createLinearGradient(-w / 2, 0, w / 2, 0);
+          bg.addColorStop(0, '#8A919E');
+          bg.addColorStop(0.28, '#FFFFFF');
+          bg.addColorStop(0.6, '#9DA4B0');
+          bg.addColorStop(0.82, '#69707D');
+          bg.addColorStop(1, '#CFD4DC');
+          ctx.fillStyle = bg;
+          ctx.fillRect(-w / 2, -3.5, w, 7);
+          ctx.strokeStyle = 'rgba(20,24,32,0.28)';
+          ctx.lineWidth = 0.8;
+          ctx.beginPath();
+          ctx.moveTo(-w / 2, -3.5); ctx.lineTo(w / 2, -3.5);
+          ctx.moveTo(-w / 2, 3.5); ctx.lineTo(w / 2, 3.5);
+          ctx.stroke();
+        } else if (ribbed) {
+          ctx.strokeStyle = 'rgba(130, 82, 96, 0.34)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(-w / 2, -2); ctx.lineTo(w / 2, -2);
+          ctx.moveTo(-w / 2, 2); ctx.lineTo(w / 2, 2);
+          ctx.stroke();
+          for (let rx = -w / 2 + 2; rx < w / 2; rx += 3.2) {
+            ctx.beginPath();
+            ctx.moveTo(rx, -2); ctx.lineTo(rx, 2);
+            ctx.stroke();
+          }
+        } else {
+          ctx.strokeStyle = 'rgba(24, 28, 36, 0.24)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(-w / 2, 0); ctx.lineTo(w / 2, 0);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(-w / 2, 1.1); ctx.lineTo(w / 2, 1.1);
+          ctx.stroke();
+        }
+
+        // Crisp subtle softbox specular on upper-left shoulder
+        ctx.beginPath();
+        ctx.ellipse(-w * 0.2, -h * 0.28, w * 0.14, h * 0.14, -0.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.56)';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // ======================================================
+      // 5. 3 STUDIO DISPENSERS ON PURE WHITE CANVAS
+      //    1) ORACLE: Glass Petri Dish Carousel (IMG_3091)
+      //    2) RECEIPT: Tall Architectural Glass Cylinder (IMG_3084)
+      //    3) STICKERS: Twin-Rail Zig-Zag Wire Marble Run (IMG_3083)
+      // ======================================================
+      let activeTab = 'oracle';
+      let dialAngle = 0;
+      let tubeJostle = 0;
+      let wireScroll = 0;
+
+      // Smooth twin-rail spline points for IMG_3083 marble track
+      const WIRE_CONTROL = [
+        { x: 134, y: 8 },
+        { x: 134, y: 22 },
+        { x: 158, y: 38 },
+        { x: 198, y: 60 },
+        { x: 198, y: 68 },
+        { x: 134, y: 92 },
+        { x: 70,  y: 112 },
+        { x: 70,  y: 120 },
+        { x: 134, y: 144 },
+        { x: 198, y: 164 },
+        { x: 198, y: 172 },
+        { x: 134, y: 196 },
+        { x: 70,  y: 214 },
+        { x: 70,  y: 222 },
+        { x: 134, y: 242 },
+        { x: 134, y: 252 }
+      ];
+
+      function buildSmoothWirePath(pts, stepsPerSeg = 18) {
+        const out = [];
+        for (let i = 0; i < pts.length - 1; i++) {
+          const p0 = pts[Math.max(0, i - 1)];
+          const p1 = pts[i];
+          const p2 = pts[i + 1];
+          const p3 = pts[Math.min(pts.length - 1, i + 2)];
+          for (let s = 0; s < stepsPerSeg; s++) {
+            const t = s / stepsPerSeg;
+            const t2 = t * t, t3 = t2 * t;
+            const x = 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3);
+            const y = 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3);
+            out.push({ x, y });
+          }
+        }
+        out.push(pts[pts.length - 1]);
+        // Cumulative arc length for uniform sphere speed
+        let total = 0;
+        out[0].d = 0;
+        for (let i = 1; i < out.length; i++) {
+          total += Math.hypot(out[i].x - out[i - 1].x, out[i].y - out[i - 1].y);
+          out[i].d = total;
+        }
+        return { pts: out, total };
+      }
+      const WIRE_SPLINE = buildSmoothWirePath(WIRE_CONTROL, 16);
+
+      function sampleWireAt(frac) {
+        const f = ((frac % 1) + 1) % 1;
+        const target = f * WIRE_SPLINE.total;
+        const arr = WIRE_SPLINE.pts;
+        let lo = 0, hi = arr.length - 1;
+        while (lo < hi - 1) {
+          const mid = (lo + hi) >> 1;
+          if (arr[mid].d < target) lo = mid; else hi = mid;
+        }
+        const a = arr[lo], b = arr[hi];
+        const span = Math.max(0.0001, b.d - a.d);
+        const k = (target - a.d) / span;
+        return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+      }
+
+      const PETRI_CAPSULES = [
+        { top: 'white', bot: 'chrome' },
+        { top: 'white', bot: 'chrome' },
+        { top: 'pink',  bot: 'pink', ribbed: true },
+        { top: 'chrome', bot: 'white' },
+        { top: 'white', bot: 'chrome' },
+        { top: 'white', bot: 'pink' }
+      ];
+
+      const TUBE_BALLS = [
+        { mat: 'blue',   x: 120, y: 214, r: 21 },
+        { mat: 'yellow', x: 146, y: 194, r: 21 },
+        { mat: 'chrome', x: 121, y: 173, r: 21 },
+        { mat: 'chrome', x: 147, y: 152, r: 21 },
+        { mat: 'yellow', x: 120, y: 132, r: 21 },
+        { mat: 'blue',   x: 146, y: 112, r: 21 },
+        { mat: 'chrome', x: 122, y: 92,  r: 21 },
+        { mat: 'yellow', x: 146, y: 74,  r: 21 },
+        { mat: 'blue',   x: 122, y: 58,  r: 21 }
+      ];
+
+      const WIRE_BALLS = [
+        { t: 0.09, mat: 'blue' },
+        { t: 0.21, mat: 'chrome' },
+        { t: 0.42, mat: 'blue' },
+        { t: 0.50, mat: 'yellow' },
+        { t: 0.67, mat: 'yellow' },
+        { t: 0.74, mat: 'chrome' },
+        { t: 0.87, mat: 'blue' }
+      ];
+
+      function drawDispenser() {
+        const cv = $('dispenserCanvas');
+        const DPR = Math.min(window.devicePixelRatio || 2, 3);
+        const W = 268, H = 256;
+        if (cv.width !== W * DPR || cv.height !== H * DPR) {
+          cv.width = W * DPR; cv.height = H * DPR;
+        }
+        const ctx = cv.getContext('2d');
+        ctx.save();
+        ctx.scale(DPR, DPR);
+        ctx.clearRect(0, 0, W, H);
+
+        if (activeTab === 'oracle') {
+          // IMG_3091 Crystal Glass Petri Dish + 6 Radial 3D Capsules
+          const cx = W / 2, cy = H / 2, R = 114;
+
+          // Multi-layer studio dish shadow
+          ctx.save();
+          ctx.shadowColor = 'rgba(18, 22, 32, 0.10)';
+          ctx.shadowBlur = 24;
+          ctx.shadowOffsetY = 10;
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.restore();
+
+          // Subtle glass interior tint
+          const glassBg = ctx.createRadialGradient(cx - 26, cy - 30, 12, cx, cy, R);
+          glassBg.addColorStop(0, '#FFFFFF');
+          glassBg.addColorStop(0.78, '#F9FAFC');
+          glassBg.addColorStop(0.95, '#ECEFF4');
+          glassBg.addColorStop(1, '#DFE4EC');
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.fillStyle = glassBg;
+          ctx.fill();
+
+          // Rotating 6 radial capsules
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((dialAngle * Math.PI) / 180);
+          PETRI_CAPSULES.forEach((cap, idx) => {
+            const ang = (idx * 60 - 90) * Math.PI / 180;
+            const dist = 62;
+            const px = Math.cos(ang) * dist;
+            const py = Math.sin(ang) * dist;
+            draw3DCapsule(ctx, px, py, 44, 68, ang + Math.PI / 2, cap.top, cap.bot, {
+              shadow: true,
+              ribbed: !!cap.ribbed
+            });
+          });
+          ctx.restore();
+
+          // Double-wall glass refraction rim on top
+          ctx.beginPath();
+          ctx.arc(cx, cy, R, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(130, 138, 152, 0.55)';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R - 4.5, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R - 7, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(155, 162, 176, 0.34)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+
+        } else if (activeTab === 'receipt') {
+          // IMG_3084 Tall Minimal Glass Cylinder + Stacked 3D Matte/Chrome Spheres
+          const cx = W / 2, topY = 16, botY = 236, rx = 38, ry = 8.5;
+
+          // Back half of bottom & top glass ellipse
+          ctx.strokeStyle = 'rgba(24, 26, 32, 0.25)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.ellipse(cx, botY, rx, ry, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+
+          // Subtle glass body shimmer
+          const tubeGrad = ctx.createLinearGradient(cx - rx, 0, cx + rx, 0);
+          tubeGrad.addColorStop(0, 'rgba(200, 210, 224, 0.14)');
+          tubeGrad.addColorStop(0.22, 'rgba(255, 255, 255, 0.45)');
+          tubeGrad.addColorStop(0.82, 'rgba(255, 255, 255, 0.1)');
+          tubeGrad.addColorStop(1, 'rgba(180, 190, 206, 0.16)');
+          ctx.fillStyle = tubeGrad;
+          ctx.fillRect(cx - rx, topY, rx * 2, botY - topY);
+
+          // Stacked 3D spheres inside cylinder (with jostle physics!)
+          TUBE_BALLS.forEach((b, i) => {
+            const jx = tubeJostle * Math.sin(i * 2.1 + dialAngle * 0.15) * 3.5;
+            const jy = -Math.abs(tubeJostle * Math.cos(i * 1.7 + dialAngle * 0.12)) * 5.5;
+            draw3DSphere(ctx, b.x + jx, b.y + jy, b.r, b.mat, true);
+          });
+
+          // Crisp architectural 1px cylinder outlines
+          ctx.strokeStyle = 'rgba(20, 22, 28, 0.78)';
+          ctx.lineWidth = 1.05;
+          ctx.beginPath();
+          ctx.ellipse(cx, topY, rx, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(cx - rx, topY); ctx.lineTo(cx - rx, botY);
+          ctx.moveTo(cx + rx, topY); ctx.lineTo(cx + rx, botY);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(cx, botY, rx, ry, 0, 0, Math.PI);
+          ctx.stroke();
+
+        } else {
+          // IMG_3083 Twin-Rail Parallel Steel Wire Zig-Zag Marble Run
+          const pts = WIRE_SPLINE.pts;
+
+          // Back rail (offset +8px down for true 3D parallel twin-rail track!)
+          ctx.save();
+          ctx.strokeStyle = 'rgba(24, 26, 32, 0.42)';
+          ctx.lineWidth = 1.35;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          pts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y + 11);
+            else ctx.lineTo(p.x, p.y + 11);
+          });
+          ctx.stroke();
+
+          // Front rail
+          ctx.strokeStyle = 'rgba(20, 22, 28, 0.85)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          pts.forEach((p, idx) => {
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.stroke();
+          ctx.restore();
+
+          // Rolling 3D spheres sitting inside the twin parallel wire track!
+          WIRE_BALLS.forEach((b) => {
+            const p = sampleWireAt(b.t + wireScroll);
+            draw3DSphere(ctx, p.x, p.y + 4, 15.5, b.mat, true);
+          });
+        }
+        ctx.restore();
+      }
+
+      function createDroppedCanvas(tabName) {
+        const cv = document.createElement('canvas');
+        const DPR = Math.min(window.devicePixelRatio || 2, 3);
+        const W = 128, H = 74;
+        cv.width = W * DPR; cv.height = H * DPR;
+        cv.style.width = W + 'px'; cv.style.height = H + 'px';
+        const ctx = cv.getContext('2d');
+        ctx.scale(DPR, DPR);
+
+        // Soft studio floor pedestal halo (IMG_3083/3084)
+        const floorG = ctx.createRadialGradient(W / 2, 56, 4, W / 2, 56, 46);
+        floorG.addColorStop(0, 'rgba(20, 24, 34, 0.16)');
+        floorG.addColorStop(0.55, 'rgba(20, 24, 34, 0.05)');
+        floorG.addColorStop(1, 'rgba(20, 24, 34, 0)');
+        ctx.fillStyle = floorG;
+        ctx.beginPath();
+        ctx.ellipse(W / 2, 56, 46, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (tabName === 'oracle') {
+          // IMG_3091 Blush-pink + mirror-chrome tilted hero capsule
+          draw3DCapsule(ctx, W / 2, 34, 38, 60, 0.62, 'chrome', 'pink', { shadow: true });
+        } else if (tabName === 'receipt') {
+          // IMG_3084 Diagonal sky-blue + butter-yellow 3D matte sphere
+          draw3DSphere(ctx, W / 2, 35, 22, 'blueYellow', true);
+        } else {
+          // IMG_3083 Sky-blue + mirror-chrome tilted hero capsule
+          draw3DCapsule(ctx, W / 2, 36, 30, 52, -0.92, 'blue', 'chrome', { shadow: true });
+        }
+        return cv;
+      }
+
+      // ======================================================
+      // 6. REAL MOLLA DATA & HIGH-RES PNG RENDERERS
+      // ======================================================
+      const SCENE_PAIRS = {
+        crt_dinner:        { label: '저녁 식탁',      cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',         animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg' },
+        glass_marble:      { label: '유리구슬',       cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',       animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg' },
+        kitchen_talk:      { label: '부엌의 대화',    cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',       animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg' },
+        ajar_door:         { label: '닫히는 문',      cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg' },
+        winter_seawall:    { label: '겨울 방파제',    cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',     animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg' },
+        train_umbrella:    { label: '비 오는 기차',   cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',     animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg' },
+        cassette_rewind:   { label: '카세트 되감기',  cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',    animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg' },
+        cat_curtain:       { label: '커튼 옆 고양이', cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',     animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg' },
+        rooftop_laundry:   { label: '옥상 빨래',      cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',    animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg' },
+        stairway_cushions: { label: '계단의 오후',    cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',  animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg' },
+        after_school_gym:  { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
+        rain_station_keep: { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' }
+      };
+      const mkQ = (id, num, cat, mood, defaultStyle, pairKey, text) => {
+        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.winter_seawall;
+        return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, text };
+      };
+      const QUOTES = [
+        mkQ('o01', '01', '일·돈', 'witty', 'cinema', 'crt_dinner', '돈 아끼려다 시간 다 버리는 중 아니야?\n계산기 다시 두드려봐.'),
+        mkQ('o02', '02', '일·돈', 'witty', 'anime', 'rooftop_laundry', '완벽하게 준비된 날은 안 와.\n칠십 퍼센트 됐으면 그냥 던져봐.'),
+        mkQ('o03', '03', '일·돈', 'witty', 'cinema', 'stairway_cushions', '지금 고민하는 그 선택,\n안 하면 반년 뒤에 꼭 생각나거든.'),
+        mkQ('o04', '04', '일·돈', 'deep', 'cinema', 'after_school_gym', '우리가 두려워하는 것은 실패가 아니라,\n끝내 해보지 못한 채 남는 여백이다.'),
+        mkQ('o05', '05', '일·돈', 'deep', 'anime', 'winter_seawall', '속도가 방향을 대신해 주지는 않는다.\n잠시 멈춰 서야 비로소 보이는 길이 있다.'),
+        mkQ('o06', '06', '인간관계', 'witty', 'cinema', 'kitchen_talk', '굳이 설명해야 이해하는 사이면,\n원래 거기까지인 거지.'),
+        mkQ('o07', '07', '인간관계', 'witty', 'anime', 'kitchen_talk', '모두에게 좋은 사람 되려다\n너만 제일 만만한 사람 되고 있진 않아?'),
+        mkQ('o08', '08', '인간관계', 'witty', 'cinema', 'ajar_door', '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있잖아.'),
+        mkQ('o09', '09', '인간관계', 'deep', 'cinema', 'winter_seawall', '모든 인연은 각자의 계절을 지나간다.\n붙잡는다고 겨울이 봄이 되지는 않는다.'),
+        mkQ('o10', '10', '인간관계', 'deep', 'anime', 'rain_station_keep', '타인의 시선에 맞추어 나를 깎아내다 보면,\n결국 아무것도 남지 않는다.'),
+        mkQ('o11', '11', '연애·마음', 'witty', 'cinema', 'ajar_door', '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하면 티를 못 숨기거든.'),
+        mkQ('o12', '12', '연애·마음', 'witty', 'cinema', 'cassette_rewind', '추억 미화는 뇌가 만든 작은 거짓말이야.\n그때 너 꽤 힘들었잖아.'),
+        mkQ('o13', '13', '연애·마음', 'deep', 'anime', 'glass_marble', '성숙한 이성과 낭만적인 마음이 한 몸에 머무는 것,\n그것이 우리를 오래 흔드는 이유다.'),
+        mkQ('o14', '14', '연애·마음', 'deep', 'cinema', 'winter_seawall', '누군가를 깊이 이해한다는 것은,\n그의 침묵까지 함께 견뎌주는 일이다.'),
+        mkQ('o15', '15', '연애·마음', 'deep', 'anime', 'cassette_rewind', '붙잡고 있는 것이 그 사람인지,\n그 시절의 나인지 가만히 들여다볼 때가 있다.'),
+        mkQ('o16', '16', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain', '오늘 아무것도 안 한 게 아니라,\n내일을 위해 에너지를 몰래 아껴둔 거지.'),
+        mkQ('o17', '17', '멘탈·무기력', 'witty', 'anime', 'crt_dinner', '생각이 너무 많을 땐 답을 찾지 말고,\n일단 따뜻한 거부터 먹어.'),
+        mkQ('o18', '18', '멘탈·무기력', 'deep', 'cinema', 'train_umbrella', '인생은 결국 마음의 상태다.\n같은 풍경도 오늘의 온도에 따라 다르게 읽힌다.'),
+        mkQ('o19', '19', '멘탈·무기력', 'deep', 'anime', 'stairway_cushions', '네가 지금 지친 것은 부족해서가 아니라,\n너무 오래 혼자 애써왔기 때문이다.'),
+        mkQ('o20', '20', '멘탈·무기력', 'deep', 'anime', 'train_umbrella', '어둠이 깊어야 비로소 선명해지는 빛도 있다.\n지금의 밤을 너무 미워하지 말 것.'),
+        mkQ('o21', '21', '아무거나', 'witty', 'cinema', 'rooftop_laundry', '고민이 길어지면 결국\n제일 하기 싫은 선택을 하게 되더라.'),
+        mkQ('o22', '22', '아무거나', 'witty', 'anime', 'cat_curtain', '지금 머릿속 시뮬레이션의 대부분은 실제로 안 일어나.\n어깨 힘 좀 빼.'),
+        mkQ('o23', '23', '아무거나', 'deep', 'anime', 'cat_curtain', '답은 늘 바깥이 아니라,\n이미 네가 알고 있으면서도 외면한 쪽에 있다.'),
+        mkQ('o24', '24', '아무거나', 'deep', 'cinema', 'glass_marble', '대충 흘러가는 것처럼 보여도,\n시간은 결국 제자리를 찾아간다.')
+      ];
+
+      const RX_PRESCRIPTIONS = {
+        pace:    [['마음 환기 산책', '10 MIN'], ['비교 탭 모두 닫기', '1 EA'], ['내 속도 유지 필터', 'MAX']],
+        claim:   [['내 몫 먼저 챙기기', '1 EA'], ['애매한 부탁 정중히 거절', '1 EA'], ['단 음식 소량 보급', '2 EA']],
+        express: [['좋아하는 것 하나 꺼내기', '1 EA'], ['미뤄둔 말 짧게 전하기', '1 EA'], ['취향 필터 100% 개방', 'MAX']],
+        change:  [['익숙한 동선 반대로 걷기', '1 EA'], ['막힌 작업 방법 바꾸기', '15 MIN'], ['고정관념 리셋 스위치', 'ON']],
+        ground:  [['눈앞의 작은 일 1개 착수', '10 MIN'], ['책상·가방 한 구석 정리', '1 EA'], ['불안 차단 필터', 'MAX']],
+        finish:  [['열어둔 일 하나 마침표', '1 EA'], ['미완성 탭 3개 닫기', '3 EA'], ['마무리 집중 타이머', '25 MIN']],
+        help:    [['혼자 끙끙 금지 모드', 'ON'], ['믿는 사람에게 안부 1통', '1 EA'], ['어깨 힘 빼고 심호흡', '3 EA']],
+        review:  [['보내기 전 한 번 더 읽기', '1 EA'], ['오늘 일정 3줄 재점검', '5 MIN'], ['서두름 방지 브레이크', 'ON']]
+      };
+
+      const STICKER_SAMPLES = [
+        { id: 'stk-smile', title: 'PEELING SMILEY', sub: '다이컷 비닐 스티커 · SAMPLE 01', bg: '#E6F2FD', accent: '#9CC4E8', desc: '오른쪽 모서리가 살짝 말린 시그니처 스마일 스티커. 노트북이나 폰 케이스 뒤에 붙이는 무드.' },
+        { id: 'stk-star',  title: 'LILAC 4-POINT STAR', sub: '다이컷 비닐 스티커 · SAMPLE 02', bg: '#F4EBF9', accent: '#DAB2E6', desc: '크레용 질감의 연보라 네모별 오브제 스티커. 1호기 oracle 무드를 담은 샘플 에디션.' },
+        { id: 'stk-rx',    title: 'MINI THERMAL RX', sub: '다이컷 비닐 스티커 · SAMPLE 03', bg: '#FDF8DE', accent: '#EAD76B', desc: '지그재그 절취선이 들어간 손그림 영수증 스티커. 오늘의 작은 처방을 기록하는 부적.' },
+        { id: 'stk-pill',  title: 'CERAMIC SILVER PILL', sub: '다이컷 비닐 스티커 · SAMPLE 04', bg: '#F2F4F7', accent: '#9DA4B0', desc: '무광 화이트 세라믹 바디에 실버 링을 두른 MOLLA 캡슐 오브제 스티커.' }
+      ];
+
+      const STYLE_LIST = [
+        { key: 'cinema', label: '90s 영화', defaultRatio: '16:9' },
+        { key: 'anime', label: '셀 애니', defaultRatio: '4:3' },
+        { key: 'snap', label: '필름 스냅', defaultRatio: '3:4' },
+        { key: 'obsidian', label: '딥 블랙', defaultRatio: '9:16' },
+        { key: 'receipt', label: '영수증', defaultRatio: '3:4' }
+      ];
+      const RATIO_DIMS = { '16:9': { w: 1600, h: 900 }, '4:3': { w: 1200, h: 900 }, '3:4': { w: 1080, h: 1440 }, '9:16': { w: 1080, h: 1920 } };
+      const CITIES = [
+        { label: '서울', val: '37.5665,126.978' }, { label: '부산', val: '35.1796,129.0756' },
+        { label: '대구', val: '35.8714,128.6014' }, { label: '인천', val: '37.4563,126.7052' },
+        { label: '광주', val: '35.1595,126.8526' }, { label: '대전', val: '36.3504,127.3845' },
+        { label: '제주', val: '33.4996,126.5312' }
+      ];
+
+      const offscreen = $('offscreenCanvas');
+      const imgCache = new Map();
+      let grainCache = null, fontsChecked = false, activeBlob = null, activeBlobUrl = null;
+
+      function loadImg(src) {
+        if (!src) return Promise.resolve(null);
+        if (imgCache.has(src)) return imgCache.get(src);
+        const p = new Promise((res) => {
+          const im = new Image();
+          if (window.location.protocol.startsWith('http')) im.crossOrigin = 'anonymous';
+          im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+        });
+        imgCache.set(src, p);
+        return p;
+      }
+      async function ensureFontsOnce() {
+        if (fontsChecked) return;
+        fontsChecked = true;
+        if (document.fonts && document.fonts.ready) {
+          try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]); } catch (e) {}
+        }
+      }
+      function drawCover(ctx, img, dx, dy, dw, dh) {
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        const ir = iw / ih, dr = dw / dh;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (ir > dr) { sw = ih * dr; sx = (iw - sw) * 0.5; }
+        else { sh = iw / dr; sy = (ih - sh) * 0.5; }
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+      function drawGrain(ctx, w, h, alpha = 0.04) {
+        if (!grainCache) {
+          const gcv = document.createElement('canvas'); gcv.width = 200; gcv.height = 200;
+          const gctx = gcv.getContext('2d'); const imd = gctx.createImageData(200, 200); const d = imd.data;
+          let s = 19950924; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+          for (let i = 0; i < d.length; i += 4) {
+            const g = (rnd() + rnd() + rnd()) / 3, v = g > 0.5 ? 255 : 0;
+            d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = Math.floor(Math.abs(g - 0.5) * 2 * 255);
+          }
+          gctx.putImageData(imd, 0, 0); grainCache = gcv;
+        }
+        ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = ctx.createPattern(grainCache, 'repeat'); ctx.fillRect(0, 0, w, h); ctx.restore();
+      }
+      function wrapText(ctx, text, maxW) {
+        const lines = [];
+        for (const para of String(text || '').split('\n')) {
+          if (ctx.measureText(para).width <= maxW) { lines.push(para); continue; }
+          let cur = '';
+          for (const w of para.split(' ')) {
+            const test = cur ? `${cur} ${w}` : w;
+            if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+          }
+          if (cur) lines.push(cur);
+        }
+        return lines;
+      }
+      async function shareOrDownload(blob, filename) {
+        if (!blob) return;
+        try {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'MOLLA.' });
+            return;
+          }
+        } catch (e) { if (e && e.name === 'AbortError') return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.download = filename; a.href = url;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('고화질 PNG 저장 완료!');
+      }
+
+      async function renderOracle1Blob(prize) {
+        await ensureFontsOnce();
+        const q = QUOTES.find((x) => x.id === prize.quoteId) || QUOTES[0];
+        const styleKey = prize.style || 'cinema';
+        const stObj = STYLE_LIST.find((s) => s.key === styleKey) || STYLE_LIST[0];
+        const ratioKey = styleKey === 'receipt' ? '3:4' : (prize.ratio || stObj.defaultRatio);
+        const { w, h } = RATIO_DIMS[ratioKey] || RATIO_DIMS['3:4'];
+        offscreen.width = w; offscreen.height = h;
+        const ctx = offscreen.getContext('2d'); ctx.clearRect(0, 0, w, h);
+        const serif = '"Gowun Batang", Georgia, serif';
+        const sans = '"Pretendard Variable", "Inter", -apple-system, sans-serif';
+        const mono = '"JetBrains Mono", "IBM Plex Mono", monospace';
+        const isTall = h > w;
+        const nickTag = prize.nickname ? `FOR. ${prize.nickname}` : '';
+
+        if (styleKey === 'obsidian') {
+          ctx.fillStyle = '#09090B'; ctx.fillRect(0, 0, w, h);
+          drawGrain(ctx, w, h, 0.05);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.5; ctx.strokeRect(42, 42, w - 84, h - 84);
+          const mx = isTall ? 118 : 150, fs = isTall ? 44 : 42, lh = Math.round(fs * 1.76);
+          ctx.fillStyle = 'rgba(246,247,249,0.94)'; ctx.font = `400 ${fs}px ${serif}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          const lines = wrapText(ctx, q.text, w - mx * 2);
+          let y = Math.round(h * 0.45 - (lines.length * lh) / 2);
+          lines.forEach((l) => { ctx.fillText(l, mx, y); y += lh; });
+          ctx.fillStyle = 'rgba(246,247,249,0.42)'; ctx.font = `400 21px ${mono}`;
+          ctx.fillText(nickTag ? `— ${nickTag} · NO.${q.num} · ${prize.dateStr}` : `— MOLLA. ORACLE NO.${q.num} · ${prize.dateStr}`, mx, y + 48);
+        } else if (styleKey === 'receipt') {
+          ctx.fillStyle = '#E5E8EE'; ctx.fillRect(0, 0, w, h);
+          const px = 86, py = 78, pw = w - 172, ph = h - 156, teeth = 28, tw = pw / teeth;
+          ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.10)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 12; ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.moveTo(px, py + 12);
+          for (let i = 0; i < teeth; i++) { ctx.lineTo(px + i * tw + tw * 0.5, py); ctx.lineTo(px + (i + 1) * tw, py + 12); }
+          ctx.lineTo(px + pw, py + ph - 12);
+          for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
+          ctx.closePath(); ctx.fill(); ctx.restore();
+          const left = px + 68, right = px + pw - 68, innerW = right - left;
+          ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `600 32px ${mono}`; ctx.fillText('MOLLA. ORACLE', left, py + 108);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `400 22px ${mono}`; ctx.fillText(prize.dateStr, right, py + 106);
+          ctx.strokeStyle = '#D0D4DC'; ctx.lineWidth = 2; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(left, py + 148); ctx.lineTo(right, py + 148); ctx.stroke(); ctx.setLineDash([]);
+          let cy = py + 240;
+          ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = q.mood === 'deep' ? `400 42px ${serif}` : `600 40px ${sans}`;
+          wrapText(ctx, q.text, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 68; });
+        } else {
+          const isCinema = styleKey === 'cinema', isAnime = styleKey === 'anime', isSnap = styleKey === 'snap';
+          const src = isAnime ? q.animeImg : (isSnap ? (q.defaultStyle === 'anime' ? q.animeImg : q.cinemaImg) : q.cinemaImg);
+          const bgImg = await loadImg(src);
+          if (bgImg) drawCover(ctx, bgImg, 0, 0, w, h);
+          else { ctx.fillStyle = '#1C2028'; ctx.fillRect(0, 0, w, h); }
+          const ss = h * 0.54;
+          const scrim = ctx.createLinearGradient(0, ss, 0, h);
+          scrim.addColorStop(0, 'rgba(10,12,16,0)'); scrim.addColorStop(0.55, 'rgba(10,12,16,0.34)'); scrim.addColorStop(1, 'rgba(10,12,16,0.68)');
+          ctx.fillStyle = scrim; ctx.fillRect(0, ss, w, h - ss);
+          drawGrain(ctx, w, h, 0.05);
+          const fs = isCinema ? (isTall ? 40 : 44) : (isTall ? 38 : 39), lh = Math.round(fs * 1.46);
+          ctx.font = isCinema ? `500 ${fs}px ${sans}` : `400 ${fs}px ${serif}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+          const lines = wrapText(ctx, q.text, w * 0.8), bp = isTall ? 186 : 72;
+          let y = h - bp - (lines.length - 1) * lh;
+          lines.forEach((l) => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 8; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(10,12,16,0.78)'; ctx.strokeText(l, w / 2, y); ctx.fillStyle = '#F9FAFC'; ctx.fillText(l, w / 2, y); ctx.restore(); y += lh; });
+        }
+        return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
+      }
+
+      async function renderDailyReceiptBlob(receipt, nickname = '') {
+        await ensureFontsOnce();
+        const w = 1080, h = 1720; offscreen.width = w; offscreen.height = h;
+        const ctx = offscreen.getContext('2d');
+        const sans = '"Pretendard Variable", "Inter", -apple-system, sans-serif';
+        const serif = '"Gowun Batang", Georgia, serif';
+        const mono = '"JetBrains Mono", "IBM Plex Mono", monospace';
+
+        ctx.fillStyle = '#E8EBF0'; ctx.fillRect(0, 0, w, h);
+        const px = 80, py = 66, pw = w - 160, ph = h - 132, teeth = 28, tw = pw / teeth;
+        ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.11)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14; ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(px, py + 12);
+        for (let i = 0; i < teeth; i++) { ctx.lineTo(px + i * tw + tw * 0.5, py); ctx.lineTo(px + (i + 1) * tw, py + 12); }
+        ctx.lineTo(px + pw, py + ph - 12);
+        for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+        drawGrain(ctx, w, h, 0.02);
+
+        const left = px + 64, right = px + pw - 64, innerW = right - left;
+        const drawDash = (y) => {
+          ctx.save(); ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke(); ctx.restore();
+        };
+
+        ctx.fillStyle = '#141518'; ctx.textAlign = 'left'; ctx.font = `700 30px ${mono}`; ctx.fillText('DAILY RX', left, py + 94);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(String(receipt.day || '').replace(/-/g, '.'), right, py + 92);
+        drawDash(py + 126);
+
+        const artX = left, artY = py + 154, artW = innerW, artH = 540;
+        const artImg = (await loadImg(String(receipt.image || '').replace(/\.png$/i, '.jpg'))) || (await loadImg(receipt.image));
+        ctx.save(); ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.clip();
+        if (artImg) drawCover(ctx, artImg, artX, artY, artW, artH);
+        else { ctx.fillStyle = '#F5F6F8'; ctx.fillRect(artX, artY, artW, artH); }
+        ctx.restore();
+        ctx.strokeStyle = '#E4E7EE'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.stroke();
+
+        let cy = artY + artH + 30;
+        drawDash(cy); cy += 46;
+        const valX = left + 166;
+        const drawRow = (label, val, valColor = '#141518', isMonoVal = false) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#6C727F'; ctx.font = `500 23px ${mono}`; ctx.fillText(label, left, cy);
+          ctx.fillStyle = valColor; ctx.font = isMonoVal ? `700 25px ${mono}` : `700 25px ${sans}`; ctx.fillText(val, valX, cy);
+          cy += 42;
+        };
+        if (nickname) drawRow('NAME   :', nickname, '#141518', false);
+        drawRow('CHART  :', receipt.profileLabelKr || receipt.dayPillarKr || receipt.profileLabel || '', '#141518', false);
+        drawRow('THEME  :', receipt.title || '', '#141518', false);
+        drawRow('INDEX  :', `${receipt.fortuneScore || 88} / 100`, '#FF541C', true);
+
+        cy += 6; drawDash(cy); cy += 48;
+        const rxItems = RX_PRESCRIPTIONS[receipt.meaning] || RX_PRESCRIPTIONS.ground;
+        rxItems.forEach(([itemLabel, dosage]) => {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `500 26px ${sans}`; ctx.fillText(itemLabel, left, cy);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 24px ${mono}`; ctx.fillText(dosage, right, cy);
+          cy += 48;
+        });
+
+        cy += 6; drawDash(cy); cy += 48;
+        if (receipt.quickLine) {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `700 30px ${sans}`;
+          wrapText(ctx, `RX: “${receipt.quickLine}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 46; });
+          cy += 8;
+          ctx.fillStyle = '#374151'; ctx.font = `400 26px ${serif}`;
+          wrapText(ctx, receipt.footerLine || '', innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 42; });
+        } else {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `700 28px ${sans}`;
+          wrapText(ctx, `RX: “${receipt.footerLine || ''}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 46; });
+        }
+
+        const fy = py + ph - 178;
+        drawDash(fy);
+        ctx.fillStyle = '#141518';
+        let bx = left, seed = String(receipt.cardId || 'daily').split('').reduce((a, ch) => a + ch.charCodeAt(0) * 17, 11);
+        while (bx < left + 360) {
+          seed = (seed * 16807) % 2147483647;
+          const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3;
+          if (bx + bw <= left + 360) ctx.fillRect(bx, fy + 38, bw, 68);
+          bx += bw + gap;
+        }
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`;
+        ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, fy + 76);
+        ctx.fillText('MOLLA. · ₩300', right, fy + 106);
+
+        return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
+      }
+
+      // ======================================================
+      // 7. NAVIGATION & HOME WHEEL INTERACTION
+      // ======================================================
+      const TABS = ['oracle', 'receipt', 'stickers'];
+      let selectedHomeIdx = 0;
+
+      function updateHomeSelection(idx) {
+        selectedHomeIdx = ((idx % 3) + 3) % 3;
+        const target = TABS[selectedHomeIdx];
+        document.querySelectorAll('.home-doodle-btn').forEach((btn) => {
+          btn.classList.toggle('is-selected', btn.dataset.homeItem === target);
+        });
+      }
+
+      function updateWhisperBar() {
+        const lbl = $('whisperLabel');
+        const btn = $('btnWhisperConfig');
+        if (!lbl || !btn) return;
+        if (activeTab === 'oracle') {
+          btn.classList.remove('hidden');
+          const priceTxt = !state.g1FreeUsed ? '첫 1회 무료' : '₩300';
+          lbl.textContent = `${state.g1Category} · ${priceTxt}`;
+        } else if (activeTab === 'receipt') {
+          btn.classList.remove('hidden');
+          const cityObj = CITIES.find((c) => c.val === state.g2City) || CITIES[0];
+          const tStr = state.g2UnknownTime ? '시각모름' : state.g2BirthTime;
+          const priceTxt = !state.g2FreeUsed ? '무료' : '₩300';
+          lbl.textContent = `${state.g2BirthDate.replace(/-/g, '.')} · ${tStr} · ${cityObj.label} · ${priceTxt}`;
+        } else {
+          btn.classList.add('hidden');
+        }
+      }
+
+      let droppedPrize = null;
+      function resetGachaStage() {
+        droppedPrize = null;
+        dialAngle = 0;
+        lastNotch = 0;
+        tubeJostle = 0;
+        wireScroll = 0;
+        $('chromeDialCanvas').style.transform = 'rotate(0deg)';
+        $('dropZone').innerHTML = '';
+        $('dialHudWhisper').classList.remove('visible');
+        updateWhisperBar();
+        drawDispenser();
+      }
+
+      function enterGacha(tabName) {
+        activeTab = tabName || TABS[selectedHomeIdx];
+        document.querySelectorAll('.doodle-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
+        resetGachaStage();
+        $('screenHome').classList.add('hidden-screen');
+        $('screenGacha').classList.remove('hidden-screen');
+        ASMR.softTick();
+      }
+
+      function returnHome() {
+        $('screenGacha').classList.add('hidden-screen');
+        $('screenHome').classList.remove('hidden-screen');
+        ASMR.softTick();
+      }
+
+      document.querySelectorAll('.home-doodle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.homeItem;
+          updateHomeSelection(TABS.indexOf(t));
+          enterGacha(t);
+        });
+      });
+
+      $('homeCenterKnob').addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterGacha(TABS[selectedHomeIdx]);
+      });
+
+      $('btnBackHome').addEventListener('click', returnHome);
+
+      document.querySelectorAll('.doodle-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.doodle-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeTab = btn.dataset.tab;
+          ASMR.ratchet(3);
+          resetGachaStage();
+        });
+      });
+
+      function getPointerAngle(el, e) {
+        const r = el.getBoundingClientRect();
+        return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * (180 / Math.PI);
+      }
+
+      // Home giant white-silver wheel drag
+      const homeWheelWrap = $('homeWheelWrap');
+      let hwDrag = false, hwAngle = 0, hwLast = 0, hwAccum = 0;
+      homeWheelWrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#homeCenterKnob')) return;
+        hwDrag = true;
+        homeWheelWrap.setPointerCapture(e.pointerId);
+        hwLast = getPointerAngle(homeWheelWrap, e);
+      });
+      homeWheelWrap.addEventListener('pointermove', (e) => {
+        if (!hwDrag) return;
+        const curr = getPointerAngle(homeWheelWrap, e);
+        let df = curr - hwLast;
+        if (df < -180) df += 360;
+        if (df > 180) df -= 360;
+        hwAngle += df;
+        hwAccum += df;
+        $('homeWheelCanvas').style.transform = `rotate(${hwAngle}deg)`;
+        if (Math.abs(hwAccum) >= 32) {
+          const dir = hwAccum > 0 ? 1 : -1;
+          hwAccum = 0;
+          updateHomeSelection(selectedHomeIdx + dir);
+          ASMR.softTick();
+        }
+        hwLast = curr;
+      });
+      homeWheelWrap.addEventListener('pointerup', () => { hwDrag = false; });
+      homeWheelWrap.addEventListener('pointercancel', () => { hwDrag = false; });
+
+      // ======================================================
+      // 8. CHROME GEAR DIAL PHYSICS & PRIZE GENERATION
+      // ======================================================
+      const chromeDialWrap = $('chromeDialWrap');
+      let lastNotch = 0, isDragging = false, movedDrag = false, autoSpinning = false, lastPtrA = 0;
+
+      function isCurrentFree() {
+        if (activeTab === 'oracle') return !state.g1FreeUsed;
+        if (activeTab === 'receipt') return !state.g2FreeUsed;
+        return true; // stickers sample is free!
+      }
+
+      function canSpinNow() {
+        if (isCurrentFree() || state.balance >= 300) return true;
+        showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.');
+        openModal('chargeSheet');
+        return false;
+      }
+
+      async function generatePrizeForTab(tabName, isFree) {
+        const d = new Date();
+        const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+        const serial = 'ML-' + Math.floor(100000 + Math.random() * 899999);
+
+        if (tabName === 'oracle') {
+          const seen = new Set(state.g1SeenIds);
+          const pool = state.g1Category === '아무거나' ? QUOTES : QUOTES.filter((q) => q.cat === state.g1Category);
+          const unseen = pool.filter((q) => !seen.has(q.id));
+          const q = (unseen.length ? unseen : pool)[Math.floor(Math.random() * (unseen.length ? unseen.length : pool.length))];
+          if (!state.g1SeenIds.includes(q.id)) state.g1SeenIds.push(q.id);
+          const ds = q.defaultStyle || 'cinema', dso = STYLE_LIST.find((s) => s.key === ds) || STYLE_LIST[0];
+          loadImg(q.cinemaImg); loadImg(q.animeImg);
+          return {
+            kind: 'oracle', unlocked: !isFree, serial, dateStr, quoteId: q.id, num: q.num, cat: q.cat,
+            style: ds, ratio: dso.defaultRatio, nickname: state.g1Nickname.trim(), question: state.g1Question.trim(),
+            title: `NO.${q.num} ${q.text.split('\n')[0]}`
+          };
+        }
+
+        if (tabName === 'receipt') {
+          let eng = window.__MOLLA_G2__;
+          if (!eng) { eng = await import('./js/gacha2-engine.bundle.js'); window.__MOLLA_G2__ = eng; }
+          const [lat, lng] = String(state.g2City).split(',').map(Number);
+          const bt = state.g2UnknownTime ? undefined : (state.g2BirthTime || undefined);
+          const rc = eng.issueReceipt({
+            birthDate: state.g2BirthDate || '1997-08-22',
+            birthTime: bt,
+            birthUtcOffsetMinutes: 540,
+            correctionMinutes: -30,
+            location: bt ? { latitude: lat, longitude: lng } : undefined
+          }, { day: getTodayKstIso() });
+          loadImg(String(rc.image || '').replace(/\.png$/i, '.jpg'));
+          return {
+            kind: 'receipt', unlocked: !isFree, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || '').replace(/-/g, '.'), receipt: rc,
+            nickname: state.g2Nickname.trim(),
+            title: `${rc.title} (${rc.profileLabelKr || rc.dayPillarKr || ''})`
+          };
+        }
+
+        const stk = STICKER_SAMPLES[Math.floor(Math.random() * STICKER_SAMPLES.length)];
+        return { kind: 'stickers', unlocked: true, serial, dateStr, sticker: stk, title: stk.title };
+      }
+
+      function updateChromeDial(deg) {
+        $('chromeDialCanvas').style.transform = `rotate(${deg}deg)`;
+        const pct = Math.min(100, Math.round((deg / 360) * 100));
+        $('dialHudWhisper').textContent = `${pct}%`;
+        $('dialHudWhisper').classList.toggle('visible', deg > 4 && deg < 360);
+
+        if (activeTab === 'stickers') {
+          wireScroll = (deg / 360) * 0.22;
+        }
+        const notch = Math.floor(deg / 30);
+        if (notch > lastNotch) {
+          lastNotch = notch;
+          ASMR.ratchet(notch);
+          if (notch % 2 === 0) ASMR.rattle();
+          if (activeTab === 'receipt') {
+            tubeJostle = 1;
+            setTimeout(() => { tubeJostle = 0; drawDispenser(); }, 120);
+          }
+        }
+        drawDispenser();
+        if (deg >= 360) dispenseCapsuleNow();
+      }
+
+      async function dispenseCapsuleNow() {
+        autoSpinning = false;
+        isDragging = false;
+        $('dialHudWhisper').classList.remove('visible');
+
+        const isFree = isCurrentFree();
+        if (!isFree && state.balance < 300) { resetGachaStage(); openModal('chargeSheet'); return; }
+
+        let prize;
+        try { prize = await generatePrizeForTab(activeTab, isFree); }
+        catch (err) { showToast(err?.message || '잠시 후 다시 시도해 주세요.'); resetGachaStage(); return; }
+
+        if (activeTab === 'oracle') {
+          if (isFree) state.g1FreeUsed = true; else state.balance -= 300;
+        } else if (activeTab === 'receipt') {
+          if (isFree) state.g2FreeUsed = true; else state.balance -= 300;
+        }
+        syncBadges();
+        ASMR.chuteDrop();
+        droppedPrize = { tab: activeTab, prize };
+
+        const dropZone = $('dropZone');
+        dropZone.innerHTML = '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'btnOpenDropped';
+        btn.className = 'drop-capsule-btn';
+        btn.appendChild(createDroppedCanvas(activeTab));
+        const lbl = document.createElement('span');
+        lbl.className = 'tap-open-txt';
+        lbl.textContent = 'tap to open ↗';
+        btn.appendChild(lbl);
+        btn.addEventListener('click', () => startHatchSequence(droppedPrize));
+        dropZone.appendChild(btn);
+
+        setTimeout(() => {
+          dialAngle = 0; lastNotch = 0;
+          $('chromeDialCanvas').style.transform = 'rotate(0deg)';
+        }, 360);
+      }
+
+      chromeDialWrap.addEventListener('pointerdown', (e) => {
+        if (autoSpinning) return;
+        if (droppedPrize) { startHatchSequence(droppedPrize); return; }
+        if (!canSpinNow()) return;
+        isDragging = true;
+        movedDrag = false;
+        chromeDialWrap.setPointerCapture(e.pointerId);
+        lastPtrA = getPointerAngle(chromeDialWrap, e);
+      });
+      chromeDialWrap.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const curr = getPointerAngle(chromeDialWrap, e);
+        let df = curr - lastPtrA;
+        if (df < -180) df += 360;
+        if (df > 180) df -= 360;
+        if (Math.abs(df) > 1.2) {
+          movedDrag = true;
+          dialAngle = Math.min(360, dialAngle + Math.abs(df));
+          updateChromeDial(dialAngle);
+        }
+        lastPtrA = curr;
+      });
+      chromeDialWrap.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!movedDrag && dialAngle < 20) {
+          autoSpinning = true;
+          const step = () => {
+            if (!autoSpinning) return;
+            dialAngle = Math.min(360, dialAngle + 12);
+            updateChromeDial(dialAngle);
+            if (dialAngle < 360) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      });
+      chromeDialWrap.addEventListener('pointercancel', () => { isDragging = false; });
+
+      // ======================================================
+      // 9. HATCHING ANIMATION & STUDIO PRIZE REVEAL
+      // ======================================================
+      function fireParticles() {
+        const cv = $('particleCanvas'), ctx = cv.getContext('2d');
+        cv.width = window.innerWidth; cv.height = window.innerHeight;
+        const cx = cv.width / 2, cy = cv.height * 0.46;
+        const cols = ['#FFFFFF', '#FF541C', '#C9E5FA', '#FCF0A8', '#FAD2E1'];
+        const pts = Array.from({ length: 42 }, () => {
+          const a = Math.random() * Math.PI * 2, sp = 3.5 + Math.random() * 9.5;
+          return { x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, s: 3 + Math.random() * 4.5, life: 1, c: cols[Math.floor(Math.random() * cols.length)] };
+        });
+        const tick = () => {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          let alive = false;
+          pts.forEach((p) => {
+            p.x += p.vx; p.y += p.vy; p.vy += 0.16; p.life -= 0.024;
+            if (p.life > 0) { alive = true; ctx.globalAlpha = p.life; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); }
+          });
+          ctx.globalAlpha = 1;
+          if (alive) requestAnimationFrame(tick);
+        };
+        tick();
+      }
+
+      function createHatchHeroCanvas(tabName) {
+        const cv = document.createElement('canvas');
+        const DPR = Math.min(window.devicePixelRatio || 2, 3);
+        const S = 160;
+        cv.width = S * DPR; cv.height = S * DPR;
+        cv.style.width = S + 'px'; cv.style.height = S + 'px';
+        const ctx = cv.getContext('2d');
+        ctx.scale(DPR, DPR);
+        if (tabName === 'oracle') draw3DCapsule(ctx, 80, 80, 74, 118, 0.15, 'chrome', 'pink', { shadow: false });
+        else if (tabName === 'receipt') draw3DSphere(ctx, 80, 80, 48, 'blueYellow', false);
+        else draw3DCapsule(ctx, 80, 80, 68, 112, -0.15, 'blue', 'chrome', { shadow: false });
+        return cv;
+      }
+
+      let isHatching = false;
+      function startHatchSequence(payload) {
+        if (isHatching || !payload) return;
+        isHatching = true;
+        const { tab, prize } = payload;
+        $('hatchTopLabel').textContent = tab === 'oracle' ? 'NO.01 · ORACLE // CAPSULE' : (tab === 'receipt' ? 'NO.02 · DAILY RX // CAPSULE' : 'NO.03 · STICKERS // SAMPLE');
+        const stage = $('hatchStage');
+        stage.innerHTML = '';
+
+        const wrap = document.createElement('div');
+        wrap.id = 'hatchHeroWrap';
+        wrap.className = 'anim-wobble-1';
+        wrap.style.cssText = 'position:relative;display:flex;align-items:center;justify-content:center;';
+        wrap.appendChild(createHatchHeroCanvas(tab));
+
+        const crackSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        crackSvg.id = 'hatchCrackSvg';
+        crackSvg.setAttribute('viewBox', '0 0 160 160');
+        crackSvg.style.cssText = 'position:absolute;inset:0;width:160px;height:160px;opacity:0;pointer-events:none;transition:opacity 0.2s ease;';
+        crackSvg.innerHTML = `
+          <path d="M80 28 L66 64 L96 84 L64 114 L84 138" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M80 28 L66 64 L96 84 L64 114 L84 138" stroke="#FF541C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        `;
+        wrap.appendChild(crackSvg);
+        stage.appendChild(wrap);
+
+        const caption = document.createElement('div');
+        caption.className = 'mono';
+        caption.style.cssText = 'font-size:10.5px;color:rgba(255,255,255,0.72);letter-spacing:0.16em;margin-top:18px;';
+        caption.textContent = 'OPENING CAPSULE...';
+        stage.appendChild(caption);
+
+        $('hatchOverlay').classList.add('open');
+        ASMR.eggWobble();
+
+        setTimeout(() => {
+          wrap.classList.remove('anim-wobble-1');
+          wrap.classList.add('anim-shake-2');
+          crackSvg.style.opacity = '1';
+          ASMR.eggCrack();
+        }, 680);
+
+        setTimeout(() => {
+          $('hatchFlash').classList.add('flash');
+          ASMR.chime();
+          fireParticles();
+          state.shelf.unshift(prize);
+          if (state.shelf.length > 30) state.shelf.pop();
+          syncBadges();
+          setTimeout(() => {
+            $('hatchFlash').classList.remove('flash');
+            isHatching = false;
+            renderPrizeReveal(prize);
+          }, 190);
+        }, 1420);
+      }
+
+      async function renderPrizeReveal(prize) {
+        if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+        activeBlob = null;
+        const stage = $('hatchStage');
+
+        // 1) ORACLE
+        if (prize.kind === 'oracle') {
+          const q = QUOTES.find((x) => x.id === prize.quoteId) || QUOTES[0];
+          if (!prize.unlocked) {
+            stage.innerHTML = `
+              <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;">
+                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:10px;">첫 1회 무료 맛보기 · NO.${q.num}</span>
+                <div style="width:100%;background:#111216;border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:30px 24px;text-align:center;color:#F6F7F9;box-shadow:0 24px 50px rgba(0,0,0,0.4);">
+                  <div class="mono" style="font-size:10px;color:rgba(255,255,255,0.45);letter-spacing:0.14em;margin-bottom:18px;">MOLLA · ONE-LINE ORACLE</div>
+                  <p class="serif" style="margin:0;font-size:17.5px;line-height:1.85;word-break:keep-all;">${q.text.replace(/\n/g, '<br/>')}</p>
+                  ${prize.question ? `<p style="margin:14px 0 0;font-size:11.5px;color:rgba(255,255,255,0.48);">Q. ${prize.question}</p>` : ''}
+                  <div class="mono" style="font-size:9.5px;color:rgba(255,255,255,0.36);margin-top:20px;">${prize.serial}</div>
+                </div>
+                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+                  <button id="btnUnlockOracle" type="button" class="cta-dark" style="width:100%;">₩300으로 90s 영화·애니 카드 인화</button>
+                  <button id="btnRetryGacha" type="button" class="cta-ghost" style="width:100%;">닫고 다시 돌리기</button>
+                </div>
+              </div>`;
+            $('btnUnlockOracle').addEventListener('click', () => {
+              if (state.balance < 300) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
+              state.balance -= 300; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast('₩300 결제 완료 · 카드 스튜디오가 열렸어요!'); renderPrizeReveal(prize);
+            });
+            $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+            return;
+          }
+
+          stage.innerHTML = `
+            <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <div style="width:100%;border-radius:18px;background:#16181F;padding:10px;display:flex;align-items:center;justify-content:center;min-height:210px;box-shadow:0 22px 44px rgba(0,0,0,0.4);">
+                <span id="oracleImgLoader" class="mono" style="font-size:10.5px;color:rgba(255,255,255,0.5);">DEVELOPING FILM...</span>
+                <img id="oracleCardImg" alt="한줄점괘 카드" class="hidden" style="max-width:100%;max-height:46dvh;border-radius:10px;" />
+              </div>
+              <div style="width:100%;background:#FFFFFF;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                <div class="opt-grid-5">
+                  ${STYLE_LIST.map((s) => `<button type="button" data-st="${s.key}" class="opt-btn ${prize.style === s.key ? 'active' : ''}">${s.label}</button>`).join('')}
+                </div>
+                <div class="opt-grid-4">
+                  ${['16:9', '4:3', '3:4', '9:16'].map((r) => `<button type="button" data-rt="${r}" class="opt-btn ${prize.ratio === r ? 'active' : ''}" ${prize.style === 'receipt' && r !== '3:4' ? 'disabled' : ''}>${r}</button>`).join('')}
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;width:100%;">
+                <button id="btnSaveOracle" type="button" class="cta-dark" style="flex:1;">고화질 PNG 저장</button>
+                <button id="btnRetryGacha" type="button" class="cta-ghost">다시 뽑기</button>
+              </div>
+            </div>`;
+
+          async function paintOracle() {
+            const blob = await renderOracle1Blob(prize);
+            if (!blob || !$('oracleCardImg')) return;
+            if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+            activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob);
+            const img = $('oracleCardImg');
+            img.onload = () => {
+              if ($('oracleImgLoader')) $('oracleImgLoader').classList.add('hidden');
+              img.classList.remove('hidden');
+            };
+            img.src = activeBlobUrl;
+          }
+          paintOracle();
+          stage.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
+            prize.style = b.dataset.st;
+            const st = STYLE_LIST.find((x) => x.key === prize.style);
+            prize.ratio = st ? st.defaultRatio : '3:4';
+            ASMR.softTick(); renderPrizeReveal(prize);
+          }));
+          stage.querySelectorAll('[data-rt]').forEach((b) => b.addEventListener('click', () => {
+            prize.ratio = b.dataset.rt;
+            ASMR.softTick(); renderPrizeReveal(prize);
+          }));
+          $('btnSaveOracle').addEventListener('click', () => shareOrDownload(activeBlob, `molla-oracle-no${q.num}-${prize.style}.png`));
+          $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+          return;
+        }
+
+        // 2) RECEIPT (DAILY RX)
+        if (prize.kind === 'receipt') {
+          const rc = prize.receipt;
+          const dateFmt = String(rc.day || '').replace(/-/g, '.');
+          const chartStr = rc.profileLabelKr || rc.dayPillarKr || rc.profileLabel || '';
+          const scoreStr = `${rc.fortuneScore || 88} / 100`;
+          const rxItems = RX_PRESCRIPTIONS[rc.meaning] || RX_PRESCRIPTIONS.ground;
+          const nickStr = prize.nickname || '';
+
+          if (!prize.unlocked) {
+            stage.innerHTML = `
+              <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;">
+                <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:10px;">첫 1회 무료 맛보기 · DAILY RX</span>
+                <div style="width:100%;border-radius:20px;background:#FFFFFF;color:var(--ink);padding:20px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                  <div class="mono" style="display:flex;justify-content:space-between;padding-bottom:10px;border-bottom:1px dashed #D5D9E2;">
+                    <span style="font-size:12px;font-weight:700;">DAILY RX</span>
+                    <span style="font-size:11px;color:var(--muted);">${dateFmt}</span>
+                  </div>
+                  <div class="mono" style="padding:10px 0;border-bottom:1px dashed #D5D9E2;display:flex;flex-direction:column;gap:5px;font-size:11.5px;">
+                    ${nickStr ? `<div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">NAME  :</span><b style="font-family:var(--font-sans);">${nickStr}</b></div>` : ''}
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">CHART :</span><b style="font-family:var(--font-sans);">${chartStr}</b></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">THEME :</span><b style="font-family:var(--font-sans);">${rc.title}</b></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:60px;">INDEX :</span><b style="color:var(--signal);">${scoreStr}</b></div>
+                  </div>
+                  <div style="padding:10px 0;border-bottom:1px dashed #D5D9E2;display:flex;flex-direction:column;gap:6px;font-size:12.5px;">
+                    ${rxItems.map(([l, q]) => `<div style="display:flex;justify-content:space-between;"><span>${l}</span><span class="mono" style="font-size:11px;color:var(--muted);">${q}</span></div>`).join('')}
+                  </div>
+                  <div style="padding-top:11px;">
+                    <p style="margin:0 0 6px;font-size:14px;font-weight:700;line-height:1.45;">RX: “${rc.quickLine || rc.footerLine}”</p>
+                    ${rc.quickLine ? `<p class="serif" style="margin:0;font-size:12.5px;line-height:1.65;color:#374151;">${rc.footerLine}</p>` : ''}
+                  </div>
+                </div>
+                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+                  <button id="btnUnlockRx" type="button" class="cta-dark" style="width:100%;">₩300으로 일러스트 처방전 PNG 받기</button>
+                  <button id="btnRetryGacha" type="button" class="cta-ghost" style="width:100%;">닫고 다시 돌리기</button>
+                </div>
+              </div>`;
+            $('btnUnlockRx').addEventListener('click', () => {
+              if (state.balance < 300) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
+              state.balance -= 300; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast('₩300 결제 완료 · 일러스트 처방전을 인화했어요!'); renderPrizeReveal(prize);
+            });
+            $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+            return;
+          }
+
+          stage.innerHTML = `
+            <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <span class="mono" style="padding:5px 12px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:10px;">DAILY RX · ${chartStr}</span>
+              <div style="width:100%;max-width:328px;border-radius:20px;background:#E8EBF0;padding:10px;display:flex;align-items:center;justify-content:center;min-height:280px;box-shadow:0 24px 50px rgba(0,0,0,0.34);">
+                <span id="rxLoader" class="mono" style="font-size:11px;color:#6C727F;letter-spacing:0.06em;">PRINTING DAILY RX...</span>
+                <img id="dailyReceiptImg" alt="오늘의 처방전" class="hidden" style="max-width:100%;max-height:60dvh;border-radius:12px;" />
+              </div>
+              <div style="display:flex;gap:8px;width:100%;">
+                <button id="btnSaveRx" type="button" class="cta-dark" style="flex:1;">고화질 PNG 저장</button>
+                <button id="btnRetryGacha" type="button" class="cta-ghost">다시 뽑기</button>
+              </div>
+            </div>`;
+          const blob = await renderDailyReceiptBlob(rc, nickStr);
+          if (blob && $('dailyReceiptImg')) {
+            activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob);
+            const img = $('dailyReceiptImg');
+            img.onload = () => {
+              if ($('rxLoader')) $('rxLoader').classList.add('hidden');
+              img.classList.remove('hidden');
+              img.classList.add('develop-in');
+            };
+            img.src = activeBlobUrl;
+          }
+          $('btnSaveRx').addEventListener('click', () => shareOrDownload(activeBlob, `molla-daily-rx-${rc.day}.png`));
+          $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+          return;
+        }
+
+        // 3) STICKERS SAMPLE
+        const stk = prize.sticker || STICKER_SAMPLES[0];
+        stage.innerHTML = `
+          <div class="develop-in" style="width:100%;background:#FFFFFF;border-radius:26px;padding:24px 22px;text-align:center;color:var(--ink);box-shadow:0 24px 50px rgba(0,0,0,0.34);">
+            <span class="mono" style="display:inline-block;padding:4px 11px;border-radius:999px;background:${stk.bg};font-size:9.5px;font-weight:700;letter-spacing:0.08em;">COMING SOON · SAMPLE</span>
+            <div id="stickerPreviewBox" style="margin:18px auto 14px;width:136px;height:136px;border-radius:28px;background:${stk.bg};display:flex;align-items:center;justify-content:center;"></div>
+            <div class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.08em;">${stk.title}</div>
+            <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.55;">${stk.desc}</p>
+            <button id="btnRetryGacha" type="button" class="cta-accent" style="width:100%;margin-top:18px;">보관함에 담고 다시 돌리기</button>
+          </div>`;
+
+        const box = $('stickerPreviewBox');
+        if (stk.id === 'stk-pill') {
+          // IMG_3092 iconic white matte capsule with silver waist band!
+          const cv = document.createElement('canvas');
+          cv.width = 220; cv.height = 220; cv.style.width = '110px'; cv.style.height = '110px';
+          const ctx = cv.getContext('2d'); ctx.scale(2, 2);
+          draw3DCapsule(ctx, 55, 55, 48, 76, 0.5, 'white', 'white', { shadow: true, silverBand: true });
+          box.appendChild(cv);
+        } else if (stk.id === 'stk-smile') {
+          box.innerHTML = `<svg width="78" height="78" viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="32" fill="#FFFFFF" stroke="#18191D" stroke-width="2.2"/><circle cx="30" cy="34" r="3" fill="#18191D"/><circle cx="50" cy="34" r="3" fill="#18191D"/><path d="M28 47 Q40 58 52 47" stroke="#18191D" stroke-width="2.2" stroke-linecap="round"/><path d="M58 14 C54 27, 58 31, 69 27" fill="#E6F2FD" stroke="#18191D" stroke-width="2" stroke-linejoin="round"/></svg>`;
+        } else if (stk.id === 'stk-star') {
+          box.innerHTML = `<svg width="82" height="82" viewBox="0 0 82 82" fill="none"><path d="M41 6 L49 33 L76 41 L49 49 L41 76 L33 49 L6 41 L33 33 Z" fill="#E3BBE9" stroke="#18191D" stroke-width="2" stroke-linejoin="round"/></svg>`;
+        } else {
+          box.innerHTML = `<svg width="68" height="80" viewBox="0 0 68 80" fill="none"><path d="M10 8 L58 8 L58 70 L50 63 L42 70 L34 63 L26 70 L18 63 L10 70 Z" fill="#FFFFFF" stroke="#18191D" stroke-width="2" stroke-linejoin="round"/><line x1="20" y1="24" x2="48" y2="24" stroke="#18191D" stroke-width="2" stroke-linecap="round"/><line x1="20" y1="36" x2="44" y2="36" stroke="#18191D" stroke-width="2" stroke-linecap="round"/><line x1="20" y1="48" x2="36" y2="48" stroke="#18191D" stroke-width="2" stroke-linecap="round"/></svg>`;
+        }
+        $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+      }
+
+      function closeHatchAndReset() {
+        if (isHatching) return;
+        $('hatchOverlay').classList.remove('open');
+        resetGachaStage();
+        ASMR.softTick();
+      }
+      $('btnHatchClose').addEventListener('click', closeHatchAndReset);
+
+      // ======================================================
+      // 10. MODALS: CONFIG SHEET, CHARGE SHEET, SHELF SHEET
+      // ======================================================
+      function openModal(id) { $(id).classList.add('open'); }
+      function closeModal(id) { $(id).classList.remove('open'); }
+
+      document.querySelectorAll('[data-close]').forEach((b) => {
+        b.addEventListener('click', () => closeModal(b.dataset.close));
+      });
+      document.querySelectorAll('.sheet-backdrop').forEach((bd) => {
+        bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); });
+      });
+
+      $('btnOpenCharge').addEventListener('click', () => {
+        ASMR.softTick();
+        syncBadges();
+        openModal('chargeSheet');
+      });
+      document.querySelectorAll('.charge-add-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const amt = Number(b.dataset.amt);
+          state.balance += amt;
+          syncBadges();
+          ASMR.chime();
+          showToast(`₩${amt.toLocaleString()} 충전 완료!`);
+          closeModal('chargeSheet');
+        });
+      });
+
+      function openShelf() {
+        const list = $('shelfList');
+        if (!state.shelf.length) {
+          list.innerHTML = '<div class="mono" style="text-align:center;font-size:11.5px;color:var(--muted);padding:34px 0;">아직 뽑은 오브제가 없어요.</div>';
+        } else {
+          list.innerHTML = state.shelf.map((it, idx) => {
+            const tag = it.kind === 'oracle' ? 'ORACLE' : (it.kind === 'receipt' ? 'DAILY RX' : 'STICKERS');
+            return `
+              <button type="button" data-shelf-idx="${idx}" style="width:100%;text-align:left;padding:12px 14px;border-radius:14px;background:#F7F8FA;border:1px solid #ECEEF2;">
+                <div class="mono" style="font-size:9.5px;color:var(--muted);">${tag} · ${it.serial || ''}</div>
+                <div style="font-size:13px;font-weight:700;color:var(--ink);margin-top:3px;">${it.title || ''}</div>
+              </button>`;
+          }).join('');
+          list.querySelectorAll('[data-shelf-idx]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const item = state.shelf[Number(b.dataset.shelfIdx)];
+              closeModal('shelfSheet');
+              $('hatchOverlay').classList.add('open');
+              renderPrizeReveal(item);
+            });
+          });
+        }
+        openModal('shelfSheet');
+        ASMR.softTick();
+      }
+      document.querySelectorAll('.open-shelf-btn').forEach((b) => b.addEventListener('click', openShelf));
+
+      // Config Sheet (Oracle / Receipt)
+      $('btnWhisperConfig').addEventListener('click', () => {
+        const body = $('configSheetBody');
+        if (activeTab === 'oracle') {
+          $('configSheetEyebrow').textContent = 'NO.01 · ORACLE';
+          $('configSheetTitle').textContent = '한줄점괘 설정';
+          body.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div class="cat-row">
+                ${['아무거나', '일·돈', '인간관계', '연애·마음', '멘탈·무기력'].map((c) => `<button type="button" data-cfg-cat="${c}" class="cat-chip ${state.g1Category === c ? 'active' : ''}">${c}</button>`).join('')}
+              </div>
+              <input id="cfgG1Nick" type="text" maxlength="12" value="${state.g1Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="clean-input" />
+              <input id="cfgG1Q" type="text" maxlength="40" value="${state.g1Question.replace(/"/g, '&quot;')}" placeholder="지금 고민/기분 한 줄 (선택)" class="clean-input" />
+            </div>`;
+          body.querySelectorAll('[data-cfg-cat]').forEach((b) => b.addEventListener('click', () => {
+            state.g1Category = b.dataset.cfgCat;
+            body.querySelectorAll('[data-cfg-cat]').forEach((x) => x.classList.toggle('active', x.dataset.cfgCat === state.g1Category));
+            ASMR.softTick();
+          }));
+          $('cfgG1Nick').addEventListener('input', (e) => { state.g1Nickname = e.target.value; });
+          $('cfgG1Q').addEventListener('input', (e) => { state.g1Question = e.target.value; });
+        } else {
+          $('configSheetEyebrow').textContent = 'NO.02 · DAILY RX';
+          $('configSheetTitle').textContent = '오늘의 처방전 정보';
+          const bdDisp = state.g2BirthDate.replace(/-/g, '.');
+          const btDisp = state.g2UnknownTime ? '모름' : state.g2BirthTime;
+          const cityObj = CITIES.find((c) => c.val === state.g2City) || CITIES[0];
+          const todayDot = getTodayKstIso().replace(/-/g, '.');
+          body.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <div class="g2-row-top">
+                <div>
+                  <div class="g2-label-bar"><span class="g2-label">생년월일</span></div>
+                  <div class="dt-field">
+                    <span id="cfgBDVal" class="dt-val">${bdDisp}</span>
+                    <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <input id="cfgBD" type="date" value="${state.g2BirthDate}" class="dt-native" aria-label="생년월일" />
+                  </div>
+                </div>
+                <div>
+                  <div class="g2-label-bar">
+                    <span class="g2-label">태어난 시각</span>
+                    <button id="cfgUnk" type="button" class="mini-unk-btn ${state.g2UnknownTime ? 'active' : ''}">모름</button>
+                  </div>
+                  <div id="cfgBTBox" class="dt-field ${state.g2UnknownTime ? 'is-disabled' : ''}">
+                    <span id="cfgBTVal" class="dt-val">${btDisp}</span>
+                    <svg class="dt-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    <input id="cfgBT" type="time" value="${state.g2BirthTime}" ${state.g2UnknownTime ? 'disabled' : ''} class="dt-native" aria-label="태어난 시각" />
+                  </div>
+                </div>
+              </div>
+              <div class="g2-row-bot">
+                <input id="cfgNick" type="text" maxlength="12" value="${state.g2Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="clean-input" style="flex:1;" />
+                <div class="dt-field" style="width:82px;flex-shrink:0;">
+                  <span id="cfgCityVal" class="dt-val sans">${cityObj.label}</span>
+                  <svg class="dt-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                  <select id="cfgCity" class="dt-native">${CITIES.map((c) => `<option value="${c.val}" ${state.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
+                </div>
+              </div>
+              <div class="mono" style="text-align:right;font-size:10px;color:var(--muted);">발행일 ${todayDot}</div>
+            </div>`;
+          $('cfgBD').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthDate = e.target.value; $('cfgBDVal').textContent = e.target.value.replace(/-/g, '.'); } });
+          $('cfgBT').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthTime = e.target.value; $('cfgBTVal').textContent = e.target.value; } });
+          $('cfgUnk').addEventListener('click', () => {
+            state.g2UnknownTime = !state.g2UnknownTime;
+            $('cfgUnk').classList.toggle('active', state.g2UnknownTime);
+            $('cfgBTBox').classList.toggle('is-disabled', state.g2UnknownTime);
+            $('cfgBT').disabled = state.g2UnknownTime;
+            $('cfgBTVal').textContent = state.g2UnknownTime ? '모름' : state.g2BirthTime;
+            ASMR.softTick();
+          });
+          $('cfgNick').addEventListener('input', (e) => { state.g2Nickname = e.target.value; });
+          $('cfgCity').addEventListener('change', (e) => {
+            state.g2City = e.target.value;
+            const c = CITIES.find((x) => x.val === e.target.value);
+            if (c) $('cfgCityVal').textContent = c.label;
+          });
+        }
+        ASMR.softTick();
+        openModal('configSheet');
+      });
+
+      $('btnApplyConfig').addEventListener('click', () => {
+        syncBadges();
+        closeModal('configSheet');
+        ASMR.softTick();
+      });
+
+      // Init
+      syncBadges();
+      drawDispenser();
+    })();
+  </script>
+</body>
+</html>
