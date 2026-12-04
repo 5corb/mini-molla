@@ -1,0 +1,4220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>MOLLA. — v15 PREVIEW</title>
+  <meta name="description" content="MOLLA. 시안 원본 100% 실사 파츠 기반 아날로그 휠 & 브러시드 크롬 기어 다이얼 디지털 가챠" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pure: #FFFFFF;
+      --ink: #141518;
+      --ink-soft: #4B505B;
+      --muted: #8A8F98;
+      --hairline: #EFEFF2;
+      --signal: #FF541C;
+      --font-sans: 'Pretendard Variable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+      --font-serif: 'Gowun Batang', Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: #F4F5F7;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: var(--font-mono); }
+    .serif { font-family: var(--font-serif); }
+
+    /* ==========================================
+       CENTERED 430px PURE GALLERY SHELL
+    =========================================== */
+    .molla-shell {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      margin: 0 auto;
+      background: var(--bg-pure);
+      overflow: hidden;
+      box-shadow: 0 0 64px rgba(15, 18, 28, 0.06);
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-pure);
+      transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1), transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .screen.hidden-screen {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px) scale(0.992);
+    }
+
+    /* ==========================================
+       MINIMAL GALLERY HEADERS (IMG_3091 THIN MOLLA.)
+    =========================================== */
+    .home-header {
+      height: 58px;
+      flex-shrink: 0;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFFFFF;
+      border-bottom: 1px solid #F3F4F6;
+    }
+
+    .brand-wordmark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 6px;
+      transition: opacity 0.16s ease, transform 0.14s ease;
+    }
+    .brand-wordmark-btn:active {
+      opacity: 0.6;
+      transform: scale(0.96);
+    }
+
+    .brand-wordmark-svg {
+      display: block;
+      height: 19px;
+      width: auto;
+      color: var(--ink);
+    }
+
+    .gacha-header {
+      position: relative;
+      height: 36px;
+      flex-shrink: 0;
+      margin-top: calc(clamp(12px, 2.4dvh, 24px) + env(safe-area-inset-top));
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+      z-index: 32;
+    }
+    .gacha-header .brand-wordmark-btn {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .gacha-header .brand-wordmark-btn:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+    .gacha-header .brand-wordmark-svg {
+      height: clamp(16.5px, 2.35dvh, 19.5px);
+    }
+
+    .header-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .gacha-header .header-actions {
+      gap: 1px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      transition: transform 0.14s ease, opacity 0.16s ease, color 0.22s ease, background 0.22s ease, filter 0.22s ease;
+    }
+    .gacha-header .header-actions .icon-btn {
+      width: 27px;
+      height: 27px;
+    }
+    .icon-btn:active { transform: scale(0.88); }
+
+    /* LED indicator on top-right tag icon when input is required (2호기) */
+    .config-btn.needs-input::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--signal);
+      box-shadow: 0 0 6px rgba(255, 84, 28, 0.7);
+      animation: dotSoftPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes dotSoftPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes tagLampGlow {
+      0%   { transform: scale(1); }
+      22%  { transform: scale(1.22); }
+      45%  { transform: scale(1.04); }
+      68%  { transform: scale(1.18); }
+      100% { transform: scale(1.06); }
+    }
+    .icon-btn.is-lit {
+      color: var(--signal);
+      background: rgba(255, 84, 28, 0.12);
+      filter: drop-shadow(0 0 6px rgba(255, 84, 28, 0.72)) drop-shadow(0 0 14px rgba(255, 120, 62, 0.45));
+      animation: tagLampGlow 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .icon-btn.is-lit svg {
+      stroke-width: 1.65;
+    }
+
+    .config-hint-bubble {
+      position: absolute;
+      top: calc(100% + 7px);
+      right: 76px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #E3E6EC;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(20, 21, 24, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-4px) scale(0.97);
+      transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+      z-index: 40;
+    }
+    .config-hint-bubble.to-shelf {
+      right: 0;
+    }
+    .config-hint-bubble.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .config-hint-bubble .hint-arrow {
+      color: var(--signal);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .issued-picker-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .issued-picker-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #ECEEF2;
+      background: #FAFAFC;
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 10px;
+      font-weight: 400;
+      color: #7D838E;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .issued-picker-pill:hover { border-color: #CFD4DD; color: var(--ink); }
+    .issued-picker-pill.is-future {
+      border-color: rgba(255, 84, 28, 0.32);
+      background: rgba(255, 84, 28, 0.04);
+      color: var(--ink);
+    }
+
+    /* 숙소 예약 스타일 7일 한정 미니 캘린더 (미래 모듈 ON 전용) */
+    .rx-cal-box {
+      padding: 11px 11px 10px;
+      border-radius: 13px;
+      border: 1px solid #ECEEF3;
+      background: #FAFAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rx-cal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+    .rx-cal-month {
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+    .rx-cal-hint {
+      font-size: 10px;
+      color: #8F95A1;
+    }
+    .rx-cal-dow, .rx-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .rx-cal-dow span {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: #A4AAB5;
+      padding-bottom: 2px;
+    }
+    .rx-cal-cell {
+      position: relative;
+      height: 31px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 11px;
+      line-height: 1;
+      transition: transform 0.12s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .rx-cal-cell.is-disabled {
+      color: #D2D6DF;
+      background: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+    .rx-cal-cell.is-avail {
+      color: var(--ink);
+      font-weight: 500;
+      background: #FFFFFF;
+      border: 1px solid #E5E8EF;
+      box-shadow: 0 1px 2px rgba(20, 21, 24, 0.03);
+    }
+    .rx-cal-cell.is-avail:active { transform: scale(0.94); }
+    .rx-cal-cell.is-avail.is-selected {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(20, 21, 24, 0.16);
+    }
+    .rx-cal-cell.is-avail.is-future-locked:not(.is-selected) {
+      color: #363A43;
+      border-color: #E7E9F0;
+    }
+    .rx-cal-dot {
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      margin-top: 2px;
+      background: var(--signal);
+    }
+    .rx-cal-cell.is-selected .rx-cal-dot { background: #FF8E7A; }
+    .rx-cal-dot.is-unlocked { background: #4F9A68; }
+    .rx-cal-dot.is-locked { background: #C8CDD8; }
+
+    @keyframes dialLockNudge {
+      0%, 100% { transform: rotate(0deg) translate3d(0, 0, 0); }
+      22% { transform: rotate(0.75deg) translate3d(1.1px, 0.4px, 0); }
+      48% { transform: rotate(0.15deg) translate3d(-0.7px, 0, 0); }
+      72% { transform: rotate(0.45deg) translate3d(0.4px, 0.2px, 0); }
+    }
+    .chrome-dial-rotor.lock-nudge {
+      animation: dialLockNudge 0.155s cubic-bezier(0.3, 0.9, 0.4, 1);
+    }
+
+    .shelf-badge {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      min-width: 14px;
+      height: 14px;
+      padding: 0 3.5px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================
+       SCREEN 1: EXACT IMG_3085 PASTEL CRAYON MENU
+    =========================================== */
+    .home-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 8px 20px 10px;
+    }
+
+    .home-doodle-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.86;
+      transform: scale(0.98);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    }
+    .home-doodle-btn.is-selected {
+      opacity: 1;
+      transform: scale(1.045);
+    }
+    .home-doodle-btn:active {
+      transform: scale(0.96);
+    }
+    .home-doodle-img {
+      display: block;
+      height: auto;
+      object-fit: contain;
+    }
+
+    /* ==========================================
+       SCREEN 1: EXACT IMG_3085 360° ANALOG WHEEL
+    =========================================== */
+    .home-wheel-dock {
+      position: relative;
+      width: 100%;
+      height: clamp(188px, 26.5dvh, 232px);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .home-wheel-wrap {
+      position: absolute;
+      top: 10px;
+      width: clamp(360px, 96vw, 418px);
+      height: clamp(360px, 96vw, 418px);
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .home-wheel-wrap:active { cursor: grabbing; }
+
+    .home-wheel-rotor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .home-wheel-rotor img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+    }
+    .home-wheel-arc-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .home-center-hit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 132px;
+      height: 132px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+    .home-center-hit:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    /* ==========================================
+       SCREEN 2: BIG PASTEL TITLE & IN-PLACE HOVER TRAY
+       (EXACT IMG_3091 12%..22.8% VERTICAL SLOT)
+    =========================================== */
+    .gacha-title-zone {
+      position: relative;
+      z-index: 25;
+      flex-shrink: 0;
+      margin-top: clamp(16px, 4.4dvh, 42px);
+      height: clamp(68px, 10.6dvh, 92px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-title-trigger {
+      width: 100%;
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: opacity 0.16s ease;
+    }
+    .gacha-title-zone.menu-open .hero-title-trigger { opacity: 0; pointer-events: none; }
+
+    .hero-pastel-title {
+      display: block;
+      height: 100%;
+      width: auto;
+      max-width: 266px;
+      object-fit: contain;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .hero-title-trigger:active .hero-pastel-title { transform: scale(0.97); }
+
+    .hover-menu-tray {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.98);
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-5px);
+      transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
+      z-index: 30;
+    }
+    .gacha-title-zone.menu-open .hover-menu-tray {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .tabs-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .doodle-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.76;
+      transform: scale(0.96);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .doodle-tab.active {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+    .doodle-tab:active { transform: scale(0.94); }
+
+    .doodle-tab img {
+      display: block;
+      height: clamp(46px, 6.8dvh, 56px);
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* ==========================================
+       SCREEN 2: EXACT IMG_3091 GALLERY PROPORTIONS
+    =========================================== */
+    .gacha-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: clamp(4px, 1.2dvh, 14px) 16px clamp(4px, 1dvh, 12px);
+      gap: clamp(8px, 1.4dvh, 14px);
+      min-height: 0;
+    }
+
+    .dispenser-mount {
+      height: clamp(198px, 30.2dvh, 266px);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .asset-petri {
+      height: 100%;
+      width: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      will-change: transform;
+    }
+
+    .asset-tube {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .asset-tube.jostle-l { transform: translate(-2.5px, -4px) rotate(-1.2deg); }
+    .asset-tube.jostle-r { transform: translate(2.5px, -3px) rotate(1.2deg); }
+
+    .stickers-frosted-case {
+      position: relative;
+      height: 98%;
+      width: clamp(180px, 26dvh, 224px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 48%, transparent 95%);
+      mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 48%, transparent 95%);
+      user-select: none;
+      pointer-events: none;
+    }
+    .asset-wire {
+      height: 92%;
+      width: auto;
+      object-fit: contain;
+      filter: blur(16.5px) saturate(1.15);
+      -webkit-filter: blur(16.5px) saturate(1.15);
+      opacity: 0.62;
+      transform: scale(1.02);
+      user-select: none;
+      pointer-events: none;
+    }
+    .stickers-fluted-glass {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.24) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.72) 0px,
+          rgba(255, 255, 255, 0.16) 4px,
+          rgba(190, 200, 216, 0.26) 8px,
+          rgba(255, 255, 255, 0.56) 11px
+        );
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      pointer-events: none;
+    }
+
+    #receiptPhysicsCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .drop-zone {
+      position: relative;
+      z-index: 5;
+      height: clamp(78px, 12.2dvh, 108px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    @keyframes heroDropPop {
+      0% { transform: translateY(-38px) scale(0.75); opacity: 0; }
+      52% { transform: translateY(4px) scale(1.04); opacity: 1; }
+      74% { transform: translateY(-2px) scale(0.985); }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    @keyframes fadeUpSoft {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .drop-capsule-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: heroDropPop 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .drop-capsule-btn:active { transform: scale(0.95); }
+
+    .drop-capsule-btn.is-ball-only {
+      animation: fadeUpSoft 0.28s ease forwards;
+      justify-content: flex-end;
+      height: 100%;
+      min-width: 112px;
+      padding-bottom: 4px;
+    }
+    .drop-ball-spacer {
+      height: clamp(56px, 9.1dvh, 79px);
+      width: clamp(56px, 9.1dvh, 79px);
+      flex-shrink: 0;
+    }
+
+    .drop-capsule-img {
+      display: block;
+      height: clamp(56px, 9.1dvh, 79px);
+      width: auto;
+      object-fit: contain;
+    }
+
+    .tap-open-txt {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 300;
+      color: #555962;
+      letter-spacing: 0.055em;
+      line-height: 1;
+    }
+
+    .coming-soon-zone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: fadeUpSoft 0.32s ease forwards;
+    }
+    .coming-soon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #E5E7EC;
+      background: #FAFAFC;
+      font-family: 'IBM Plex Mono', 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: #555962;
+    }
+    .coming-soon-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #A8C8E8;
+    }
+    .coming-soon-sub {
+      font-size: 11px;
+      font-weight: 400;
+      color: #8E94A0;
+      letter-spacing: -0.01em;
+    }
+
+    /* ==========================================
+       SCREEN 2: CNC BRUSHED CHROME DIAL (IMG_3091 25.4%)
+    =========================================== */
+    .gacha-dial-dock {
+      position: relative;
+      width: 100%;
+      height: clamp(164px, 25.4dvh, 224px);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: opacity 0.25s ease;
+    }
+    .gacha-dial-dock.is-locked {
+      opacity: 0.42;
+    }
+    .gacha-dial-dock.is-locked .chrome-dial-wrap {
+      cursor: default;
+    }
+
+    .chrome-dial-wrap {
+      position: absolute;
+      top: 6px;
+      width: clamp(348px, 95vw, 412px);
+      height: clamp(348px, 95vw, 412px);
+      border-radius: 50%;
+      cursor: grab;
+      touch-action: none;
+    }
+    .chrome-dial-wrap:active { cursor: grabbing; }
+
+    .chrome-dial-rotor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      will-change: transform;
+    }
+    .chrome-dial-rotor img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+    }
+
+    .dial-hud-whisper {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      color: #8A8F98;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .dial-hud-whisper.visible { opacity: 1; }
+
+    /* ==========================================
+       MINIMAL GALLERY SHEETS, FORMS & BUTTONS
+    =========================================== */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(18, 20, 26, 0.24);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .sheet-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 430px;
+      max-height: 82dvh;
+      background: #FFFFFF;
+      border-top: 1px solid #ECEEF2;
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -14px 44px rgba(18, 20, 26, 0.08);
+      padding: 12px 22px calc(24px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transform: translateY(20px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .sheet-backdrop.open .sheet-panel { transform: translateY(0); }
+
+    .sheet-handle {
+      width: 30px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #E2E5EB;
+      margin: 0 auto 2px;
+      flex-shrink: 0;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #F1F2F5;
+    }
+    .sheet-eyebrow {
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 400;
+      color: #9398A3;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .sheet-title {
+      margin: 4px 0 0;
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .close-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: transparent;
+      color: #7D838E;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.15s ease, transform 0.14s ease;
+    }
+    .close-circle:hover { color: var(--ink); }
+    .close-circle:active { transform: scale(0.88); }
+
+    /* Sleek 2-row Gallery Form */
+    .g2-row-top { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g2-row-bot { display: flex; gap: 10px; align-items: center; }
+    .g2-label-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 18px;
+      margin-bottom: 5px;
+      padding: 0 2px;
+    }
+    .g2-label {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #888D97;
+      letter-spacing: 0.01em;
+    }
+    .mini-unk-btn {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 400;
+      border: 1px solid #E5E7EC;
+      background: #FFFFFF;
+      color: #7B808B;
+      transition: all 0.16s ease;
+    }
+    .mini-unk-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .dt-field {
+      position: relative;
+      height: 39px;
+      border-radius: 10px;
+      border: 1px solid #E6E8EE;
+      background: #FFFFFF;
+      padding: 0 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+      transition: border-color 0.16s ease;
+    }
+    .dt-field:focus-within { border-color: var(--ink); }
+    .dt-field.is-disabled { opacity: 0.42; background: #FAFAFC; }
+    .dt-val {
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink);
+      white-space: nowrap;
+      pointer-events: none;
+      letter-spacing: 0.01em;
+    }
+    .dt-val.sans { font-family: var(--font-sans); font-size: 12.5px; font-weight: 400; }
+    .dt-icon { flex-shrink: 0; color: #9AA0AB; pointer-events: none; }
+    .dt-native {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      font-size: 16px;
+      cursor: pointer;
+      border: 0;
+      margin: 0;
+    }
+
+    .clean-input {
+      width: 100%;
+      height: 39px;
+      border-radius: 10px;
+      border: 1px solid #E6E8EE;
+      background: #FFFFFF;
+      padding: 0 12px;
+      font-size: 12.5px;
+      font-weight: 400;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+    .clean-input::placeholder { color: #A6ACB7; font-weight: 400; }
+    .clean-input:focus { border-color: var(--ink); }
+
+    .cat-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #E6E8EE;
+      background: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 400;
+      color: #5C616B;
+      letter-spacing: -0.01em;
+      transition: all 0.16s ease;
+    }
+    .cat-chip.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+
+    /* Hatch Overlay */
+    #hatchOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(11, 12, 16, 0.92);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
+      overflow-y: auto;
+    }
+    #hatchOverlay.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .calm-split-stage {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+    }
+    @keyframes capsuleShortWobble {
+      0%   { transform: rotate(0deg) translate3d(0, 0, 0) scale(1); }
+      22%  { transform: rotate(-9.5deg) translate3d(-4px, -2px, 0) scale(1.02); }
+      48%  { transform: rotate(8.5deg) translate3d(4px, -2px, 0) scale(1.03); }
+      74%  { transform: rotate(-4.5deg) translate3d(-2px, -1px, 0) scale(1.02); }
+      100% { transform: rotate(0deg) translate3d(0, 0, 0) scale(1.04); }
+    }
+    .calm-split-stage.is-wobbling {
+      animation: capsuleShortWobble 0.42s cubic-bezier(0.26, 0.88, 0.34, 1) forwards;
+    }
+    .split-half {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.36));
+      transition: transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+    }
+    .split-half-top { clip-path: inset(0 0 50% 0); }
+    .split-half-bot { clip-path: inset(50% 0 0 0); }
+    .calm-split-stage.is-opening .split-half-top {
+      transform: translate(-5px, -18px) rotate(-6deg);
+      opacity: 0;
+    }
+    .calm-split-stage.is-opening .split-half-bot {
+      transform: translate(5px, 18px) rotate(6deg);
+      opacity: 0;
+    }
+    .split-seam-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 84px;
+      height: 1.5px;
+      transform: translate(-50%, -50%) scaleX(0.2);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+      opacity: 0;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+    .calm-split-stage.is-opening .split-seam-glow {
+      transform: translate(-50%, -50%) scaleX(1.25);
+      opacity: 0.9;
+    }
+
+    @keyframes developIn {
+      0% { opacity: 0; filter: blur(6px); transform: translateY(6px) scale(0.985); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
+    }
+    .develop-in { animation: developIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    .cta-dark {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .cta-dark:active { transform: scale(0.97); }
+
+    .cta-accent {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: transform 0.14s ease, opacity 0.15s ease;
+    }
+    .cta-accent:active { transform: scale(0.97); opacity: 0.9; }
+
+    .cta-ghost {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    /* 2호기 영수증 전용 비율·버튼 (카드 너비에 정확히 정렬) */
+    .rx-reveal-col {
+      position: relative;
+      width: 100%;
+      max-width: 298px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rx-info-anchor {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      z-index: 16;
+    }
+    .rx-info-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.92);
+      font-family: 'IBM Plex Mono', var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.06em;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .rx-info-chip:active, .rx-info-chip.is-open {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+    .rx-info-i {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 8.5px;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.85);
+      flex-shrink: 0;
+    }
+    .rx-info-pop {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-4px);
+      width: max-content;
+      max-width: 224px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: rgba(22, 24, 30, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
+    }
+    .rx-info-pop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .rx-formula-note {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: #969CA8;
+      text-align: center;
+      letter-spacing: -0.01em;
+      padding-top: 2px;
+    }
+    .rx-preview-frame {
+      width: 100%;
+      border-radius: 16px;
+      background: #ECEEF2;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.34);
+    }
+    .rx-preview-frame img {
+      width: 100%;
+      height: auto;
+      max-height: 60dvh;
+      object-fit: contain;
+      border-radius: 11px;
+      display: block;
+    }
+    .rx-btn-row {
+      width: 100%;
+      display: flex;
+      gap: 7px;
+    }
+    .rx-btn-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .rx-btn-primary {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .rx-btn-primary:active { transform: scale(0.98); opacity: 0.92; }
+    .rx-btn-ghost {
+      height: 40px;
+      padding: 0 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 11.5px;
+      font-weight: 400;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .rx-btn-ghost:active { transform: scale(0.98); background: rgba(255, 255, 255, 0.13); }
+
+    /* 미래 7일 팩 / 1일 미리보기 모듈 카드 (ON일 때만 렌더) */
+    .future-rx-card {
+      margin-top: 2px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid #ECEEF3;
+      background: #FAFAFC;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .future-rx-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #6B707B;
+    }
+    .future-rx-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .future-rx-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid #E4E6EC;
+      background: #FFFFFF;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.15s ease;
+    }
+    .future-rx-btn:active { transform: scale(0.98); }
+    .future-rx-btn.is-pack {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .future-rx-btn .frx-top {
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .future-rx-btn .frx-price {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      opacity: 0.72;
+    }
+    .future-rx-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(255, 92, 69, 0.22);
+      color: #FF9485;
+    }
+
+    .opt-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+    .opt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .opt-btn {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid #E6E8EE;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'IBM Plex Mono', var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:active { transform: scale(0.97); }
+    .opt-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .opt-btn:disabled { opacity: 0.32; cursor: not-allowed; }
+
+    /* Toast */
+    #toastBar {
+      position: fixed;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translate(-50%, 10px);
+      background: rgba(20, 21, 24, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 110;
+      white-space: nowrap;
+    }
+    #toastBar.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  </style>
+<style>
+    .object-status{display:flex;flex-direction:column;gap:4px;text-align:center;font-size:10px;color:#747982;letter-spacing:.04em;padding:6px 0}
+    .prepared-ball{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:#fff;color:#17191c;text-align:left}
+    .prepared-ball-icon{width:35px;height:35px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,#fff 0%,#e2ecf5 27%,#b8c6d7 49%,#eac8d5 51%,#d2b4c5 86%);box-shadow:inset -2px -3px 5px #66708030,0 2px 5px #0002}
+    .prepared-ball button{margin-left:auto;border:1px solid #e4e6eb;border-radius:50%;width:36px;height:36px;flex-shrink:0;background:#fff;font-size:18px}
+    </style></head>
+<body>
+  <div id="toastBar" role="status" aria-live="polite"></div>
+  <div id="hatchFlash"></div>
+  <canvas id="offscreenCanvas" class="hidden"></canvas>
+
+  <div class="molla-shell">
+    <!-- ======================================================
+         SCREEN 1: MAIN HOME (EXACT IMG_3085 ORIGINAL ASSETS)
+    ======================================================= -->
+    <div id="screenHome" class="screen">
+      <header class="home-header">
+        <div class="brand-wordmark-btn" aria-label="MOLLA.">
+          <svg class="brand-wordmark-svg" viewBox="0 0 100 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2.4 21.8V2.5L9.1 13.8L15.8 2.5V21.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <rect x="23.0" y="2.6" width="11.2" height="19.1" rx="5.2" stroke="currentColor" stroke-width="2.45" />
+            <path d="M41.8 2.4V21.5H51.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M58.4 2.4V21.5H68.4" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M74.2 21.8L79.8 2.8H81.4L87.0 21.8M76.2 16.0H85.0" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <circle cx="95.0" cy="20.3" r="1.95" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn config-btn open-config-btn" aria-label="내 정보 및 옵션 설정">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+              <circle cx="7.5" cy="7.5" r="1.2" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn sound-toggle-btn" aria-label="사운드 토글">
+            <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn open-charge-btn" aria-label="코인 잔액 및 충전">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.2" />
+              <path d="M14.5 9.2c-.5-1.1-1.6-1.7-2.8-1.7-1.5 0-2.6.9-2.6 2.1 0 1.3 1.1 1.8 2.8 2.2 1.7.4 2.8 1 2.8 2.3 0 1.4-1.2 2.3-2.9 2.3-1.5 0-2.6-.7-3.1-1.9" />
+              <line x1="12" y1="6.2" x2="12" y2="17.8" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="shelf-badge hidden">0</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- 3 Exact Hand-Drawn Pastel Crayon Menu Assets from IMG_3085 -->
+      <main class="home-main">
+        <button type="button" class="home-doodle-btn is-selected" data-home-item="receipt" aria-label="1호기 receipt 오늘의 처방전">
+          <img src="./assets/v13/home-receipt.png" alt="receipt" class="home-doodle-img" style="width:228px;" />
+        </button>
+
+        <button type="button" class="home-doodle-btn" data-home-item="stickers" aria-label="2호기 ORACLE 개인화 오브제 가챠">
+          <img src="./assets/v13/home-oracle.png" alt="oracle" class="home-doodle-img" style="width:196px;" />
+        </button>
+
+        <button type="button" hidden style="display:none" class="home-doodle-btn" data-home-item="oracle" aria-label="3호기 oracle 한줄점괘">
+          <img src="./assets/v13/home-oracle.png" alt="oracle" class="home-doodle-img" style="width:196px;" />
+        </button>
+      </main>
+
+      <!-- Oversized CNC-Sharp White-Silver Analog Wheel (IMG_3085) -->
+      <section class="home-wheel-dock" aria-label="메인 아날로그 휠">
+        <div id="homeWheelWrap" class="home-wheel-wrap">
+          <div id="homeWheelRotor" class="home-wheel-rotor">
+            <img src="./assets/v13/home-wheel-hq.png" alt="아날로그 휠" />
+            <!-- Clean Circular Micro-Typography -->
+            <svg class="home-wheel-arc-svg" viewBox="0 0 416 416" aria-hidden="true">
+              <defs>
+                <path id="homeArcTextPath" d="M 73,208 A 135,135 0 1,1 343,208 A 135,135 0 1,1 73,208" />
+              </defs>
+              <text font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="8.2" font-weight="500" fill="#18191D" fill-opacity="0.76" letter-spacing="2.2">
+                <textPath href="#homeArcTextPath" startOffset="7%">DAILY RX · ORACLE · MOLLA STUDIO · ANALOG DIAL · ARCHIVE ·</textPath>
+              </text>
+            </svg>
+          </div>
+          <button id="homeCenterKnob" type="button" class="home-center-hit" aria-label="선택한 뽑기방 입장"></button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================
+         SCREEN 2: EXACT IMG_3091 GALLERY GACHA (UNIFIED HEADER)
+    ======================================================= -->
+    <div id="screenGacha" class="screen hidden-screen">
+      <!-- Unified Minimal Top Bar: thin = | thin MOLLA. (tap -> Home) | same 4 icons as Home -->
+      <header class="gacha-header">
+        <button id="btnTopMenu" type="button" class="icon-btn" aria-label="메뉴 열기/닫기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+            <line x1="3.5" y1="9.2" x2="20.5" y2="9.2" />
+            <line x1="3.5" y1="14.8" x2="20.5" y2="14.8" />
+          </svg>
+        </button>
+
+        <button id="btnBrandHome" type="button" class="brand-wordmark-btn" aria-label="MOLLA 메인으로">
+          <svg class="brand-wordmark-svg" viewBox="0 0 100 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2.4 21.8V2.5L9.1 13.8L15.8 2.5V21.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <rect x="23.0" y="2.6" width="11.2" height="19.1" rx="5.2" stroke="currentColor" stroke-width="2.45" />
+            <path d="M41.8 2.4V21.5H51.8" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M58.4 2.4V21.5H68.4" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <path d="M74.2 21.8L79.8 2.8H81.4L87.0 21.8M76.2 16.0H85.0" stroke="currentColor" stroke-width="2.45" stroke-linecap="square" stroke-linejoin="miter" />
+            <circle cx="95.0" cy="20.3" r="1.95" fill="currentColor" />
+          </svg>
+        </button>
+
+        <div class="header-actions">
+          <button id="btnWhisperConfig" type="button" class="icon-btn config-btn open-config-btn" aria-label="뽑기 옵션 설정">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+              <circle cx="7.5" cy="7.5" r="1.2" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn sound-toggle-btn" aria-label="사운드 토글">
+            <svg class="icon-sound-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg class="icon-sound-off hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9AA0AA" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="22" y1="9" x2="16" y2="15" />
+              <line x1="16" y1="9" x2="22" y2="15" />
+            </svg>
+          </button>
+          <button type="button" class="icon-btn open-charge-btn" aria-label="코인 잔액 및 충전">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.2" />
+              <path d="M14.5 9.2c-.5-1.1-1.6-1.7-2.8-1.7-1.5 0-2.6.9-2.6 2.1 0 1.3 1.1 1.8 2.8 2.2 1.7.4 2.8 1 2.8 2.3 0 1.4-1.2 2.3-2.9 2.3-1.5 0-2.6-.7-3.1-1.9" />
+              <line x1="12" y1="6.2" x2="12" y2="17.8" />
+            </svg>
+          </button>
+          <button id="btnGachaShelf" type="button" class="icon-btn open-shelf-btn" aria-label="보관함">
+            <svg width="17.5" height="17.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span class="shelf-badge hidden">0</span>
+          </button>
+
+          <!-- Minimal hairline hint pill aligned right under the glowing tag icon -->
+          <button id="configHintBubble" type="button" class="config-hint-bubble" aria-label="내 정보 입력하기">
+            <span id="configHintText">생년월일 먼저 입력</span>
+            <span class="hint-arrow">
+              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="2.5" y1="9.5" x2="9.5" y2="2.5" />
+                <polyline points="4.5 2.5 9.5 2.5 9.5 7.5" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Big Pastel Title (IMG_3091 12%..22.8%) — hover/tap or click '=' reveals the 3 IMG_3092 circled tabs in-place -->
+      <div id="gachaTitleZone" class="gacha-title-zone">
+        <div id="hoverMenuTray" class="hover-menu-tray" aria-label="뽑기 메뉴">
+          <nav id="tabsStrip" class="tabs-strip">
+            <button type="button" class="doodle-tab active" data-tab="receipt">
+              <img id="tabImgReceipt" src="./assets/v13/tab-receipt-sans.png" alt="receipt" />
+            </button>
+
+            <button type="button" class="doodle-tab" data-tab="stickers">
+              <img id="tabImgStickers" src="./assets/v13/tab-oracle-sans.png" alt="oracle" />
+            </button>
+
+            <button type="button" hidden style="display:none" class="doodle-tab" data-tab="oracle">
+              <img id="tabImgOracle" src="./assets/v13/tab-oracle-sans.png" alt="oracle" />
+            </button>
+          </nav>
+        </div>
+
+        <button id="gachaTitleTrigger" type="button" class="hero-title-trigger" aria-label="메뉴 열기">
+          <img id="gachaHeroTitleImg" src="./assets/v13/title-receipt.png" alt="receipt" class="hero-pastel-title" />
+        </button>
+      </div>
+
+      <!-- Pure White Frameless Real-Asset Studio Stage (EXACT IMG_3091 proportions) -->
+      <main id="gachaStage" class="gacha-stage">
+        <canvas id="receiptPhysicsCanvas" class="hidden"></canvas>
+        <div id="dispenserMount" class="dispenser-mount"></div>
+        <div id="dropZone" class="drop-zone"></div>
+      </main>
+
+      <!-- Oversized CNC-Sharp Brushed Stainless-Steel Serrated Gear Dial (IMG_3091) -->
+      <section id="gachaDialDock" class="gacha-dial-dock" aria-label="브러시드 크롬 기어 다이얼">
+        <div id="dialHudWhisper" class="dial-hud-whisper">0%</div>
+        <div id="chromeDialWrap" class="chrome-dial-wrap" role="slider" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0">
+          <div id="chromeDialRotor" class="chrome-dial-rotor">
+            <img src="./assets/v13/chrome-dial-hq.png" alt="브러시드 크롬 기어 다이얼" />
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       SETTINGS SHEET (ORACLE / RECEIPT OPTIONS)
+  ======================================================= -->
+  <div id="configSheet" class="sheet-backdrop">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div id="configSheetEyebrow" class="sheet-eyebrow">NO.01 · DAILY RX</div>
+          <h3 id="configSheetTitle" class="sheet-title">오늘의 처방전 정보</h3>
+        </div>
+        <button type="button" class="close-circle" data-close="configSheet" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="configSheetBody"></div>
+      <button id="btnApplyConfig" type="button" class="cta-accent" style="width:100%;">적용하고 닫기</button>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       CHARGE SHEET (₩1,000 UNIT)
+  ======================================================= -->
+  <div id="chargeSheet" class="sheet-backdrop">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-eyebrow">MOLLA COIN</div>
+          <h3 class="sheet-title">현재 잔액 <span id="chargeBalDisplay" class="mono" style="font-weight:500;">₩1,000</span></h3>
+        </div>
+        <button type="button" class="close-circle" data-close="chargeSheet" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <p style="margin:0;font-size:12px;font-weight:400;color:#6E737D;line-height:1.6;">
+        1호기(영수증)·3호기(한줄점괘) 첫 1회는 무료 맛보기로 열리고, 고화질 PNG 인화는 한줄점괘 <span class="mono" style="color:var(--ink);">₩200</span> · 1호기 영수증 <span class="mono" style="color:var(--ink);">₩300</span>입니다.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <button type="button" class="opt-btn charge-add-btn" data-amt="1000" style="padding:11px 6px;font-size:12px;">+₩1,000</button>
+        <button type="button" class="opt-btn charge-add-btn" data-amt="3000" style="padding:11px 6px;font-size:12px;">+₩3,000</button>
+        <button type="button" class="opt-btn charge-add-btn" data-amt="5000" style="padding:11px 6px;font-size:12px;">+₩5,000</button>
+      </div>
+      <div style="padding-top:10px;border-top:1px solid #F1F2F5;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+        <button id="btnToggleFutureModule" type="button" style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:400;color:#8A8F98;border:1px solid #ECEEF2;background:#FAFAFC;">
+          <span id="futureModDot" style="width:6px;height:6px;border-radius:999px;background:#D0D4DC;"></span>
+          <span id="futureModLabel">미래 7일 팩 모듈 OFF</span>
+        </button>
+        <button type="button" class="reset-first-visit-btn" style="display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font-size:11px;font-weight:400;color:#8A8F98;border:1px solid #ECEEF2;background:#FAFAFC;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          <span>처음 온 것처럼 초기화</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================
+       SHELF SHEET (MY ARCHIVE)
+  ======================================================= -->
+  <div id="shelfSheet" class="sheet-backdrop">
+    <div class="sheet-panel">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="sheet-eyebrow">MY SHELF</div>
+          <h3 class="sheet-title">뽑은 오브제 보관함</h3>
+        </div>
+        <button type="button" class="close-circle" data-close="shelfSheet" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="shelfList" style="display:flex;flex-direction:column;gap:8px;max-height:52dvh;overflow-y:auto;"></div>
+      <div style="padding-top:10px;border-top:1px solid #F1F2F5;display:flex;justify-content:center;">
+        <button type="button" class="reset-first-visit-btn" style="display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:400;color:#8A8F98;border:1px solid #ECEEF2;background:#FAFAFC;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+          <span>처음 온 것처럼 전체 초기화</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <section id="objectViewer" style="display:none;position:fixed;inset:0;z-index:9999;background:#fff;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);">
+    <header style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #eee;font-size:12px;"><span id="objectViewerTitle"></span><button id="objectViewerClose" type="button" style="padding:8px 12px;border:1px solid #ddd;border-radius:20px;">닫기</button></header>
+    <iframe id="objectViewerFrame" title="내 오브제" allow="autoplay" style="width:100%;flex:1;min-height:0;border:0;" src="about:blank"></iframe>
+  </section>
+  <!-- ======================================================
+       HATCH & STUDIO PRIZE OVERLAY
+  ======================================================= -->
+  <div id="hatchOverlay">
+    <canvas id="particleCanvas" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;"></canvas>
+    <div style="position:fixed;top:16px;left:18px;right:18px;max-width:410px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;z-index:10;">
+      <span id="hatchTopLabel" class="mono" style="font-size:10px;letter-spacing:0.14em;color:rgba(255,255,255,0.58);">MOLLA. // CAPSULE</span>
+      <button id="btnHatchClose" type="button" class="mono" style="padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.22);color:rgba(255,255,255,0.85);font-size:10px;">CLOSE</button>
+    </div>
+    <div id="hatchStage" style="position:relative;z-index:5;width:100%;max-width:348px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:26px;"></div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+
+      // ======================================================
+      // 0. PRICING & MODULAR FEATURE FLAGS (붙였다 뗐다 모듈)
+      // ======================================================
+      const MOLLA_PRICING = {
+        objectPull: 300,
+        oraclePng: 200,         // 1호기 문장 스튜디오 PNG
+        receiptTodayPng: 300,   // 2호기 당일 처방전 PNG
+        receiptFutureDay: 400,  // 2호기 미래 1일 미리보기 / 선물 (D+1 ~ D+6)
+        receiptWeekPack: 1500   // 2호기 미래 7일 처방 팩 (오늘 ~ D+6 전체)
+      };
+      const MOLLA_FEATURES = {
+        // 기본 OFF: 런칭 초기에는 '당일 처방전'만 운영합니다.
+        // true로 켜면 미래 1일(₩400) / 7일 팩(₩1,500) 모듈이 즉시 활성화됩니다.
+        futureRxPass: false
+      };
+
+      // ======================================================
+      // 1. PERSISTENT STATE
+      // ======================================================
+      const STATE_KEY = 'molla_v15_preview_v1';
+      function getTodayKstIso() {
+        try {
+          const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
+          return `${parts.find(p => p.type === 'year').value}-${parts.find(p => p.type === 'month').value}-${parts.find(p => p.type === 'day').value}`;
+        } catch (e) {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+
+      function addKstDays(isoStr, offsetDays) {
+        const [y, m, d] = String(isoStr).split('-').map(Number);
+        const dt = new Date(Date.UTC(y, (m || 1) - 1, (d || 1) + offsetDays));
+        return `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, '0')}-${String(dt.getUTCDate()).padStart(2, '0')}`;
+      }
+
+      const defaultState = {
+        sound: true,
+        tabFontMode: 'sans',
+        balance: 1000,
+        g1FreeUsed: false,
+        g2FreeUsed: false,
+        g1Configured: false,
+        g2Configured: false,
+        g1Category: '아무거나',
+        g1Nickname: '',
+        g1Question: '',
+        g1SeenIds: [],
+        g2BirthDate: '1997-08-22',
+        g2BirthTime: '12:00',
+        g2UnknownTime: false,
+        g2City: '37.5665,126.978',
+        g2Nickname: '',
+        g2TargetDay: '',
+        enableFutureRxModule: false,
+        rxWeekPackUntil: '',
+        rxUnlockedFutureDays: [],
+        shelf: []
+      };
+
+      let state = { ...defaultState };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STATE_KEY) || localStorage.getItem('molla_v13_real_assets_v1') || 'null');
+        if (saved && typeof saved === 'object') state = { ...defaultState, ...saved };
+      } catch (e) {}
+      try {
+        if (new URLSearchParams(window.location.search).get('future') === '1') {
+          state.enableFutureRxModule = true;
+        }
+      } catch (e) {}
+
+      // Self-contained Future RX Pass Module (₩400 1일 / ₩1,500 7일 팩)
+      const FutureRxModule = {
+        isEnabled() {
+          return Boolean(MOLLA_FEATURES.futureRxPass || state.enableFutureRxModule);
+        },
+        isFutureDay(iso) {
+          return Boolean(iso && iso > getTodayKstIso());
+        },
+        diffFromToday(iso) {
+          const todayIso = getTodayKstIso();
+          return Math.round((new Date(iso + 'T00:00:00Z') - new Date(todayIso + 'T00:00:00Z')) / 86400000);
+        },
+        hasWeekPack(iso) {
+          const todayIso = getTodayKstIso();
+          return Boolean(state.rxWeekPackUntil && iso >= todayIso && iso <= state.rxWeekPackUntil);
+        },
+        isDayPrepaid(iso) {
+          if (!this.isEnabled()) return false;
+          if (this.hasWeekPack(iso)) return true;
+          return Array.isArray(state.rxUnlockedFutureDays) && state.rxUnlockedFutureDays.includes(iso);
+        },
+        isDayUnlocked(iso) {
+          if (!this.isFutureDay(iso)) return true;
+          if (!this.isEnabled()) return false;
+          return this.isDayPrepaid(iso);
+        },
+        unlockSingleDay(iso) {
+          const price = MOLLA_PRICING.receiptFutureDay;
+          if (state.balance < price) {
+            showToast(`잔액이 부족합니다 · ₩${price.toLocaleString()} 필요 (₩1,000 단위 충전)`);
+            openModal('chargeSheet');
+            return false;
+          }
+          state.balance -= price;
+          if (!Array.isArray(state.rxUnlockedFutureDays)) state.rxUnlockedFutureDays = [];
+          if (!state.rxUnlockedFutureDays.includes(iso)) state.rxUnlockedFutureDays.push(iso);
+          syncBadges();
+          ASMR.chime();
+          const d = this.diffFromToday(iso);
+          showToast(`D+${d} 1일 미리보기 해금 완료 (₩${price.toLocaleString()} · 풀컬러 PNG 포함)`);
+          return true;
+        },
+        unlockWeekPack() {
+          const price = MOLLA_PRICING.receiptWeekPack;
+          if (state.balance < price) {
+            showToast(`잔액이 부족합니다 · 7일 팩은 ₩${price.toLocaleString()}입니다`);
+            openModal('chargeSheet');
+            return false;
+          }
+          state.balance -= price;
+          state.rxWeekPackUntil = addKstDays(getTodayKstIso(), 6);
+          syncBadges();
+          ASMR.chime();
+          showToast(`7일 처방 팩 해금 완료! 오늘~D+6 전체 풀컬러 포함 (₩${price.toLocaleString()})`);
+          return true;
+        },
+        formatIssuedLabel(iso) {
+          const todayIso = getTodayKstIso();
+          const dot = iso.replace(/-/g, '.');
+          if (iso === todayIso) {
+            return this.hasWeekPack(iso) ? `발행일 ${dot} · 오늘 · 7일팩` : `발행일 ${dot} · 오늘`;
+          }
+          const diff = this.diffFromToday(iso);
+          const tag = this.isDayUnlocked(iso) ? '해금됨' : '잠금';
+          return `발행일 ${dot} · D+${diff} · ${tag}`;
+        },
+        renderCalendarGrid(todayIso, maxIso, selectedIso) {
+          const [ty, tm, td] = todayIso.split('-').map(Number);
+          const todayDate = new Date(Date.UTC(ty, tm - 1, td));
+          const startOffset = -todayDate.getUTCDay(); // Sunday of current week
+          const cells = [];
+          const monthSet = new Set();
+          for (let i = 0; i < 21; i++) {
+            const iso = addKstDays(todayIso, startOffset + i);
+            const [y, m, d] = iso.split('-').map(Number);
+            const avail = iso >= todayIso && iso <= maxIso;
+            if (avail) monthSet.add(`${y}.${String(m).padStart(2, '0')}`);
+            const isToday = iso === todayIso;
+            const isSel = iso === selectedIso;
+            const isFuture = avail && !isToday;
+            const unlocked = this.isDayUnlocked(iso);
+            const dotHtml = isToday
+              ? `<span class="rx-cal-dot"></span>`
+              : (isFuture ? `<span class="rx-cal-dot ${unlocked ? 'is-unlocked' : 'is-locked'}"></span>` : '');
+            const cls = avail
+              ? `rx-cal-cell is-avail${isSel ? ' is-selected' : ''}${isFuture && !unlocked ? ' is-future-locked' : ''}`
+              : 'rx-cal-cell is-disabled';
+            cells.push(
+              avail
+                ? `<button type="button" class="${cls}" data-cal-iso="${iso}" aria-label="${iso}">${d}${dotHtml}</button>`
+                : `<span class="${cls}" aria-disabled="true">${d}</span>`
+            );
+          }
+          const monthLabel = Array.from(monthSet).join(' — ');
+          return `
+            <div class="rx-cal-box">
+              <div class="rx-cal-head">
+                <span class="rx-cal-month">${monthLabel}</span>
+                <span class="rx-cal-hint">오늘 포함 7일 이내만 선택 가능</span>
+              </div>
+              <div class="rx-cal-dow">
+                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+              </div>
+              <div class="rx-cal-grid">${cells.join('')}</div>
+            </div>`;
+        },
+        renderConfigRow(todayIso, maxIso, curTarget) {
+          if (!this.isEnabled()) {
+            return `
+              <div class="issued-picker-row">
+                <span class="mono" style="font-size:10px;color:#9BA1AC;letter-spacing:0.06em;">ISSUED · ${todayIso.replace(/-/g, '.')} · 오늘</span>
+              </div>`;
+          }
+          const isLockedFuture = this.isFutureDay(curTarget) && !this.isDayUnlocked(curTarget);
+          const diff = Math.max(1, this.diffFromToday(curTarget));
+          return `
+            <div class="issued-picker-row">
+              <button id="cfgIssuedPill" type="button" class="issued-picker-pill ${curTarget !== todayIso ? 'is-future' : ''}" aria-expanded="false">
+                <span id="cfgIssuedLabel">${this.formatIssuedLabel(curTarget)}</span>
+                <svg id="cfgIssuedArrow" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.16s ease;"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+            </div>
+            <div id="cfgCalWrap" class="hidden">
+              ${this.renderCalendarGrid(todayIso, maxIso, curTarget)}
+            </div>
+            <div id="cfgFuturePassWrap" class="${isLockedFuture ? '' : 'hidden'}">
+              <div class="future-rx-card">
+                <div class="future-rx-head">
+                  <span id="cfgFutureDayTitle">D+${diff} 미래 처방전 잠금</span>
+                  <span class="mono" style="font-size:9.5px;color:#9BA1AC;">풀컬러 PNG 포함</span>
+                </div>
+                <div class="future-rx-btns">
+                  <button id="btnBuyFutureDay" type="button" class="future-rx-btn">
+                    <span class="frx-top">1일 미리보기</span>
+                    <span class="frx-price">₩${MOLLA_PRICING.receiptFutureDay.toLocaleString()}</span>
+                  </button>
+                  <button id="btnBuyWeekPack" type="button" class="future-rx-btn is-pack">
+                    <span class="frx-top">7일 처방 팩 <span class="future-rx-badge">44%↓</span></span>
+                    <span class="frx-price">₩${MOLLA_PRICING.receiptWeekPack.toLocaleString()} · 7일 전체</span>
+                  </button>
+                </div>
+              </div>
+            </div>`;
+        },
+        bindConfigEvents(todayIso, maxIso) {
+          if (!this.isEnabled()) return;
+          const syncFutureCard = (iso) => {
+            if ($('cfgIssuedLabel')) $('cfgIssuedLabel').textContent = this.formatIssuedLabel(iso);
+            if ($('cfgIssuedPill')) $('cfgIssuedPill').classList.toggle('is-future', iso !== todayIso);
+            const locked = this.isFutureDay(iso) && !this.isDayUnlocked(iso);
+            if ($('cfgFuturePassWrap')) $('cfgFuturePassWrap').classList.toggle('hidden', !locked);
+            if ($('cfgFutureDayTitle')) $('cfgFutureDayTitle').textContent = `D+${Math.max(1, this.diffFromToday(iso))} 미래 처방전 잠금`;
+            if ($('cfgCalWrap')) {
+              $('cfgCalWrap').innerHTML = this.renderCalendarGrid(todayIso, maxIso, iso);
+              bindCalCells();
+            }
+          };
+          const bindCalCells = () => {
+            const wrap = $('cfgCalWrap');
+            if (!wrap) return;
+            wrap.querySelectorAll('[data-cal-iso]').forEach((btn) => {
+              btn.addEventListener('click', () => {
+                const v = btn.dataset.calIso;
+                if (!v || v < todayIso || v > maxIso) return;
+                state.g2TargetDay = v;
+                syncFutureCard(v);
+                ASMR.softTick();
+              });
+            });
+          };
+          bindCalCells();
+          if ($('cfgIssuedPill')) {
+            $('cfgIssuedPill').addEventListener('click', () => {
+              const wrap = $('cfgCalWrap');
+              if (!wrap) return;
+              const willOpen = wrap.classList.contains('hidden');
+              wrap.classList.toggle('hidden', !willOpen);
+              $('cfgIssuedPill').setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+              if ($('cfgIssuedArrow')) $('cfgIssuedArrow').style.transform = willOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+              ASMR.softTick();
+            });
+          }
+          if ($('btnBuyFutureDay')) {
+            $('btnBuyFutureDay').addEventListener('click', () => {
+              const target = getValidTargetDay();
+              if (this.unlockSingleDay(target)) syncFutureCard(target);
+            });
+          }
+          if ($('btnBuyWeekPack')) {
+            $('btnBuyWeekPack').addEventListener('click', () => {
+              const target = getValidTargetDay();
+              if (this.unlockWeekPack()) syncFutureCard(target);
+            });
+          }
+        }
+      };
+
+      function getValidTargetDay() {
+        const today = getTodayKstIso();
+        if (!FutureRxModule.isEnabled()) {
+          state.g2TargetDay = today;
+          return today;
+        }
+        const maxDay = addKstDays(today, 6);
+        const cur = state.g2TargetDay || today;
+        if (cur < today || cur > maxDay) { state.g2TargetDay = today; return today; }
+        return cur;
+      }
+
+      function persist() {
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toastBar');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function syncFutureModUI() {
+        const on = FutureRxModule.isEnabled();
+        if ($('futureModLabel')) $('futureModLabel').textContent = on ? '미래 7일 팩 모듈 ON' : '미래 7일 팩 모듈 OFF';
+        if ($('futureModDot')) $('futureModDot').style.background = on ? '#FF5C45' : '#D0D4DC';
+      }
+
+      function syncBadges() {
+        document.querySelectorAll('.shelf-badge').forEach((b) => {
+          b.textContent = String(state.shelf.length);
+          b.classList.toggle('hidden', state.shelf.length === 0);
+        });
+        if ($('chargeBalDisplay')) $('chargeBalDisplay').textContent = `₩${state.balance.toLocaleString()}`;
+        syncFutureModUI();
+        updateWhisperBar();
+        persist();
+      }
+
+      // ======================================================
+      // 2. PROCEDURAL WEB AUDIO ASMR ENGINE
+      // ======================================================
+      let audioCtx = null;
+      function ensureAudio() {
+        if (!state.sound) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) audioCtx = new Ctx();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch (e) { return null; }
+      }
+      function playTone(type, f1, f2, dur, vol = 0.08, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime + delay;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f1, t);
+          if (f2) osc.frequency.exponentialRampToValueAtTime(f2, t + dur);
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + dur);
+        } catch (e) {}
+      }
+      function playMetalClick(freq, dur, vol, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        try {
+          const t = ctx.currentTime + delay;
+          const len = Math.max(128, Math.floor(ctx.sampleRate * dur));
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filt = ctx.createBiquadFilter();
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(freq, t);
+          filt.Q.setValueAtTime(2.6, t);
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(vol, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          src.connect(filt);
+          filt.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(t);
+        } catch (e) {}
+      }
+
+      const ASMR = {
+        softTick: () => playTone('triangle', 540, 220, 0.022, 0.042),
+        // Crisp mechanical detent "딸-딱!" when locked dial refuses to turn
+        lockedTap: () => {
+          playMetalClick(1850, 0.028, 0.24, 0);
+          playTone('square', 320, 140, 0.028, 0.085, 0);
+          playMetalClick(1150, 0.036, 0.28, 0.072);
+          playTone('triangle', 220, 82, 0.055, 0.14, 0.072);
+        },
+        ratchet: (n) => playTone('square', 270 + (n % 8) * 24, 115, 0.022, 0.045),
+        rattle: () => {
+          playTone('sine', 410, 240, 0.036, 0.042);
+          playTone('sine', 510, 320, 0.032, 0.034, 0.03);
+        },
+        chuteDrop: () => {
+          playTone('sine', 225, 64, 0.13, 0.14);
+          playTone('triangle', 175, 78, 0.085, 0.085, 0.12);
+          playTone('sine', 150, 92, 0.06, 0.05, 0.22);
+        },
+        eggWobble: () => playTone('sine', 270, 415, 0.11, 0.075),
+        eggCrack: () => {
+          playTone('sawtooth', 940, 210, 0.048, 0.08);
+          playTone('square', 610, 175, 0.04, 0.06, 0.04);
+        },
+        chime: () => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone('sine', f, f * 1.012, 0.26, 0.08, i * 0.055));
+        }
+      };
+
+      function syncSoundIcons() {
+        document.querySelectorAll('.icon-sound-on').forEach((el) => el.classList.toggle('hidden', !state.sound));
+        document.querySelectorAll('.icon-sound-off').forEach((el) => el.classList.toggle('hidden', state.sound));
+      }
+      syncSoundIcons();
+      document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.sound = !state.sound;
+          syncSoundIcons();
+          if (state.sound) ASMR.softTick();
+          showToast(state.sound ? '사운드 ON' : '사운드 OFF');
+          persist();
+        });
+      });
+
+      // ======================================================
+      // 3. REAL MOLLA DATA & HIGH-RES PNG RENDERERS
+      // ======================================================
+      const SCENE_PAIRS = {
+        crt_dinner:        { label: '저녁 식탁',      cinemaImg: './assets/cards/pairs/02-crt-dinner/film.jpg',         animeImg: './assets/cards/pairs/02-crt-dinner/anime.jpg' },
+        glass_marble:      { label: '유리구슬',       cinemaImg: './assets/cards/pairs/03-glass-marble/film.jpg',       animeImg: './assets/cards/pairs/03-glass-marble/anime.jpg' },
+        kitchen_talk:      { label: '부엌의 대화',    cinemaImg: './assets/cards/pairs/04-kitchen-talk/film.jpg',       animeImg: './assets/cards/pairs/04-kitchen-talk/anime.jpg' },
+        ajar_door:         { label: '닫히는 문',      cinemaImg: './assets/cards/pairs/05-ajar-door/film.jpg',          animeImg: './assets/cards/pairs/05-ajar-door/anime.jpg' },
+        winter_seawall:    { label: '겨울 방파제',    cinemaImg: './assets/cards/pairs/06-winter-seawall/film.jpg',     animeImg: './assets/cards/pairs/06-winter-seawall/anime.jpg' },
+        train_umbrella:    { label: '비 오는 기차',   cinemaImg: './assets/cards/pairs/07-train-umbrella/film.jpg',     animeImg: './assets/cards/pairs/07-train-umbrella/anime.jpg' },
+        cassette_rewind:   { label: '카세트 되감기',  cinemaImg: './assets/cards/pairs/08-cassette-rewind/film.jpg',    animeImg: './assets/cards/pairs/08-cassette-rewind/anime.jpg' },
+        cat_curtain:       { label: '커튼 옆 고양이', cinemaImg: './assets/cards/pairs/09-cat-by-curtain/film.jpg',     animeImg: './assets/cards/pairs/09-cat-by-curtain/anime.jpg' },
+        rooftop_laundry:   { label: '옥상 빨래',      cinemaImg: './assets/cards/pairs/10-rooftop-laundry/film.jpg',    animeImg: './assets/cards/pairs/10-rooftop-laundry/anime.jpg' },
+        stairway_cushions: { label: '계단의 오후',    cinemaImg: './assets/cards/pairs/11-stairway-cushions/film.jpg',  animeImg: './assets/cards/pairs/11-stairway-cushions/anime.jpg' },
+        after_school_gym:  { label: '방과 후 체육관', cinemaImg: './assets/cards/pairs/12-after-school-gym/film.jpg',   animeImg: './assets/cards/pairs/12-after-school-gym/anime.jpg' },
+        rain_station_keep: { label: '비 오는 정류장', cinemaImg: './assets/cards/still_train.jpg',                      animeImg: './assets/cards/anime_platform.jpg' }
+      };
+      // 12 Monochrome Hairline Ink Mini-Symbol Stamps (for free tasting paper slips)
+      const SYMBOL_STAMPS = {
+        pebble:    { code: 'OBJ.01 · PEBBLE',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 23.5c-2.2-3.4-1.4-9.5 3.2-12.5 4.8-3.1 12.6-2.5 15.8 1.8 2.8 3.8 1.6 10.6-3.4 13.1-5.1 2.5-13.2 1.4-15.6-2.4Z"/><path d="M13 15.5c2.2-1.4 5.4-1.6 7.8-.6" stroke-opacity="0.5"/></svg>' },
+        match:     { code: 'OBJ.02 · MATCH',     svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><line x1="11" y1="27" x2="22.5" y2="15.5"/><ellipse cx="24.2" cy="13.8" rx="3.4" ry="2.4" transform="rotate(-45 24.2 13.8)"/><path d="M25.5 7.5c.6 1.6 2.1 2.1 2.1 3.7" stroke-opacity="0.6"/><line x1="21.5" y1="8.2" x2="21.5" y2="6.2" stroke-opacity="0.5"/></svg>' },
+        coin:      { code: 'OBJ.03 · COIN',      svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="10.5"/><circle cx="18" cy="18" r="7.2" stroke-dasharray="2.2 2.4" stroke-opacity="0.65"/><line x1="18" y1="14.2" x2="18" y2="21.8"/></svg>' },
+        marble:    { code: 'OBJ.04 · MARBLE',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="10.5"/><path d="M11.2 13.5c3.5 1.8 6.8 6.2 8.2 13.6" stroke-opacity="0.7"/><path d="M16.4 8.2c2.2 4.4 5.5 7.8 11.4 8.8" stroke-opacity="0.5"/></svg>' },
+        key:       { code: 'OBJ.05 · KEY',       svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="18" r="4.8"/><line x1="18.3" y1="18" x2="29" y2="18"/><line x1="25" y1="18" x2="25" y2="22.2"/><line x1="28.2" y1="18" x2="28.2" y2="21.2"/></svg>' },
+        moon:      { code: 'OBJ.06 · CRESCENT',  svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M23.5 23.8A9.5 9.5 0 0 1 13.8 9.2a9.6 9.6 0 1 0 13 13c-.9.8-2.1 1.3-3.3 1.6Z"/><circle cx="24.5" cy="12" r="1" fill="currentColor" stroke="none"/></svg>' },
+        ticket:    { code: 'OBJ.07 · TICKET',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 13a2 2 0 0 1 2-2h17a2 2 0 0 1 2 2v2.4a2.6 2.6 0 0 0 0 5.2V23a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-2.4a2.6 2.6 0 0 0 0-5.2V13Z"/><line x1="21.5" y1="11.5" x2="21.5" y2="24.5" stroke-dasharray="2 2.2" stroke-opacity="0.6"/></svg>' },
+        can:       { code: 'OBJ.08 · CAN COFFEE',svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="12" height="17" rx="2.5"/><line x1="12" y1="14" x2="24" y2="14" stroke-opacity="0.5"/><path d="M15.5 7.5c.4 1-.4 1.6 0 2.5M20 7.5c.4 1-.4 1.6 0 2.5" stroke-opacity="0.55"/></svg>' },
+        umbrella:  { code: 'OBJ.09 · UMBRELLA',  svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8 19a10 10 0 0 1 20 0Z"/><line x1="18" y1="9" x2="18" y2="7"/><path d="M18 19v7.2a2.2 2.2 0 0 1-4.4 0"/></svg>' },
+        hourglass: { code: 'OBJ.10 · HOURGLASS', svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><line x1="11" y1="9" x2="25" y2="9"/><line x1="11" y1="27" x2="25" y2="27"/><path d="M12.5 9c0 5.5 5.5 6.8 5.5 9s-5.5 3.5-5.5 9"/><path d="M23.5 9c0 5.5-5.5 6.8-5.5 9s5.5 3.5 5.5 9"/></svg>' },
+        paper:     { code: 'OBJ.11 · PAPER NOTE',svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M11 8.5h10.5L25.5 12.5v15h-14.5Z"/><polyline points="21.5 8.5 21.5 12.5 25.5 12.5"/><line x1="14.5" y1="17" x2="21.5" y2="17" stroke-opacity="0.55"/><line x1="14.5" y1="21" x2="19.5" y2="21" stroke-opacity="0.55"/></svg>' },
+        clover:    { code: 'OBJ.12 · CLOVER',    svg: '<svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="14" r="3.4"/><circle cx="21" cy="14" r="3.4"/><circle cx="15" cy="20" r="3.4"/><circle cx="21" cy="20" r="3.4"/><path d="M18 20.5c0 3.2 1.2 5.4 3.4 7"/></svg>' }
+      };
+      const RX_MEANING_STAMPS = {
+        pace: 'hourglass', claim: 'coin', express: 'match', change: 'ticket',
+        ground: 'pebble', finish: 'paper', help: 'can', review: 'key'
+      };
+
+      const mkQ = (id, num, cat, mood, defaultStyle, pairKey, sym, ace, text) => {
+        const pair = SCENE_PAIRS[pairKey] || SCENE_PAIRS.winter_seawall;
+        return { id, num, cat, mood, defaultStyle, pairKey, pairLabel: pair.label, cinemaImg: pair.cinemaImg, animeImg: pair.animeImg, sym, ace, text };
+      };
+      const QUOTES = [
+        // 첫 1회 무료 전용 에이스 풀 (누구에게나 바로 꽂히는 MOLLA 첫인상 6선)
+        mkQ('o01', '01', '아무거나', 'witty', 'cinema', 'rooftop_laundry',   'pebble',    true,  '답정너면서 왜 또 돌려봤어.\n마음은 이미 정해져 있잖아.'),
+        mkQ('o02', '02', '아무거나', 'witty', 'anime',  'crt_dinner',        'can',       true,  '미지근한 캔커피처럼 식기 전에\n미뤄둔 답장 하나만 지금 보내.'),
+        mkQ('o03', '03', '아무거나', 'witty', 'cinema', 'stairway_cushions', 'coin',      true,  '동전 던져서 앞면이 나왔는데 찝찝하다면,\n사실 네가 원한 건 뒷면이야.'),
+        mkQ('o04', '04', '아무거나', 'witty', 'anime',  'cat_curtain',       'hourglass', true,  '지금 머릿속 시뮬레이션의 구십 퍼센트는\n실제로 안 일어나. 어깨 힘 빼.'),
+        mkQ('o05', '05', '아무거나', 'deep',  'cinema', 'ajar_door',         'key',       true,  '문이 잠긴 게 아니라,\n네가 아직 손잡이를 안 돌린 쪽에 가깝다.'),
+        mkQ('o06', '06', '아무거나', 'deep',  'anime',  'rain_station_keep', 'ticket',    true,  '완벽한 타이밍은 끝내 오지 않는다.\n오늘 찢은 표가 결국 제일 좋은 자리다.'),
+        // 일·돈
+        mkQ('o07', '07', '일·돈', 'witty', 'cinema', 'crt_dinner',        'coin',   false, '아끼려다 시간 다 태우는 중 아니야?\n계산기 말고 시계를 먼저 봐.'),
+        mkQ('o08', '08', '일·돈', 'witty', 'anime',  'rooftop_laundry',   'match',  false, '칠십 퍼센트 됐으면 그냥 불 붙여.\n나머지 삼십은 던져놓고 고치는 거야.'),
+        mkQ('o09', '09', '일·돈', 'witty', 'cinema', 'stairway_cushions', 'ticket', false, '지금 안 고르면 반년 뒤 밤에\n꼭 그 자리로 돌아와서 후회하더라.'),
+        mkQ('o10', '10', '일·돈', 'deep',  'cinema', 'after_school_gym',  'key',    false, '남의 속도에 맞추다 보면\n내 방향표가 어디였는지도 잊어버린다.'),
+        mkQ('o11', '11', '일·돈', 'witty', 'anime',  'winter_seawall',    'pebble', false, '신발 속 작은 조약돌은 참을수록 아파.\n미뤄둔 그 일부터 오늘 털어내.'),
+        mkQ('o12', '12', '일·돈', 'deep',  'cinema', 'kitchen_talk',      'paper',  false, '거절을 못 해서 쌓인 일은\n성실함이 아니라 피로만 남긴다.'),
+        // 인간관계
+        mkQ('o13', '13', '인간관계', 'witty', 'cinema', 'kitchen_talk',      'marble',   false, '굳이 세 번 설명해야 통하는 사이면,\n원래 거기까지인 온도야.'),
+        mkQ('o14', '14', '인간관계', 'witty', 'anime',  'kitchen_talk',      'can',      false, '모두에게 착한 사람으로 남으려다\n너만 제일 만만한 자리로 밀리고 있지 않아?'),
+        mkQ('o15', '15', '인간관계', 'witty', 'cinema', 'ajar_door',         'moon',     false, '먼저 연락 안 오는 건 바빠서가 아니야.\n사실 너도 알고 있으면서 모른 척하는 거지.'),
+        mkQ('o16', '16', '인간관계', 'deep',  'cinema', 'train_umbrella',    'umbrella', false, '같이 쓸 우산이 작으면\n늘 먼저 젖는 쪽이 정해져 있다.'),
+        mkQ('o17', '17', '인간관계', 'deep',  'anime',  'winter_seawall',    'paper',    false, '오래된 인연이라고 다 오늘의 나한테 맞는 건 아니다.\n작아진 옷은 접어두는 게 예의다.'),
+        mkQ('o18', '18', '인간관계', 'deep',  'cinema', 'rain_station_keep', 'key',      false, '네 선을 지켰는데 멀어지는 사람은,\n애초에 그 선을 넘고 싶었을 뿐이다.'),
+        // 연애·마음
+        mkQ('o19', '19', '연애·마음', 'witty', 'cinema', 'ajar_door',       'match',    false, '헷갈리게 하는 사람은 이미 답을 준 거야.\n좋아하는 마음은 생각보다 숨겨지지 않거든.'),
+        mkQ('o20', '20', '연애·마음', 'witty', 'cinema', 'cassette_rewind', 'ticket',   false, '추억 미화는 뇌가 만든 제일 달콤한 거짓말이야.\n그때 너 꽤 오래 혼자 울었잖아.'),
+        mkQ('o21', '21', '연애·마음', 'deep',  'cinema', 'winter_seawall',  'moon',     false, '아직 안 끝난 게 아니라,\n네가 마지막 장을 못 덮고 있는 거지.'),
+        mkQ('o22', '22', '연애·마음', 'deep',  'anime',  'glass_marble',    'marble',   false, '붙잡고 있는 게 그 사람인지,\n그 시절에 반짝이던 나인지 가만히 들여다봐.'),
+        mkQ('o23', '23', '연애·마음', 'deep',  'cinema', 'train_umbrella',  'umbrella', false, '누군가의 침묵까지 함께 견뎌줄 수 있을 때,\n비로소 마음이 같은 속도로 걷는다.'),
+        mkQ('o24', '24', '연애·마음', 'witty', 'anime',  'cassette_rewind', 'clover',   false, '괜찮은 척 웃는 데 쓰는 에너지를\n오늘 하루만 네 편 드는 데 써.'),
+        // 멘탈·무기력
+        mkQ('o25', '25', '멘탈·무기력', 'witty', 'cinema', 'cat_curtain',       'pebble',    false, '오늘 아무것도 안 한 게 아니라,\n내일 버틸 배터리를 몰래 아껴둔 거지.'),
+        mkQ('o26', '26', '멘탈·무기력', 'witty', 'anime',  'crt_dinner',        'can',       false, '생각이 꼬리를 물 땐 답을 찾지 말고\n일단 따뜻한 국물부터 한 숟갈 먹어.'),
+        mkQ('o27', '27', '멘탈·무기력', 'deep',  'anime',  'stairway_cushions', 'hourglass', false, '지친 건 네가 약해서가 아니라,\n아무도 안 보는 데서 너무 오래 잘해내려 해서다.'),
+        mkQ('o28', '28', '멘탈·무기력', 'deep',  'cinema', 'train_umbrella',    'moon',      false, '어둠이 깊어야 비로소 선명해지는 불빛도 있다.\n오늘 밤을 너무 빨리 실패로 적지 마.'),
+        mkQ('o29', '29', '멘탈·무기력', 'witty', 'cinema', 'rooftop_laundry',   'paper',     false, '해야 할 일 열 개를 다 보지 말고,\n지금 손 닿는 것 딱 하나만 지워.'),
+        mkQ('o30', '30', '멘탈·무기력', 'deep',  'anime',  'glass_marble',      'clover',    false, '대충 흘러가는 것처럼 보여도,\n결국 네가 견딘 시간은 전부 네 편으로 돌아온다.')
+      ];
+
+      const RX_PRESCRIPTIONS = {
+        pace:    [['일정 사이 빈틈 두기', '15 MIN'], ['남과 비교하는 피드 끄기', '1 DAY'], ['오늘 기준치 한 칸 낮추기', '-1 STEP']],
+        claim:   [['내 일정·시간 먼저 확보', '1ST'], ['애매한 부탁 한 번 거절', '1 TIME'], ['원하는 선택지 직접 고르기', '1 PICK']],
+        express: [['좋아하는 아이템 하나 사용', '1 ITEM'], ['칭찬·호감 한 줄 먼저 보내기', '1 MSG'], ['내 취향 기록·공유하기', '1 POST']],
+        change:  [['막힌 일 순서 뒤집어 보기', '1 TRY'], ['평소와 다른 길·자리 선택', '1 SPOT'], ['안 통하는 방식 과감히 보류', 'HOLD']],
+        ground:  [['가장 쉬운 일 1개 바로 착수', '10 MIN'], ['책상·가방 한 구석 정리', '1 ZONE'], ['오늘 할 일 3줄로 줄이기', '3 LINES']],
+        finish:  [['열어둔 일 하나 마침표', '1 DONE'], ['미완성 탭·창 정리하기', '3 TABS'], ['마무리 집중 타이머', '25 MIN']],
+        help:    [['구체적인 부탁 1건 건네기', '1 ASK'], ['잘 아는 사람에게 의견 묻기', '1 MSG'], ['혼자 쥔 일 하나 나눠 맡기기', '1 SHARE']],
+        review:  [['보내기 전 한 번 더 읽기', '2X CHECK'], ['약속·일정·준비물 재확인', '5 MIN'], ['지나친 메모·대화 다시 보기', '1 LOOK']]
+      };
+
+      const STICKER_SAMPLES = [
+        { id: 'stk-pill',   title: 'CERAMIC SILVER PILL', bg: '#F4F5F8', img: './assets/v13/slot-pill.png', desc: '무광 화이트 세라믹 바디에 브러시드 실버 링을 두른 MOLLA 시그니처 캡슐 오브제.' },
+        { id: 'stk-oracle', title: 'PASTEL LILAC ORACLE', bg: '#F7F1FA', img: './assets/v13/home-oracle.png', desc: '파스텔 연보라 크레용 손글씨와 네모별이 담긴 MOLLA 오리지널 다이컷 스티커.' },
+        { id: 'stk-rx',     title: 'BUTTER RECEIPT',      bg: '#FDF9E4', img: './assets/v13/home-receipt.png', desc: '지그재그 손그림 영수증과 버터옐로 크레용 낙서를 담은 오늘의 기록 스티커.' },
+        { id: 'stk-blue',   title: 'POWDER BLUE STICKERS', bg: '#EEF6FC', img: './assets/v13/home-stickers.png', desc: '귀여운 스마일 스티커와 파우더블루 크레용 레터링이 어우러진 샘플 에디션.' }
+      ];
+
+      const STYLE_LIST = [
+        { key: 'cinema', label: '90s 영화', defaultRatio: '16:9' },
+        { key: 'anime', label: '셀 애니', defaultRatio: '4:3' },
+        { key: 'snap', label: '필름 스냅', defaultRatio: '3:4' },
+        { key: 'obsidian', label: '딥 블랙', defaultRatio: '9:16' },
+        { key: 'receipt', label: '영수증', defaultRatio: '3:4' }
+      ];
+      const RATIO_DIMS = { '16:9': { w: 1600, h: 900 }, '4:3': { w: 1200, h: 900 }, '3:4': { w: 1080, h: 1440 }, '9:16': { w: 1080, h: 1920 } };
+      const CITIES = [
+        { label: '서울', val: '37.5665,126.978' }, { label: '부산', val: '35.1796,129.0756' },
+        { label: '대구', val: '35.8714,128.6014' }, { label: '인천', val: '37.4563,126.7052' },
+        { label: '광주', val: '35.1595,126.8526' }, { label: '대전', val: '36.3504,127.3845' },
+        { label: '제주', val: '33.4996,126.5312' }
+      ];
+
+      const offscreen = $('offscreenCanvas');
+      const imgCache = new Map();
+      let grainCache = null, fontsChecked = false, activeBlob = null, activeBlobUrl = null;
+
+      function loadImg(src) {
+        if (!src) return Promise.resolve(null);
+        if (imgCache.has(src)) return imgCache.get(src);
+        const p = new Promise((res) => {
+          const im = new Image();
+          if (window.location.protocol.startsWith('http')) im.crossOrigin = 'anonymous';
+          im.onload = () => res(im); im.onerror = () => res(null); im.src = src;
+        });
+        imgCache.set(src, p);
+        return p;
+      }
+      async function ensureFontsOnce() {
+        if (fontsChecked) return;
+        fontsChecked = true;
+        if (document.fonts && document.fonts.ready) {
+          try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]); } catch (e) {}
+        }
+      }
+      function drawCover(ctx, img, dx, dy, dw, dh) {
+        const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        const ir = iw / ih, dr = dw / dh;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (ir > dr) { sw = ih * dr; sx = (iw - sw) * 0.5; }
+        else { sh = iw / dr; sy = (ih - sh) * 0.5; }
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
+      }
+      function drawGrain(ctx, w, h, alpha = 0.04) {
+        if (!grainCache) {
+          const gcv = document.createElement('canvas'); gcv.width = 200; gcv.height = 200;
+          const gctx = gcv.getContext('2d'); const imd = gctx.createImageData(200, 200); const d = imd.data;
+          let s = 19950924; const rnd = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+          for (let i = 0; i < d.length; i += 4) {
+            const g = (rnd() + rnd() + rnd()) / 3, v = g > 0.5 ? 255 : 0;
+            d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = Math.floor(Math.abs(g - 0.5) * 2 * 255);
+          }
+          gctx.putImageData(imd, 0, 0); grainCache = gcv;
+        }
+        ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = ctx.createPattern(grainCache, 'repeat'); ctx.fillRect(0, 0, w, h); ctx.restore();
+      }
+      function wrapText(ctx, text, maxW) {
+        const lines = [];
+        for (const para of String(text || '').split('\n')) {
+          if (ctx.measureText(para).width <= maxW) { lines.push(para); continue; }
+          let cur = '';
+          for (const w of para.split(' ')) {
+            const test = cur ? `${cur} ${w}` : w;
+            if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; } else cur = test;
+          }
+          if (cur) lines.push(cur);
+        }
+        return lines;
+      }
+      async function shareOrDownload(blob, filename) {
+        if (!blob) return;
+        try {
+          const file = new File([blob], filename, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'MOLLA.' });
+            return;
+          }
+        } catch (e) { if (e && e.name === 'AbortError') return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.download = filename; a.href = url;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('고화질 PNG 저장 완료!');
+      }
+
+      async function renderOracle1Blob(prize) {
+        await ensureFontsOnce();
+        const q = QUOTES.find((x) => x.id === prize.quoteId) || QUOTES[0];
+        const styleKey = prize.style || 'cinema';
+        const stObj = STYLE_LIST.find((s) => s.key === styleKey) || STYLE_LIST[0];
+        const ratioKey = styleKey === 'receipt' ? '3:4' : (prize.ratio || stObj.defaultRatio);
+        const { w, h } = RATIO_DIMS[ratioKey] || RATIO_DIMS['3:4'];
+        offscreen.width = w; offscreen.height = h;
+        const ctx = offscreen.getContext('2d'); ctx.clearRect(0, 0, w, h);
+        const serif = '"Gowun Batang", Georgia, serif';
+        const sans = '"Pretendard Variable", "Inter", -apple-system, sans-serif';
+        const mono = '"JetBrains Mono", "IBM Plex Mono", monospace';
+        const isTall = h > w;
+        const nickTag = prize.nickname ? `FOR. ${prize.nickname}` : '';
+
+        if (styleKey === 'obsidian') {
+          ctx.fillStyle = '#09090B'; ctx.fillRect(0, 0, w, h);
+          drawGrain(ctx, w, h, 0.05);
+          ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1.5; ctx.strokeRect(42, 42, w - 84, h - 84);
+          const mx = isTall ? 118 : 150, fs = isTall ? 44 : 42, lh = Math.round(fs * 1.76);
+          ctx.fillStyle = 'rgba(246,247,249,0.94)'; ctx.font = `400 ${fs}px ${serif}`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+          const lines = wrapText(ctx, q.text, w - mx * 2);
+          let y = Math.round(h * 0.45 - (lines.length * lh) / 2);
+          lines.forEach((l) => { ctx.fillText(l, mx, y); y += lh; });
+          ctx.fillStyle = 'rgba(246,247,249,0.42)'; ctx.font = `400 21px ${mono}`;
+          ctx.fillText(nickTag ? `— ${nickTag} · NO.${q.num} · ${prize.dateStr}` : `— MOLLA. ORACLE NO.${q.num} · ${prize.dateStr}`, mx, y + 48);
+        } else if (styleKey === 'receipt') {
+          ctx.fillStyle = '#E5E8EE'; ctx.fillRect(0, 0, w, h);
+          const px = 86, py = 78, pw = w - 172, ph = h - 156, teeth = 28, tw = pw / teeth;
+          ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.10)'; ctx.shadowBlur = 32; ctx.shadowOffsetY = 12; ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath(); ctx.moveTo(px, py + 12);
+          for (let i = 0; i < teeth; i++) { ctx.lineTo(px + i * tw + tw * 0.5, py); ctx.lineTo(px + (i + 1) * tw, py + 12); }
+          ctx.lineTo(px + pw, py + ph - 12);
+          for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
+          ctx.closePath(); ctx.fill(); ctx.restore();
+          drawGrain(ctx, w, h, 0.02);
+          const left = px + 68, right = px + pw - 68, innerW = right - left;
+          const drawDash = (dy) => {
+            ctx.save(); ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+            ctx.beginPath(); ctx.moveTo(left, dy); ctx.lineTo(right, dy); ctx.stroke(); ctx.restore();
+          };
+          ctx.fillStyle = '#111215'; ctx.textAlign = 'left'; ctx.font = `700 32px ${mono}`; ctx.fillText('MOLLA. ORACLE', left, py + 108);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(prize.dateStr, right, py + 106);
+          drawDash(py + 144);
+
+          let cy = py + 196;
+          const metaRows = [];
+          if (prize.nickname) metaRows.push(['TO    :', prize.nickname]);
+          metaRows.push(['NO    :', `NO.${q.num} · ${q.cat}`]);
+          if (prize.question) metaRows.push(['NOTE  :', prize.question]);
+          metaRows.forEach(([k, v]) => {
+            ctx.textAlign = 'left'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(k, left, cy);
+            ctx.fillStyle = '#141518'; ctx.font = `500 24px ${sans}`;
+            const vLines = wrapText(ctx, v, innerW - 140);
+            vLines.forEach((vl, idx) => { ctx.fillText(vl, left + 136, cy + idx * 36); });
+            cy += Math.max(42, vLines.length * 36 + 10);
+          });
+          drawDash(cy + 8);
+          cy += 84;
+
+          ctx.textAlign = 'left'; ctx.fillStyle = '#111215'; ctx.font = q.mood === 'deep' ? `400 42px ${serif}` : `600 40px ${sans}`;
+          wrapText(ctx, q.text, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 68; });
+
+          const fy = py + ph - 178;
+          drawDash(fy);
+          ctx.fillStyle = '#141518';
+          let bx = left, seed = String(prize.serial || q.num).split('').reduce((a, ch) => a + ch.charCodeAt(0) * 19, 13);
+          while (bx < left + 320) {
+            seed = (seed * 16807) % 2147483647;
+            const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3;
+            if (bx + bw <= left + 320) ctx.fillRect(bx, fy + 38, bw, 64);
+            bx += bw + gap;
+          }
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`;
+          ctx.fillText(nickTag || `ORACLE NO.${q.num}`, right, fy + 74);
+          ctx.fillText('MOLLA. ORACLE', right, fy + 104);
+        } else {
+          const isCinema = styleKey === 'cinema', isAnime = styleKey === 'anime', isSnap = styleKey === 'snap';
+          const src = isAnime ? q.animeImg : (isSnap ? (q.defaultStyle === 'anime' ? q.animeImg : q.cinemaImg) : q.cinemaImg);
+          const bgImg = await loadImg(src);
+          if (bgImg) drawCover(ctx, bgImg, 0, 0, w, h);
+          else { ctx.fillStyle = '#1C2028'; ctx.fillRect(0, 0, w, h); }
+          const ss = h * 0.54;
+          const scrim = ctx.createLinearGradient(0, ss, 0, h);
+          scrim.addColorStop(0, 'rgba(10,12,16,0)'); scrim.addColorStop(0.55, 'rgba(10,12,16,0.34)'); scrim.addColorStop(1, 'rgba(10,12,16,0.68)');
+          ctx.fillStyle = scrim; ctx.fillRect(0, ss, w, h - ss);
+          drawGrain(ctx, w, h, 0.05);
+          const fs = isCinema ? (isTall ? 40 : 44) : (isTall ? 38 : 39), lh = Math.round(fs * 1.46);
+          ctx.font = isCinema ? `500 ${fs}px ${sans}` : `400 ${fs}px ${serif}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+          const lines = wrapText(ctx, q.text, w * 0.8), bp = isTall ? 186 : 94;
+          let y = h - bp - (lines.length - 1) * lh;
+          lines.forEach((l) => { ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 8; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(10,12,16,0.78)'; ctx.strokeText(l, w / 2, y); ctx.fillStyle = '#F9FAFC'; ctx.fillText(l, w / 2, y); ctx.restore(); y += lh; });
+          if (nickTag) {
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.font = `400 ${isTall ? 20 : 19}px ${mono}`;
+            ctx.shadowColor = 'rgba(0,0,0,0.7)'; ctx.shadowBlur = 6;
+            ctx.fillStyle = 'rgba(249,250,252,0.78)';
+            ctx.fillText(`${nickTag} · NO.${q.num}`, w / 2, y + (isTall ? 20 : 18));
+            ctx.restore();
+          }
+        }
+        return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
+      }
+
+      async function renderDailyReceiptBlob(receipt, nickname = '') {
+        await ensureFontsOnce();
+        const w = 1080, h = 1720; offscreen.width = w; offscreen.height = h;
+        const ctx = offscreen.getContext('2d');
+        const sans = '"Pretendard Variable", "Inter", -apple-system, sans-serif';
+        const serif = '"Gowun Batang", Georgia, serif';
+        const mono = '"JetBrains Mono", "IBM Plex Mono", monospace';
+
+        ctx.fillStyle = '#E8EBF0'; ctx.fillRect(0, 0, w, h);
+        const px = 80, py = 66, pw = w - 160, ph = h - 132, teeth = 28, tw = pw / teeth;
+        ctx.save(); ctx.shadowColor = 'rgba(17,18,21,0.11)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 14; ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.moveTo(px, py + 12);
+        for (let i = 0; i < teeth; i++) { ctx.lineTo(px + i * tw + tw * 0.5, py); ctx.lineTo(px + (i + 1) * tw, py + 12); }
+        ctx.lineTo(px + pw, py + ph - 12);
+        for (let i = teeth; i > 0; i--) { ctx.lineTo(px + i * tw - tw * 0.5, py + ph); ctx.lineTo(px + (i - 1) * tw, py + ph - 12); }
+        ctx.closePath(); ctx.fill(); ctx.restore();
+        drawGrain(ctx, w, h, 0.02);
+
+        const left = px + 64, right = px + pw - 64, innerW = right - left;
+        const drawDash = (y) => {
+          ctx.save(); ctx.strokeStyle = '#D5D9E2'; ctx.lineWidth = 2; ctx.setLineDash([7, 7]);
+          ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(right, y); ctx.stroke(); ctx.restore();
+        };
+
+        ctx.fillStyle = '#141518'; ctx.textAlign = 'left'; ctx.font = `700 30px ${mono}`; ctx.fillText('DAILY RX', left, py + 94);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 22px ${mono}`; ctx.fillText(String(receipt.day || '').replace(/-/g, '.'), right, py + 92);
+        drawDash(py + 126);
+
+        const artX = left, artY = py + 154, artW = innerW, artH = 540;
+        const artImg = (await loadImg(String(receipt.image || '').replace(/\.png$/i, '.jpg'))) || (await loadImg(receipt.image));
+        ctx.save(); ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.clip();
+        if (artImg) drawCover(ctx, artImg, artX, artY, artW, artH);
+        else { ctx.fillStyle = '#F5F6F8'; ctx.fillRect(artX, artY, artW, artH); }
+        ctx.restore();
+        ctx.strokeStyle = '#E4E7EE'; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(artX, artY, artW, artH, 16); ctx.stroke();
+
+        let cy = artY + artH + 30;
+        drawDash(cy); cy += 46;
+        const valX = left + 166;
+        const drawRow = (label, val, valColor = '#141518', isMonoVal = false) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#6C727F'; ctx.font = `500 23px ${mono}`; ctx.fillText(label, left, cy);
+          ctx.fillStyle = valColor; ctx.font = isMonoVal ? `700 25px ${mono}` : `700 25px ${sans}`; ctx.fillText(val, valX, cy);
+          cy += 42;
+        };
+        if (nickname) drawRow('NAME   :', nickname, '#141518', false);
+        drawRow('CHART  :', receipt.profileLabelKr || receipt.dayPillarKr || receipt.profileLabel || '', '#141518', false);
+        drawRow('THEME  :', receipt.title || '', '#141518', false);
+        drawRow('INDEX  :', `${receipt.fortuneScore || 88} / 100`, '#FF541C', true);
+
+        cy += 6; drawDash(cy); cy += 48;
+        const rxItems = RX_PRESCRIPTIONS[receipt.meaning] || RX_PRESCRIPTIONS.ground;
+        rxItems.forEach(([itemLabel, dosage]) => {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `500 26px ${sans}`; ctx.fillText(itemLabel, left, cy);
+          ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 24px ${mono}`; ctx.fillText(dosage, right, cy);
+          cy += 48;
+        });
+
+        cy += 6; drawDash(cy); cy += 48;
+        if (receipt.quickLine) {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `700 30px ${sans}`;
+          wrapText(ctx, `RX: “${receipt.quickLine}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 46; });
+          cy += 8;
+          ctx.fillStyle = '#374151'; ctx.font = `400 26px ${serif}`;
+          wrapText(ctx, receipt.footerLine || '', innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 42; });
+        } else {
+          ctx.textAlign = 'left'; ctx.fillStyle = '#141518'; ctx.font = `700 28px ${sans}`;
+          wrapText(ctx, `RX: “${receipt.footerLine || ''}”`, innerW).forEach((l) => { ctx.fillText(l, left, cy); cy += 46; });
+        }
+
+        const fy = py + ph - 178;
+        drawDash(fy);
+        ctx.fillStyle = '#141518';
+        let bx = left, seed = String(receipt.cardId || 'daily').split('').reduce((a, ch) => a + ch.charCodeAt(0) * 17, 11);
+        while (bx < left + 360) {
+          seed = (seed * 16807) % 2147483647;
+          const bw = (seed % 4 === 0) ? 6 : (seed % 2 === 0 ? 3.5 : 2), gap = (seed % 3 === 0) ? 5 : 3;
+          if (bx + bw <= left + 360) ctx.fillRect(bx, fy + 38, bw, 68);
+          bx += bw + gap;
+        }
+        ctx.textAlign = 'right'; ctx.fillStyle = '#6C727F'; ctx.font = `500 20px ${mono}`;
+        ctx.fillText(String(receipt.cardId || '').toUpperCase(), right, fy + 76);
+        ctx.fillText('MOLLA. DAILY RX', right, fy + 106);
+
+        return new Promise((res) => offscreen.toBlob((b) => res(b), 'image/png', 1.0));
+      }
+
+      // ======================================================
+      // 4. REAL-ASSET DISPENSER STAGE & NAVIGATION
+      // ======================================================
+      const TABS = ['receipt', 'stickers'];
+      const OBJECT_KEYS = ['musicbox','kaleidoscope','shaker','bracelet'];
+      const OBJECT_NAMES = {musicbox:'픽셀 천체 오르골',kaleidoscope:'크리스탈 만화경',shaker:'유리 쉐이커 키링',bracelet:'원석·진주 팔찌'};
+      function objectOwner(key) { return String(key || '').split('|').slice(0,3).join('|'); }
+      function latestObjectRx() {
+        const owner = objectOwner(getReceiptComboKey());
+        return state.shelf.find(it => it.kind === 'receipt' && it.receipt?.day === getTodayKstIso() && objectOwner(it.comboKey) === owner) || null;
+      }
+      function objectProgress(key) {
+        const owner = objectOwner(key), levels = Object.fromEntries(OBJECT_KEYS.map(k=>[k,0]));
+        state.shelf.filter(it=>it.kind==='object' && it.ownerKey===owner && OBJECT_KEYS.includes(it.object)).forEach(it=>levels[it.object]=Math.max(levels[it.object],it.level));
+        return {levels,total:Object.values(levels).reduce((a,b)=>a+b,0)};
+      }
+      function makeObjectProfile(prize) {
+        const rc=prize.receipt, meta=prize.rxMeta || {};
+        const stem='갑을병정무기경신임계', els=['목','목','화','화','토','토','금','금','수','수'], branches='자축인묘진사오미신유술해', branchEls=['수','토','목','목','토','화','화','토','금','금','토','수'];
+        const dayPillar=String(rc.dayPillarKr||'').replace(/\s*일주.*$/,'').trim();
+        const todayPillar=String(meta.dailyPillarKr||'').replace(/일$/,'');
+        const birth=String(prize.comboKey||'').split('|')[0];
+        const el=els[stem.indexOf(dayPillar[0])] || '수';
+        const counts={목:0,화:0,토:0,금:0,수:0};
+        const ps=String(meta.pillarsKr||'').split(' · ').filter(v=>v.length===2);
+        ps.forEach(v=>{const a=els[stem.indexOf(v[0])], b=branchEls[branches.indexOf(v[1])];if(a)counts[a]++;if(b)counts[b]++;});
+        const supplement=ps.length?Object.keys(counts).sort((a,b)=>counts[a]-counts[b])[0]:el;
+        const seed=Array.from(birth+'|'+dayPillar).reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,17);
+        const idx=Array.from({length:60},(_,i)=>i).find(i=>stem[i%10]+branches[i%12]===todayPillar)??0;
+        return {nick:String(prize.nickname||'몰라').replace(/[<>&"']/g,''),birth,dayPillar,todayPillar,el,mainEl:el,supplement,counts,seed,tIdx:idx,bpm:108+(seed+idx)%28,rxTheme:rc.title,rxQuote:rc.quickLine||rc.footerLine,rxMeaning:rc.meaning,score:rc.fortuneScore,rxItems:RX_PRESCRIPTIONS[rc.meaning]||RX_PRESCRIPTIONS.ground,chart:rc.profileLabelKr,yearBranch:ps[ps.length-1]?.[1]||'',rxDay:rc.day};
+      }
+      function renderPreparedBall(prize) {
+        if(prize.receipt?.day !== getTodayKstIso() || objectOwner(prize.comboKey) !== objectOwner(getReceiptComboKey())) return '';
+        const profile=makeObjectProfile(prize);
+        return `<div class="prepared-ball"><span class="prepared-ball-icon" aria-hidden="true"></span><div><span class="mono" style="font-size:9px;letter-spacing:.09em;color:#9095a0;">NO.02 · ORACLE</span><p style="margin:3px 0;font-size:13px;font-weight:600;">오늘의 뽑기볼이 준비됐어요.</p><p style="margin:0;font-size:11px;line-height:1.6;color:#686e78;">${profile.rxTheme} · ${profile.supplement} 오행을 반영한 오브제가 기다리고 있어요.</p></div><button id="btnNextObjects" type="button" aria-label="2호기 오라클 이동">↗</button></div>`;
+      }
+      function goObjectsFromRx(prize) {
+        if (prize.receipt?.day !== getTodayKstIso() || objectOwner(prize.comboKey) !== objectOwner(getReceiptComboKey())) {showToast('오늘의 내 처방전을 먼저 열어 주세요.');return;}
+        closeHatchAndReset(); updateHomeSelection(1); enterGacha('stickers');
+      }
+      function openObjectViewer(prize) {
+        const panel=$('objectViewer');
+        const profile={...prize.profile};
+        if(prize.object==='kaleidoscope')profile.el=profile.supplement||profile.el;
+        try { sessionStorage.setItem('molla_v15_preview_object',JSON.stringify({object:prize.object,level:prize.level,profile,total:objectProgress(prize.ownerKey+'|day').total})); }
+        catch(e){showToast('브라우저 저장소를 허용해 주세요.');return;}
+        $('objectViewerTitle').textContent=OBJECT_NAMES[prize.object]+' · LV.'+prize.level;
+        $('objectViewerFrame').src='./design-protos/molla-oracle-view-preview.html?portal=1';
+        panel.style.display='flex';
+      }
+      function closeObjectViewer() {
+        $('objectViewerFrame').src='about:blank'; $('objectViewer').style.display='none'; closeHatchAndReset();
+      }
+      $('objectViewerClose').addEventListener('click',closeObjectViewer);
+      let selectedHomeIdx = 0;
+      let activeTab = 'receipt';
+      let dialAngle = 0;
+      let droppedPrize = null;
+
+      function updateHomeSelection(idx) {
+        selectedHomeIdx = ((idx % TABS.length) + TABS.length) % TABS.length;
+        const target = TABS[selectedHomeIdx];
+        document.querySelectorAll('.home-doodle-btn').forEach((btn) => {
+          btn.classList.toggle('is-selected', btn.dataset.homeItem === target);
+        });
+      }
+
+      let configHintTimer = null;
+      let hintActionMode = 'config'; // 'config' | 'shelf'
+      let hintDuplicateItem = null;
+
+      function getReceiptComboKey() {
+        const day = getValidTargetDay();
+        const t = state.g2UnknownTime ? 'UNK' : (state.g2BirthTime || '12:00');
+        return `${state.g2BirthDate || '1997-08-22'}|${t}|${state.g2City || '37.5665,126.978'}|${day}`;
+      }
+
+      function findExistingReceipt() {
+        const key = getReceiptComboKey();
+        return state.shelf.find((it) => it && it.kind === 'receipt' && it.comboKey === key) || null;
+      }
+
+      function needsConfigBeforeSpin(tab = activeTab) {
+        if (tab === 'receipt') return !state.g2Configured;
+        if (tab === 'oracle') return state.g1FreeUsed && !state.g1Configured;
+        return false;
+      }
+
+      function clearConfigAttention() {
+        clearTimeout(configHintTimer);
+        const btn = $('btnWhisperConfig');
+        const shelfBtn = $('btnGachaShelf');
+        const bubble = $('configHintBubble');
+        if (btn) btn.classList.remove('is-lit');
+        if (shelfBtn) shelfBtn.classList.remove('is-lit');
+        if (bubble) {
+          bubble.classList.remove('show', 'to-shelf');
+        }
+        hintActionMode = 'config';
+        hintDuplicateItem = null;
+      }
+
+      function playLockedDialNudge() {
+        const rotor = $('chromeDialRotor');
+        ASMR.lockedTap();
+        if (rotor) {
+          rotor.classList.remove('lock-nudge');
+          void rotor.offsetWidth;
+          rotor.classList.add('lock-nudge');
+          setTimeout(() => rotor.classList.remove('lock-nudge'), 180);
+        }
+      }
+
+      function triggerConfigAttention() {
+        clearConfigAttention();
+        hintActionMode = 'config';
+        const btn = $('btnWhisperConfig');
+        const bubble = $('configHintBubble');
+        const txt = $('configHintText');
+
+        playLockedDialNudge();
+        if (txt) {
+          txt.textContent = activeTab === 'receipt' ? '생년월일 먼저 입력' : '고민·주제 먼저 선택';
+        }
+        if (btn) {
+          btn.classList.remove('is-lit');
+          void btn.offsetWidth;
+          btn.classList.add('is-lit');
+        }
+        if (bubble) bubble.classList.add('show');
+
+        clearTimeout(configHintTimer);
+        configHintTimer = setTimeout(() => {
+          clearConfigAttention();
+        }, 3400);
+      }
+
+      function triggerDuplicateAttention(existingItem) {
+        clearConfigAttention();
+        hintActionMode = 'shelf';
+        hintDuplicateItem = existingItem;
+        const shelfBtn = $('btnGachaShelf');
+        const bubble = $('configHintBubble');
+        const txt = $('configHintText');
+
+        playLockedDialNudge();
+        if (txt) txt.textContent = '이미 뽑았어요 · 보관함 보기';
+        if (shelfBtn) {
+          shelfBtn.classList.remove('is-lit');
+          void shelfBtn.offsetWidth;
+          shelfBtn.classList.add('is-lit');
+        }
+        if (bubble) {
+          bubble.classList.add('to-shelf', 'show');
+        }
+
+        clearTimeout(configHintTimer);
+        configHintTimer = setTimeout(() => {
+          clearConfigAttention();
+        }, 3800);
+      }
+
+      function updateWhisperBar() {
+        const btn = $('btnWhisperConfig');
+        const homeCfg = document.querySelector('#screenHome .open-config-btn');
+        if (homeCfg) {
+          homeCfg.classList.toggle('needs-input', !state.g2Configured);
+        }
+        if (!btn) return;
+        const needed = needsConfigBeforeSpin(activeTab);
+        btn.classList.toggle('needs-input', needed);
+        if (!needed) clearConfigAttention();
+        if (activeTab === 'oracle') {
+          btn.setAttribute('aria-label', `한줄점괘 설정 (${state.g1Category})`);
+        } else if (activeTab === 'receipt') {
+          btn.setAttribute('aria-label', '오늘의 처방전 생년월일 설정');
+        } else {
+          btn.setAttribute('aria-label', '내 정보 및 옵션 설정');
+        }
+      }
+
+      const TITLE_ASSET_MAP = {
+        oracle:   { src: './assets/v13/title-oracle.png',   alt: 'oracle' },
+        receipt:  { src: './assets/v13/title-receipt.png',  alt: 'receipt' },
+        stickers: { src: './assets/v13/title-oracle.png', alt: 'oracle' }
+      };
+
+      const gachaTitleZone = $('gachaTitleZone');
+      function setTopMenuOpen(open) {
+        if (gachaTitleZone) gachaTitleZone.classList.toggle('menu-open', !!open);
+      }
+
+      // ======================================================
+      // 4B. REAL 60FPS ROLLING SPHERES PHYSICS FOR 2호기 (RECEIPT)
+      // ======================================================
+      const ReceiptTubePhysics = (() => {
+        const cv = $('receiptPhysicsCanvas');
+        const ctx = cv ? cv.getContext('2d') : null;
+        let rafId = null;
+        let running = false;
+        let lastTs = 0;
+        let dpr = 1;
+        let W = 390, H = 360;
+        let geom = { cx: 195, tubeTop: 10, tubeBot: 230, tubeW: 66, left: 162, right: 228, ry: 9, ballR: 18.5, landY: 292 };
+        let tubeBalls = [];
+        let droppedBall = null; // { x, y, vx, vy, r, angle, omega, mat, state, bounces, popT, onLanded, onPopDone }
+        let refillTimer = null;
+
+        const MAT_CYCLE = ['twotone', 'yellow', 'chrome', 'chrome', 'yellow', 'blue', 'chrome', 'yellow', 'blue'];
+
+        function measureGeometry() {
+          const stage = $('gachaStage');
+          const disp = $('dispenserMount');
+          const drop = $('dropZone');
+          if (!cv || !stage || !disp || !drop) return;
+          const sr = stage.getBoundingClientRect();
+          const dr = disp.getBoundingClientRect();
+          const zr = drop.getBoundingClientRect();
+          if (sr.width < 10 || sr.height < 10) return;
+
+          dpr = Math.min(window.devicePixelRatio || 1, 3);
+          W = sr.width;
+          H = sr.height;
+          cv.width = Math.round(W * dpr);
+          cv.height = Math.round(H * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const cx = W * 0.5;
+          const tubeTop = Math.max(8, dr.top - sr.top + 8);
+          const tubeBot = Math.max(tubeTop + 120, dr.bottom - sr.top - 6);
+          const tubeH = tubeBot - tubeTop;
+          const tubeW = Math.max(54, Math.min(76, tubeH * 0.285));
+          const ry = tubeW * 0.135;
+          const ballR = tubeW * 0.278;
+          const landY = Math.min(H - ballR - 28, (zr.top - sr.top) + Math.max(ballR + 4, (zr.height - 28) * 0.44));
+          geom = { cx, tubeTop, tubeBot, tubeW, left: cx - tubeW * 0.5, right: cx + tubeW * 0.5, ry, ballR, landY };
+        }
+
+        function seedBalls() {
+          tubeBalls = [];
+          droppedBall = null;
+          clearTimeout(refillTimer);
+          const { cx, tubeBot, ballR, tubeW } = geom;
+          const halfSpan = Math.max(4, tubeW * 0.5 - ballR - 1.5);
+          for (let i = 0; i < 9; i++) {
+            const side = i % 2 === 0 ? -1 : 1;
+            const x = cx + side * halfSpan * 0.84 + (Math.random() - 0.5) * 2.5;
+            const y = tubeBot - ballR - 2 - i * (ballR * 1.48);
+            tubeBalls.push({
+              x, y, vx: 0, vy: 0,
+              r: ballR,
+              angle: (Math.random() - 0.5) * 1.1 + (i === 0 ? -0.45 : 0),
+              omega: 0,
+              mat: MAT_CYCLE[i % MAT_CYCLE.length],
+              entered: true
+            });
+          }
+        }
+
+        function drawStudioSphere(x, y, r, angle, mat, scale = 1, alpha = 1) {
+          if (alpha <= 0.01 || scale <= 0.01) return;
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(x, y);
+          if (scale !== 1) ctx.scale(scale, scale);
+
+          // Clip to perfect circle
+          ctx.beginPath();
+          ctx.arc(0, 0, r, 0, Math.PI * 2);
+          ctx.clip();
+
+          // 1) ROTATING BASE SURFACE LAYER (rotates with ball.angle so real rolling is clearly visible!)
+          ctx.save();
+          ctx.rotate(angle);
+          if (mat === 'twotone') {
+            ctx.fillStyle = '#B8D4E8';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r + 2);
+            ctx.fillStyle = '#EAE09E';
+            ctx.fillRect(-r - 2, 0, r * 2 + 4, r + 2);
+            // Tactile center capsule seam groove
+            ctx.strokeStyle = 'rgba(54, 68, 84, 0.24)';
+            ctx.lineWidth = Math.max(1, r * 0.055);
+            ctx.beginPath();
+            ctx.moveTo(-r - 1, 0);
+            ctx.lineTo(r + 1, 0);
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.36)';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(-r - 1, r * 0.055);
+            ctx.lineTo(r + 1, r * 0.055);
+            ctx.stroke();
+          } else if (mat === 'blue') {
+            ctx.fillStyle = '#B6D2E6';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r * 2 + 4);
+            // Subtle matte capsule equator hairline so spin is visible
+            ctx.strokeStyle = 'rgba(72, 102, 128, 0.14)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+            ctx.beginPath(); ctx.moveTo(-r, 1.1); ctx.lineTo(r, 1.1); ctx.stroke();
+          } else if (mat === 'yellow') {
+            ctx.fillStyle = '#EAE09E';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r * 2 + 4);
+            ctx.strokeStyle = 'rgba(130, 114, 48, 0.14)';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.26)';
+            ctx.beginPath(); ctx.moveTo(-r, 1.1); ctx.lineTo(r, 1.1); ctx.stroke();
+          } else {
+            // Chrome base with subtle spinning micro-seam
+            ctx.fillStyle = '#DCE0E6';
+            ctx.fillRect(-r - 2, -r - 2, r * 2 + 4, r * 2 + 4);
+            ctx.strokeStyle = 'rgba(70, 76, 88, 0.15)';
+            ctx.lineWidth = 0.85;
+            ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.stroke();
+          }
+          ctx.restore();
+
+          // 2) FIXED STUDIO SOFTBOX LIGHTING LAYER (locked to top-left gallery light!)
+          if (mat === 'chrome') {
+            // Metallic studio environment reflection matching IMG_3084 chrome balls
+            const envGrad = ctx.createLinearGradient(-r * 0.4, -r, r * 0.3, r);
+            envGrad.addColorStop(0.0, 'rgba(255, 255, 255, 0.88)');
+            envGrad.addColorStop(0.28, 'rgba(220, 224, 232, 0.35)');
+            envGrad.addColorStop(0.52, 'rgba(92, 98, 110, 0.54)');
+            envGrad.addColorStop(0.74, 'rgba(155, 162, 174, 0.32)');
+            envGrad.addColorStop(0.92, 'rgba(244, 246, 250, 0.72)');
+            envGrad.addColorStop(1.0, 'rgba(130, 136, 148, 0.45)');
+            ctx.fillStyle = envGrad;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Crisp studio softbox hotspot (top-left)
+            const spec = ctx.createRadialGradient(-r * 0.32, -r * 0.34, r * 0.04, -r * 0.28, -r * 0.3, r * 0.56);
+            spec.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+            spec.addColorStop(0.38, 'rgba(255, 255, 255, 0.52)');
+            spec.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = spec;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Spherical edge shading
+            const rim = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.45, 0, 0, r);
+            rim.addColorStop(0, 'rgba(0,0,0,0)');
+            rim.addColorStop(0.78, 'rgba(40,46,56,0.12)');
+            rim.addColorStop(1, 'rgba(30,34,42,0.34)');
+            ctx.fillStyle = rim;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+          } else {
+            // Soft velvet matte studio shading (pastel blue / yellow / two-tone)
+            const hl = ctx.createRadialGradient(-r * 0.34, -r * 0.34, r * 0.05, -r * 0.24, -r * 0.24, r * 0.82);
+            hl.addColorStop(0, 'rgba(255, 255, 255, 0.52)');
+            hl.addColorStop(0.45, 'rgba(255, 255, 255, 0.14)');
+            hl.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = hl;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Lower-right soft form shadow
+            const sh = ctx.createRadialGradient(-r * 0.28, -r * 0.28, r * 0.36, 0, 0, r * 1.06);
+            sh.addColorStop(0, 'rgba(28, 36, 48, 0)');
+            sh.addColorStop(0.72, 'rgba(28, 36, 48, 0.11)');
+            sh.addColorStop(1, 'rgba(28, 36, 48, 0.25)');
+            ctx.fillStyle = sh;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+
+            // Subtle white gallery bounce light on lower rim
+            const bounce = ctx.createRadialGradient(r * 0.18, r * 0.56, r * 0.05, r * 0.18, r * 0.56, r * 0.55);
+            bounce.addColorStop(0, 'rgba(255, 255, 255, 0.24)');
+            bounce.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = bounce;
+            ctx.fillRect(-r, -r, r * 2, r * 2);
+          }
+
+          ctx.restore();
+        }
+
+        function stepPhysics(dt) {
+          const { left, right, tubeTop, tubeBot, cx, landY } = geom;
+          const sub = 4;
+          const h = dt / sub;
+          const G = 1280;
+
+          for (let s = 0; s < sub; s++) {
+            // Update tube balls
+            for (let i = 0; i < tubeBalls.length; i++) {
+              const b = tubeBalls[i];
+              b.vy += G * h;
+              b.x += b.vx * h;
+              b.y += b.vy * h;
+              b.angle += b.omega * h;
+
+              // Air damping
+              b.vx *= 0.996;
+              b.vy *= 0.996;
+              b.omega *= 0.988;
+
+              // Left & right glass cylinder walls (wall friction converts vertical slip into rolling spin!)
+              const minX = left + b.r + 1.2;
+              const maxX = right - b.r - 1.2;
+              if (b.x < minX) {
+                b.x = minX;
+                if (b.vx < 0) {
+                  b.vx = -b.vx * 0.38;
+                  b.omega += (b.vy / Math.max(10, b.r)) * 0.16;
+                }
+              } else if (b.x > maxX) {
+                b.x = maxX;
+                if (b.vx > 0) {
+                  b.vx = -b.vx * 0.38;
+                  b.omega -= (b.vy / Math.max(10, b.r)) * 0.16;
+                }
+              }
+
+              // Bottom rim floor of cylinder
+              const maxY = tubeBot - b.r - 1;
+              if (b.y > maxY) {
+                b.y = maxY;
+                if (b.vy > 0) {
+                  b.vy = -b.vy * 0.28;
+                  if (Math.abs(b.vy) < 16) b.vy = 0;
+                }
+                b.vx *= 0.92;
+                b.omega = b.omega * 0.85 + (b.vx / Math.max(10, b.r)) * 0.15;
+              }
+
+              // Keep entered balls cleanly inside the glass cylinder ceiling (never fly out the top rim!)
+              const innerTop = tubeTop + b.r + geom.ry * 0.9;
+              if (!b.entered && b.y >= innerTop) b.entered = true;
+              if (b.entered && b.y < innerTop) {
+                b.y = innerTop;
+                if (b.vy < 0) b.vy = Math.abs(b.vy) * 0.25;
+              }
+            }
+
+            // Ball-to-ball rigid circle collisions + tangential rolling spin
+            for (let i = 0; i < tubeBalls.length; i++) {
+              const a = tubeBalls[i];
+              for (let j = i + 1; j < tubeBalls.length; j++) {
+                const b = tubeBalls[j];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const minD = a.r + b.r;
+                const d2 = dx * dx + dy * dy;
+                if (d2 < minD * minD && d2 > 0.0001) {
+                  const d = Math.sqrt(d2);
+                  const nx = dx / d;
+                  const ny = dy / d;
+                  const overlap = (minD - d) * 0.52;
+                  a.x -= nx * overlap;
+                  a.y -= ny * overlap;
+                  b.x += nx * overlap;
+                  b.y += ny * overlap;
+
+                  const rvx = b.vx - a.vx;
+                  const rvy = b.vy - a.vy;
+                  const vn = rvx * nx + rvy * ny;
+                  if (vn < 0) {
+                    const imp = -(1 + 0.34) * vn * 0.5;
+                    a.vx -= imp * nx;
+                    a.vy -= imp * ny;
+                    b.vx += imp * nx;
+                    b.vy += imp * ny;
+
+                    // Tangential friction -> genuine rolling spin!
+                    const tx = -ny, ty = nx;
+                    const vt = rvx * tx + rvy * ty;
+                    const fric = vt * 0.16;
+                    a.vx += fric * tx;
+                    a.vy += fric * ty;
+                    b.vx -= fric * tx;
+                    b.vy -= fric * ty;
+                    const spinDelta = (vt / Math.max(12, a.r)) * 0.14;
+                    a.omega += spinDelta;
+                    b.omega += spinDelta;
+                  }
+                }
+              }
+            }
+
+            // Dropped ball rolling & bouncing cleanly onto the white studio floor
+            if (droppedBall && droppedBall.state !== 'popping') {
+              const db = droppedBall;
+              if (db.state === 'falling') {
+                db.vy += G * 1.15 * h;
+                db.x += db.vx * h;
+                db.y += db.vy * h;
+                db.angle += db.omega * h;
+
+                // Gently guide horizontally toward exact dropZone center
+                db.vx += (cx - db.x) * 4.2 * h;
+
+                if (db.y >= landY) {
+                  db.y = landY;
+                  if (db.bounces === 0) ASMR.chuteDrop();
+                  db.bounces += 1;
+                  if (Math.abs(db.vy) > 62 && db.bounces <= 2) {
+                    db.vy = -db.vy * 0.34;
+                    db.vx *= 0.65;
+                    db.omega = db.vx / Math.max(12, db.r) + (db.omega * 0.42);
+                  } else {
+                    db.vy = 0;
+                    db.state = 'rolling';
+                  }
+                }
+              } else if (db.state === 'rolling') {
+                // Smooth damped micro-roll to center rest
+                db.vx += (cx - db.x) * 18 * h;
+                db.vx *= 0.80;
+                db.x += db.vx * h;
+                db.omega = db.vx / Math.max(12, db.r);
+                db.angle += db.omega * h;
+                if (Math.abs(db.vx) < 9 && Math.abs(cx - db.x) < 4) {
+                  db.x = cx;
+                  db.vx = 0;
+                  db.omega = 0;
+                  db.state = 'settled';
+                  if (db.onLanded) {
+                    const cb = db.onLanded;
+                    db.onLanded = null;
+                    cb();
+                  }
+                }
+              }
+            }
+          }
+
+          // Short 2-beat wobble (0.42s) -> soft pop (0.18s) = 0.60s total
+          if (droppedBall && droppedBall.state === 'popping') {
+            const prevT = droppedBall.popT;
+            droppedBall.popT = Math.min(1, droppedBall.popT + dt / 0.60);
+            if (prevT < 0.35 && droppedBall.popT >= 0.35) {
+              ASMR.softTick();
+            }
+            if (droppedBall.popT >= 1 && droppedBall.onPopDone) {
+              const cb = droppedBall.onPopDone;
+              droppedBall.onPopDone = null;
+              droppedBall = null;
+              cb();
+            }
+          }
+        }
+
+        function render() {
+          if (!ctx) return;
+          ctx.clearRect(0, 0, W, H);
+          const { cx, tubeTop, tubeBot, tubeW, left, right, ry } = geom;
+
+          // 1) Subtle glass cylinder back rim arcs (behind balls)
+          ctx.save();
+          ctx.strokeStyle = 'rgba(28, 32, 40, 0.24)';
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeTop, tubeW * 0.5, ry, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeBot, tubeW * 0.5, ry, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // 2) Draw all rolling balls INSIDE the glass cylinder (clipped cleanly to tube width)
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(left - 2, tubeTop - ry * 2.5, tubeW + 4, (tubeBot - tubeTop) + ry * 3.8);
+          ctx.clip();
+          for (let i = 0; i < tubeBalls.length; i++) {
+            const b = tubeBalls[i];
+            // Soft cast AO shadow behind each ball for depth
+            ctx.save();
+            ctx.fillStyle = 'rgba(20, 24, 34, 0.08)';
+            ctx.beginPath();
+            ctx.arc(b.x + 2, b.y + 3, b.r * 0.96, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            drawStudioSphere(b.x, b.y, b.r, b.angle, b.mat, 1, 1);
+          }
+          ctx.restore();
+
+          // 3) Clear glass cylinder foreground specular sheen + crisp architectural ink outline (IMG_3084)
+          ctx.save();
+          const glassSheen = ctx.createLinearGradient(left, 0, right, 0);
+          glassSheen.addColorStop(0.0, 'rgba(255,255,255,0.22)');
+          glassSheen.addColorStop(0.14, 'rgba(255,255,255,0.42)');
+          glassSheen.addColorStop(0.24, 'rgba(255,255,255,0.0)');
+          glassSheen.addColorStop(0.84, 'rgba(255,255,255,0.0)');
+          glassSheen.addColorStop(0.93, 'rgba(255,255,255,0.26)');
+          glassSheen.addColorStop(1.0, 'rgba(200,210,224,0.12)');
+          ctx.fillStyle = glassSheen;
+          ctx.fillRect(left, tubeTop, tubeW, tubeBot - tubeTop);
+
+          // Ultra-crisp hairline vertical edges & front ellipses
+          ctx.strokeStyle = 'rgba(24, 26, 32, 0.68)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(left, tubeTop);
+          ctx.lineTo(left, tubeBot);
+          ctx.moveTo(right, tubeTop);
+          ctx.lineTo(right, tubeBot);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeTop, tubeW * 0.5, ry, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.ellipse(cx, tubeBot, tubeW * 0.5, ry, 0, 0, Math.PI);
+          ctx.stroke();
+          ctx.restore();
+
+          // 4) Dropped pure 3D ball ONLY (short 2-beat wobble then soft pop!)
+          if (droppedBall) {
+            const db = droppedBall;
+            const popT = db.state === 'popping' ? db.popT : 0;
+            let scale = 1, alpha = 1, xOff = 0, yOff = 0, rotOff = 0;
+            if (db.state === 'popping') {
+              if (popT < 0.70) {
+                const w = popT / 0.70;
+                const damp = 1 - w * 0.38;
+                const osc = Math.sin(w * Math.PI * 2.5);
+                rotOff = osc * 0.28 * damp;
+                xOff = osc * 5.2 * damp;
+                yOff = -Math.abs(osc) * 3.4 * damp;
+                scale = 1 + 0.045 * Math.sin(w * Math.PI);
+              } else {
+                const p = (popT - 0.70) / 0.30;
+                scale = 1 + 0.13 * Math.sin(p * Math.PI * 0.65) - 0.05 * p;
+                alpha = Math.max(0, 1 - p * p);
+              }
+            }
+            const heightAbove = Math.max(0, geom.landY - (db.y + yOff));
+            const shadowFactor = Math.max(0.22, 1 - heightAbove / 140);
+
+            // Delicate soft contact shadow on pure white floor (zero white disc/box!)
+            ctx.save();
+            ctx.globalAlpha = 0.22 * shadowFactor * alpha;
+            const sg = ctx.createRadialGradient(db.x + xOff, geom.landY + db.r * 0.94, 1, db.x + xOff, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor);
+            sg.addColorStop(0, 'rgba(20, 24, 34, 0.85)');
+            sg.addColorStop(0.55, 'rgba(20, 24, 34, 0.22)');
+            sg.addColorStop(1, 'rgba(20, 24, 34, 0)');
+            ctx.fillStyle = sg;
+            ctx.beginPath();
+            ctx.ellipse(db.x + xOff, geom.landY + db.r * 0.94, db.r * 1.15 * shadowFactor, db.r * 0.3 * shadowFactor, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            drawStudioSphere(db.x + xOff, db.y + yOff, db.r * 1.05, db.angle + rotOff, db.mat, scale, alpha);
+          }
+        }
+
+        function loop(ts) {
+          if (!running) return;
+          const dt = Math.min(0.032, lastTs ? (ts - lastTs) / 1000 : 0.016);
+          lastTs = ts;
+          stepPhysics(dt);
+          render();
+          rafId = requestAnimationFrame(loop);
+        }
+
+        return {
+          start() {
+            if (!cv) return;
+            cv.classList.remove('hidden');
+            measureGeometry();
+            if (!tubeBalls.length) seedBalls();
+            droppedBall = null;
+            if (!running) {
+              running = true;
+              lastTs = 0;
+              rafId = requestAnimationFrame(loop);
+            }
+          },
+          stop() {
+            running = false;
+            if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+            clearTimeout(refillTimer);
+            droppedBall = null;
+            if (cv) cv.classList.add('hidden');
+          },
+          resize() {
+            if (!running) return;
+            measureGeometry();
+            seedBalls();
+          },
+          agitate(strength = 1) {
+            if (!running) return;
+            for (let i = 0; i < tubeBalls.length; i++) {
+              const b = tubeBalls[i];
+              // Weighty marble churn inside the glass cylinder (stays inside tube, rolls & swaps!)
+              const depthBoost = 1.15 - Math.min(0.55, i * 0.06);
+              b.vy = Math.max(-210, b.vy - (65 + Math.random() * 95) * strength * depthBoost);
+              b.vx += (Math.random() - 0.5) * 185 * strength * depthBoost;
+              b.omega += (Math.random() - 0.5) * 14 * strength;
+            }
+          },
+          releaseBottomBall(onLanded) {
+            if (!running || !tubeBalls.length) { if (onLanded) onLanded(); return; }
+            // Find the lowest ball inside the glass tube (prefer two-tone if among lowest 3)
+            const sortedIdx = tubeBalls.map((b, idx) => ({ idx, y: b.y, mat: b.mat })).sort((a, b) => b.y - a.y);
+            let pick = sortedIdx[0];
+            for (let k = 0; k < Math.min(3, sortedIdx.length); k++) {
+              if (sortedIdx[k].mat === 'twotone') { pick = sortedIdx[k]; break; }
+            }
+            const [released] = tubeBalls.splice(pick.idx, 1);
+            released.mat = 'twotone';
+
+            // Gently nudge remaining balls so they cascade & roll downward into the vacated space
+            tubeBalls.forEach((b) => {
+              b.vy += 45 + Math.random() * 55;
+              b.vx += (Math.random() - 0.5) * 65;
+              b.omega += (Math.random() - 0.5) * 6;
+            });
+
+            droppedBall = {
+              x: released.x,
+              y: Math.max(released.y, geom.tubeBot - released.r * 0.5),
+              vx: (geom.cx - released.x) * 1.4 + (Math.random() - 0.5) * 26,
+              vy: 95,
+              r: geom.ballR,
+              angle: released.angle,
+              omega: (Math.random() > 0.5 ? 1 : -1) * 7.8,
+              mat: 'twotone',
+              state: 'falling',
+              bounces: 0,
+              popT: 0,
+              onLanded,
+              onPopDone: null
+            };
+
+            // Replenish a fresh ball rolling in from the top opening of the cylinder
+            clearTimeout(refillTimer);
+            refillTimer = setTimeout(() => {
+              if (!running) return;
+              const nextMat = tubeBalls.some((b) => b.mat === 'twotone')
+                ? ['blue', 'yellow', 'chrome'][Math.floor(Math.random() * 3)]
+                : 'twotone';
+              tubeBalls.push({
+                x: geom.cx + (Math.random() - 0.5) * (geom.tubeW * 0.36),
+                y: geom.tubeTop - geom.ballR * 1.1,
+                vx: (Math.random() - 0.5) * 35,
+                vy: 40,
+                r: geom.ballR,
+                angle: Math.random() * Math.PI * 2,
+                omega: (Math.random() - 0.5) * 6,
+                mat: nextMat,
+                entered: false
+              });
+            }, 320);
+          },
+          popDroppedBall(onDone) {
+            if (!droppedBall) { if (onDone) onDone(); return; }
+            droppedBall.state = 'popping';
+            droppedBall.popT = 0;
+            droppedBall.onPopDone = onDone;
+          },
+          isDropping() {
+            return Boolean(droppedBall && (droppedBall.state === 'falling' || droppedBall.state === 'rolling'));
+          },
+          clearDroppedBall() {
+            droppedBall = null;
+          }
+        };
+      })();
+
+      window.addEventListener('resize', () => ReceiptTubePhysics.resize());
+
+      function renderDispenserAsset() {
+        const mount = $('dispenserMount');
+        const dropZone = $('dropZone');
+        const dialDock = $('gachaDialDock');
+        const tInfo = TITLE_ASSET_MAP[activeTab] || TITLE_ASSET_MAP.oracle;
+        if ($('gachaHeroTitleImg')) {
+          $('gachaHeroTitleImg').src = tInfo.src;
+          $('gachaHeroTitleImg').alt = tInfo.alt;
+        }
+
+        if (dialDock) dialDock.classList.remove('is-locked');
+
+        if (activeTab === 'oracle') {
+          ReceiptTubePhysics.stop();
+          mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/oracle-petri.png" alt="오라클 페트리 접시" class="asset-petri" />`;
+        } else if (activeTab === 'receipt') {
+          mount.innerHTML = '';
+          requestAnimationFrame(() => {
+            if (activeTab === 'receipt' && !$('screenGacha').classList.contains('hidden-screen')) {
+              ReceiptTubePhysics.start();
+            }
+          });
+        } else {
+          ReceiptTubePhysics.stop();
+          mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/stickers-wire.png" alt="오브제 와이어 디스펜서" class="asset-wire" />`;
+          const rx = latestObjectRx();
+          const count = rx ? objectProgress(rx.comboKey).total : 0;
+          dropZone.innerHTML = `<div class="object-status"><span>NO.02 · ORACLE · PREVIEW</span><span>${rx ? (count===12 ? '4종 완성 · 보관함에서 감상' : count + ' / 12 · ' + (count===0?'첫 뽑기 무료':'300 테스트 코인') + ' · 다이얼을 돌려 주세요') : '1호기 처방전을 먼저 뽑아 주세요'}</span></div>`;
+        }
+      }
+
+      function resetGachaStage() {
+        droppedPrize = null;
+        dialAngle = 0;
+        lastNotch = 0;
+        $('chromeDialRotor').style.transform = 'rotate(0deg)';
+        $('dropZone').innerHTML = '';
+        $('dialHudWhisper').classList.remove('visible');
+        ReceiptTubePhysics.clearDroppedBall();
+        updateWhisperBar();
+        renderDispenserAsset();
+      }
+
+      function enterGacha(tabName) {
+        activeTab = tabName || TABS[selectedHomeIdx];
+        document.querySelectorAll('.doodle-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
+        setTopMenuOpen(false);
+        $('screenHome').classList.add('hidden-screen');
+        $('screenGacha').classList.remove('hidden-screen');
+        resetGachaStage();
+        ASMR.softTick();
+      }
+
+      function returnHome() {
+        menuPinned = false;
+        setTopMenuOpen(false);
+        ReceiptTubePhysics.stop();
+        $('screenGacha').classList.add('hidden-screen');
+        $('screenHome').classList.remove('hidden-screen');
+        ASMR.softTick();
+      }
+
+      document.querySelectorAll('.home-doodle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.homeItem;
+          updateHomeSelection(TABS.indexOf(t));
+          enterGacha(t);
+        });
+      });
+
+      $('homeCenterKnob').addEventListener('click', (e) => {
+        e.stopPropagation();
+        enterGacha(TABS[selectedHomeIdx]);
+      });
+
+      if ($('btnBrandHome')) $('btnBrandHome').addEventListener('click', returnHome);
+
+      // Seamless hover (desktop) + tap (mobile) reveal for pastel title menu tray
+      let menuPinned = false;
+      let hoverOpenedAt = 0;
+      if (gachaTitleZone) {
+        gachaTitleZone.addEventListener('pointerenter', (e) => {
+          if (e.pointerType === 'mouse' && !gachaTitleZone.classList.contains('menu-open')) {
+            setTopMenuOpen(true);
+            hoverOpenedAt = Date.now();
+          }
+        });
+        gachaTitleZone.addEventListener('pointerleave', (e) => {
+          if (e.pointerType === 'mouse' && !menuPinned) setTopMenuOpen(false);
+        });
+      }
+      function toggleTopMenuFromClick(e) {
+        e.stopPropagation();
+        if (!gachaTitleZone) return;
+        const isOpen = gachaTitleZone.classList.contains('menu-open');
+        if (isOpen && Date.now() - hoverOpenedAt < 450) {
+          menuPinned = true;
+          return;
+        }
+        const next = !isOpen;
+        menuPinned = next;
+        setTopMenuOpen(next);
+        ASMR.softTick();
+      }
+      if ($('btnTopMenu')) $('btnTopMenu').addEventListener('click', toggleTopMenuFromClick);
+      if ($('gachaTitleTrigger')) $('gachaTitleTrigger').addEventListener('click', toggleTopMenuFromClick);
+      document.addEventListener('pointerdown', (e) => {
+        if (gachaTitleZone && gachaTitleZone.classList.contains('menu-open') && !e.target.closest('#gachaTitleZone') && !e.target.closest('#btnTopMenu')) {
+          menuPinned = false;
+          setTopMenuOpen(false);
+        }
+      });
+
+      document.querySelectorAll('.doodle-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.doodle-tab').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeTab = btn.dataset.tab;
+          ASMR.ratchet(3);
+          menuPinned = false;
+          setTopMenuOpen(false);
+          resetGachaStage();
+        });
+      });
+
+      function getPointerAngle(el, e) {
+        const r = el.getBoundingClientRect();
+        return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * (180 / Math.PI);
+      }
+
+      // Home giant white-silver wheel drag (real IMG_3085 360° rotor!)
+      const homeWheelWrap = $('homeWheelWrap');
+      let hwDrag = false, hwAngle = 0, hwLast = 0, hwAccum = 0;
+      homeWheelWrap.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('#homeCenterKnob')) return;
+        hwDrag = true;
+        homeWheelWrap.setPointerCapture(e.pointerId);
+        hwLast = getPointerAngle(homeWheelWrap, e);
+      });
+      homeWheelWrap.addEventListener('pointermove', (e) => {
+        if (!hwDrag) return;
+        const curr = getPointerAngle(homeWheelWrap, e);
+        let df = curr - hwLast;
+        if (df < -180) df += 360;
+        if (df > 180) df -= 360;
+        hwAngle += df;
+        hwAccum += df;
+        $('homeWheelRotor').style.transform = `rotate(${hwAngle}deg)`;
+        if (Math.abs(hwAccum) >= 32) {
+          const dir = hwAccum > 0 ? 1 : -1;
+          hwAccum = 0;
+          updateHomeSelection(selectedHomeIdx + dir);
+          ASMR.softTick();
+        }
+        hwLast = curr;
+      });
+      homeWheelWrap.addEventListener('pointerup', () => { hwDrag = false; });
+      homeWheelWrap.addEventListener('pointercancel', () => { hwDrag = false; });
+
+      // ======================================================
+      // 5. BRUSHED CHROME GEAR DIAL PHYSICS & PRIZE GENERATION
+      // ======================================================
+      const chromeDialWrap = $('chromeDialWrap');
+      let lastNotch = 0, isDragging = false, movedDrag = false, autoSpinning = false, lastPtrA = 0;
+
+      function isCurrentFree() {
+        if (activeTab === 'oracle') return !state.g1FreeUsed;
+        if (activeTab === 'receipt') {
+          if (FutureRxModule.isDayPrepaid(getValidTargetDay())) return false;
+          return !state.g2FreeUsed;
+        }
+        const rx = latestObjectRx(); return !!rx && objectProgress(rx.comboKey).total === 0;
+      }
+
+      function getCurrentSpinCost() {
+        if (activeTab === 'oracle') return isCurrentFree() ? 0 : MOLLA_PRICING.oraclePng;
+        if (activeTab === 'receipt') {
+          const targetDay = getValidTargetDay();
+          if (FutureRxModule.isDayPrepaid(targetDay)) return 0;
+          return !state.g2FreeUsed ? 0 : MOLLA_PRICING.receiptTodayPng;
+        }
+        return isCurrentFree() ? 0 : MOLLA_PRICING.objectPull;
+      }
+
+      function canSpinNow() {
+        if (activeTab === 'stickers') {
+          const rx = latestObjectRx();
+          if (!rx) { playLockedDialNudge(); showToast('오늘의 1호기 처방전을 먼저 뽑아 주세요.'); enterGacha('receipt'); return false; }
+          if (objectProgress(rx.comboKey).total >= 12) { showToast('4종 모두 MAX · 보관함에서 감상하세요.'); openShelf(); return false; }
+        }
+        if (needsConfigBeforeSpin(activeTab)) {
+          triggerConfigAttention();
+          return false;
+        }
+        if (activeTab === 'receipt') {
+          const targetDay = getValidTargetDay();
+          if (!FutureRxModule.isDayUnlocked(targetDay)) {
+            playLockedDialNudge();
+            showToast('미래 날짜 처방전은 1일 미리보기(₩400) 또는 7일 팩(₩1,500)으로 열 수 있어요.');
+            openConfigSheet('receipt');
+            return false;
+          }
+          const existing = findExistingReceipt();
+          if (existing) {
+            triggerDuplicateAttention(existing);
+            return false;
+          }
+        }
+        const cost = getCurrentSpinCost();
+        if (cost === 0 || state.balance >= cost) return true;
+        showToast(`잔액이 부족합니다 · ₩${cost.toLocaleString()} 필요 (₩1,000 단위 충전)`);
+        openModal('chargeSheet');
+        return false;
+      }
+
+      async function generatePrizeForTab(tabName, isFree) {
+        const d = new Date();
+        const dateStr = `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+        const serial = 'ML-' + Math.floor(100000 + Math.random() * 899999);
+
+        if (tabName === 'oracle') {
+          const seen = new Set(state.g1SeenIds);
+          const pool = (isFree && state.g1Category === '아무거나')
+            ? QUOTES.filter((q) => q.ace)
+            : (state.g1Category === '아무거나' ? QUOTES : QUOTES.filter((q) => q.cat === state.g1Category));
+          const unseen = pool.filter((q) => !seen.has(q.id));
+          const q = (unseen.length ? unseen : pool)[Math.floor(Math.random() * (unseen.length ? unseen.length : pool.length))];
+          if (!state.g1SeenIds.includes(q.id)) state.g1SeenIds.push(q.id);
+          const ds = q.defaultStyle || 'cinema', dso = STYLE_LIST.find((s) => s.key === ds) || STYLE_LIST[0];
+          loadImg(q.cinemaImg); loadImg(q.animeImg);
+          return {
+            kind: 'oracle', unlocked: !isFree, serial, dateStr, quoteId: q.id, num: q.num, cat: q.cat, sym: q.sym || 'pebble',
+            style: ds, ratio: dso.defaultRatio, nickname: state.g1Nickname.trim(), question: state.g1Question.trim(),
+            title: `NO.${q.num} ${q.text.split('\n')[0]}`
+          };
+        }
+
+        if (tabName === 'receipt') {
+          let eng = window.__MOLLA_G2__;
+          if (!eng) { eng = await import('./js/gacha2-engine.bundle.js'); window.__MOLLA_G2__ = eng; }
+          const [lat, lng] = String(state.g2City).split(',').map(Number);
+          const bt = state.g2UnknownTime ? undefined : (state.g2BirthTime || undefined);
+          const targetDay = getValidTargetDay();
+          const prepaid = FutureRxModule.isDayPrepaid(targetDay);
+          const comboKey = getReceiptComboKey();
+          const rxInput = {
+            birthDate: state.g2BirthDate || '1997-08-22',
+            birthTime: bt,
+            birthUtcOffsetMinutes: 540,
+            correctionMinutes: -30,
+            location: bt ? { latitude: lat, longitude: lng } : undefined
+          };
+          const rc = eng.issueReceipt(rxInput, { day: targetDay });
+          let rxMeta = null;
+          try {
+            const analysis = eng.analyzeArchive(rxInput, targetDay);
+            const H_STEMS = '甲乙丙丁戊己庚辛壬癸';
+            const K_STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+            const H_BRANCHES = '子丑寅卯辰巳午未申酉戌亥';
+            const K_BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+            const ZODIAC_KR = ['양자리','황소자리','쌍둥이자리','게자리','사자자리','처녀자리','천칭자리','전갈자리','사수자리','염소자리','물병자리','물고기자리'];
+            const toKr = (gz) => {
+              if (!gz || gz.length < 2) return '';
+              const si = H_STEMS.indexOf(gz[0]), bi = H_BRANCHES.indexOf(gz[1]);
+              return (si >= 0 && bi >= 0) ? `${K_STEMS[si]}${K_BRANCHES[bi]}` : '';
+            };
+            const pOrder = ['hour', 'day', 'month', 'year'];
+            const pillars = pOrder.map((k) => {
+              const v = toKr(analysis.birth?.[k]);
+              if (v) return v;
+              return k === 'hour' ? '—' : '';
+            }).filter(Boolean);
+            const dailyKr = toKr(analysis.dailyPillar);
+            const ascKr = (bt && Number.isFinite(analysis.ascendant))
+              ? ZODIAC_KR[Math.floor((((analysis.ascendant % 360) + 360) % 360) / 30)]
+              : '';
+            rxMeta = {
+              pillarsKr: pillars.join(' · '),
+              dailyPillarKr: dailyKr ? `${dailyKr}일` : '',
+              ascSignKr: ascKr,
+              hasTime: Boolean(bt), birthPillars: analysis.birth
+            };
+          } catch (e) {}
+          loadImg(String(rc.image || '').replace(/\.png$/i, '.jpg'));
+          return {
+            kind: 'receipt', unlocked: prepaid || !isFree, comboKey, serial: (rc.cardId || serial).toUpperCase(), dateStr: String(rc.day || targetDay).replace(/-/g, '.'), receipt: rc, rxMeta,
+            nickname: state.g2Nickname.trim(),
+            title: `${rc.title} (${rc.profileLabelKr || rc.dayPillarKr || ''})`
+          };
+        }
+
+        const rx = latestObjectRx();
+        if (!rx) throw Error('먼저 오늘의 처방전을 뽑아 주세요.');
+        const progress = objectProgress(rx.comboKey);
+        const incomplete = OBJECT_KEYS.filter(k => progress.levels[k] < 3);
+        if (!incomplete.length) throw Error('이미 모든 오브제를 완성했어요.');
+        let object = OBJECT_KEYS[Math.floor(Math.random()*4)];
+        if (progress.levels[object] >= 3) object = incomplete[Math.floor(Math.random()*incomplete.length)];
+        const level = progress.levels[object]+1;
+        return {kind:'object', object, level, ownerKey: objectOwner(rx.comboKey), profile: makeObjectProfile(rx), serial, dateStr, unlocked:true, title: OBJECT_NAMES[object] + ' · LV.' + level};
+      }
+
+      function updateChromeDial(deg) {
+        $('chromeDialRotor').style.transform = `rotate(${deg}deg)`;
+
+        const dispEl = $('activeDispenserEl');
+        if (activeTab === 'oracle' && dispEl) {
+          dispEl.style.transform = `rotate(${deg}deg)`;
+        }
+
+        const notch = Math.floor(deg / 30);
+        if (notch > lastNotch) {
+          lastNotch = notch;
+          ASMR.ratchet(notch);
+          if (notch % 2 === 0) ASMR.rattle();
+          if (activeTab === 'receipt') {
+            ReceiptTubePhysics.agitate(0.85 + (notch % 3) * 0.16);
+          }
+        }
+        if (deg >= 360) dispenseCapsuleNow();
+      }
+
+      const DROP_ASSET_MAP = {
+        oracle:   { src: './assets/v13/oracle-drop.png',   h: 72 },
+        receipt:  { src: './assets/v13/receipt-drop.png',  h: 64 },
+        stickers: { src: './assets/v13/stickers-drop.png', h: 54 }
+      };
+
+      const TAP_OPEN_ARROW_SVG = `
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" style="margin-top:1px;">
+          <line x1="3" y1="9" x2="9" y2="3" />
+          <polyline points="4.5 3 9 3 9 7.5" />
+        </svg>`;
+
+      let dispensing = false;
+      async function dispenseCapsuleNow() {
+        if (dispensing || droppedPrize) return;
+        const spinTab = activeTab;
+        autoSpinning = false;
+        isDragging = false;
+        $('dialHudWhisper').classList.remove('visible');
+
+        const isFree = isCurrentFree();
+        const cost = getCurrentSpinCost();
+        if (cost > 0 && state.balance < cost) { resetGachaStage(); openModal('chargeSheet'); return; }
+
+        let prize;
+        dispensing = true;
+        try { prize = await generatePrizeForTab(spinTab, isFree); }
+        catch (err) { showToast(err?.message || '잠시 후 다시 시도해 주세요.'); resetGachaStage(); return; }
+        finally { dispensing = false; }
+        if (activeTab !== spinTab || $('screenGacha').classList.contains('hidden-screen')) return;
+
+        if (activeTab === 'oracle') {
+          if (isFree) state.g1FreeUsed = true; else state.balance -= cost;
+        } else if (activeTab === 'receipt') {
+          if (isFree) state.g2FreeUsed = true; else if (cost > 0) state.balance -= cost;
+        } else if (prize.kind === 'object') {
+          state.balance -= cost;
+          state.shelf = state.shelf.filter(it => !(it.kind === 'object' && it.ownerKey === prize.ownerKey && it.object === prize.object));
+          state.shelf.unshift(prize);
+        }
+        syncBadges();
+        droppedPrize = { tab: activeTab, prize };
+
+        const dropZone = $('dropZone');
+        if (activeTab === 'receipt') {
+          // 2호기: 실제 유리 실린더에서 투톤 볼이 굴러 떨어져 바닥에 통통 튀고 정지 -> 깔끔하게 알만 + tap to open
+          dropZone.innerHTML = '';
+          ReceiptTubePhysics.releaseBottomBall(() => {
+            if (!droppedPrize || droppedPrize.tab !== 'receipt') return;
+            dropZone.innerHTML = `
+              <button id="btnOpenDropped" type="button" class="drop-capsule-btn is-ball-only" aria-label="처방전 볼 열기">
+                <span class="drop-ball-spacer" aria-hidden="true"></span>
+                <span class="tap-open-txt"><span>tap to open</span>${TAP_OPEN_ARROW_SVG}</span>
+              </button>`;
+            $('btnOpenDropped').addEventListener('click', () => startHatchSequence(droppedPrize));
+          });
+        } else {
+          // 1호기: 시안 사진 캡슐(스튜디오 그림자 포함) + tap to open
+          ASMR.chuteDrop();
+          const dropAsset = DROP_ASSET_MAP[activeTab];
+          dropZone.innerHTML = `
+            <button id="btnOpenDropped" type="button" class="drop-capsule-btn">
+              <img src="${dropAsset.src}" alt="떨어진 캡슐" class="drop-capsule-img" />
+              <span class="tap-open-txt"><span>tap to open</span>${TAP_OPEN_ARROW_SVG}</span>
+            </button>`;
+          $('btnOpenDropped').addEventListener('click', () => startHatchSequence(droppedPrize));
+        }
+
+        setTimeout(() => {
+          dialAngle = 0; lastNotch = 0;
+          $('chromeDialRotor').style.transform = 'rotate(0deg)';
+        }, 360);
+      }
+
+      chromeDialWrap.addEventListener('pointerdown', (e) => {
+        if (dispensing || autoSpinning || ReceiptTubePhysics.isDropping()) return;
+        if (droppedPrize) { startHatchSequence(droppedPrize); return; }
+        if (!canSpinNow()) return;
+        isDragging = true;
+        movedDrag = false;
+        chromeDialWrap.setPointerCapture(e.pointerId);
+        lastPtrA = getPointerAngle(chromeDialWrap, e);
+      });
+      chromeDialWrap.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const curr = getPointerAngle(chromeDialWrap, e);
+        let df = curr - lastPtrA;
+        if (df < -180) df += 360;
+        if (df > 180) df -= 360;
+        if (Math.abs(df) > 1.2) {
+          movedDrag = true;
+          dialAngle = Math.min(360, dialAngle + Math.abs(df));
+          updateChromeDial(dialAngle);
+        }
+        lastPtrA = curr;
+      });
+      chromeDialWrap.addEventListener('pointerup', () => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!movedDrag && dialAngle < 20) {
+          autoSpinning = true;
+          const step = () => {
+            if (!autoSpinning) return;
+            dialAngle = Math.min(360, dialAngle + 10);
+            updateChromeDial(dialAngle);
+            if (dialAngle < 360) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        }
+      });
+      chromeDialWrap.addEventListener('pointercancel', () => { isDragging = false; });
+
+      // ======================================================
+      // 6. CALM MINIMAL OPEN COMPARISON (1호기 vs 2호기) & REVEAL
+      //    - 1호기(oracle): 시안 캡슐 + 잔잔한 반갈라짐 스플릿 오픈 (투명 누끼)
+      //    - 2호기(receipt): 순수 알만 + 중간 깨짐 화면 없이 바로 스윽 오픈
+      // ======================================================
+      let isHatching = false;
+      function startHatchSequence(payload) {
+        if (isHatching || !payload) return;
+        isHatching = true;
+        const { tab, prize } = payload;
+        $('hatchTopLabel').textContent = tab === 'receipt' ? 'NO.01 · DAILY RX' : tab === 'stickers' ? 'NO.02 · ORACLE' : 'ARCHIVE · 한줄점괘';
+
+        const commitAndReveal = () => {
+          if (prize.kind !== 'object') state.shelf.unshift(prize);
+          syncBadges();
+          isHatching = false;
+          renderPrizeReveal(prize);
+        };
+
+        if (tab === 'receipt') {
+          // 2호기: 요란한 깨짐 화면 없이, 바닥의 순수 3D 볼이 살짝 팝하며 사라지고 바로 처방전 현상
+          ASMR.softTick();
+          const btn = $('btnOpenDropped');
+          if (btn) btn.style.opacity = '0';
+          ReceiptTubePhysics.popDroppedBall(() => {
+            $('hatchStage').innerHTML = '';
+            $('hatchOverlay').classList.add('open');
+            ASMR.chime();
+            commitAndReveal();
+          });
+          return;
+        }
+
+        // 1호기: 누끼 캡슐이 톡-톡 짧게 흔들린 뒤 이음새를 따라 스윽 반으로 열리는 미니멀 오픈
+        const cutoutSrc = './assets/v13/oracle-pill-cutout.png';
+        const stage = $('hatchStage');
+        stage.innerHTML = `
+          <div id="calmSplitStage" class="calm-split-stage is-wobbling" style="width:94px;height:124px;">
+            <img src="${cutoutSrc}" alt="캡슐 상단" class="split-half split-half-top" />
+            <img src="${cutoutSrc}" alt="캡슐 하단" class="split-half split-half-bot" />
+            <div class="split-seam-glow"></div>
+          </div>`;
+        $('hatchOverlay').classList.add('open');
+        ASMR.softTick();
+
+        setTimeout(() => { ASMR.softTick(); }, 195);
+
+        setTimeout(() => {
+          const splitEl = $('calmSplitStage');
+          if (splitEl) {
+            splitEl.classList.remove('is-wobbling');
+            splitEl.classList.add('is-opening');
+          }
+          ASMR.chime();
+        }, 420);
+
+        setTimeout(() => {
+          commitAndReveal();
+        }, 840);
+      }
+
+      async function renderPrizeReveal(prize) {
+        if (activeBlobUrl) { URL.revokeObjectURL(activeBlobUrl); activeBlobUrl = null; }
+        activeBlob = null;
+        const stage = $('hatchStage');
+        if (prize.kind === 'object') {
+          $('hatchOverlay').classList.remove('open');
+          openObjectViewer(prize);
+          return;
+        }
+        if (prize.kind === 'oracle') {
+          const q = QUOTES.find((x) => x.id === prize.quoteId) || QUOTES[0];
+          const stamp = SYMBOL_STAMPS[prize.sym || q.sym || 'pebble'] || SYMBOL_STAMPS.pebble;
+          if (!prize.unlocked) {
+            stage.innerHTML = `
+              <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:14px;">
+                <span class="mono" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);color:rgba(255,255,255,0.86);font-size:9.5px;letter-spacing:0.08em;">FREE SLIP · NO.${q.num}</span>
+                <div style="width:100%;background:#FAFAFB;border:1px solid rgba(255,255,255,0.22);border-radius:18px;padding:26px 24px 24px;text-align:center;color:var(--ink);box-shadow:0 24px 50px rgba(0,0,0,0.38);">
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:18px;">
+                    <div style="width:46px;height:46px;border-radius:999px;border:1px dashed #D7DBE3;display:flex;align-items:center;justify-content:center;color:#2A2D34;">
+                      ${stamp.svg}
+                    </div>
+                    <div class="mono" style="font-size:9px;color:#8D939E;letter-spacing:0.14em;">${stamp.code}</div>
+                    ${prize.nickname ? `<div class="mono" style="font-size:10px;color:#3A3E48;letter-spacing:0.08em;margin-top:2px;">FOR. ${prize.nickname}</div>` : ''}
+                  </div>
+                  <p class="serif" style="margin:0;font-size:16.5px;line-height:1.85;word-break:keep-all;color:#141518;">${q.text.replace(/\n/g, '<br/>')}</p>
+                  ${prize.question ? `<p style="margin:14px 0 0;font-size:11px;color:#8A8F98;">Q. ${prize.question}</p>` : ''}
+                  <div class="mono" style="font-size:9px;color:#A1A6B0;letter-spacing:0.12em;margin-top:20px;padding-top:12px;border-top:1px dashed #E5E8EE;">MOLLA. ORACLE · ${prize.serial}</div>
+                </div>
+                <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
+                  <button id="btnUnlockOracle" type="button" class="cta-dark" style="width:100%;">₩${MOLLA_PRICING.oraclePng.toLocaleString()} · 풀컬러 영화·애니 스틸 카드 인화</button>
+                  <button id="btnRetryGacha" type="button" class="cta-ghost" style="width:100%;">닫고 다시 돌리기</button>
+                </div>
+              </div>`;
+            $('btnUnlockOracle').addEventListener('click', () => {
+              const price = MOLLA_PRICING.oraclePng;
+              if (state.balance < price) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
+              state.balance -= price; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast(`₩${price.toLocaleString()} 결제 완료 · 카드 스튜디오가 열렸어요!`); renderPrizeReveal(prize);
+            });
+            $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+            return;
+          }
+
+          stage.innerHTML = `
+            <div class="develop-in" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;">
+              <div style="width:100%;border-radius:18px;background:#16181F;padding:10px;display:flex;align-items:center;justify-content:center;min-height:210px;box-shadow:0 22px 44px rgba(0,0,0,0.4);">
+                <span id="oracleImgLoader" class="mono" style="font-size:10.5px;color:rgba(255,255,255,0.5);">DEVELOPING FILM...</span>
+                <img id="oracleCardImg" alt="한줄점괘 카드" class="hidden" style="max-width:100%;max-height:46dvh;border-radius:10px;" />
+              </div>
+              <div style="width:100%;background:#FFFFFF;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+                <div class="opt-grid-5">
+                  ${STYLE_LIST.map((s) => `<button type="button" data-st="${s.key}" class="opt-btn ${prize.style === s.key ? 'active' : ''}">${s.label}</button>`).join('')}
+                </div>
+                <div class="opt-grid-4">
+                  ${['16:9', '4:3', '3:4', '9:16'].map((r) => `<button type="button" data-rt="${r}" class="opt-btn ${prize.ratio === r ? 'active' : ''}" ${prize.style === 'receipt' && r !== '3:4' ? 'disabled' : ''}>${r}</button>`).join('')}
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;width:100%;">
+                <button id="btnSaveOracle" type="button" class="cta-dark" style="flex:1;">고화질 PNG 저장</button>
+                <button id="btnRetryGacha" type="button" class="cta-ghost">다시 뽑기</button>
+              </div>
+            </div>`;
+
+          async function paintOracle() {
+            const blob = await renderOracle1Blob(prize);
+            if (!blob || !$('oracleCardImg')) return;
+            if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+            activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob);
+            const img = $('oracleCardImg');
+            img.onload = () => {
+              if ($('oracleImgLoader')) $('oracleImgLoader').classList.add('hidden');
+              img.classList.remove('hidden');
+            };
+            img.src = activeBlobUrl;
+          }
+          paintOracle();
+          stage.querySelectorAll('[data-st]').forEach((b) => b.addEventListener('click', () => {
+            prize.style = b.dataset.st;
+            const st = STYLE_LIST.find((x) => x.key === prize.style);
+            prize.ratio = st ? st.defaultRatio : '3:4';
+            ASMR.softTick(); renderPrizeReveal(prize);
+          }));
+          stage.querySelectorAll('[data-rt]').forEach((b) => b.addEventListener('click', () => {
+            prize.ratio = b.dataset.rt;
+            ASMR.softTick(); renderPrizeReveal(prize);
+          }));
+          $('btnSaveOracle').addEventListener('click', () => shareOrDownload(activeBlob, `molla-oracle-no${q.num}-${prize.style}.png`));
+          $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+          return;
+        }
+
+        if (prize.kind === 'receipt') {
+          const rc = prize.receipt;
+          const dateFmt = String(rc.day || '').replace(/-/g, '.');
+          const chartStr = rc.profileLabelKr || rc.dayPillarKr || rc.profileLabel || '';
+          const scoreStr = `${rc.fortuneScore || 88} / 100`;
+          const rxItems = RX_PRESCRIPTIONS[rc.meaning] || RX_PRESCRIPTIONS.ground;
+          const nickStr = prize.nickname || '';
+          const rxStamp = SYMBOL_STAMPS[RX_MEANING_STAMPS[rc.meaning] || 'pebble'] || SYMBOL_STAMPS.pebble;
+
+          const meta = prize.rxMeta || null;
+          const formulaHeaderRight = meta?.dailyPillarKr ? `${meta.dailyPillarKr} · 트랜짓 반영` : '오늘의 일진 · 트랜짓';
+          const formulaChartLine = meta?.pillarsKr
+            ? `${meta.pillarsKr}${meta.ascSignKr ? ` × 상승궁 ${meta.ascSignKr}` : ''}`
+            : `${chartStr} · 출생 차트`;
+          const renderInfoChip = (label) => `
+            <div class="rx-info-anchor">
+              <button id="btnRxInfoChip" type="button" class="rx-info-chip" aria-expanded="false" aria-label="처방 계산 기준 보기">
+                <span>${label}</span>
+                <span class="rx-info-i" aria-hidden="true">i</span>
+              </button>
+              <div id="rxInfoPop" class="rx-info-pop" role="dialog" aria-label="처방 계산 기준">
+                <div class="mono" style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:7px;color:rgba(255,255,255,0.44);letter-spacing:0.05em;margin-bottom:3px;white-space:nowrap;">
+                  <span>CHART</span>
+                  <span>${formulaHeaderRight}</span>
+                </div>
+                <div style="font-size:8.5px;font-weight:400;color:rgba(255,255,255,0.9);line-height:1.4;white-space:nowrap;">
+                  ${formulaChartLine}
+                </div>
+              </div>
+            </div>`;
+          const bindInfoChip = () => {
+            const chip = $('btnRxInfoChip');
+            const pop = $('rxInfoPop');
+            if (!chip || !pop) return;
+            chip.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const open = pop.classList.toggle('open');
+              chip.classList.toggle('is-open', open);
+              chip.setAttribute('aria-expanded', open ? 'true' : 'false');
+              ASMR.softTick();
+            });
+            stage.addEventListener('click', (e) => {
+              if (!pop.classList.contains('open')) return;
+              if (e.target.closest('.rx-info-anchor')) return;
+              pop.classList.remove('open');
+              chip.classList.remove('is-open');
+              chip.setAttribute('aria-expanded', 'false');
+            });
+          };
+
+          if (!prize.unlocked) {
+            stage.innerHTML = `
+              <div class="develop-in rx-reveal-col" style="max-width:306px;">
+                ${renderInfoChip(`FREE SLIP · ${chartStr}`)}
+                <div style="width:100%;border-radius:16px;background:#FAFAFB;color:var(--ink);padding:18px;box-shadow:0 24px 50px rgba(0,0,0,0.34);text-align:left;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px dashed #DDE0E7;">
+                    <div>
+                      <div class="mono" style="font-size:11.5px;font-weight:600;letter-spacing:0.06em;">DAILY RX</div>
+                      <div class="mono" style="font-size:9.5px;color:#8F95A0;margin-top:2px;">${dateFmt} · ${rxStamp.code}</div>
+                    </div>
+                    <div style="width:38px;height:38px;border-radius:999px;border:1px dashed #D7DBE3;display:flex;align-items:center;justify-content:center;color:#2A2D34;flex-shrink:0;">
+                      ${rxStamp.svg}
+                    </div>
+                  </div>
+                  <div class="mono" style="padding:10px 0;border-bottom:1px dashed #DDE0E7;display:flex;flex-direction:column;gap:5px;font-size:11px;">
+                    ${nickStr ? `<div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">NAME  :</span><span style="font-family:var(--font-sans);font-weight:500;">${nickStr}</span></div>` : ''}
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">CHART :</span><span style="font-family:var(--font-sans);font-weight:500;">${chartStr}</span></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">THEME :</span><span style="font-family:var(--font-sans);font-weight:500;">${rc.title}</span></div>
+                    <div style="display:flex;gap:8px;"><span style="color:var(--muted);min-width:58px;">INDEX :</span><span style="color:var(--signal);font-weight:500;">${scoreStr}</span></div>
+                  </div>
+                  <div style="padding:10px 0;border-bottom:1px dashed #DDE0E7;display:flex;flex-direction:column;gap:6px;font-size:12px;">
+                    ${rxItems.map(([l, q]) => `<div style="display:flex;justify-content:space-between;"><span>${l}</span><span class="mono" style="font-size:10.5px;color:var(--muted);">${q}</span></div>`).join('')}
+                  </div>
+                  <div style="padding-top:11px;">
+                    <p style="margin:0 0 6px;font-size:13.5px;font-weight:600;line-height:1.48;">RX: “${rc.quickLine || rc.footerLine}”</p>
+                    ${rc.quickLine ? `<p class="serif" style="margin:0;font-size:12px;line-height:1.68;color:#454B56;">${rc.footerLine}</p>` : ''}
+                  </div>
+                </div>
+                <div class="rx-btn-stack">
+                  ${renderPreparedBall(prize)}
+                  <button id="btnUnlockRx" type="button" class="rx-btn-primary" style="width:100%;">₩${MOLLA_PRICING.receiptTodayPng.toLocaleString()} · 풀컬러 일러스트 처방전 PNG 받기</button>
+                  <button id="btnRetryGacha" type="button" class="rx-btn-ghost" style="width:100%;">닫고 다시 돌리기</button>
+                </div>
+              </div>`;
+            bindInfoChip();
+            if ($('btnNextObjects')) $('btnNextObjects').addEventListener('click', () => goObjectsFromRx(prize));
+            $('btnUnlockRx').addEventListener('click', () => {
+              const price = MOLLA_PRICING.receiptTodayPng;
+              if (state.balance < price) { showToast('잔액이 부족합니다 · ₩1,000 단위로 충전해 주세요.'); openModal('chargeSheet'); return; }
+              state.balance -= price; prize.unlocked = true; syncBadges(); ASMR.chime(); showToast(`₩${price.toLocaleString()} 결제 완료 · 일러스트 처방전을 인화했어요!`); renderPrizeReveal(prize);
+            });
+            $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+            return;
+          }
+
+          stage.innerHTML = `
+            <div id="rxRevealCol" class="develop-in rx-reveal-col">
+              ${renderInfoChip(`DAILY RX · ${chartStr}`)}
+              <div id="rxPreviewFrame" class="rx-preview-frame">
+                <span id="rxLoader" class="mono" style="font-size:11px;color:#6C727F;letter-spacing:0.06em;">PRINTING DAILY RX...</span>
+                <img id="dailyReceiptImg" alt="오늘의 처방전" class="hidden" style="width:auto;max-width:100%;max-height:60dvh;border-radius:11px;" />
+              </div>
+              ${renderPreparedBall(prize)}
+              <div class="rx-btn-row">
+                <button id="btnSaveRx" type="button" class="rx-btn-primary" style="flex:1;">고화질 PNG 저장</button>
+                <button id="btnRetryGacha" type="button" class="rx-btn-ghost">다시 뽑기</button>
+              </div>
+            </div>`;
+          bindInfoChip();
+          const blob = await renderDailyReceiptBlob(rc, nickStr);
+          if (blob && $('dailyReceiptImg')) {
+            activeBlob = blob; activeBlobUrl = URL.createObjectURL(blob);
+            const img = $('dailyReceiptImg');
+            img.onload = () => {
+              if ($('rxLoader')) $('rxLoader').classList.add('hidden');
+              img.classList.remove('hidden');
+              img.classList.add('develop-in');
+              requestAnimationFrame(() => {
+                const col = $('rxRevealCol');
+                if (!col || !img) return;
+                const w = Math.round(img.getBoundingClientRect().width);
+                if (w > 120) {
+                  col.style.maxWidth = `${Math.max(244, Math.min(308, w + 12))}px`;
+                }
+              });
+            };
+            img.src = activeBlobUrl;
+          }
+          if ($('btnNextObjects')) $('btnNextObjects').addEventListener('click', () => goObjectsFromRx(prize));
+          $('btnSaveRx').addEventListener('click', () => shareOrDownload(activeBlob, `molla-daily-rx-${rc.day}.png`));
+          $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+          return;
+        }
+
+        const stk = prize.sticker || STICKER_SAMPLES[0];
+        stage.innerHTML = `
+          <div class="develop-in" style="width:100%;background:#FFFFFF;border-radius:26px;padding:24px 22px;text-align:center;color:var(--ink);box-shadow:0 24px 50px rgba(0,0,0,0.34);">
+            <span class="mono" style="display:inline-block;padding:4px 11px;border-radius:999px;background:${stk.bg};font-size:9.5px;font-weight:700;letter-spacing:0.08em;">COMING SOON · SAMPLE</span>
+            <div style="margin:18px auto 14px;width:154px;height:132px;border-radius:24px;background:${stk.bg};display:flex;align-items:center;justify-content:center;padding:12px;">
+              <img src="${stk.img}" alt="${stk.title}" style="max-width:100%;max-height:100%;object-fit:contain;" />
+            </div>
+            <div class="mono" style="font-size:11px;font-weight:700;letter-spacing:0.08em;">${stk.title}</div>
+            <p style="margin:8px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.55;">${stk.desc}</p>
+            <button id="btnRetryGacha" type="button" class="cta-accent" style="width:100%;margin-top:18px;">보관함에 담고 다시 돌리기</button>
+          </div>`;
+        $('btnRetryGacha').addEventListener('click', closeHatchAndReset);
+      }
+
+      function closeHatchAndReset() {
+        if (isHatching) return;
+        $('hatchOverlay').classList.remove('open');
+        resetGachaStage();
+        ASMR.softTick();
+      }
+      $('btnHatchClose').addEventListener('click', closeHatchAndReset);
+
+      // ======================================================
+      // 7. MODALS: CONFIG SHEET, CHARGE SHEET, SHELF SHEET
+      // ======================================================
+      function openModal(id) { $(id).classList.add('open'); }
+      function closeModal(id) { $(id).classList.remove('open'); }
+
+      document.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => closeModal(b.dataset.close)));
+      document.querySelectorAll('.sheet-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) bd.classList.remove('open'); }));
+
+      document.querySelectorAll('.open-charge-btn').forEach((b) => {
+        b.addEventListener('click', () => { ASMR.softTick(); syncBadges(); openModal('chargeSheet'); });
+      });
+      document.querySelectorAll('.charge-add-btn').forEach((b) => b.addEventListener('click', () => {
+        const amt = Number(b.dataset.amt);
+        state.balance += amt; syncBadges(); ASMR.chime(); showToast(`₩${amt.toLocaleString()} 충전 완료!`); closeModal('chargeSheet');
+      }));
+
+      function openShelf() {
+        const list = $('shelfList');
+        if (!state.shelf.length) {
+          list.innerHTML = '<div class="mono" style="text-align:center;font-size:11.5px;color:var(--muted);padding:34px 0;">아직 뽑은 오브제가 없어요.</div>';
+        } else {
+          list.innerHTML = state.shelf.map((it, idx) => {
+            const tag = it.kind === 'oracle' ? 'ORACLE' : (it.kind === 'receipt' ? 'DAILY RX' : it.kind === 'object' ? 'ORACLE · OBJECT' : 'STICKERS');
+            return `
+              <button type="button" data-shelf-idx="${idx}" style="width:100%;text-align:left;padding:11px 14px;border-radius:12px;background:#FFFFFF;border:1px solid #EAECF0;">
+                <div class="mono" style="font-size:9px;color:#9398A3;letter-spacing:0.1em;">${tag} · ${it.serial || ''}</div>
+                <div style="font-size:12.5px;font-weight:500;color:var(--ink);margin-top:3px;">${it.title || ''}</div>
+              </button>`;
+          }).join('');
+          list.querySelectorAll('[data-shelf-idx]').forEach((b) => b.addEventListener('click', () => {
+            const item = state.shelf[Number(b.dataset.shelfIdx)];
+            closeModal('shelfSheet');
+            $('hatchOverlay').classList.add('open');
+            renderPrizeReveal(item);
+          }));
+        }
+        openModal('shelfSheet');
+        ASMR.softTick();
+      }
+      document.querySelectorAll('.open-shelf-btn').forEach((b) => b.addEventListener('click', openShelf));
+
+      let configModalTarget = 'receipt';
+      function openConfigSheet(targetOverride) {
+        clearConfigAttention();
+        const isHome = !$('screenHome').classList.contains('hidden-screen');
+        const resolved = targetOverride || (isHome ? (TABS[selectedHomeIdx] === 'oracle' ? 'oracle' : 'receipt') : (activeTab === 'oracle' ? 'oracle' : 'receipt'));
+        configModalTarget = resolved;
+        const body = $('configSheetBody');
+
+        if (resolved === 'oracle') {
+          $('configSheetEyebrow').textContent = 'NO.03 · ORACLE';
+          $('configSheetTitle').textContent = '한줄점괘 설정';
+          body.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:11px;">
+              <div>
+                <div class="g2-label-bar"><span class="g2-label">고민 주제</span></div>
+                <div class="cat-row">
+                  ${['아무거나', '일·돈', '인간관계', '연애·마음', '멘탈·무기력'].map((c) => `<button type="button" data-cfg-cat="${c}" class="cat-chip ${state.g1Category === c ? 'active' : ''}">${c}</button>`).join('')}
+                </div>
+              </div>
+              <input id="cfgG1Nick" type="text" maxlength="12" value="${state.g1Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="clean-input" />
+              <input id="cfgG1Q" type="text" maxlength="40" value="${state.g1Question.replace(/"/g, '&quot;')}" placeholder="지금 고민·기분 한 줄 (선택)" class="clean-input" />
+            </div>`;
+          body.querySelectorAll('[data-cfg-cat]').forEach((b) => b.addEventListener('click', () => {
+            state.g1Category = b.dataset.cfgCat;
+            body.querySelectorAll('[data-cfg-cat]').forEach((x) => x.classList.toggle('active', x.dataset.cfgCat === state.g1Category));
+            ASMR.softTick();
+          }));
+          $('cfgG1Nick').addEventListener('input', (e) => { state.g1Nickname = e.target.value; });
+          $('cfgG1Q').addEventListener('input', (e) => { state.g1Question = e.target.value; });
+        } else {
+          $('configSheetEyebrow').textContent = 'NO.01 · DAILY RX';
+          $('configSheetTitle').textContent = '오늘의 처방전 정보';
+          const bdDisp = state.g2BirthDate.replace(/-/g, '.');
+          const btDisp = state.g2UnknownTime ? '모름' : state.g2BirthTime;
+          const cityObj = CITIES.find((c) => c.val === state.g2City) || CITIES[0];
+          const todayIso = getTodayKstIso();
+          const maxIso = addKstDays(todayIso, 6);
+          const curTarget = getValidTargetDay();
+          body.innerHTML = `
+            <div style="display:flex;flex-direction:column;gap:11px;">
+              <div class="g2-row-top">
+                <div>
+                  <div class="g2-label-bar"><span class="g2-label">생년월일</span></div>
+                  <div class="dt-field">
+                    <span id="cfgBDVal" class="dt-val">${bdDisp}</span>
+                    <svg class="dt-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <input id="cfgBD" type="date" value="${state.g2BirthDate}" class="dt-native" aria-label="생년월일" />
+                  </div>
+                </div>
+                <div>
+                  <div class="g2-label-bar">
+                    <span class="g2-label">태어난 시각</span>
+                    <button id="cfgUnk" type="button" class="mini-unk-btn ${state.g2UnknownTime ? 'active' : ''}">모름</button>
+                  </div>
+                  <div id="cfgBTBox" class="dt-field ${state.g2UnknownTime ? 'is-disabled' : ''}">
+                    <span id="cfgBTVal" class="dt-val">${btDisp}</span>
+                    <svg class="dt-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    <input id="cfgBT" type="time" value="${state.g2BirthTime}" ${state.g2UnknownTime ? 'disabled' : ''} class="dt-native" aria-label="태어난 시각" />
+                  </div>
+                </div>
+              </div>
+              <div class="g2-row-bot">
+                <input id="cfgNick" type="text" maxlength="12" value="${state.g2Nickname.replace(/"/g, '&quot;')}" placeholder="닉네임 (선택)" class="clean-input" style="flex:1;" />
+                <div class="dt-field" style="width:82px;flex-shrink:0;">
+                  <span id="cfgCityVal" class="dt-val sans">${cityObj.label}</span>
+                  <svg class="dt-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                  <select id="cfgCity" class="dt-native">${CITIES.map((c) => `<option value="${c.val}" ${state.g2City === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}</select>
+                </div>
+              </div>
+              ${FutureRxModule.renderConfigRow(todayIso, maxIso, curTarget)}
+              <div class="rx-formula-note">사주 4기둥 · 출생 차트 · 오늘의 일진과 트랜짓 반영</div>
+            </div>`;
+          $('cfgBD').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthDate = e.target.value; $('cfgBDVal').textContent = e.target.value.replace(/-/g, '.'); } });
+          $('cfgBT').addEventListener('change', (e) => { if (e.target.value) { state.g2BirthTime = e.target.value; $('cfgBTVal').textContent = e.target.value; } });
+          $('cfgUnk').addEventListener('click', () => {
+            state.g2UnknownTime = !state.g2UnknownTime;
+            $('cfgUnk').classList.toggle('active', state.g2UnknownTime);
+            $('cfgBTBox').classList.toggle('is-disabled', state.g2UnknownTime);
+            $('cfgBT').disabled = state.g2UnknownTime;
+            $('cfgBTVal').textContent = state.g2UnknownTime ? '모름' : state.g2BirthTime;
+            ASMR.softTick();
+          });
+          $('cfgNick').addEventListener('input', (e) => { state.g2Nickname = e.target.value; });
+          $('cfgCity').addEventListener('change', (e) => {
+            state.g2City = e.target.value;
+            const c = CITIES.find((x) => x.val === e.target.value);
+            if (c) $('cfgCityVal').textContent = c.label;
+          });
+          FutureRxModule.bindConfigEvents(todayIso, maxIso);
+        }
+        ASMR.softTick();
+        openModal('configSheet');
+      }
+
+      document.querySelectorAll('.open-config-btn').forEach((b) => {
+        b.addEventListener('click', () => openConfigSheet());
+      });
+      if ($('configHintBubble')) {
+        $('configHintBubble').addEventListener('click', () => {
+          if (hintActionMode === 'shelf') {
+            const targetItem = hintDuplicateItem;
+            clearConfigAttention();
+            if (targetItem) {
+              $('hatchOverlay').classList.add('open');
+              renderPrizeReveal(targetItem);
+            } else {
+              openShelf();
+            }
+            return;
+          }
+          openConfigSheet();
+        });
+      }
+
+      $('btnApplyConfig').addEventListener('click', () => {
+        if (configModalTarget === 'oracle') {
+          state.g1Configured = true;
+        } else {
+          if (!state.g2BirthDate) { showToast('생년월일을 입력해 주세요.'); return; }
+          state.g2Configured = true;
+        }
+        clearConfigAttention();
+        syncBadges();
+        closeModal('configSheet');
+        ASMR.chime();
+        showToast(configModalTarget === 'oracle' ? '고민 설정 완료 · 이제 다이얼을 돌려보세요!' : '생년월일 저장 완료 · 이제 다이얼을 돌려보세요!');
+      });
+
+      if ($('btnToggleFutureModule')) {
+        $('btnToggleFutureModule').addEventListener('click', () => {
+          state.enableFutureRxModule = !state.enableFutureRxModule;
+          if (!state.enableFutureRxModule) {
+            state.g2TargetDay = getTodayKstIso();
+          }
+          syncBadges();
+          ASMR.softTick();
+          showToast(state.enableFutureRxModule
+            ? '미래 7일 팩 모듈 ON (1일 ₩400 · 7일 팩 ₩1,500)'
+            : '미래 7일 팩 모듈 OFF (당일 처방전 전용)');
+        });
+      }
+
+      function resetAsFirstVisitor() {
+        try { localStorage.removeItem(STATE_KEY); } catch (e) {}
+        state = { ...defaultState, g1SeenIds: [], rxUnlockedFutureDays: [], shelf: [] };
+        closeModal('chargeSheet');
+        closeModal('shelfSheet');
+        closeModal('configSheet');
+        if ($('hatchOverlay')) $('hatchOverlay').classList.remove('open');
+        clearConfigAttention();
+        syncSoundIcons();
+        updateHomeSelection(0);
+        activeTab = 'receipt';
+        document.querySelectorAll('.doodle-tab').forEach((b) => b.classList.toggle('active', b.dataset.tab === 'receipt'));
+        resetGachaStage();
+        returnHome();
+        syncBadges();
+        ASMR.chime();
+        showToast('처음 방문 상태로 완전히 초기화했어요!');
+      }
+      document.querySelectorAll('.reset-first-visit-btn').forEach((b) => {
+        b.addEventListener('click', resetAsFirstVisitor);
+      });
+
+      // Init
+      syncBadges();
+      renderDispenserAsset();
+    })();
+  </script>
+</body>
+</html>
