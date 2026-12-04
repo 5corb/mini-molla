@@ -1397,10 +1397,15 @@
     #toastBar.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
   </style>
 <style>
-    .object-status{display:flex;flex-direction:column;gap:4px;text-align:center;font-size:10px;color:#747982;letter-spacing:.04em;padding:6px 0}
-    .prepared-ball{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:13px;background:#fff;color:#17191c;text-align:left}
-    .prepared-ball-icon{width:35px;height:35px;flex-shrink:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,#fff 0%,#e2ecf5 27%,#b8c6d7 49%,#eac8d5 51%,#d2b4c5 86%);box-shadow:inset -2px -3px 5px #66708030,0 2px 5px #0002}
-    .prepared-ball button{margin-left:auto;border:1px solid #e4e6eb;border-radius:50%;width:36px;height:36px;flex-shrink:0;background:#fff;font-size:18px}
+    .object-status{display:flex;flex-direction:column;align-items:center;gap:3px;font-family:var(--font-sans);font-size:10px;font-weight:400;color:#8b9098;letter-spacing:0;padding:3px 0}
+    .object-status .mono{font-size:8.5px;letter-spacing:.10em;color:#a0a4ac}
+    .prepared-ball{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 2px 8px;margin:0;border:0;border-top:1px solid rgba(255,255,255,.18);background:transparent;color:rgba(255,255,255,.9);text-align:left;font-family:var(--font-sans);font-weight:400}
+    .prepared-ball-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .prepared-kicker{font-size:8.5px;letter-spacing:.11em;color:rgba(255,255,255,.55)}
+    .prepared-message{font-size:11.5px;line-height:1.5;letter-spacing:-.015em;font-weight:400;word-break:keep-all}
+    .prepared-theme{font-size:10px;line-height:1.45;color:rgba(255,255,255,.57);word-break:keep-all}
+    .prepared-arrow{font-family:var(--font-mono);font-size:13px;font-weight:400;color:rgba(255,255,255,.74);padding:4px;flex-shrink:0}
+    .prepared-ball:active{opacity:.65}
     </style></head>
 <body>
   <div id="toastBar" role="status" aria-live="polite"></div>
@@ -1470,8 +1475,8 @@
           <img src="./assets/v13/home-oracle.png" alt="oracle" class="home-doodle-img" style="width:196px;" />
         </button>
 
-        <button type="button" hidden style="display:none" class="home-doodle-btn" data-home-item="oracle" aria-label="3호기 oracle 한줄점괘">
-          <img src="./assets/v13/home-oracle.png" alt="oracle" class="home-doodle-img" style="width:196px;" />
+        <button type="button" class="home-doodle-btn" data-home-item="hold" aria-label="3호기 준비 중">
+          <img src="./assets/v13/home-stickers.png" alt="stickers" class="home-doodle-img" style="width:248px;" />
         </button>
       </main>
 
@@ -1486,7 +1491,7 @@
                 <path id="homeArcTextPath" d="M 73,208 A 135,135 0 1,1 343,208 A 135,135 0 1,1 73,208" />
               </defs>
               <text font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="8.2" font-weight="500" fill="#18191D" fill-opacity="0.76" letter-spacing="2.2">
-                <textPath href="#homeArcTextPath" startOffset="7%">DAILY RX · ORACLE · MOLLA STUDIO · ANALOG DIAL · ARCHIVE ·</textPath>
+                <textPath href="#homeArcTextPath" startOffset="7%">DAILY RX · ORACLE · STICKERS · MOLLA STUDIO · ANALOG DIAL · ARCHIVE ·</textPath>
               </text>
             </svg>
           </div>
@@ -1579,8 +1584,8 @@
               <img id="tabImgStickers" src="./assets/v13/tab-oracle-sans.png" alt="oracle" />
             </button>
 
-            <button type="button" hidden style="display:none" class="doodle-tab" data-tab="oracle">
-              <img id="tabImgOracle" src="./assets/v13/tab-oracle-sans.png" alt="oracle" />
+            <button type="button" class="doodle-tab" data-tab="hold" aria-label="3호기 준비 중">
+              <img id="tabImgOracle" src="./assets/v13/tab-stickers-sans.png" alt="stickers" />
             </button>
           </nav>
         </div>
@@ -2504,7 +2509,7 @@
       // ======================================================
       // 4. REAL-ASSET DISPENSER STAGE & NAVIGATION
       // ======================================================
-      const TABS = ['receipt', 'stickers'];
+      const TABS = ['receipt', 'stickers', 'hold'];
       const OBJECT_KEYS = ['musicbox','kaleidoscope','shaker','bracelet'];
       const OBJECT_NAMES = {musicbox:'픽셀 천체 오르골',kaleidoscope:'크리스탈 만화경',shaker:'유리 쉐이커 키링',bracelet:'원석·진주 팔찌'};
       function objectOwner(key) { return String(key || '').split('|').slice(0,3).join('|'); }
@@ -2528,14 +2533,26 @@
         const ps=String(meta.pillarsKr||'').split(' · ').filter(v=>v.length===2);
         ps.forEach(v=>{const a=els[stem.indexOf(v[0])], b=branchEls[branches.indexOf(v[1])];if(a)counts[a]++;if(b)counts[b]++;});
         const supplement=ps.length?Object.keys(counts).sort((a,b)=>counts[a]-counts[b])[0]:el;
-        const seed=Array.from(birth+'|'+dayPillar).reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,17);
+        const analysis=meta.analysis||null;
+        const signature=JSON.stringify([prize.comboKey,rc.version,rc.cardId,rc.meaning,rc.fortuneScore,rc.quickLine,rc.footerLine,meta.pillarsKr,meta.dailyPillarKr,meta.ascSignKr,analysis]);
+        const seed=Array.from(signature).reduce((n,ch)=>(Math.imul(n,31)+ch.charCodeAt(0))>>>0,17);
         const idx=Array.from({length:60},(_,i)=>i).find(i=>stem[i%10]+branches[i%12]===todayPillar)??0;
-        return {nick:String(prize.nickname||'몰라').replace(/[<>&"']/g,''),birth,dayPillar,todayPillar,el,mainEl:el,supplement,counts,seed,tIdx:idx,bpm:108+(seed+idx)%28,rxTheme:rc.title,rxQuote:rc.quickLine||rc.footerLine,rxMeaning:rc.meaning,score:rc.fortuneScore,rxItems:RX_PRESCRIPTIONS[rc.meaning]||RX_PRESCRIPTIONS.ground,chart:rc.profileLabelKr,yearBranch:ps[ps.length-1]?.[1]||'',rxDay:rc.day};
+        return {nick:String(prize.nickname||'몰라').replace(/[<>&"']/g,''),birth,dayPillar,todayPillar,el,mainEl:el,supplement,counts,seed,tIdx:idx,bpm:108+(seed+idx)%28,rxTheme:rc.title,rxQuote:rc.quickLine||rc.footerLine,rxMeaning:rc.meaning,score:rc.fortuneScore,rxItems:RX_PRESCRIPTIONS[rc.meaning]||RX_PRESCRIPTIONS.ground,chart:rc.profileLabelKr,yearBranch:ps[ps.length-1]?.[1]||'',rxDay:rc.day,rxMeta:meta,rxReceipt:rc};
+      }
+      async function ensureObjectAnalysis(prize) {
+        if (prize.rxMeta?.analysis) return;
+        const [birthDate, time, city, day] = String(prize.comboKey||'').split('|');
+        if(!birthDate||!city||!day) throw Error('처방전 계산 정보가 없어요. 새 처방전을 뽑아 주세요.');
+        const [latitude,longitude]=city.split(',').map(Number);
+        const birthTime=time==='UNK'?undefined:time;
+        let eng=window.__MOLLA_G2__;
+        if(!eng){eng=await import('./js/gacha2-engine.bundle.js');window.__MOLLA_G2__=eng;}
+        const analysis=eng.analyzeArchive({birthDate,birthTime,birthUtcOffsetMinutes:540,correctionMinutes:-30,location:birthTime?{latitude,longitude}:undefined},day);
+        prize.rxMeta={...(prize.rxMeta||{}),analysis,birthPillars:analysis.birth};
       }
       function renderPreparedBall(prize) {
         if(prize.receipt?.day !== getTodayKstIso() || objectOwner(prize.comboKey) !== objectOwner(getReceiptComboKey())) return '';
-        const profile=makeObjectProfile(prize);
-        return `<div class="prepared-ball"><span class="prepared-ball-icon" aria-hidden="true"></span><div><span class="mono" style="font-size:9px;letter-spacing:.09em;color:#9095a0;">NO.02 · ORACLE</span><p style="margin:3px 0;font-size:13px;font-weight:600;">오늘의 뽑기볼이 준비됐어요.</p><p style="margin:0;font-size:11px;line-height:1.6;color:#686e78;">${profile.rxTheme} · ${profile.supplement} 오행을 반영한 오브제가 기다리고 있어요.</p></div><button id="btnNextObjects" type="button" aria-label="2호기 오라클 이동">↗</button></div>`;
+        return `<button id="btnNextObjects" class="prepared-ball" type="button" aria-label="2호기 오라클 이동"><span class="prepared-ball-copy"><span class="mono prepared-kicker">NO.02 · ORACLE</span><span class="prepared-message">오늘의 처방을 담은 뽑기볼이 준비됐어요.</span><span class="prepared-theme">〈${prize.receipt.title}〉 · 나만의 오라클 오브제</span></span><span class="prepared-arrow" aria-hidden="true">↗</span></button>`;
       }
       function goObjectsFromRx(prize) {
         if (prize.receipt?.day !== getTodayKstIso() || objectOwner(prize.comboKey) !== objectOwner(getReceiptComboKey())) {showToast('오늘의 내 처방전을 먼저 열어 주세요.');return;}
@@ -2544,7 +2561,7 @@
       function openObjectViewer(prize) {
         const panel=$('objectViewer');
         const profile={...prize.profile};
-        if(prize.object==='kaleidoscope')profile.el=profile.supplement||profile.el;
+        // The renderer's element palette is only a visual preset; the full RX profile is retained.
         try { sessionStorage.setItem('molla_v15_preview_object',JSON.stringify({object:prize.object,level:prize.level,profile,total:objectProgress(prize.ownerKey+'|day').total})); }
         catch(e){showToast('브라우저 저장소를 허용해 주세요.');return;}
         $('objectViewerTitle').textContent=OBJECT_NAMES[prize.object]+' · LV.'+prize.level;
@@ -2685,7 +2702,8 @@
       const TITLE_ASSET_MAP = {
         oracle:   { src: './assets/v13/title-oracle.png',   alt: 'oracle' },
         receipt:  { src: './assets/v13/title-receipt.png',  alt: 'receipt' },
-        stickers: { src: './assets/v13/title-oracle.png', alt: 'oracle' }
+        stickers: { src: './assets/v13/title-oracle.png', alt: 'oracle' },
+        hold: { src: './assets/v13/title-stickers.png', alt: 'stickers' }
       };
 
       const gachaTitleZone = $('gachaTitleZone');
@@ -3274,11 +3292,16 @@
           $('gachaHeroTitleImg').alt = tInfo.alt;
         }
 
-        if (dialDock) dialDock.classList.remove('is-locked');
+        if (dialDock) dialDock.classList.toggle('is-locked', activeTab === 'hold');
 
-        if (activeTab === 'oracle') {
+        if (activeTab === 'oracle' || activeTab === 'stickers') {
           ReceiptTubePhysics.stop();
-          mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/oracle-petri.png" alt="오라클 페트리 접시" class="asset-petri" />`;
+          mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/oracle-petri.png" alt="오라클 분홍 캡슐" class="asset-petri" />`;
+          if (activeTab === 'stickers') {
+            const rx=latestObjectRx();
+            const count=rx?objectProgress(rx.comboKey).total:0;
+            dropZone.innerHTML = `<div class="object-status"><span class="mono">${rx ? (count===12 ? 'COLLECTION COMPLETE' : (count===0 ? 'FIRST DRAW' : String(count).padStart(2,'0')+' / 12')) : 'DAILY RX FIRST'}</span><span>${rx ? (count===12 ? '보관함에서 다시 만나보세요.' : count===0 ? '첫 뽑기 무료' : '300 테스트 코인') : '1호기 처방전을 먼저 뽑아 주세요.'}</span></div>`;
+          }
         } else if (activeTab === 'receipt') {
           mount.innerHTML = '';
           requestAnimationFrame(() => {
@@ -3288,10 +3311,16 @@
           });
         } else {
           ReceiptTubePhysics.stop();
-          mount.innerHTML = `<img id="activeDispenserEl" src="./assets/v13/stickers-wire.png" alt="오브제 와이어 디스펜서" class="asset-wire" />`;
-          const rx = latestObjectRx();
-          const count = rx ? objectProgress(rx.comboKey).total : 0;
-          dropZone.innerHTML = `<div class="object-status"><span>NO.02 · ORACLE · PREVIEW</span><span>${rx ? (count===12 ? '4종 완성 · 보관함에서 감상' : count + ' / 12 · ' + (count===0?'첫 뽑기 무료':'300 테스트 코인') + ' · 다이얼을 돌려 주세요') : '1호기 처방전을 먼저 뽑아 주세요'}</span></div>`;
+          mount.innerHTML = `
+            <div class="stickers-frosted-case" aria-hidden="true">
+              <img id="activeDispenserEl" src="./assets/v13/stickers-wire.png" alt="스티커 마블 와이어 트랙" class="asset-wire" />
+              <div class="stickers-fluted-glass"></div>
+            </div>`;
+          dropZone.innerHTML = `
+            <div class="coming-soon-zone" aria-label="3호기 스티커 오픈 예정">
+              <span class="coming-soon-pill"><span class="coming-soon-dot"></span>COMING SOON</span>
+              <span class="coming-soon-sub">3호기 스티커는 곧 오픈 예정이에요</span>
+            </div>`;
         }
       }
 
@@ -3449,6 +3478,7 @@
       }
 
       function canSpinNow() {
+        if (activeTab === 'hold') { playLockedDialNudge(); showToast('3호기는 준비 중이에요.'); return false; }
         if (activeTab === 'stickers') {
           const rx = latestObjectRx();
           if (!rx) { playLockedDialNudge(); showToast('오늘의 1호기 처방전을 먼저 뽑아 주세요.'); enterGacha('receipt'); return false; }
@@ -3544,7 +3574,7 @@
               pillarsKr: pillars.join(' · '),
               dailyPillarKr: dailyKr ? `${dailyKr}일` : '',
               ascSignKr: ascKr,
-              hasTime: Boolean(bt), birthPillars: analysis.birth
+              hasTime: Boolean(bt), birthPillars: analysis.birth, analysis
             };
           } catch (e) {}
           loadImg(String(rc.image || '').replace(/\.png$/i, '.jpg'));
@@ -3557,20 +3587,26 @@
 
         const rx = latestObjectRx();
         if (!rx) throw Error('먼저 오늘의 처방전을 뽑아 주세요.');
+        await ensureObjectAnalysis(rx);
+        const profile=makeObjectProfile(rx);
         const progress = objectProgress(rx.comboKey);
         const incomplete = OBJECT_KEYS.filter(k => progress.levels[k] < 3);
         if (!incomplete.length) throw Error('이미 모든 오브제를 완성했어요.');
-        let object = OBJECT_KEYS[Math.floor(Math.random()*4)];
-        if (progress.levels[object] >= 3) object = incomplete[Math.floor(Math.random()*incomplete.length)];
+        // Preview only: draw based on the complete issued RX result and draw number,
+        // not a single element. Fully collected objects are excluded.
+        // Equal weight among the remaining types; final editorial rules are pending.
+        let drawSeed = (profile.seed ^ Math.imul(progress.total+1,0x9e3779b9))>>>0;
+        drawSeed ^= drawSeed<<13; drawSeed ^= drawSeed>>>17; drawSeed ^= drawSeed<<5;
+        const object = incomplete[(drawSeed>>>0)%incomplete.length];
         const level = progress.levels[object]+1;
-        return {kind:'object', object, level, ownerKey: objectOwner(rx.comboKey), profile: makeObjectProfile(rx), serial, dateStr, unlocked:true, title: OBJECT_NAMES[object] + ' · LV.' + level};
+        return {kind:'object', object, level, ownerKey: objectOwner(rx.comboKey), profile, serial, dateStr, unlocked:true, title: OBJECT_NAMES[object] + ' · LV.' + level};
       }
 
       function updateChromeDial(deg) {
         $('chromeDialRotor').style.transform = `rotate(${deg}deg)`;
 
         const dispEl = $('activeDispenserEl');
-        if (activeTab === 'oracle' && dispEl) {
+        if ((activeTab === 'oracle' || activeTab === 'stickers') && dispEl) {
           dispEl.style.transform = `rotate(${deg}deg)`;
         }
 
@@ -3589,7 +3625,7 @@
       const DROP_ASSET_MAP = {
         oracle:   { src: './assets/v13/oracle-drop.png',   h: 72 },
         receipt:  { src: './assets/v13/receipt-drop.png',  h: 64 },
-        stickers: { src: './assets/v13/stickers-drop.png', h: 54 }
+        stickers: { src: './assets/v13/oracle-drop.png', h: 72 }
       };
 
       const TAP_OPEN_ARROW_SVG = `
