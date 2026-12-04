@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOLLA. — DAILY RX × 사주 키치 페나키스토스코프</title>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F7F7F5;
+      --ink: #16171C;
+      --muted: #656A78;
+      --border: rgba(22, 23, 28, 0.09);
+      --accent: #FF465E;
+      --stage-bg: #FCFBF7;
+    }
+    body[data-paper="soda"] {
+      --bg: #F3FAFF;
+      --surface: #FFFFFF;
+      --ink: #121E33;
+      --muted: #52647F;
+      --border: rgba(18, 90, 150, 0.12);
+      --accent: #FF3B7F;
+      --stage-bg: #EBF7FF;
+    }
+    body[data-paper="black"] {
+      --bg: #121318;
+      --surface: #1C1D24;
+      --ink: #F7F5EE;
+      --muted: #9A9EAE;
+      --border: rgba(255, 255, 255, 0.11);
+      --accent: #FF5B73;
+      --stage-bg: #16171D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    .mono { font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace; }
+
+    .app {
+      max-width: 430px;
+      margin: 0 auto;
+      padding: 12px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand { display: flex; flex-direction: column; gap: 1px; }
+    .brand-top { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
+    .brand-title { font-size: 16.5px; font-weight: 900; letter-spacing: -0.02em; }
+    .rx-btn {
+      border: 1.5px solid var(--ink);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6.5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* 3 Saju 일주 × DAILY RX Story Switcher */
+    .story-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      padding: 3.5px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .story-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 7px 3px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5px;
+      transition: all 0.15s ease;
+    }
+    .story-tab .sub { font-size: 8.8px; font-weight: 700; opacity: 0.74; }
+    .story-tab.active {
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    /* Paper Theme Switcher */
+    .paper-row { display: flex; gap: 5px; }
+    .paper-chip {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6.5px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .paper-chip.active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Stage Card */
+    .stage-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.03;
+      max-height: 408px;
+      background: var(--stage-bg);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+      touch-action: none;
+      cursor: grab;
+      box-shadow: 0 14px 34px rgba(18, 22, 34, 0.06);
+      transition: background 0.3s ease;
+    }
+    .stage-card:active { cursor: grabbing; }
+    canvas#discCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Authentic Slit Peephole Viewer (Gemini's genius 12-o'clock animation window!) */
+    .slit-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      background: radial-gradient(circle at 50% 22.5%, transparent 15.5%, rgba(12, 13, 18, 0.86) 16.5%);
+      z-index: 6;
+    }
+    .slit-overlay.on { display: block; }
+    .slit-frame {
+      position: absolute;
+      top: 7%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 31%;
+      height: 31%;
+      border: 2.2px solid var(--accent);
+      border-radius: 22px;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0,0,0,0.45);
+    }
+    .slit-label {
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #FFF4D4;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: rgba(20, 21, 28, 0.72);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 244, 212, 0.22);
+      white-space: nowrap;
+    }
+
+    .stage-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3.5px 8px;
+      border-radius: 999px;
+      background: rgba(22, 23, 28, 0.07);
+      color: var(--muted);
+      z-index: 5;
+      pointer-events: none;
+    }
+    body[data-paper="black"] .stage-badge { background: rgba(255,255,255,0.10); color: #E8DFC8; }
+
+    .frame-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 3.5px 8px;
+      border-radius: 999px;
+      background: rgba(22, 23, 28, 0.07);
+      color: var(--muted);
+      z-index: 5;
+      pointer-events: none;
+    }
+    body[data-paper="black"] .frame-pill { background: rgba(255,255,255,0.10); color: #E8DFC8; }
+
+    /* Mode Controls */
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 9px 3px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ctrl-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* 5-Element Highlight Card (Gemini's genius interactive Saju part inspector!) */
+    .elements-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .elements-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .el-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 7px 2px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.14s ease;
+    }
+    .el-btn.active {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1.6px var(--accent);
+      transform: translateY(-1px);
+    }
+    .rx-line {
+      font-size: 12px;
+      line-height: 1.54;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 9.5px 11px;
+    }
+    .rx-line strong { color: var(--accent); }
+
+    /* Chrome Dial Dock */
+    .dial-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .side-act {
+      flex: 1;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .side-act.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+    .chrome-dial-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      flex-shrink: 0;
+      touch-action: none;
+      cursor: grab;
+    }
+    .chrome-dial-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, #22242B 0deg 2deg, #555966 2deg 4.5deg);
+      box-shadow: 0 8px 20px rgba(18, 22, 34, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chrome-dial-face {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      background: conic-gradient(from 20deg, #D7DCE4 0deg, #F8FAFC 45deg, #B5BCC8 105deg, #ECEFF4 165deg, #9DA4B2 225deg, #F4F6FA 295deg, #D7DCE4 360deg);
+      border: 1px solid rgba(255,255,255,0.88);
+      position: relative;
+    }
+    .chrome-dial-dot {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF4D4F;
+    }
+
+    /* DAILY RX Receipt Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 12, 18, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+    .modal-backdrop.open { display: flex; }
+    .receipt {
+      width: 100%;
+      max-width: 350px;
+      background: #FFFDF9;
+      color: #15161B;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.30);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .receipt-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      border-bottom: 1.5px solid #15161B;
+      padding-bottom: 9px;
+    }
+    .receipt-meta {
+      font-size: 12.5px;
+      line-height: 1.7;
+      border-bottom: 1px dashed #D0D4DC;
+      padding-bottom: 9px;
+    }
+    .receipt-meta .score { color: #FF465E; font-weight: 900; }
+    .receipt-list {
+      font-size: 12.5px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      border-bottom: 1px dashed #D0D4DC;
+      padding-bottom: 9px;
+    }
+    .receipt-item { display: flex; justify-content: space-between; }
+    .receipt-quote { font-size: 14px; font-weight: 900; color: #15161B; }
+    .receipt-desc { font-size: 12px; color: #525766; line-height: 1.55; }
+    .close-btn {
+      margin-top: 4px;
+      width: 100%;
+      border: none;
+      background: #15161B;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 12px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body data-paper="white">
+  <div class="app">
+    <header>
+      <div class="brand">
+        <span class="brand-top mono" id="brandTop">DAILY RX · REVIEW-JELLY</span>
+        <span class="brand-title" id="brandTitle">갑진 일주 · 한 번 더 보기 원판</span>
+      </div>
+      <button class="rx-btn" id="openRx">🧾 처방 결과지</button>
+    </header>
+
+    <div class="story-tabs" id="storyTabs">
+      <button class="story-tab active" data-story="dragon">
+        <span>🐉 갑진 · 청룡</span>
+        <span class="sub">젤리 × 금붕어</span>
+      </button>
+      <button class="story-tab" data-story="rabbit">
+        <span>🐇 을묘 · 달토끼</span>
+        <span class="sub">풀밭 × 황금월식</span>
+      </button>
+      <button class="story-tab" data-story="cat">
+        <span>🐈‍⬛ 병오 · 냥이</span>
+        <span class="sub">큐피드 × 하트</span>
+      </button>
+    </div>
+
+    <div class="paper-row" id="paperRow">
+      <button class="paper-chip active" data-paper-btn="white">화이트 키치</button>
+      <button class="paper-chip" data-paper-btn="soda">소다 팝 리소</button>
+      <button class="paper-chip" data-paper-btn="black">블랙 먹지</button>
+    </div>
+
+    <div class="stage-card" id="stage">
+      <div class="stage-badge mono" id="stageBadge">12FPS SHUTTER</div>
+      <div class="frame-pill mono" id="framePill">CUT 01 / 12</div>
+      <canvas id="discCanvas"></canvas>
+      <div class="slit-overlay" id="slitOverlay">
+        <div class="slit-frame"></div>
+        <div class="slit-label mono">12시 슬릿 창 · 살아 움직이는 12컷</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn active" id="btnShutter">🎞 셔터 착시</button>
+      <button class="ctrl-btn" id="btnFree">🌀 자유 회전</button>
+      <button class="ctrl-btn" id="btnSlit">🔍 슬릿 뷰어</button>
+      <button class="ctrl-btn" id="btnSound">🔇 소리 꺼짐</button>
+    </div>
+
+    <div class="elements-box">
+      <div class="elements-row" id="elementRow"></div>
+      <div class="rx-line" id="rxLine"></div>
+    </div>
+
+    <div class="dial-dock">
+      <button class="side-act" id="btnStep">⏭ 1컷씩 보기</button>
+      <div class="chrome-dial-wrap" id="chromeDial">
+        <div class="chrome-dial-ring">
+          <div class="chrome-dial-face" id="dialFace">
+            <div class="chrome-dial-dot"></div>
+          </div>
+        </div>
+      </div>
+      <button class="side-act dark" id="btnSave">save 9:16 ↗</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="rxModal">
+    <div class="receipt" id="receiptContent"></div>
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. 3 COMPLETE SAJU 일주 × DAILY RX STORY PACKS (A+B HYBRID PROOF!)
+      // =========================================================================
+      const STORIES = {
+        dragon: {
+          code: 'DAILY RX · REVIEW-JELLY',
+          title: '갑진 일주 · 한 번 더 보기 원판',
+          chart: '갑진 일주 · 처녀자리',
+          theme: '한 번 더 보기',
+          score: '92 / 100',
+          quote: 'RX: "잠깐, 안에 뭐 지나갔어."',
+          desc: '처음에는 지나쳤던 것이 두 번째 눈길에 들어옵니다. 익숙한 곳을 한 번 더 천천히 살펴보세요.',
+          items: [
+            ['보내기 전 한 번 더 읽기', '1 EA'],
+            ['오늘 일정 3줄 재점검', '5 MIN'],
+            ['서두름 방지 브레이크', 'ON']
+          ],
+          elBtns: [
+            { id: 'all',   ic: '✨', lbl: '전체' },
+            { id: 'wood',  ic: '🌱', lbl: '목·새싹' },
+            { id: 'fire',  ic: '🔥', lbl: '화·스파크' },
+            { id: 'earth', ic: '🍮', lbl: '토·젤리' },
+            { id: 'water', ic: '🐟', lbl: '수·금붕어' }
+          ],
+          elCopy: {
+            all:   '<strong>갑진 일주 · 처녀자리</strong> — 아기 청룡이 황동 돋보기로 말랑한 젤리 속 빨간 금붕어를 쫓는 12컷! 익숙한 화면을 한 번 더 천천히 살펴보세요.',
+            wood:  '<strong>목(새싹 뿔)</strong> — 갑목의 직진 기운. 일단 시작하는 힘은 넘치니, 오늘은 속도보다 디테일 체크가 핵심입니다.',
+            fire:  '<strong>화(반짝 스파크)</strong> — 아이디어가 톡톡 튀는 구간. 번뜩이는 감각을 바로 메모해 두면 나중에 크게 쓰입니다.',
+            earth: '<strong>토(투명 푸딩 젤리)</strong> — 진토의 안정감. 겉보기엔 말랑해 보여도 안에 진짜 알맹이가 숨어 있으니 흔들어 확인하세요.',
+            water: '<strong>수(빨간 금붕어)</strong> — 휙 지나가는 찰나의 직관. 놓칠 뻔한 힌트가 두 번째 시선에 딱 걸립니다.'
+          },
+          centerTop: 'REVIEW',
+          centerSub: '갑진 · 92'
+        },
+        rabbit: {
+          code: 'DAILY RX · PAUSE-MOON',
+          title: '을묘 일주 · 숨 고르기 원판',
+          chart: '을묘 일주 · 물고기자리',
+          theme: '잠시 멈춤',
+          score: '88 / 100',
+          quote: 'RX: "지금 5분 쉬면 오후가 풀려."',
+          desc: '달려가던 발걸음을 한 박자만 늦추면, 보이지 않던 풀밭과 보름달이 눈에 들어옵니다.',
+          items: [
+            ['물 한 잔 마시고 기지개', '1 EA'],
+            ['알림 끄고 5분 멍때리기', '5 MIN'],
+            ['과열 방지 쿨링 모드', 'ON']
+          ],
+          elBtns: [
+            { id: 'all',   ic: '✨', lbl: '전체' },
+            { id: 'wood',  ic: '🌿', lbl: '목·풀밭' },
+            { id: 'fire',  ic: '☀️', lbl: '화·태양' },
+            { id: 'earth', ic: '🐇', lbl: '토·달토끼' },
+            { id: 'water', ic: '🌙', lbl: '수·월식' }
+          ],
+          elCopy: {
+            all:   '<strong>을묘 일주 · 물고기자리</strong> — 꽃잎 귀 달토끼가 초록 풀밭을 폴짝 뛰어넘고, 중앙에서는 12단계 황금 월식이 차오르는 치유 원반!',
+            wood:  '<strong>목(초록 풀밭)</strong> — 을목의 유연한 회복력. 억지로 밀어붙이지 말고 부드럽게 우회할수록 빨리 도착해요.',
+            fire:  '<strong>화(중앙 태양)</strong> — 과열되기 직전엔 중심의 불빛을 한 단계 낮추고 숨을 고르는 게 정답입니다.',
+            earth: '<strong>토(달토끼 점프)</strong> — 12컷 리듬처럼 가볍게 통통 튀어 오르는 리듬감이 오늘의 행운 포인트!',
+            water: '<strong>수(12단계 황금 월식)</strong> — 비워져야 다시 차오릅니다. 오늘 저녁쯤 머리가 맑게 리셋돼요.'
+          },
+          centerTop: 'PAUSE',
+          centerSub: '을묘 · 88'
+        },
+        cat: {
+          code: 'DAILY RX · SPARK-CUPID',
+          title: '병오 일주 · 먼저 건드리기 원판',
+          chart: '병오 일주 · 사자자리',
+          theme: '직진 스파크',
+          score: '96 / 100',
+          quote: 'RX: "망설일 틈에 먼저 톡 건드려봐."',
+          desc: '마음이 움직였을 때 바로 꺼낸 가벼운 안부 한 줄이 의외의 큰 행운을 데려옵니다.',
+          items: [
+            ['생각난 사람에게 안부 1줄', '1 EA'],
+            ['미뤄둔 작은 호기심 실행', '3 MIN'],
+            ['눈치 보기 필터 해제', 'ON']
+          ],
+          elBtns: [
+            { id: 'all',   ic: '✨', lbl: '전체' },
+            { id: 'wood',  ic: '🍀', lbl: '목·클로버' },
+            { id: 'fire',  ic: '💘', lbl: '화·하트' },
+            { id: 'earth', ic: '🐈‍⬛', lbl: '토·냥이' },
+            { id: 'water', ic: '☄️', lbl: '수·혜성' }
+          ],
+          elCopy: {
+            all:   '<strong>병오 일주 · 사자자리</strong> — 별빛 눈 검은고양이가 깨졌다 다시 붙는 수채화 하트와 황금 혜성을 톡 건드리는 12컷 스파크 원반!',
+            wood:  '<strong>목(네잎클로버)</strong> — 작은 행운의 싹이 예상 밖의 대화 속에서 톡 하고 올라옵니다.',
+            fire:  '<strong>화(깨졌다 붙는 하트)</strong> — 병화의 솔직한 진심. 어색해 보여도 먼저 웃으며 건네면 단번에 녹아요.',
+            earth: '<strong>토(행운 검은고양이)</strong> — 호기심 가는 쪽으로 발을 디디면 딱 좋은 자리에 착지합니다.',
+            water: '<strong>수(황금 꼬리 혜성)</strong> — 타이밍은 짧고 선명합니다. 좋은 느낌이 오면 바로 잡으세요!'
+          },
+          centerTop: 'SPARK',
+          centerSub: '병오 · 96'
+        }
+      };
+
+      const PAPER_THEMES = {
+        white: { disc0: '#FFFDF8', disc1: '#F7F2E8', rim: '#FF4B63', ink: '#181A22', sub: '#D8D2C5', accent: '#FF465E', ringBg: '#FFF3E4', ringStroke: '#E2C9A8', dark: false },
+        soda:  { disc0: '#F2FAFF', disc1: '#D6F0FF', rim: '#FF3B7F', ink: '#122038', sub: '#87CEF7', accent: '#FF3B7F', ringBg: '#FFF0F6', ringStroke: '#F6A5C5', dark: false },
+        black: { disc0: '#22242B', disc1: '#16171C', rim: '#F7D259', ink: '#F8F4E8', sub: '#3B3E4C', accent: '#FF5B73', ringBg: '#2A2D38', ringStroke: '#50566A', dark: true }
+      };
+
+      // =========================================================================
+      // 2. STATE & ARCHIVAL RISOGRAPH PAPER TEXTURE
+      // =========================================================================
+      const FRAMES = 12;
+      let activeStory = 'dragon';
+      let paperTheme = 'white';
+      let activeEl = 'all';
+      let mode = 'shutter';  // 'shutter' | 'free'
+      let slitOn = false;
+      let soundOn = false;
+      let playing = true;
+
+      let angle = 0;
+      let velocity = 0;
+      let strobeFrame = 0;
+      let lastStrobeT = 0;
+      let dragging = false;
+      let lastPointerAngle = 0;
+      let lastTickIdx = -1;
+
+      // Seeded handmade watercolor/risograph cotton paper texture (makes EVERY disc look printed on real art paper!)
+      function buildPaperTex(size = 640) {
+        const cv = document.createElement('canvas');
+        cv.width = size; cv.height = size;
+        const g = cv.getContext('2d');
+        const img = g.createImageData(size, size);
+        const d = img.data;
+        let s = 4242;
+        const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+        for (let i = 0; i < d.length; i += 4) {
+          const v = 232 + Math.floor((rnd() - 0.5) * 38);
+          d[i] = v; d[i+1] = v - 2; d[i+2] = v - 6; d[i+3] = 38;
+        }
+        g.putImageData(img, 0, 0);
+        for (let i = 0; i < 70; i++) {
+          g.fillStyle = i % 2 === 0 ? 'rgba(255,248,236,0.06)' : 'rgba(55,40,30,0.04)';
+          g.beginPath(); g.arc(rnd() * size, rnd() * size, 12 + rnd() * 40, 0, Math.PI * 2); g.fill();
+        }
+        return cv;
+      }
+      const PAPER_TEX = buildPaperTex(640);
+
+      // Tactile zoetrope wooden tick audio
+      let audioCtx = null;
+      function playTick() {
+        if (!soundOn) return;
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(520, now);
+          o.frequency.exponentialRampToValueAtTime(140, now + 0.025);
+          g.gain.setValueAtTime(0.055, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now); o.stop(now + 0.032);
+        } catch (e) {}
+      }
+
+      // Organic hand-drawn circle + folk star helpers
+      function wobbleCircle(g, cx, cy, r, segs = 72, amp = 1.6, seed = 1) {
+        g.beginPath();
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const w = Math.sin(a * 5 + seed) * amp * 0.6 + Math.cos(a * 11 - seed * 2) * amp * 0.4;
+          const x = cx + Math.cos(a) * (r + w), y = cy + Math.sin(a) * (r + w);
+          i === 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+        }
+        g.closePath();
+      }
+      function drawFolkStar(g, x, y, rOut, rIn, pts, fill, rot = 0) {
+        g.save(); g.translate(x, y); g.rotate(rot); g.fillStyle = fill; g.beginPath();
+        for (let i = 0; i < pts * 2; i++) {
+          const a = (i / (pts * 2)) * Math.PI * 2 - Math.PI / 2;
+          const r = i % 2 === 0 ? rOut : rIn;
+          i === 0 ? g.moveTo(Math.cos(a) * r, Math.sin(a) * r) : g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+        }
+        g.closePath(); g.fill(); g.restore();
+      }
+
+      // =========================================================================
+      // 3. HIGH-CRAFT STORYBOOK GOUACHE ILLUSTRATION HELPERS (5-ELEMENT HIGHLIGHT AWARE!)
+      // =========================================================================
+      function elAlpha(partEl) {
+        if (activeEl === 'all') return 1.0;
+        return activeEl === partEl ? 1.0 : 0.22;
+      }
+
+      // --- STORY 1: 🐉 갑진 아기 청룡 × 돋보기 × 투명 젤리 × 빨간 금붕어 (Gouache Upgrade!) ---
+      function drawGouacheBabyDragon(g, frame, pal) {
+        const t = frame / FRAMES;
+        const isJump = frame === 0 || frame >= 10;
+        const isLook = frame >= 3 && frame <= 6;
+        const isSpark = frame >= 7 && frame <= 9;
+        const bounce = isJump ? -12 : Math.sin(t * Math.PI * 2) * 5;
+        const lean = isLook ? -0.18 : (isJump ? 0.14 : 0);
+        const ink = '#1A2433';
+
+        g.save();
+        g.translate(0, bounce);
+        g.rotate(lean);
+
+        // Soft ground shadow oval
+        g.fillStyle = pal.dark ? 'rgba(0,0,0,0.35)' : 'rgba(30, 50, 75, 0.11)';
+        g.beginPath(); g.ellipse(0, 26 - bounce * 0.45, 19, 5.5, 0, 0, Math.PI * 2); g.fill();
+
+        // Swishing gouache cyan dragon tail with dorsal spikes!
+        g.save();
+        g.globalAlpha = elAlpha('earth') * 0.5 + 0.5;
+        g.strokeStyle = ink; g.lineWidth = 2.6; g.lineCap = 'round';
+        g.fillStyle = '#53C9F7';
+        g.beginPath();
+        g.moveTo(12, 10);
+        g.bezierCurveTo(28, 12, 34, -2 + Math.sin(t * Math.PI * 2) * 8, 25, -12 + Math.cos(t * Math.PI * 2) * 5);
+        g.bezierCurveTo(28, -2, 22, 6, 12, 4);
+        g.closePath(); g.fill(); g.stroke();
+        // Cute coral tail tip fin
+        g.fillStyle = '#FF7E97';
+        g.beginPath(); g.ellipse(25, -13 + Math.cos(t * Math.PI * 2) * 5, 5.5, 3.2, -0.6, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.restore();
+
+        // Plump pastel-cyan storybook dragon body + cream belly stripes
+        const bodyG = g.createRadialGradient(-5, 2, 2, 0, 8, 20);
+        bodyG.addColorStop(0, '#9BE6FF'); bodyG.addColorStop(0.6, '#4DC4F5'); bodyG.addColorStop(1, '#2B9CD8');
+        g.fillStyle = bodyG; g.strokeStyle = ink; g.lineWidth = 2.5;
+        g.beginPath(); g.ellipse(0, 10, 16.5, 13.5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Cream belly
+        g.fillStyle = '#FFF6DE';
+        g.beginPath(); g.ellipse(-2, 12, 9.5, 8.5, 0, 0, Math.PI * 2); g.fill();
+        g.strokeStyle = '#DFC492'; g.lineWidth = 1.4;
+        g.beginPath(); g.moveTo(-8, 10); g.lineTo(4, 10); g.moveTo(-8, 14); g.lineTo(4, 14); g.stroke();
+        // Cute little hopping feet
+        g.fillStyle = '#4DC4F5'; g.strokeStyle = ink; g.lineWidth = 2.3;
+        g.beginPath(); g.ellipse(-9, 21 + (isJump ? -3 : 0), 5.5, 3.8, 0.2, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(8, 21 + (isJump ? -2 : 0), 5.5, 3.8, -0.2, 0, Math.PI * 2); g.fill(); g.stroke();
+
+        // Cute round dragon head with snout + rosy watercolor blush!
+        const headG = g.createRadialGradient(-4, -12, 2, 0, -8, 17);
+        headG.addColorStop(0, '#AEEBFF'); headG.addColorStop(0.65, '#53C9F7'); headG.addColorStop(1, '#2D9FD9');
+        g.fillStyle = headG; g.strokeStyle = ink; g.lineWidth = 2.5;
+        g.beginPath(); g.ellipse(0, -8, 15.5, 13.5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Cute tiny ears
+        g.beginPath(); g.ellipse(-14, -13, 5, 3.2, -0.5, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(14, -13, 5, 3.2, 0.5, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Rosy blush cheeks
+        g.fillStyle = 'rgba(255, 118, 148, 0.55)';
+        g.beginPath(); g.ellipse(-9, -4, 4.2, 2.6, 0, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(9, -4, 4.2, 2.6, 0, 0, Math.PI * 2); g.fill();
+
+        // 🌱 갑목 새싹 뿔 (Wood Element — highlights brightly when 목 selected!)
+        g.save();
+        g.globalAlpha = elAlpha('wood');
+        if (activeEl === 'wood') {
+          g.fillStyle = 'rgba(16, 212, 134, 0.28)';
+          g.beginPath(); g.arc(0, -25, 17, 0, Math.PI * 2); g.fill();
+        }
+        g.strokeStyle = '#0D8A56'; g.lineWidth = 2.8; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(-5, -20); g.quadraticCurveTo(-9, -29, -3, -31); g.stroke();
+        g.beginPath(); g.moveTo(5, -20); g.quadraticCurveTo(9, -29, 3, -31); g.stroke();
+        g.fillStyle = '#22D388'; g.strokeStyle = '#0A6840'; g.lineWidth = 1.8;
+        g.beginPath(); g.ellipse(-10, -29, 6.2, 3.4, -0.45, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.beginPath(); g.ellipse(10, -29, 6.2, 3.4, 0.45, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.restore();
+
+        // Expressive eyes (wide curious -> sparkling red-gold star eyes on discovery!)
+        if (isSpark) {
+          g.save();
+          g.globalAlpha = elAlpha('fire');
+          drawFolkStar(g, -5.5, -9, 5.2, 2.2, 4, '#FF465E', 0.2);
+          drawFolkStar(g, 5.5, -9, 5.2, 2.2, 4, '#FF465E', 0.2);
+          g.restore();
+        } else {
+          g.fillStyle = ink;
+          g.beginPath(); g.arc(-5.5, -9, 2.6, 0, Math.PI * 2); g.arc(5.5, -9, 2.6, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#FFFFFF';
+          g.beginPath(); g.arc(-6.4, -10, 1.0, 0, Math.PI * 2); g.arc(4.6, -10, 1.0, 0, Math.PI * 2); g.fill();
+        }
+        // Cute tiny smile
+        g.strokeStyle = ink; g.lineWidth = 2;
+        g.beginPath(); g.arc(0, -5, 3.2, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+
+        // 🔍 Brass Magnifying Glass (swings forward when isLook!)
+        const magX = isLook ? -18 : -14;
+        const magY = isLook ? 12 : 6;
+        const magRot = isLook ? 0.55 : -0.25;
+        g.save();
+        g.translate(magX, magY);
+        g.rotate(magRot);
+        g.strokeStyle = '#7C4B1E'; g.lineWidth = 4; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(0, 7); g.lineTo(0, 16); g.stroke();
+        g.fillStyle = 'rgba(224, 248, 255, 0.72)';
+        g.strokeStyle = '#D69E2E'; g.lineWidth = 2.8;
+        g.beginPath(); g.arc(0, 0, 8.2, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.6;
+        g.beginPath(); g.arc(0, 0, 5.2, Math.PI * 1.1, Math.PI * 1.6); g.stroke();
+        g.restore();
+
+        // 🔥 Sparkle Burst (Fire Element — pops above dragon on discovery frames!)
+        if (isSpark || activeEl === 'fire') {
+          g.save();
+          g.globalAlpha = elAlpha('fire');
+          drawFolkStar(g, 19, -22, 7.5, 3.0, 4, '#FF5B3B', t * 3);
+          drawFolkStar(g, -20, -20, 5.5, 2.2, 4, '#FFC83D', -t * 2);
+          g.restore();
+        }
+
+        g.restore();
+      }
+
+      // 🍮 Translucent Wiggly Jelly Pudding + 🐟 Swishing Red Goldfish inside!
+      function drawJellyAndGoldfish(g, frame, pal) {
+        const t = frame / FRAMES;
+        const wobble = Math.sin(t * Math.PI * 2) * 3.5;
+
+        // 🍮 Jelly Dome (Earth Element)
+        g.save();
+        g.globalAlpha = elAlpha('earth');
+        if (activeEl === 'earth') {
+          g.fillStyle = 'rgba(245, 168, 36, 0.26)';
+          g.beginPath(); g.arc(0, 0, 26, 0, Math.PI * 2); g.fill();
+        }
+        const jg = g.createRadialGradient(-5, -8, 2, 0, 2, 22);
+        jg.addColorStop(0, '#FFF6CC'); jg.addColorStop(0.55, 'rgba(255, 206, 86, 0.86)'); jg.addColorStop(1, 'rgba(232, 138, 24, 0.90)');
+        g.fillStyle = jg;
+        g.strokeStyle = '#A65E12'; g.lineWidth = 2.2;
+        g.beginPath();
+        g.moveTo(-17, 11);
+        g.bezierCurveTo(-18 + wobble * 0.4, -11, -9 + wobble, -15, wobble, -15);
+        g.bezierCurveTo(9 + wobble, -15, 18 + wobble * 0.4, -11, 17, 11);
+        g.quadraticCurveTo(0, 15, -17, 11);
+        g.closePath(); g.fill(); g.stroke();
+        // Glossy pudding highlight
+        g.fillStyle = 'rgba(255, 255, 255, 0.85)';
+        g.beginPath(); g.ellipse(-6 + wobble * 0.5, -7, 5.5, 2.4, -0.4, 0, Math.PI * 2); g.fill();
+        g.restore();
+
+        // 🐟 Zipping Vermilion Goldfish swimming right across the jelly! (Water Element)
+        g.save();
+        g.globalAlpha = elAlpha('water');
+        const fx = Math.sin(t * Math.PI * 2) * 11;
+        const fy = Math.cos(t * Math.PI * 4) * 3.5;
+        const dir = Math.cos(t * Math.PI * 2) >= 0 ? 1 : -1;
+        g.translate(fx, fy + 1);
+        g.scale(dir, 1);
+        if (activeEl === 'water') {
+          g.fillStyle = 'rgba(255, 68, 92, 0.28)';
+          g.beginPath(); g.arc(0, 0, 16, 0, Math.PI * 2); g.fill();
+        }
+        // Flowing chiffon goldfish tail
+        g.fillStyle = '#FF7E6B';
+        g.beginPath();
+        g.moveTo(-6, 0);
+        g.quadraticCurveTo(-15, -8, -17, -2);
+        g.quadraticCurveTo(-15, 8, -6, 0);
+        g.fill();
+        // Plump vermilion-red body
+        g.fillStyle = '#FF384C'; g.strokeStyle = '#8F1222'; g.lineWidth = 1.6;
+        g.beginPath(); g.ellipse(1, 0, 8.2, 5.0, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = '#FFF7D6'; g.beginPath(); g.arc(5, -1.2, 1.4, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#181A22'; g.beginPath(); g.arc(5.3, -1.2, 0.7, 0, Math.PI * 2); g.fill();
+        g.restore();
+      }
+
+      // --- STORY 2: 🐇 을묘 달토끼 × 초록 풀밭 × 12단계 황금 월식 ---
+      function drawMoonRabbit(g, frame) {
+        const leap = Math.max(0, Math.sin((frame / FRAMES) * Math.PI * 2));
+        const crouch = Math.max(0, -Math.sin((frame / FRAMES) * Math.PI * 2));
+        const stretch = leap * 9 - crouch * 4;
+        g.save();
+        g.globalAlpha = elAlpha('earth');
+        g.translate(0, -leap * 18 + crouch * 4);
+        g.rotate(Math.cos((frame / FRAMES) * Math.PI * 2) * 0.28);
+        g.strokeStyle = '#231E2A'; g.lineWidth = 2.4; g.lineJoin = 'round'; g.lineCap = 'round';
+        // Cotton tail
+        g.fillStyle = '#FFFDF8'; g.beginPath(); g.arc(19 + stretch * 0.4, 0, 7, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Body
+        g.fillStyle = '#FFF9EE'; g.beginPath(); g.ellipse(0, 3, 20 + stretch * 0.4, 12.5 - leap * 1.4, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Paws
+        g.save(); g.translate(13 + stretch * 0.3, 9); g.rotate(0.5 + leap * 0.7 - crouch * 0.4);
+        g.beginPath(); g.ellipse(3, 9, 5.8, 12, 0.2, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore();
+        g.save(); g.translate(-13 - stretch * 0.3, 9); g.rotate(-0.55 - leap * 0.6 + crouch * 0.4);
+        g.beginPath(); g.ellipse(-2, 8, 4.8, 10.5, -0.2, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore();
+        // Head + flapping pink petal ears!
+        g.save(); g.translate(-18 - stretch * 0.4, -7 - leap * 2);
+        const ef = -0.3 + leap * 0.65 - crouch * 0.28;
+        g.save(); g.rotate(ef);
+        g.fillStyle = '#FFF9EE'; g.beginPath(); g.ellipse(6, -16, 5.2, 15, 0.25, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = '#FF9BB8'; g.beginPath(); g.ellipse(6, -15, 2.3, 9.5, 0.25, 0, Math.PI * 2); g.fill();
+        g.restore();
+        g.save(); g.rotate(ef - 0.32);
+        g.fillStyle = '#FFF9EE'; g.beginPath(); g.ellipse(1, -15, 4.8, 14, 0.1, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.restore();
+        g.fillStyle = '#FFF9EE'; g.beginPath(); g.ellipse(-2, 0, 12, 10, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = '#1E1922'; g.beginPath(); g.arc(-5.5, -2, 2.2, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#FF769B'; g.beginPath(); g.arc(-2, 3, 3.0, 0, Math.PI * 2); g.fill();
+        g.restore();
+        g.restore();
+      }
+
+      // --- STORY 3: 🐈‍⬛ 병오 별빛 검은고양이 × 깨졌다 붙는 하트 × 황금 혜성 ---
+      function drawSparkCat(g, frame, isDarkPaper) {
+        const leap = Math.max(0, Math.sin((frame / FRAMES) * Math.PI * 2));
+        const crouch = Math.max(0, -Math.sin((frame / FRAMES) * Math.PI * 2));
+        const stretch = leap * 10 - crouch * 4;
+        const coat = isDarkPaper ? '#F7EFE2' : '#1B1D26';
+        const edge = isDarkPaper ? '#FF8EA8' : '#F5DCE4';
+        g.save();
+        g.globalAlpha = elAlpha('earth');
+        g.translate(0, -leap * 16 + crouch * 4);
+        g.rotate(Math.cos((frame / FRAMES) * Math.PI * 2) * 0.26);
+        // Curling S-tail
+        g.strokeStyle = coat; g.lineWidth = 5.5; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(19 + stretch * 0.4, 0);
+        g.bezierCurveTo(30 + stretch * 0.4, -14 - leap * 8, 24, -24, 36, -18 + Math.sin(frame * 0.8) * 6); g.stroke();
+        // Body
+        g.fillStyle = coat; g.strokeStyle = edge; g.lineWidth = 1.6;
+        g.beginPath(); g.ellipse(0, 3, 20 + stretch * 0.45, 11 - leap * 1.2, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        // Paws
+        g.save(); g.translate(-14 - stretch * 0.3, 8); g.rotate(-0.65 - leap * 0.5);
+        g.beginPath(); g.roundRect(-3, 0, 6, 18, 3); g.fill(); g.restore();
+        g.save(); g.translate(14 + stretch * 0.3, 8); g.rotate(0.65 + leap * 0.55);
+        g.beginPath(); g.roundRect(-3, 0, 6, 18, 3); g.fill(); g.restore();
+        // Head + glowing star eyes + cherry bell collar!
+        g.save(); g.translate(-19 - stretch * 0.4, -7 - leap * 2);
+        g.fillStyle = coat;
+        g.beginPath(); g.moveTo(-8, -6); g.lineTo(-10, -18); g.lineTo(-1, -10); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(2, -10); g.lineTo(10, -18); g.lineTo(10, -5); g.closePath(); g.fill();
+        g.beginPath(); g.ellipse(0, 0, 11.5, 10, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.fillStyle = isDarkPaper ? '#FF465E' : '#FFE93B'; g.beginPath(); g.arc(-4.5, -1.5, 3.0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#16171C'; g.beginPath(); g.ellipse(-4.5, -1.5, 0.9, 2.3, 0, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#FF7EA2'; g.beginPath(); g.arc(-10, 1.5, 1.8, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#FF3D5E'; g.fillRect(3, 7, 8, 3.5);
+        g.fillStyle = '#FFD449'; g.beginPath(); g.arc(3, 11, 2.8, 0, Math.PI * 2); g.fill();
+        g.restore();
+        g.restore();
+      }
+
+      // =========================================================================
+      // 4. PRE-BAKE CURRENT DISC (640x640 WITH REAL GOUACHE PAPER GRAIN & 5-ELEMENT HIGHLIGHT!)
+      // =========================================================================
+      const discBuf = document.createElement('canvas');
+      discBuf.width = 640; discBuf.height = 640;
+      const dctx = discBuf.getContext('2d');
+
+      function rebuildDisc() {
+        const S = 640, C = S / 2, R = 304;
+        const pal = PAPER_THEMES[paperTheme];
+        const st = STORIES[activeStory];
+        const g = dctx;
+        g.clearRect(0, 0, S, S);
+
+        g.save();
+        wobbleCircle(g, C, C, R, 96, 1.6, 7);
+        g.clip();
+
+        // 1. Hand-Tinted Paper Disc Base (Story-customized watercolor wash!)
+        const bg = g.createRadialGradient(C - 26, C - 32, 30, C, C, R);
+        if (activeStory === 'rabbit' && paperTheme === 'white') {
+          bg.addColorStop(0, '#36BEFF'); bg.addColorStop(0.75, '#13A3ED'); bg.addColorStop(1, '#0C8FD8');
+        } else if (activeStory === 'cat' && paperTheme === 'white') {
+          bg.addColorStop(0, '#FFF1F5'); bg.addColorStop(0.75, '#FAD4DF'); bg.addColorStop(1, '#F5C4D4');
+        } else {
+          bg.addColorStop(0, pal.disc0); bg.addColorStop(0.76, pal.disc1); bg.addColorStop(1, pal.disc1);
+        }
+        g.fillStyle = bg; g.fillRect(0, 0, S, S);
+
+        // Bold Hand-Painted Outer Rim (signature vintage phenakistoscope frame!)
+        const rimCol = (activeStory === 'rabbit' && paperTheme === 'white') ? '#EB441A'
+          : (activeStory === 'cat' && paperTheme === 'white') ? '#F5729B' : pal.rim;
+        g.strokeStyle = rimCol; g.lineWidth = 22;
+        wobbleCircle(g, C, C, R - 3, 96, 1.8, 9); g.stroke();
+
+        // Fine dashed vintage phenakistoscope calibration ticks around outer rim
+        g.strokeStyle = pal.dark ? 'rgba(255,244,212,0.22)' : 'rgba(22,23,28,0.16)';
+        g.lineWidth = 1.6;
+        for (let i = 0; i < 36; i++) {
+          const a = (i / 36) * Math.PI * 2;
+          const r0 = R - 16, r1 = R - (i % 3 === 0 ? 27 : 22);
+          g.beginPath(); g.moveTo(C + Math.cos(a) * r0, C + Math.sin(a) * r0);
+          g.lineTo(C + Math.cos(a) * r1, C + Math.sin(a) * r1); g.stroke();
+        }
+
+        // 2. Story-Specific Inner Ring + Outer 12-Frame Storybook Characters!
+        if (activeStory === 'dragon') {
+          // Outer Folk Stars & Sparkle Dots (Fire highlight aware)
+          g.save();
+          g.globalAlpha = elAlpha('fire');
+          for (let i = 0; i < 24; i++) {
+            const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
+            const rr = i % 2 === 0 ? 262 : 268;
+            drawFolkStar(g, C + Math.cos(a) * rr, C + Math.sin(a) * rr, i % 2 === 0 ? 9.5 : 6, 4, 4, i % 2 === 0 ? '#FF595E' : '#FFC63D', a);
+          }
+          g.restore();
+
+          // Soft cream inner platter for the 12 translucent Jelly + Goldfish frames!
+          g.fillStyle = pal.ringBg; g.strokeStyle = pal.ringStroke; g.lineWidth = 2.6;
+          wobbleCircle(g, C, C, 146, 72, 1.8, 13); g.fill(); g.stroke();
+
+          // 12 Inner Jelly & Goldfish Frames
+          for (let f = 0; f < FRAMES; f++) {
+            const a = (f / FRAMES) * Math.PI * 2 - Math.PI / 2;
+            g.save();
+            g.translate(C + Math.cos(a) * 112, C + Math.sin(a) * 112);
+            g.rotate(a + Math.PI / 2);
+            drawJellyAndGoldfish(g, f, pal);
+            g.restore();
+          }
+
+          // 12 Outer Storybook Baby Blue Dragon Frames (with Sprout Horns & Magnifying Glass!)
+          for (let f = 0; f < FRAMES; f++) {
+            const a = (f / FRAMES) * Math.PI * 2 - Math.PI / 2;
+            g.save();
+            g.translate(C + Math.cos(a) * 206, C + Math.sin(a) * 206);
+            g.rotate(a + Math.PI / 2);
+            drawGouacheBabyDragon(g, f, pal);
+            g.restore();
+          }
+        } else if (activeStory === 'rabbit') {
+          // Twinkling lemon folk stars
+          for (let i = 0; i < 24; i++) {
+            const a = (i / 24) * Math.PI * 2 - Math.PI / 2;
+            drawFolkStar(g, C + Math.cos(a) * (i % 2 === 0 ? 260 : 268), C + Math.sin(a) * (i % 2 === 0 ? 260 : 268), i % 2 === 0 ? 11 : 7, 4.5, 5, '#FFF03B', a);
+          }
+          // Center Lush Emerald Meadow Disc (Wood element!)
+          g.save();
+          g.globalAlpha = elAlpha('wood');
+          g.fillStyle = '#12BA36'; g.strokeStyle = '#0A6E20'; g.lineWidth = 3;
+          wobbleCircle(g, C, C, 136, 72, 2.2, 11); g.fill(); g.stroke();
+          // Little grass tufts along jump path
+          for (let k = 0; k < 6; k++) {
+            const ga = k * (Math.PI / 3) + 0.3;
+            g.save(); g.translate(C + Math.cos(ga) * 158, C + Math.sin(ga) * 158); g.rotate(ga + Math.PI / 2);
+            g.fillStyle = '#18C440'; g.beginPath();
+            g.moveTo(-10, 6); g.lineTo(-6, -9); g.lineTo(0, 4); g.lineTo(5, -11); g.lineTo(10, 6); g.closePath(); g.fill(); g.stroke();
+            g.restore();
+          }
+          g.restore();
+
+          // 12 Golden-to-Obsidian Lunar Eclipse Phases (Water element!)
+          g.save();
+          g.globalAlpha = elAlpha('water');
+          for (let f = 0; f < FRAMES; f++) {
+            const a = (f / FRAMES) * Math.PI * 2 - Math.PI / 2;
+            const mx = C + Math.cos(a) * 102, my = C + Math.sin(a) * 102, mr = 20;
+            g.save(); g.translate(mx, my);
+            g.beginPath(); g.arc(0, 0, mr, 0, Math.PI * 2); g.clip();
+            g.fillStyle = '#14161B'; g.fillRect(-mr, -mr, mr * 2, mr * 2);
+            g.fillStyle = '#FFEA1F';
+            const shift = Math.cos((f / FRAMES) * Math.PI * 2);
+            g.beginPath(); g.arc((f <= 6 ? -1 : 1) * mr * (1 - shift) * 0.92, 0, mr * 1.04, 0, Math.PI * 2); g.fill();
+            g.restore();
+            g.strokeStyle = '#14161B'; g.lineWidth = 2.2;
+            g.beginPath(); g.arc(mx, my, mr, 0, Math.PI * 2); g.stroke();
+          }
+          g.restore();
+
+          // 12 Leaping Moon Rabbits!
+          for (let f = 0; f < FRAMES; f++) {
+            const a = (f / FRAMES) * Math.PI * 2 - Math.PI / 2;
+            g.save(); g.translate(C + Math.cos(a) * 198, C + Math.sin(a) * 198); g.rotate(a + Math.PI / 2);
+            drawMoonRabbit(g, f); g.restore();
+          }
+        } else {
+          // Story 3: Spark Cupid Black Cat + Cracking/Healing Hearts + Streaking Comets + Clovers!
+          // Clovers & Stars around perimeter (Wood element)
+          g.save(); g.globalAlpha = elAlpha('wood');
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2 - Math.PI / 2 + Math.PI / 12;
+            drawFolkStar(g, C + Math.cos(a) * 260, C + Math.sin(a) * 260, 12, 5.2, 5, i % 2 === 0 ? '#E43D62' : '#26B56A', a);
+          }
+          g.restore();
+
+          // Inner Ring: 12 Cracking & Healing Gouache Hearts (Fire element!)
+          g.save(); g.globalAlpha = elAlpha('fire');
+          for (let f = 0; f < FRAMES; f++) {
+            const a = (f / FRAMES) * Math.PI * 2 - Math.PI / 2;
+            const crack = Math.max(0, Math.cos((f / FRAMES) * Math.PI * 2));
+            g.save(); g.translate(C + Math.cos(a) * 106, C + Math.sin(a) * 106); g.rotate(a + Math.PI / 2);
+            [-1, 1].forEach(side => {
+              g.save();
+              g.translate(side * (crack > 0.15 ? crack * 4.8 : 0), 0);
+              g.rotate(side * (crack > 0.15 ? crack * 0.16 : 0));
+              g.fillStyle = '#E0395D';
+              g.beginPath(); g.moveTo(0, 16);
+              g.bezierCurveTo(side * 22, 5, side * 22, -16, side * 9, -16);
+              g.bezierCurveTo(side * 3, -16, side * 1, -10, 0, -7);
+              if (crack > 0.15) { g.lineTo(side * 2, 0); g.lineTo(-side * 1.5, 6); g.lineTo(side * 1.5, 11); }
+              g.lineTo(0, 16); g.closePath(); g.fill();
+              g.restore();
+            });
+            g.restore();
+          }
+          g.restore();
+
+          // 12 Streaking Golden Comets (Water element!)
+          g.save(); g.globalAlpha = elAlpha('water');
+          for (let f = 0; f < FRAMES; f++) {
+            const a = (f / FRAMES) * Math.PI * 2 - Math.PI / 2 + 0.24;
+            g.save(); g.translate(C + Math.cos(a) * 154, C + Math.sin(a) * 154); g.rotate(a + 1.65);
+            g.fillStyle = '#F5C431';
+            for (let t = -1; t <= 1; t++) {
+              g.beginPath(); g.moveTo(0, 0); g.lineTo(-28 - (t === 0 ? 8 : 0), t * 6.5); g.lineTo(-24, t * 5 + 2.5); g.closePath(); g.fill();
+            }
+            g.beginPath(); g.arc(0, 0, 4.2, 0, Math.PI * 2); g.fill();
+            g.restore();
+          }
+          g.restore();
+
+          // 12 Bounding Lucky Cats!
+          for (let f = 0; f < FRAMES; f++) {
+            const a = (f / FRAMES) * Math.PI * 2 - Math.PI / 2;
+            g.save(); g.translate(C + Math.cos(a) * 204, C + Math.sin(a) * 204); g.rotate(a + Math.PI / 2);
+            drawSparkCat(g, f, pal.dark); g.restore();
+          }
+        }
+
+        // 3. CENTER SUNBURST / PERSONALIZED DAILY RX MEDALLION (Option B Personal Stamp!)
+        g.save();
+        g.translate(C, C);
+        if (activeStory === 'rabbit') {
+          g.globalAlpha = elAlpha('fire');
+          g.fillStyle = '#FFEA1A';
+          g.beginPath();
+          for (let i = 0; i < 48; i++) {
+            const a = (i / 48) * Math.PI * 2;
+            const r = i % 2 === 0 ? 72 : 42;
+            i === 0 ? g.moveTo(Math.cos(a) * r, Math.sin(a) * r) : g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          g.closePath(); g.fill();
+        } else {
+          // Radiant Risograph Sunburst Core + Personalized RX Medallion!
+          g.fillStyle = activeStory === 'cat' ? '#FFD449' : '#FFE484';
+          g.beginPath();
+          for (let i = 0; i < 40; i++) {
+            const a = (i / 40) * Math.PI * 2;
+            const r = i % 2 === 0 ? 76 : 56;
+            i === 0 ? g.moveTo(Math.cos(a) * r, Math.sin(a) * r) : g.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+          }
+          g.closePath(); g.fill();
+          g.fillStyle = pal.dark ? '#1C1E26' : '#FFFDF8';
+          g.strokeStyle = pal.accent; g.lineWidth = 3;
+          g.beginPath(); g.arc(0, 0, 54, 0, Math.PI * 2); g.fill(); g.stroke();
+        }
+        // Personal DAILY RX + 일주 Stamp right in the center!
+        g.fillStyle = (activeStory === 'rabbit') ? '#181A22' : pal.ink;
+        g.font = '900 13.5px ui-monospace, monospace';
+        g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(st.centerTop, 0, -14);
+        g.fillStyle = activeStory === 'rabbit' ? '#D63812' : pal.accent;
+        g.font = '800 12px Pretendard, sans-serif';
+        g.fillText(st.centerSub, 0, 17);
+        // Center vintage brass spindle pin
+        g.fillStyle = '#EAE6DA'; g.strokeStyle = '#4A4E5C'; g.lineWidth = 2;
+        g.beginPath(); g.arc(0, 0, 6.2, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.restore();
+
+        // 4. Archival Watercolor / Risograph Paper Grain Overlay!
+        g.globalCompositeOperation = pal.dark ? 'screen' : 'multiply';
+        g.globalAlpha = pal.dark ? 0.18 : 0.85;
+        g.drawImage(PAPER_TEX, 0, 0, S, S);
+        g.restore();
+
+        // Delicate cut paper edge
+        g.strokeStyle = pal.dark ? 'rgba(255,255,255,0.16)' : 'rgba(22,23,28,0.12)';
+        g.lineWidth = 2;
+        wobbleCircle(g, C, C, R, 96, 1.6, 7); g.stroke();
+      }
+
+      // =========================================================================
+      // 5. STAGE RENDERER & UI SYNC
+      // =========================================================================
+      const stage = document.getElementById('stage');
+      const canvas = document.getElementById('discCanvas');
+      const ctx = canvas.getContext('2d');
+      const slitOverlay = document.getElementById('slitOverlay');
+      const dialFace = document.getElementById('dialFace');
+      let W = 380, H = 390, DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        const r = stage.getBoundingClientRect();
+        W = Math.max(280, r.width); H = Math.max(280, r.height);
+        canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function syncUI() {
+        const st = STORIES[activeStory];
+        document.body.setAttribute('data-paper', paperTheme);
+        document.getElementById('brandTop').textContent = st.code;
+        document.getElementById('brandTitle').textContent = st.title;
+
+        document.querySelectorAll('.story-tab').forEach(b => b.classList.toggle('active', b.dataset.story === activeStory));
+        document.querySelectorAll('.paper-chip').forEach(b => b.classList.toggle('active', b.dataset.paperBtn === paperTheme));
+
+        document.getElementById('btnShutter').classList.toggle('active', mode === 'shutter');
+        document.getElementById('btnFree').classList.toggle('active', mode === 'free');
+        document.getElementById('btnSlit').classList.toggle('active', slitOn);
+        document.getElementById('btnSound').classList.toggle('active', soundOn);
+        document.getElementById('btnSound').textContent = soundOn ? '🔊 딸깍 켜짐' : '🔇 소리 꺼짐';
+        slitOverlay.classList.toggle('on', slitOn);
+        document.getElementById('stageBadge').textContent = mode === 'shutter' ? '12FPS SHUTTER' : 'LP FREE SPIN';
+
+        // Rebuild 5-element highlight buttons for current story
+        const elRow = document.getElementById('elementRow');
+        elRow.innerHTML = '';
+        st.elBtns.forEach(item => {
+          const b = document.createElement('button');
+          b.className = 'el-btn' + (activeEl === item.id ? ' active' : '');
+          b.innerHTML = `<span>${item.ic}</span><span>${item.lbl}</span>`;
+          b.addEventListener('click', () => { activeEl = item.id; playTick(); syncUI(); });
+          elRow.appendChild(b);
+        });
+        document.getElementById('rxLine').innerHTML = st.elCopy[activeEl] || st.elCopy.all;
+
+        // Populate DAILY RX Receipt Modal
+        document.getElementById('receiptContent').innerHTML = `
+          <div class="receipt-head mono"><span>${st.code}</span><span>2026.12.04</span></div>
+          <div class="receipt-meta">
+            <div>CHART : <strong>${st.chart}</strong></div>
+            <div>THEME : <strong>${st.theme}</strong></div>
+            <div>INDEX : <span class="score">${st.score}</span></div>
+          </div>
+          <div class="receipt-list">
+            ${st.items.map(([k, v]) => `<div class="receipt-item"><span>${k}</span><span class="mono" style="font-weight:700">${v}</span></div>`).join('')}
+          </div>
+          <div class="receipt-quote">${st.quote}</div>
+          <div class="receipt-desc">${st.desc}</div>
+          <button class="close-btn" id="closeRxInner">원판으로 돌아가기</button>
+        `;
+        document.getElementById('closeRxInner').addEventListener('click', () => document.getElementById('rxModal').classList.remove('open'));
+
+        rebuildDisc();
+      }
+
+      document.querySelectorAll('.story-tab').forEach(b => b.addEventListener('click', () => {
+        activeStory = b.dataset.story;
+        activeEl = 'all';
+        playTick();
+        syncUI();
+      }));
+      document.querySelectorAll('.paper-chip').forEach(b => b.addEventListener('click', () => {
+        paperTheme = b.dataset.paperBtn;
+        playTick();
+        syncUI();
+      }));
+      document.getElementById('btnShutter').addEventListener('click', () => { mode = 'shutter'; playing = true; syncUI(); });
+      document.getElementById('btnFree').addEventListener('click', () => { mode = 'free'; playing = true; syncUI(); });
+      document.getElementById('btnSlit').addEventListener('click', () => { slitOn = !slitOn; mode = 'shutter'; playTick(); syncUI(); });
+      document.getElementById('btnSound').addEventListener('click', () => { soundOn = !soundOn; playTick(); syncUI(); });
+      document.getElementById('openRx').addEventListener('click', () => document.getElementById('rxModal').classList.add('open'));
+      document.getElementById('rxModal').addEventListener('click', (e) => { if (e.target.id === 'rxModal') e.currentTarget.classList.remove('open'); });
+      document.getElementById('btnStep').addEventListener('click', () => {
+        playing = false;
+        strobeFrame = (strobeFrame + 1) % FRAMES;
+        angle = strobeFrame * (Math.PI * 2 / FRAMES);
+        playTick();
+      });
+
+      // Save 9:16 Poster PNG
+      document.getElementById('btnSave').addEventListener('click', () => {
+        const st = STORIES[activeStory];
+        const pal = PAPER_THEMES[paperTheme];
+        const out = document.createElement('canvas');
+        out.width = 1080; out.height = 1920;
+        const oc = out.getContext('2d');
+        oc.fillStyle = pal.dark ? '#121318' : '#FFFFFF';
+        oc.fillRect(0, 0, 1080, 1920);
+        oc.fillStyle = pal.dark ? '#F7F5EE' : '#16171C';
+        oc.font = '900 46px Pretendard, sans-serif'; oc.textAlign = 'center';
+        oc.fillText('MOLLA.', 540, 170);
+        const sz = 860;
+        oc.save(); oc.translate(540, 930);
+        oc.rotate(mode === 'shutter' ? strobeFrame * (Math.PI * 2 / FRAMES) : angle);
+        oc.drawImage(discBuf, -sz / 2, -sz / 2, sz, sz);
+        oc.restore();
+        oc.font = '800 32px Pretendard, sans-serif';
+        oc.fillText(st.quote, 540, 1560);
+        oc.fillStyle = pal.dark ? '#9A9EAE' : '#656A78';
+        oc.font = '700 24px ui-monospace, monospace';
+        oc.fillText(`${st.chart} · ${st.theme}`, 540, 1625);
+        const a = document.createElement('a');
+        a.download = `molla_rx_${activeStory}.png`;
+        a.href = out.toDataURL('image/png');
+        a.click();
+      });
+
+      // Direct Disc & Chrome Dial Spinning
+      function angleFrom(el, e) {
+        const r = el.getBoundingClientRect();
+        return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+      }
+      function bindSpin(el) {
+        el.addEventListener('pointerdown', (e) => {
+          el.setPointerCapture(e.pointerId);
+          dragging = true;
+          lastPointerAngle = angleFrom(el, e);
+          velocity = 0;
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const a = angleFrom(el, e);
+          let da = a - lastPointerAngle;
+          if (da > Math.PI) da -= Math.PI * 2;
+          if (da < -Math.PI) da += Math.PI * 2;
+          lastPointerAngle = a;
+          angle += da;
+          velocity = da * 0.85;
+          const idx = ((Math.round(angle / (Math.PI * 2 / FRAMES)) % FRAMES) + FRAMES) % FRAMES;
+          if (idx !== lastTickIdx) { lastTickIdx = idx; strobeFrame = idx; playTick(); }
+        });
+        const up = () => { dragging = false; };
+        el.addEventListener('pointerup', up);
+        el.addEventListener('pointercancel', up);
+      }
+      bindSpin(stage);
+      bindSpin(document.getElementById('chromeDial'));
+
+      // 60fps + 10.5fps Optical Shutter Loop
+      const framePill = document.getElementById('framePill');
+      function loop(now) {
+        if (!dragging) {
+          if (playing) {
+            angle += 0.022;
+            if (mode === 'shutter' && now - lastStrobeT >= 96) {
+              lastStrobeT = now;
+              strobeFrame = (strobeFrame + 1) % FRAMES;
+            }
+          }
+          angle += velocity;
+          velocity *= 0.93;
+        }
+        const curFrame = dragging ? (((Math.round(angle / (Math.PI * 2 / FRAMES)) % FRAMES) + FRAMES) % FRAMES) : strobeFrame;
+        framePill.textContent = `CUT ${String(curFrame + 1).padStart(2, '0')} / 12`;
+        dialFace.style.transform = `rotate(${(angle * 180 / Math.PI).toFixed(1)}deg)`;
+
+        const displayA = mode === 'shutter' ? curFrame * (Math.PI * 2 / FRAMES) : angle;
+
+        ctx.save();
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        ctx.clearRect(0, 0, W, H);
+        const cx = W / 2, cy = H / 2 + 4;
+        const discSize = Math.min(W, H) * 0.83;
+        const discR = discSize / 2;
+
+        // Soft art-gallery shadow under disc
+        const sh = ctx.createRadialGradient(cx, cy + 8, discR * 0.7, cx, cy + 8, discR + 18);
+        sh.addColorStop(0, paperTheme === 'black' ? 'rgba(0,0,0,0.65)' : 'rgba(20,24,36,0.16)');
+        sh.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(cx, cy + 8, discR + 18, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(displayA);
+        ctx.drawImage(discBuf, -discR, -discR, discSize, discSize);
+        ctx.restore();
+
+        ctx.restore();
+        requestAnimationFrame(loop);
+      }
+
+      syncUI();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
