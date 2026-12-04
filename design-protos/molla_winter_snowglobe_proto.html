@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MOLLA WINTER — Crystal Snowglobe Music Box</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: #F6F3FA;
+      color: #1D1A28;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      overscroll-behavior: none;
+    }
+
+    .studio-shell {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 18%, #FFFFFF 0%, #F7F4FC 54%, #ECE7F6 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 14px 30px;
+      transition: background 0.55s ease, color 0.45s ease;
+    }
+    .studio-shell.night-mode {
+      background: radial-gradient(circle at 50% 24%, #1E243B 0%, #121626 56%, #0B0D18 100%);
+      color: #F4F5FA;
+    }
+
+    .app-col {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Theme strip */
+    .preset-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .preset-strip::-webkit-scrollbar { display: none; }
+    .preset-chip {
+      flex: 0 0 auto;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(29, 26, 40, 0.08);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #544D68;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .night-mode .preset-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.72);
+    }
+    .preset-chip.active {
+      background: #1D1A28;
+      color: #FFFFFF;
+      border-color: #1D1A28;
+      box-shadow: 0 5px 14px rgba(29, 26, 40, 0.18);
+    }
+    .night-mode .preset-chip.active {
+      background: #FFF6E6;
+      color: #161826;
+      border-color: #FFF6E6;
+      box-shadow: 0 4px 16px rgba(255, 224, 165, 0.32);
+    }
+
+    /* Main Snowglobe Stage */
+    .globe-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.8;
+      max-height: 495px;
+      border-radius: 28px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 24%, #FFFFFF 0%, #FBF8FE 55%, #EFEAF8 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 22px 52px rgba(42, 32, 68, 0.11), inset 0 2px 12px rgba(255, 255, 255, 0.95);
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      transition: background 0.55s ease, border-color 0.5s ease, box-shadow 0.55s ease;
+    }
+    .globe-stage:active { cursor: grabbing; }
+    .night-mode .globe-stage {
+      background: radial-gradient(ellipse at 50% 34%, #272E4E 0%, #15192D 58%, #0C0F1C 100%);
+      border-color: rgba(255, 232, 194, 0.16);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.52), inset 0 1px 16px rgba(255, 228, 180, 0.08);
+    }
+
+    #globeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hud-top {
+      position: absolute;
+      top: 12px; left: 12px; right: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .spec-pill {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(29, 26, 40, 0.08);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #242032;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(30, 20, 50, 0.06);
+      transition: all 0.4s ease;
+    }
+    .night-mode .spec-pill {
+      background: rgba(20, 24, 42, 0.72);
+      border-color: rgba(255, 236, 198, 0.22);
+      color: #FFF7EB;
+    }
+    .spec-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; box-shadow: 0 0 8px currentColor; }
+
+    .icon-btn {
+      pointer-events: auto;
+      width: 35px; height: 35px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(29, 26, 40, 0.08);
+      color: #1D1A28;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(25, 20, 45, 0.08);
+    }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.is-active { background: #1D1A28; color: #FFFFFF; border-color: #1D1A28; }
+    .night-mode .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.20);
+      color: #FFF6E6;
+    }
+    .night-mode .icon-btn.is-lamp {
+      background: linear-gradient(135deg, #FFD88A, #FFB35C);
+      color: #1B1624;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(255, 206, 120, 0.55);
+    }
+
+    .stage-hint {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(29, 26, 40, 0.07);
+      border-radius: 999px;
+      padding: 4.5px 12px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #554E69;
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 6;
+      transition: all 0.35s ease;
+    }
+    .night-mode .stage-hint {
+      background: rgba(18, 22, 38, 0.72);
+      border-color: rgba(255, 232, 194, 0.18);
+      color: rgba(255, 244, 224, 0.85);
+    }
+
+    /* Action Dock */
+    .dock-btn {
+      flex: 1;
+      height: 44px;
+      border-radius: 15px;
+      border: 1px solid rgba(29, 26, 40, 0.08);
+      background: rgba(255, 255, 255, 0.88);
+      color: #1D1A28;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 3px 10px rgba(30, 20, 50, 0.05);
+    }
+    .dock-btn:active { transform: scale(0.96); }
+    .dock-btn.primary {
+      background: #1D1A28;
+      color: #FFFFFF;
+      border-color: #1D1A28;
+      box-shadow: 0 8px 18px rgba(29, 26, 40, 0.20);
+    }
+    .night-mode .dock-btn {
+      background: rgba(255, 255, 255, 0.10);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: #F8F4EE;
+    }
+    .night-mode .dock-btn.primary {
+      background: linear-gradient(135deg, #FFE1A8, #F6BC6C);
+      color: #181422;
+      border-color: transparent;
+      box-shadow: 0 8px 22px rgba(255, 206, 120, 0.32);
+    }
+    .dock-btn.is-playing {
+      background: linear-gradient(135deg, #FF79A8, #9A84FF);
+      color: #FFFFFF;
+      border-color: transparent;
+    }
+
+    /* Info Card */
+    .lab-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(40, 28, 65, 0.06);
+      transition: all 0.45s ease;
+    }
+    .night-mode .lab-card {
+      background: rgba(26, 31, 52, 0.78);
+      border-color: rgba(255, 232, 194, 0.14);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
+    }
+
+    .el-bar-track { height: 5px; border-radius: 999px; background: rgba(29, 26, 40, 0.08); overflow: hidden; }
+    .night-mode .el-bar-track { background: rgba(255, 255, 255, 0.12); }
+    .el-bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(12, 14, 24, 0.62);
+      backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      padding: 18px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 370px;
+      background: #FFFFFF; color: #1D1A28;
+      border-radius: 24px; padding: 18px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.34);
+    }
+  </style>
+</head>
+<body>
+  <div class="studio-shell" id="shell">
+    <div class="app-col">
+
+      <!-- Header -->
+      <header class="flex items-center justify-between gap-2 px-1">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="mono text-[11px] font-bold tracking-[0.14em]">MOLLA. WINTER</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-gradient-to-r from-[#FF7DA8] to-[#8C84FF] text-white font-bold">SNOWGLOBE EDITION</span>
+          </div>
+          <p class="text-[11.5px] opacity-70 mt-0.5 truncate">내 원국으로 빚은 겨울 한정 크리스탈 스노우볼 오르골</p>
+        </div>
+        <button id="btnOpenCustom" class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-full bg-white/90 text-[#1D1A28] border border-black/10 text-[11.5px] font-bold shadow-sm active:scale-95 transition">
+          내 생일로 빚기 ✦
+        </button>
+      </header>
+
+      <!-- 5 Winter Natal Snowglobe Themes -->
+      <div class="preset-strip" id="presetStrip"></div>
+
+      <!-- Hero Snowglobe Stage -->
+      <div class="globe-stage" id="globeStage">
+        <canvas id="globeCanvas"></canvas>
+
+        <div class="hud-top">
+          <div class="flex flex-col gap-1.5">
+            <div class="spec-pill">
+              <span class="spec-dot" id="specDot"></span>
+              <span id="specCode" class="mono">WIN·ROSE-04</span>
+              <span class="opacity-70 font-semibold" id="specName">로즈 밀크 오두막</span>
+            </div>
+            <div class="spec-pill text-[10px] font-medium opacity-90">
+              <span id="specPillars" class="mono">갑자 · 갑신 · 갑자 · 무인 · 사수자리</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <!-- Night Lamp Mode Toggle! -->
+            <button id="btnLamp" class="icon-btn" title="무드등 켜기 / 끄기">🌙</button>
+            <button id="btnSound" class="icon-btn is-active" title="사운드 켜기 / 끄기">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-hint" id="stageHint">스노우볼을 흔들거나 · 오른쪽 황금 태엽을 눌러보세요 ❄️</div>
+      </div>
+
+      <!-- Tactile Dock -->
+      <div class="flex items-center gap-2">
+        <button id="btnShake" class="dock-btn">
+          <span>❄️</span><span>눈보라 흔들기</span>
+        </button>
+        <button id="btnWind" class="dock-btn">
+          <span id="windIcon">🎼</span><span id="windLabel">태엽 감기</span>
+        </button>
+        <button id="btnSavePoster" class="dock-btn primary">
+          <span>↗</span><span>9:16 배경 저장</span>
+        </button>
+      </div>
+
+      <!-- Specimen Formula Card -->
+      <section class="lab-card p-4 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="mono text-[10px] tracking-[0.1em] opacity-60" id="cardSerial">FOR 민지 · WINTER EDITION</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-black/[0.06] dark:bg-white/10 font-bold" id="cardMelodyTag">로즈 오르골 왈츠</span>
+            </div>
+            <h2 class="text-[15.5px] font-extrabold tracking-[-0.02em] mt-1 leading-snug" id="cardTitle">
+              “먼저 꺼낸 한마디가 판을 연다”
+            </h2>
+          </div>
+          <button id="btnLampInline" class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-amber-100/90 text-amber-900 text-[11px] font-bold active:scale-95 transition">
+            🌙 무드등 켜기
+          </button>
+        </div>
+        <p class="text-[12px] opacity-80 leading-relaxed" id="cardDesc">
+          내 원국 오행에 맞춰 빚은 겨울 한정 크리스탈 스노우볼. 우측 상단 <b>🌙 무드등</b>을 켜면 오두막 창문에 따뜻한 불빛이 들어오고, 태엽을 감으면 내 차트 왈츠가 흘러나옵니다.
+        </p>
+        <div class="grid grid-cols-5 gap-2 pt-1.5 border-t border-black/[0.07]" id="elementGrid"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Modal 1: Custom Birthday -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-card space-y-3.5">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="mono text-[10px] tracking-widest text-[#77708A]">WINTER NATAL FORGE</span>
+          <h3 class="text-[16px] font-bold">내 생일로 스노우볼 빚기</h3>
+        </div>
+        <button id="closeCustomModal" class="w-8 h-8 rounded-full bg-black/[0.05] text-sm font-bold">✕</button>
+      </div>
+      <p class="text-[12px] text-[#5B546E] leading-relaxed">
+        생년월일을 넣으면 실제 사주 4기둥과 별자리를 계산해서 <b>유리 돔 안의 겨울 디오라마, 오로라 하늘, 도자기 받침대 색, 오르골 왈츠 선율</b>을 내 원국에 맞춰 빚어드립니다.
+      </p>
+      <div class="space-y-2.5">
+        <div>
+          <label class="block text-[11px] font-semibold text-[#555068] mb-1">닉네임</label>
+          <input id="inpNick" type="text" maxlength="10" value="지민" class="w-full px-3 py-2 rounded-xl border border-black/15 text-[13.5px] font-semibold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold text-[#555068] mb-1">생년월일</label>
+            <input id="inpBirth" type="date" value="1997-08-19" class="w-full px-2.5 py-2 rounded-xl border border-black/15 text-[13px] font-semibold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-[#555068] mb-1">태어난 시</label>
+            <select id="inpHour" class="w-full px-2.5 py-2 rounded-xl border border-black/15 text-[13px] font-semibold bg-white">
+              <option value="-1">모름</option>
+              <option value="0">자시 (23:30~01:30)</option>
+              <option value="4">인시 (03:30~05:30)</option>
+              <option value="8">진시 (07:30~09:30)</option>
+              <option value="12">오시 (11:30~13:30)</option>
+              <option value="16" selected>신시 (15:30~17:30)</option>
+              <option value="20">술시 (19:30~21:30)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button id="confirmForge" class="w-full py-3 rounded-xl bg-[#1D1A28] text-white text-[13px] font-bold">
+        내 겨울 스노우볼 빚기 ❄️
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 2: 9:16 Poster -->
+  <div class="modal-backdrop" id="posterModal">
+    <div class="modal-card space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="mono text-[10px] tracking-widest text-[#77708A]">9:16 WINTER LOCKSCREEN</span>
+          <h3 class="text-[15.5px] font-bold">스노우볼 오르골 포스터</h3>
+        </div>
+        <button id="closePosterModal" class="w-8 h-8 rounded-full bg-black/[0.05] text-sm font-bold">✕</button>
+      </div>
+      <div class="w-full rounded-2xl overflow-hidden border border-black/10 bg-[#F3F4F6] flex justify-center">
+        <img id="posterImg" alt="Snowglobe Poster" class="max-h-[410px] w-auto object-contain" />
+      </div>
+      <div class="flex gap-2">
+        <button id="btnDownloadPoster" class="flex-1 py-2.5 rounded-xl bg-[#1D1A28] text-white text-[12.5px] font-bold">고화질 PNG 저장 ↓</button>
+        <button id="closePosterModal2" class="px-4 py-2.5 rounded-xl bg-black/[0.06] text-[#1D1A28] text-[12.5px] font-semibold">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      // =========================================================================
+      // 1. REAL SAJU ENGINE & 5 DREAMY WINTER SNOWGLOBE EDITIONS
+      // =========================================================================
+      const STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+      const BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+      const STEM_EL = ['목','목','화','화','토','토','금','금','수','수'];
+      const BRANCH_EL = ['수','토','목','목','토','화','화','토','금','금','토','수'];
+      const ELEMENTS = ['목','화','토','금','수'];
+
+      const THEMES = {
+        화: {
+          code: 'WIN·ROSE-04', name: '로즈 밀크 오두막', label: '🩷 로즈 오두막',
+          diorama: 'cabin', accent: '#F26B94',
+          skyDay: ['#FFF5FA', '#FFDCEB', '#F8C6DF'],
+          skyNight: ['#241736', '#462657', '#7F3B68'],
+          hill1: '#FFF8FB', hill2: '#FCE6F0',
+          treeCol: ['#E88FB0', '#F4B4CD'],
+          basePorcelain: ['#FFF8FA', '#F4D8E3', '#D6B0C0'],
+          metal: ['#FFF3CC', '#E8BD68', '#9E7128'],
+          glowColor: '#FFE09E',
+          melodyTag: '로즈 샴페인 왈츠',
+          waltz: [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 783.99, 587.33, 739.99, 880.00, 1046.50, 987.77, 880.00, 783.99, 659.25],
+          omen: '먼저 꺼낸 한마디가 판을 연다',
+          sub: '눈 내리는 로즈 밀크 언덕 위, 따뜻한 불빛 켜진 파스텔 오두막과 핑크 전나무. 흔들면 샴페인 눈꽃이 소용돌이칩니다.'
+        },
+        수: {
+          code: 'WIN·ICE-01', name: '글래시어 유리 성', label: '🧊 글래시어 성',
+          diorama: 'castle', accent: '#4C8DF6',
+          skyDay: ['#F4FAFF', '#D4EAFF', '#B7D8FF'],
+          skyNight: ['#101C3B', '#1C3568', '#2F5C9C'],
+          hill1: '#F7FBFF', hill2: '#DDEEFF',
+          treeCol: ['#6CA9F0', '#A8D0FF'],
+          basePorcelain: ['#F7FAFF', '#DCE6F5', '#AEBFD8'],
+          metal: ['#FFFFFF', '#C6D1E2', '#707C92'],
+          glowColor: '#C9EBFF',
+          melodyTag: '글래시어 크리스탈 왈츠',
+          waltz: [587.33, 659.25, 783.99, 1046.50, 987.77, 783.99, 659.25, 587.33, 523.25, 659.25, 783.99, 1174.66, 1046.50, 987.77, 783.99, 659.25],
+          omen: '말을 아낀 쪽이 오늘 이긴다',
+          sub: '초승달과 은빛 별이 걸린 유리 첨탑 궁전. 차분한 크리스탈 왈츠가 과열된 마음을 맑게 식혀줍니다.'
+        },
+        목: {
+          code: 'WIN·DEW-07', name: '눈 쌓인 유리 온실', label: '🌿 유리 온실',
+          diorama: 'greenhouse', accent: '#2EA876',
+          skyDay: ['#F3FFF9', '#D3F7E6', '#B7EAD3'],
+          skyNight: ['#0E2623', '#19453D', '#286659'],
+          hill1: '#F6FFF9', hill2: '#DCF5E8',
+          treeCol: ['#3FA87B', '#84DBB0'],
+          basePorcelain: ['#F6FFF9', '#D9EFE3', '#A6C8B6'],
+          metal: ['#FFF5D1', '#DFB968', '#96712A'],
+          glowColor: '#FFF0A8',
+          melodyTag: '보태니컬 리디안 왈츠',
+          waltz: [440.00, 554.37, 659.25, 880.00, 739.99, 659.25, 554.37, 659.25, 493.88, 659.25, 739.99, 987.77, 880.00, 739.99, 659.25, 554.37],
+          omen: '지금 심은 작은 판이 크게 자란다',
+          sub: '한겨울 눈 속에서 은은한 금빛을 품은 보태니컬 유리 온실. 새 시작을 응원하는 싱그러운 선율이 흐릅니다.'
+        },
+        금: {
+          code: 'WIN·PEARL-09', name: '진주 문 팰리스', label: '🪩 진주 팰리스',
+          diorama: 'palace', accent: '#8375E8',
+          skyDay: ['#FAF9FF', '#EAE6FF', '#D9D2FB'],
+          skyNight: ['#171630', '#2B2757', '#4A4380'],
+          hill1: '#FCFBFF', hill2: '#ECE8FA',
+          treeCol: ['#9D94DA', '#C8C2F0'],
+          basePorcelain: ['#FFFFFF', '#E8E6F2', '#BFC0D4'],
+          metal: ['#FFFFFF', '#D0D6E6', '#798199'],
+          glowColor: '#F3E5FF',
+          melodyTag: '실버 문라이트 왈츠',
+          waltz: [493.88, 659.25, 739.99, 987.77, 830.61, 739.99, 659.25, 739.99, 554.37, 739.99, 830.61, 1108.73, 987.77, 830.61, 739.99, 659.25],
+          omen: '덜어낼수록 내 가치가 선명해진다',
+          sub: '바로크 진주와 은빛 달이 떠 있는 순백의 아치 팰리스. 맑고 단단한 종소리 오르골이 중심을 잡아줍니다.'
+        },
+        토: {
+          code: 'WIN·HONEY-05', name: '허니 벽돌 오두막', label: '🍯 허니 오두막',
+          diorama: 'cabin', accent: '#D48A2F',
+          skyDay: ['#FFFDF6', '#FCECC8', '#F7D9A0'],
+          skyNight: ['#241A14', '#4A3122', '#7A4E2D'],
+          hill1: '#FFFDF7', hill2: '#FAECD0',
+          treeCol: ['#C99748', '#E8C27A'],
+          basePorcelain: ['#FFFBF0', '#F0DFBC', '#C9AF82'],
+          metal: ['#FFF4CC', '#E6B85C', '#96681D'],
+          glowColor: '#FFD985',
+          melodyTag: '웜 앰버 자장가 왈츠',
+          waltz: [392.00, 493.88, 587.33, 783.99, 659.25, 587.33, 493.88, 587.33, 440.00, 587.33, 659.25, 880.00, 783.99, 659.25, 587.33, 493.88],
+          omen: '버틴 자리에 진짜 실속이 쌓인다',
+          sub: '굴뚝에서 하얀 눈송이가 피어오르는 아늑한 허니 캐빈. 따뜻한 벽난로 같은 오르골 멜로디가 마음을 녹여줍니다.'
+        }
+      };
+
+      const PRESETS = [
+        { id: 'p1', el: '화', nick: '민지', birth: '1998-12-03', hour: 0 },
+        { id: 'p2', el: '수', nick: '서연', birth: '1995-07-14', hour: 12 },
+        { id: 'p3', el: '금', nick: '하린', birth: '1999-04-08', hour: 6 },
+        { id: 'p4', el: '목', nick: '도윤', birth: '1993-09-12', hour: 18 },
+        { id: 'p5', el: '토', nick: '유진', birth: '1996-02-19', hour: 16 },
+      ];
+
+      function getSunSign(m, d) {
+        const md = m * 100 + d;
+        if (md >= 321 && md <= 419) return '양자리';
+        if (md >= 420 && md <= 520) return '황소자리';
+        if (md >= 521 && md <= 621) return '쌍둥이자리';
+        if (md >= 622 && md <= 722) return '게자리';
+        if (md >= 723 && md <= 822) return '사자자리';
+        if (md >= 823 && md <= 922) return '처녀자리';
+        if (md >= 923 && md <= 1022) return '천칭자리';
+        if (md >= 1023 && md <= 1122) return '전갈자리';
+        if (md >= 1123 && md <= 1221) return '사수자리';
+        if (md >= 1222 || md <= 119) return '염소자리';
+        if (md >= 120 && md <= 218) return '물병자리';
+        return '물고기자리';
+      }
+      function jdn(y, m, d) {
+        const a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
+        return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) - Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+      }
+      function computeSaju(dateStr, hourVal) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const yIdx = ((y - 4) % 60 + 60) % 60;
+        const yS = yIdx % 10, yB = yIdx % 12;
+        const sm = (m === 1 || (m === 2 && d < 4)) ? 12 : (d < 5 ? m - 1 : m);
+        const mB = (sm + 1) % 12;
+        const mS = ((yS % 5) * 2 + 2 + ((mB + 10) % 12)) % 10;
+        const dIdx = (((jdn(y, m, d) - jdn(1900, 1, 1) + 10) % 60) + 60) % 60;
+        const dS = dIdx % 10, dB = dIdx % 12;
+        let hStr = '—', hS = -1, hB = -1;
+        if (hourVal >= 0) {
+          hB = Math.floor(((hourVal + 1) % 24) / 2);
+          hS = ((dS % 5) * 2 + hB) % 10;
+          hStr = STEMS[hS] + BRANCHES[hB];
+        }
+        const counts = { 목: 0, 화: 0, 토: 0, 금: 0, 수: 0 };
+        const add = (s, b, w = 1) => { counts[STEM_EL[s]] += w; counts[BRANCH_EL[b]] += w; };
+        add(yS, yB, 1); add(mS, mB, 1.35); add(dS, dB, 1.5);
+        if (hS >= 0) add(hS, hB, 1);
+        const now = new Date();
+        const tIdx = (((jdn(now.getFullYear(), now.getMonth() + 1, now.getDate()) - jdn(1900, 1, 1) + 10) % 60) + 60) % 60;
+        const sorted = [...ELEMENTS].sort((a, b) => counts[b] - counts[a]);
+        const tot = Object.values(counts).reduce((a, b) => a + b, 0);
+        const pct = {}; ELEMENTS.forEach(e => pct[e] = Math.round((counts[e] / tot) * 100));
+        return {
+          pillarsText: `${hStr} · ${STEMS[dS] + BRANCHES[dB]} · ${STEMS[mS] + BRANCHES[mB]} · ${STEMS[yS] + BRANCHES[yB]}`,
+          dayPillar: STEMS[dS] + BRANCHES[dB],
+          todayPillar: STEMS[tIdx % 10] + BRANCHES[tIdx % 12],
+          sunSign: getSunSign(m, d),
+          dominant: sorted[0], lacking: sorted[4], pct,
+          seed: (y * 37 + m * 101 + d * 211 + (hourVal + 3) * 17) >>> 0
+        };
+      }
+
+      // =========================================================================
+      // 2. WINTER MUSIC BOX WALTZ + SNOW CHIME + WIND-UP RATCHET WEBAUDIO
+      // =========================================================================
+      class WinterAudio {
+        constructor() {
+          this.ctx = null; this.master = null; this.on = true; this.unlocked = false;
+          this.playing = false; this.timer = null; this.step = 0; this.waltz = THEMES.화.waltz;
+          const u = () => { this.ensure(); if (this.ctx && this.ctx.state === 'running') this.unlocked = true; };
+          ['touchstart','pointerdown','mousedown','click'].forEach(e => window.addEventListener(e, u, { passive: true, capture: true }));
+        }
+        ensure() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            this.ctx = new AC();
+            const c = this.ctx.createDynamicsCompressor();
+            c.threshold.value = -14; c.ratio.value = 5.5;
+            c.connect(this.ctx.destination);
+            this.master = c;
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          if (!this.unlocked && this.ctx) {
+            try {
+              const b = this.ctx.createBuffer(1, 1, 22050);
+              const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.ctx.destination); s.start(0);
+              this.unlocked = true;
+            } catch (_) {}
+          }
+          return this.ctx;
+        }
+        run(fn) {
+          if (!this.on) return;
+          const ctx = this.ensure(); if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume().then(() => fn(ctx)).catch(() => {});
+          else fn(ctx);
+        }
+        playWindRatchet() {
+          // Cute mechanical wind-up butterfly key ("드르륵- 틱틱틱")
+          [0, 55, 110, 165].forEach(ms => {
+            setTimeout(() => {
+              this.run(ctx => {
+                const t = ctx.currentTime;
+                const o = ctx.createOscillator(), g = ctx.createGain();
+                o.type = 'triangle';
+                o.frequency.setValueAtTime(1680, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.018);
+                g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.022);
+                o.connect(g).connect(this.master); o.start(t); o.stop(t + 0.025);
+              });
+            }, ms);
+          });
+        }
+        playSnowShimmer() {
+          // Dreamy cascading crystalline snowfall shimmer
+          [0, 75, 155, 240, 340].forEach((ms, i) => {
+            setTimeout(() => {
+              const f = this.waltz[(i * 3) % this.waltz.length] * 2.0;
+              this.playCelesta(f, 0.16, 0.75);
+            }, ms);
+          });
+        }
+        playCelesta(freq, vol = 0.24, dur = 1.65) {
+          this.run(ctx => {
+            const t = ctx.currentTime;
+            // Warm celesta + music box bell overtones
+            [[1, 1.0, dur], [2.0, 0.34, dur * 0.55], [3.98, 0.11, dur * 0.22]].forEach(([m, w, d]) => {
+              const o = ctx.createOscillator(), g = ctx.createGain();
+              o.type = m === 1 ? 'triangle' : 'sine';
+              o.frequency.setValueAtTime(freq * m, t);
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(vol * w, t + 0.005);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+              o.connect(g).connect(this.master); o.start(t); o.stop(t + d + 0.02);
+            });
+          });
+        }
+        toggleWaltz(on) {
+          this.playing = on;
+          clearInterval(this.timer);
+          if (!on) return;
+          this.playWindRatchet();
+          setTimeout(() => {
+            if (!this.playing) return;
+            const tick = () => {
+              if (!this.playing) return;
+              const f = this.waltz[this.step % this.waltz.length];
+              // Play gentle accompaniment harmony on downbeats (3/4 waltz feel!)
+              this.playCelesta(f, 0.24, 1.6);
+              if (this.step % 3 === 0) this.playCelesta(f * 0.5, 0.12, 1.9);
+              this.step++;
+            };
+            tick();
+            this.timer = setInterval(tick, 410);
+          }, 220);
+        }
+      }
+      const audio = new WinterAudio();
+
+      // =========================================================================
+      // 3. STATE, 140 SWIRLING SNOWFLAKES & 3D PARALLAX PHYSICS
+      // =========================================================================
+      const shellEl = document.getElementById('shell');
+      const stageEl = document.getElementById('globeStage');
+      const canvas = document.getElementById('globeCanvas');
+      const ctx = canvas.getContext('2d');
+
+      let W = 390, H = 468, DPR = Math.min(window.devicePixelRatio || 1, 2);
+      let profile = null, theme = null;
+      let activePresetId = PRESETS[0].id;
+      let nightMode = false;
+
+      // Tilt parallax & shake physics
+      let tiltX = 0, tiltY = 0, targetTiltX = 0, targetTiltY = 0;
+      let shakeSwirl = 0.35; // 0.15 gentle .. 2.8 full blizzard vortex!
+      let globeRock = 0, globeRockVel = 0;
+      let keyAngle = 0;
+      let omenAlpha = 0, omenTimer = 0;
+
+      // 145 layered snow particles (back bokeh, mid flakes, front sparkling diamond stars!)
+      const flakes = Array.from({ length: 145 }, (_, i) => {
+        const a = Math.random() * Math.PI * 2;
+        const r = Math.sqrt(Math.random()) * 116;
+        return {
+          x: Math.cos(a) * r,
+          y: Math.sin(a) * r,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: 0.18 + Math.random() * 0.45,
+          r: i < 24 ? (3.2 + Math.random() * 3.5) : (1.1 + Math.random() * 2.4),
+          layer: i < 36 ? 0 : (i < 115 ? 1 : 2), // 0 back bokeh, 1 snow, 2 iridescent star
+          phase: Math.random() * Math.PI * 2,
+          spin: Math.random() * Math.PI,
+          settled: false
+        };
+      });
+
+      function resize() {
+        const r = stageEl.getBoundingClientRect();
+        W = Math.max(300, r.width); H = Math.max(360, r.height);
+        DPR = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+      }
+
+      function triggerSnowstorm(power = 1.0) {
+        audio.playSnowShimmer();
+        shakeSwirl = Math.min(3.0, shakeSwirl + 2.1 * power);
+        globeRockVel += (Math.random() > 0.5 ? 1 : -1) * 0.11 * power;
+        flakes.forEach(f => {
+          f.settled = false;
+          const a = Math.atan2(f.y, f.x) + Math.PI * 0.55;
+          const spd = (2.2 + Math.random() * 4.4) * power;
+          f.vx += Math.cos(a) * spd + (Math.random() - 0.5) * 2.0;
+          f.vy += Math.sin(a) * spd - (1.8 + Math.random() * 2.6) * power;
+        });
+        omenTimer = 220;
+      }
+
+      function stepPhysics(now) {
+        tiltX += (targetTiltX - tiltX) * 0.1;
+        tiltY += (targetTiltY - tiltY) * 0.1;
+        globeRockVel += (-globeRock * 0.12);
+        globeRockVel *= 0.86;
+        globeRock += globeRockVel;
+
+        if (audio.playing) {
+          keyAngle += 0.045;
+          shakeSwirl = Math.max(0.42, shakeSwirl * 0.992);
+        } else {
+          shakeSwirl = Math.max(0.16, shakeSwirl * 0.985);
+        }
+
+        if (omenTimer > 0) { omenTimer--; omenAlpha += (1 - omenAlpha) * 0.08; }
+        else omenAlpha *= 0.95;
+
+        const R = 117;
+        flakes.forEach(f => {
+          f.phase += 0.05;
+          f.spin += 0.03 + shakeSwirl * 0.025;
+
+          // Gentle inward spiral vortex so snow fills the WHOLE globe lushly (never clumping on rim!)
+          const dist = Math.hypot(f.x, f.y) + 1;
+          const swirlF = shakeSwirl * 0.048;
+          const tx = -f.y / dist, ty = f.x / dist;
+          const inward = shakeSwirl * 0.0018;
+          f.vx = (f.vx + tx * swirlF - f.x * inward + Math.sin(now * 0.0015 + f.phase) * 0.04 + tiltX * 0.05) * 0.972;
+          f.vy = (f.vy + ty * swirlF * 0.55 - f.y * inward * 0.5 + 0.025) * 0.975;
+
+          f.x += f.vx;
+          f.y += f.vy;
+
+          // Respawn gentle snowfall across full upper dome
+          if (f.y > 76) {
+            if (shakeSwirl > 0.75) {
+              f.y = 72; f.vy = -(1.4 + Math.random() * 2.2) * shakeSwirl * 0.45;
+              f.vx += (Math.random() - 0.5) * 1.6;
+            } else {
+              const a = -Math.PI * 0.88 + Math.random() * Math.PI * 0.76;
+              const rr = 18 + Math.random() * 88;
+              f.x = Math.cos(a) * rr;
+              f.y = Math.sin(a) * rr - 14;
+              f.vx = (Math.random() - 0.5) * 0.35;
+              f.vy = 0.22 + Math.random() * 0.36;
+            }
+          }
+
+          // Softly rebound inward from spherical crystal dome wall
+          const d = Math.hypot(f.x, f.y);
+          if (d > R - 4) {
+            const nx = f.x / d, ny = f.y / d;
+            f.x = nx * (R - 5); f.y = ny * (R - 5);
+            f.vx = f.vx * 0.4 - nx * (0.45 + Math.random() * 0.5);
+            f.vy = f.vy * 0.4 - ny * (0.45 + Math.random() * 0.5);
+          }
+        });
+      }
+
+      // =========================================================================
+      // 4. HIGH-CRAFT WINTER DIORAMA & CRYSTAL SNOWGLOBE STUDIO RENDERER
+      // =========================================================================
+      function drawFourStar(c, x, y, s, color, alpha = 1) {
+        c.save();
+        c.translate(x, y);
+        c.globalAlpha = alpha;
+        c.fillStyle = color;
+        c.beginPath();
+        c.moveTo(0, -s);
+        c.quadraticCurveTo(0, 0, s, 0);
+        c.quadraticCurveTo(0, 0, 0, s);
+        c.quadraticCurveTo(0, 0, -s, 0);
+        c.quadraticCurveTo(0, 0, 0, -s);
+        c.closePath();
+        c.fill();
+        c.restore();
+      }
+
+      function drawSnowPine(c, x, y, sc, colDark, colLight, isNight) {
+        c.save();
+        c.translate(x, y);
+        c.scale(sc, sc);
+        // Trunk
+        c.fillStyle = isNight ? '#3E2D38' : '#9B7C78';
+        c.fillRect(-3.5, -4, 7, 12);
+        // 3 Snow-dusted tiered pine layers
+        [
+          { w: 26, h: 24, y0: -2 },
+          { w: 21, h: 22, y0: -16 },
+          { w: 15, h: 19, y0: -29 }
+        ].forEach(tier => {
+          const tg = c.createLinearGradient(0, tier.y0 - tier.h, 0, tier.y0);
+          tg.addColorStop(0, colLight);
+          tg.addColorStop(1, colDark);
+          c.fillStyle = tg;
+          c.beginPath();
+          c.moveTo(0, tier.y0 - tier.h);
+          c.quadraticCurveTo(tier.w * 0.45, tier.y0 - tier.h * 0.35, tier.w, tier.y0);
+          c.quadraticCurveTo(0, tier.y0 + 5, -tier.w, tier.y0);
+          c.quadraticCurveTo(-tier.w * 0.45, tier.y0 - tier.h * 0.35, 0, tier.y0 - tier.h);
+          c.closePath();
+          c.fill();
+
+          // Thick creamy snow frosting on tip!
+          c.fillStyle = 'rgba(255,255,255,0.92)';
+          c.beginPath();
+          c.moveTo(0, tier.y0 - tier.h);
+          c.quadraticCurveTo(tier.w * 0.25, tier.y0 - tier.h * 0.55, tier.w * 0.45, tier.y0 - tier.h * 0.48);
+          c.quadraticCurveTo(0, tier.y0 - tier.h * 0.32, -tier.w * 0.45, tier.y0 - tier.h * 0.48);
+          c.quadraticCurveTo(-tier.w * 0.25, tier.y0 - tier.h * 0.55, 0, tier.y0 - tier.h);
+          c.closePath();
+          c.fill();
+        });
+        // Tiny warm pearl ornaments on tree
+        [[-7, -10], [6, -15], [-4, -24], [3, -6]].forEach(([ox, oy], idx) => {
+          c.fillStyle = isNight ? '#FFE59E' : (idx % 2 === 0 ? '#FFFFFF' : '#FFE0EC');
+          if (isNight) { c.shadowColor = '#FFD57A'; c.shadowBlur = 6; }
+          c.beginPath(); c.arc(ox, oy, 2.2, 0, Math.PI * 2); c.fill();
+          c.shadowBlur = 0;
+        });
+        c.restore();
+      }
+
+      function drawDioramaCenterpiece(c, t, isNight, now) {
+        const px = tiltX * 11;
+        const py = tiltY * 5;
+        const sway = audio.playing ? Math.sin(now * 0.002) * 3.5 : 0;
+
+        // 1. Floating Golden/Silver Crescent Moon + Hanging Star Charms in upper dome!
+        c.save();
+        c.translate(-42 + px * 0.55, -56 + py * 0.5);
+        c.fillStyle = isNight ? '#FFF1C2' : '#FFFFFF';
+        c.shadowColor = isNight ? '#FFD87A' : t.accent;
+        c.shadowBlur = isNight ? 18 : 10;
+        c.beginPath();
+        c.arc(0, 0, 15, 0.35, Math.PI * 1.75);
+        c.arc(6.5, -2, 12, Math.PI * 1.66, 0.42, true);
+        c.closePath();
+        c.fill();
+        c.restore();
+
+        // Hanging tiny stars
+        [[36, -64, 6.5], [56, -42, 4.5], [-66, -34, 4.8], [8, -78, 5.2]].forEach(([sx, sy, ss], i) => {
+          const tw = 0.65 + 0.35 * Math.sin(now * 0.004 + i * 1.7);
+          drawFourStar(c, sx + px * 0.45, sy + py * 0.4, ss * tw, isNight ? '#FFF4CE' : '#FFFFFF', tw);
+        });
+
+        // 2. Back Rolling Snow Hills
+        c.fillStyle = isNight ? 'rgba(210, 224, 255, 0.28)' : t.hill2;
+        c.beginPath();
+        c.moveTo(-130, 56);
+        c.quadraticCurveTo(-55 + px * 0.4, 22, 15 + px * 0.4, 44);
+        c.quadraticCurveTo(75 + px * 0.4, 26, 130, 56);
+        c.lineTo(130, 130); c.lineTo(-130, 130); c.closePath();
+        c.fill();
+
+        // 3. Flanked Snow-Dusted Pine Trees
+        drawSnowPine(c, -62 + px * 0.85 + sway * 0.4, 52, 0.92, t.treeCol[0], t.treeCol[1], isNight);
+        drawSnowPine(c, 64 + px * 0.85 + sway * 0.4, 54, 0.82, t.treeCol[0], t.treeCol[1], isNight);
+        drawSnowPine(c, -40 + px * 0.72 + sway * 0.3, 46, 0.64, t.treeCol[0], t.treeCol[1], isNight);
+
+        // 4. Centerpiece Miniature Winter Architecture (varies by theme!)
+        c.save();
+        c.translate(px + sway, 48 + py * 0.3);
+
+        // Warm Night-Lamp Ambient Halo behind centerpiece!
+        if (isNight) {
+          const hg = c.createRadialGradient(0, -18, 4, 0, -18, 72);
+          hg.addColorStop(0, t.glowColor + 'B0');
+          hg.addColorStop(0.5, t.glowColor + '38');
+          hg.addColorStop(1, t.glowColor + '00');
+          c.fillStyle = hg;
+          c.beginPath(); c.arc(0, -18, 72, 0, Math.PI * 2); c.fill();
+        }
+
+        if (t.diorama === 'castle' || t.diorama === 'palace') {
+          // Fairy-Tale Crystal Spire Castle / Pearl Palace!
+          const wallG = c.createLinearGradient(-34, -60, 34, 8);
+          wallG.addColorStop(0, '#FFFFFF');
+          wallG.addColorStop(1, isNight ? '#B8C8EB' : '#E5ECF8');
+          c.fillStyle = wallG;
+          // Main keep + 2 side turrets
+          c.beginPath(); c.roundRect(-24, -44, 48, 52, 4); c.fill();
+          c.beginPath(); c.roundRect(-40, -32, 18, 40, 3); c.fill();
+          c.beginPath(); c.roundRect(22, -32, 18, 40, 3); c.fill();
+          // Tall central spire
+          c.beginPath(); c.roundRect(-11, -72, 22, 34, 3); c.fill();
+
+          // Pastel / Crystal Spire Roofs
+          const roofC = isNight ? t.accent : t.treeCol[0];
+          const drawRoof = (rx, ry, rw, rh) => {
+            c.fillStyle = roofC;
+            c.beginPath(); c.moveTo(rx, ry - rh); c.lineTo(rx + rw, ry); c.lineTo(rx - rw, ry); c.closePath(); c.fill();
+            // Snow cap
+            c.fillStyle = 'rgba(255,255,255,0.9)';
+            c.beginPath(); c.moveTo(rx, ry - rh); c.lineTo(rx + rw * 0.45, ry - rh * 0.45); c.lineTo(rx - rw * 0.45, ry - rh * 0.45); c.closePath(); c.fill();
+          };
+          drawRoof(0, -70, 15, 26);
+          drawRoof(-31, -30, 12, 20);
+          drawRoof(31, -30, 12, 20);
+
+          // Glowing Arched Windows!
+          const winCol = isNight ? '#FFE8A3' : '#FFF4CF';
+          c.fillStyle = winCol;
+          if (isNight) { c.shadowColor = '#FFD470'; c.shadowBlur = 14; }
+          [[0, -10, 9, 16], [-14, -26, 5.5, 10], [14, -26, 5.5, 10], [0, -54, 5, 9], [-31, -14, 4.5, 8], [31, -14, 4.5, 8]].forEach(([wx, wy, ww, wh]) => {
+            c.beginPath();
+            c.roundRect(wx - ww / 2, wy - wh / 2, ww, wh, [ww / 2, ww / 2, 1, 1]);
+            c.fill();
+          });
+          c.shadowBlur = 0;
+        } else if (t.diorama === 'greenhouse') {
+          // Botanical Glass Conservatory Dome!
+          const gBody = c.createLinearGradient(-34, -56, 34, 8);
+          gBody.addColorStop(0, isNight ? 'rgba(255, 238, 175, 0.72)' : 'rgba(255, 255, 255, 0.88)');
+          gBody.addColorStop(1, isNight ? 'rgba(130, 225, 185, 0.42)' : 'rgba(190, 244, 218, 0.75)');
+          c.fillStyle = gBody;
+          c.beginPath();
+          c.arc(0, -28, 30, Math.PI, 0);
+          c.lineTo(30, 8); c.lineTo(-30, 8); c.closePath(); c.fill();
+
+          // Warm inner conservatory glow
+          if (isNight) {
+            c.fillStyle = '#FFE89E';
+            c.shadowColor = '#FFD875'; c.shadowBlur = 18;
+            c.beginPath(); c.roundRect(-14, -18, 28, 22, 8); c.fill();
+            c.shadowBlur = 0;
+          }
+          // Delicate white/gold greenhouse ribs
+          c.strokeStyle = isNight ? '#FFF3D1' : '#FFFFFF';
+          c.lineWidth = 2;
+          c.beginPath(); c.arc(0, -28, 30, Math.PI, 0); c.lineTo(30, 8); c.lineTo(-30, 8); c.closePath(); c.stroke();
+          [-14, 0, 14].forEach(rx => {
+            c.beginPath(); c.moveTo(rx, 8); c.lineTo(rx, -28); c.quadraticCurveTo(rx * 0.5, -52, 0, -58); c.stroke();
+          });
+          c.beginPath(); c.moveTo(-30, -28); c.lineTo(30, -28); c.stroke();
+          // Tiny finial star
+          drawFourStar(c, 0, -64, 6, '#FFF2C2', 1);
+        } else {
+          // Cozy Pastel Winter Cabin with Snow-Laden Roof & Warm Glowing Windows!
+          // Chimney
+          c.fillStyle = isNight ? '#8D6E7B' : '#DFB8C7';
+          c.beginPath(); c.roundRect(14, -58, 11, 22, 2); c.fill();
+
+          // Cabin walls
+          const wallG = c.createLinearGradient(-32, -32, 32, 8);
+          wallG.addColorStop(0, '#FFFDF9');
+          wallG.addColorStop(1, isNight ? '#D9C2CE' : '#F3E3EB');
+          c.fillStyle = wallG;
+          c.beginPath(); c.roundRect(-30, -32, 60, 40, 4); c.fill();
+
+          // Pitched fairy-tale roof
+          c.fillStyle = t.accent;
+          c.beginPath();
+          c.moveTo(0, -62); c.lineTo(40, -28); c.lineTo(-40, -28); c.closePath(); c.fill();
+
+          // Thick plush snow icing draped over the roof eaves!
+          c.fillStyle = '#FFFFFF';
+          c.beginPath();
+          c.moveTo(0, -64);
+          c.quadraticCurveTo(22, -46, 42, -29);
+          c.quadraticCurveTo(32, -21, 22, -28);
+          c.quadraticCurveTo(12, -20, 0, -28);
+          c.quadraticCurveTo(-12, -20, -22, -28);
+          c.quadraticCurveTo(-32, -21, -42, -29);
+          c.quadraticCurveTo(-22, -46, 0, -64);
+          c.closePath();
+          c.fill();
+
+          // Cute arched wooden door
+          c.fillStyle = isNight ? '#754656' : '#B57B8C';
+          c.beginPath(); c.roundRect(-8, -14, 16, 22, [8, 8, 1, 1]); c.fill();
+
+          // Warm glowing cabin windows (heart-melting glow in Night Mode!)
+          c.fillStyle = isNight ? '#FFE599' : '#FFF1BA';
+          if (isNight) { c.shadowColor = '#FFC95C'; c.shadowBlur = 16; }
+          [[-19, -14, 11, 11], [19, -14, 11, 11], [0, -40, 9, 9]].forEach(([wx, wy, ww, wh]) => {
+            c.beginPath(); c.roundRect(wx - ww / 2, wy - wh / 2, ww, wh, 3); c.fill();
+          });
+          c.shadowBlur = 0;
+          // Window mullion crosses
+          c.strokeStyle = isNight ? '#B87D4B' : '#D9B199';
+          c.lineWidth = 1.1;
+          [[-19, -14, 5.5], [19, -14, 5.5]].forEach(([wx, wy, h]) => {
+            c.beginPath(); c.moveTo(wx - h, wy); c.lineTo(wx + h, wy); c.moveTo(wx, wy - h); c.lineTo(wx, wy + h); c.stroke();
+          });
+        }
+        c.restore();
+
+        // 5. Plush Front Snow Drift Blanket
+        const snG = c.createLinearGradient(0, 44, 0, 122);
+        snG.addColorStop(0, isNight ? '#E8EEFF' : '#FFFFFF');
+        snG.addColorStop(0.55, isNight ? '#BAC6E4' : t.hill1);
+        snG.addColorStop(1, isNight ? '#8290B5' : t.hill2);
+        c.fillStyle = snG;
+        c.beginPath();
+        c.moveTo(-130, 58);
+        c.quadraticCurveTo(-55 + px * 1.1, 44, 0 + px * 1.1, 56);
+        c.quadraticCurveTo(60 + px * 1.1, 66, 130, 54);
+        c.lineTo(130, 130); c.lineTo(-130, 130); c.closePath();
+        c.fill();
+      }
+
+      function renderSnowglobe(c, cx, cy, sc, now, isNight) {
+        const t = theme;
+        if (!t) return;
+
+        c.save();
+        c.translate(cx, cy);
+        c.scale(sc, sc);
+
+        // 1. Studio Floor Contact Shadow + Dreamy Caustic Glow
+        const shG = c.createRadialGradient(0, 152, 16, 0, 152, 124);
+        shG.addColorStop(0, isNight ? 'rgba(0, 0, 0, 0.55)' : 'rgba(42, 32, 68, 0.16)');
+        shG.addColorStop(0.65, isNight ? 'rgba(0, 0, 0, 0.18)' : 'rgba(42, 32, 68, 0.05)');
+        shG.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        c.fillStyle = shG;
+        c.beginPath(); c.ellipse(0, 152, 124, 20, 0, 0, Math.PI * 2); c.fill();
+
+        if (isNight) {
+          // Warm Night-Lamp floor pool of golden light!
+          const lg = c.createRadialGradient(0, 146, 10, 0, 146, 140);
+          lg.addColorStop(0, t.glowColor + '42');
+          lg.addColorStop(1, t.glowColor + '00');
+          c.fillStyle = lg;
+          c.beginPath(); c.ellipse(0, 146, 140, 28, 0, 0, Math.PI * 2); c.fill();
+        }
+
+        // Gentle rocking when shaken
+        c.translate(0, 145);
+        c.rotate(globeRock);
+        c.translate(0, -145);
+
+        // 2. CRYSTAL GLASS SPHERE DOME (centered at y = -28, R = 122)
+        const domeY = -28, domeR = 122;
+
+        // Outer soft luminous aura behind globe
+        const auraG = c.createRadialGradient(0, domeY, domeR * 0.7, 0, domeY, domeR * 1.28);
+        auraG.addColorStop(0, isNight ? t.glowColor + '44' : t.accent + '22');
+        auraG.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = auraG;
+        c.beginPath(); c.arc(0, domeY, domeR * 1.28, 0, Math.PI * 2); c.fill();
+
+        // Clip inside Crystal Dome
+        c.save();
+        c.translate(0, domeY);
+        c.beginPath(); c.arc(0, 0, domeR, 0, Math.PI * 2); c.clip();
+
+        // Dome Sky Gradient (Dreamy pastel winter sky vs Velvet Starry Night!)
+        const skyArr = isNight ? t.skyNight : t.skyDay;
+        const skyG = c.createLinearGradient(0, -domeR, 0, domeR);
+        skyG.addColorStop(0, skyArr[0]);
+        skyG.addColorStop(0.52, skyArr[1]);
+        skyG.addColorStop(1, skyArr[2]);
+        c.fillStyle = skyG;
+        c.fillRect(-domeR, -domeR, domeR * 2, domeR * 2);
+
+        // Soft aurora ribbon shimmer inside dome
+        const aurG = c.createRadialGradient(-30 + Math.sin(now * 0.001) * 24, -46, 8, -20, -40, 96);
+        aurG.addColorStop(0, isNight ? t.accent + '48' : 'rgba(255,255,255,0.75)');
+        aurG.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = aurG;
+        c.fillRect(-domeR, -domeR, domeR * 2, domeR * 2);
+
+        // Layer 0: Back Bokeh Snow Orbs
+        flakes.forEach(f => {
+          if (f.layer !== 0) return;
+          c.fillStyle = isNight ? 'rgba(255, 242, 212, 0.34)' : 'rgba(255, 255, 255, 0.55)';
+          c.beginPath(); c.arc(f.x + tiltX * 4, f.y + tiltY * 3, f.r, 0, Math.PI * 2); c.fill();
+        });
+
+        // Layer 1: Detailed Miniature Winter Diorama!
+        drawDioramaCenterpiece(c, t, isNight, now);
+
+        // Layer 2: Mid Snowflakes + Front Sparkling Holographic Star Crystals!
+        flakes.forEach(f => {
+          if (f.layer === 0) return;
+          const fx = f.x + tiltX * (f.layer === 2 ? 16 : 9);
+          const fy = f.y + tiltY * (f.layer === 2 ? 10 : 6);
+          if (f.layer === 1) {
+            c.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            c.beginPath(); c.arc(fx, fy, f.r, 0, Math.PI * 2); c.fill();
+          } else {
+            const tw = 0.55 + 0.45 * Math.sin(now * 0.005 + f.phase);
+            drawFourStar(c, fx, fy, f.r * 2.1 * tw, isNight ? '#FFF5D4' : '#FFFFFF', tw * 0.95);
+          }
+        });
+
+        // Soft Curved Glass Specular Highlights & Opal Rainbow Rim!
+        const innerRim = c.createRadialGradient(0, 0, domeR * 0.72, 0, 0, domeR);
+        innerRim.addColorStop(0, 'rgba(255,255,255,0)');
+        innerRim.addColorStop(0.84, isNight ? 'rgba(180, 215, 255, 0.16)' : 'rgba(255, 255, 255, 0.24)');
+        innerRim.addColorStop(0.95, isNight ? 'rgba(255, 224, 185, 0.45)' : 'rgba(255, 225, 245, 0.65)');
+        innerRim.addColorStop(1, 'rgba(255, 255, 255, 0.92)');
+        c.fillStyle = innerRim;
+        c.beginPath(); c.arc(0, 0, domeR, 0, Math.PI * 2); c.fill();
+
+        // Top-left studio curved softbox reflection window
+        c.save();
+        c.rotate(-0.55);
+        const refG = c.createLinearGradient(-72, -88, -28, -28);
+        refG.addColorStop(0, 'rgba(255,255,255,0.84)');
+        refG.addColorStop(0.6, 'rgba(255,255,255,0.18)');
+        refG.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = refG;
+        c.beginPath(); c.ellipse(-18, -76, 46, 20, 0, 0, Math.PI * 2); c.fill();
+        c.restore();
+
+        // Secondary delicate bottom-right crystal rim glint
+        c.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+        c.lineWidth = 3.2;
+        c.lineCap = 'round';
+        c.beginPath(); c.arc(0, 0, domeR - 7, 0.35, 1.15); c.stroke();
+
+        // Floating Frosted Omen Whisper inside top sky after shaking!
+        if (omenAlpha > 0.04) {
+          c.save();
+          c.globalAlpha = omenAlpha;
+          c.fillStyle = isNight ? 'rgba(14, 18, 34, 0.72)' : 'rgba(29, 26, 40, 0.76)';
+          c.beginPath(); c.roundRect(-84, -92, 168, 36, 12); c.fill();
+          c.strokeStyle = 'rgba(255,255,255,0.28)'; c.lineWidth = 1; c.stroke();
+          c.fillStyle = '#FFE9B8';
+          c.font = '700 7px ui-monospace, monospace';
+          c.textAlign = 'center';
+          c.fillText(`TODAY · ${profile.todayPillar}일`, 0, -79);
+          c.fillStyle = '#FFFFFF';
+          c.font = '700 11.5px -apple-system, "Apple SD Gothic Neo", sans-serif';
+          c.fillText(t.omen, 0, -64);
+          c.restore();
+        }
+
+        c.restore(); // end dome clip
+
+        // Crisp Outer Glass Rim Ring
+        c.strokeStyle = isNight ? 'rgba(255, 240, 212, 0.45)' : 'rgba(255, 255, 255, 0.96)';
+        c.lineWidth = 2.6;
+        c.beginPath(); c.arc(0, domeY, domeR, 0, Math.PI * 2); c.stroke();
+
+        // 3. GOLDEN / SILVER BUTTERFLY WIND-UP KEY ON RIGHT SIDE OF PEDESTAL!
+        c.save();
+        c.translate(88, 110);
+        const keyScaleY = Math.max(0.28, Math.abs(Math.cos(keyAngle)));
+        const mg = c.createLinearGradient(-6, -22, 24, 22);
+        mg.addColorStop(0, t.metal[0]); mg.addColorStop(0.5, t.metal[1]); mg.addColorStop(1, t.metal[2]);
+        // Shaft
+        c.fillStyle = mg;
+        c.fillRect(-10, -4, 22, 8);
+        // Sculpted butterfly wings
+        c.save();
+        c.scale(1, keyScaleY);
+        c.fillStyle = mg;
+        c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 1;
+        c.beginPath(); c.ellipse(18, -11, 10, 12, 0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.beginPath(); c.ellipse(18, 11, 10, 12, -0.25, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Cutout holes inside butterfly key
+        c.fillStyle = isNight ? '#15192D' : '#F3EFFA';
+        c.beginPath(); c.arc(19, -11, 4.2, 0, Math.PI * 2); c.fill();
+        c.beginPath(); c.arc(19, 11, 4.2, 0, Math.PI * 2); c.fill();
+        c.restore();
+        c.restore();
+
+        // 4. ORNATE CREAMY PORCELAIN & GOLD SCALLOPED MUSIC-BOX PEDESTAL BASE!
+        // Gold upper collar ring bridging dome to base
+        const collarG = c.createLinearGradient(-84, 72, 84, 72);
+        collarG.addColorStop(0, t.metal[2]); collarG.addColorStop(0.24, t.metal[0]);
+        collarG.addColorStop(0.52, t.metal[1]); collarG.addColorStop(0.80, t.metal[0]); collarG.addColorStop(1, t.metal[2]);
+        c.fillStyle = collarG;
+        c.beginPath(); c.roundRect(-78, 68, 156, 13, 6); c.fill();
+
+        // Sculpted Flared Porcelain Pedestal Body
+        const pG = c.createLinearGradient(-92, 78, 92, 146);
+        pG.addColorStop(0, t.basePorcelain[1]);
+        pG.addColorStop(0.26, t.basePorcelain[0]);
+        pG.addColorStop(0.55, t.basePorcelain[1]);
+        pG.addColorStop(0.85, t.basePorcelain[0]);
+        pG.addColorStop(1, t.basePorcelain[2]);
+        c.fillStyle = pG;
+        c.beginPath();
+        c.moveTo(-74, 79);
+        c.quadraticCurveTo(-86, 112, -94, 138);
+        c.quadraticCurveTo(0, 152, 94, 138);
+        c.quadraticCurveTo(86, 112, 74, 79);
+        c.closePath();
+        c.fill();
+
+        // Delicate Vertical Porcelain Fluted Pleats
+        c.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+        c.lineWidth = 1.4;
+        for (let i = -5; i <= 5; i++) {
+          const xTop = i * 12.5, xBot = i * 15.5;
+          c.beginPath(); c.moveTo(xTop, 83); c.lineTo(xBot, 136); c.stroke();
+        }
+
+        // Bottom Gold Filigree Rim Foot
+        c.fillStyle = collarG;
+        c.beginPath();
+        c.moveTo(-96, 135);
+        c.quadraticCurveTo(0, 149, 96, 135);
+        c.lineTo(98, 143);
+        c.quadraticCurveTo(0, 157, -98, 143);
+        c.closePath();
+        c.fill();
+
+        // Engraved Metallic Oval Nameplate on Center of Pedestal!
+        c.save();
+        c.fillStyle = collarG;
+        c.shadowColor = 'rgba(20, 16, 36, 0.16)'; c.shadowBlur = 8; c.shadowOffsetY = 2;
+        c.beginPath(); c.roundRect(-48, 96, 96, 26, 13); c.fill();
+        c.shadowBlur = 0;
+        c.fillStyle = isNight ? '#1D1829' : '#262033';
+        c.beginPath(); c.roundRect(-45, 99, 90, 20, 10); c.fill();
+
+        c.fillStyle = '#FFF3D6';
+        c.font = '700 8.5px ui-monospace, -apple-system, sans-serif';
+        c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText(`MOLLA · ${profile.nick} · ${profile.dayPillar}`, 0, 109.5);
+        c.restore();
+
+        // Tiny ambient sparkles outside the glass dome for extra 뽀용 magic!
+        [[-108, -96, 7], [104, -76, 5.5], [116, 26, 4.5], [-116, 14, 5]].forEach(([sx, sy, ss], i) => {
+          const tw = Math.pow(Math.max(0, Math.sin(now * 0.0022 + i * 1.6)), 4);
+          if (tw > 0.08) drawFourStar(c, sx, sy, ss * (0.6 + tw * 0.8), isNight ? '#FFEAB8' : '#FFFFFF', tw * 0.95);
+        });
+
+        c.restore();
+      }
+
+      function animate(now) {
+        stepPhysics(now);
+        ctx.save();
+        ctx.scale(DPR, DPR);
+        ctx.clearRect(0, 0, W, H);
+        const sc = Math.min(W / 320, H / 385);
+        renderSnowglobe(ctx, W / 2, H * 0.54, sc, now, nightMode);
+        ctx.restore();
+        requestAnimationFrame(animate);
+      }
+
+      // =========================================================================
+      // 5. POINTER INTERACTION (Tilt Parallax + Shake + Tap Butterfly Key!)
+      // =========================================================================
+      let dragging = false, lastX = 0, lastY = 0, moved = 0;
+      stageEl.addEventListener('pointerdown', e => {
+        if (e.target.closest('button')) return;
+        audio.ensure();
+        dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY;
+        stageEl.setPointerCapture(e.pointerId);
+      });
+      stageEl.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY;
+        moved += Math.hypot(dx, dy);
+        targetTiltX = Math.max(-1, Math.min(1, targetTiltX + dx * 0.012));
+        targetTiltY = Math.max(-1, Math.min(1, targetTiltY + dy * 0.010));
+        globeRockVel -= dx * 0.0008;
+        const spd = Math.hypot(dx, dy);
+        if (spd > 16) {
+          shakeSwirl = Math.min(2.8, shakeSwirl + spd * 0.025);
+          flakes.forEach(f => { f.vx += dx * 0.09; f.vy += dy * 0.09 - 0.3; });
+          if (spd > 32) { omenTimer = 180; audio.playSnowShimmer(); }
+        }
+      });
+      stageEl.addEventListener('pointerup', e => {
+        if (!dragging) return;
+        dragging = false;
+        targetTiltX = 0; targetTiltY = 0;
+        if (moved < 10) {
+          const r = stageEl.getBoundingClientRect();
+          const rx = (e.clientX - r.left) / r.width;
+          const ry = (e.clientY - r.top) / r.height;
+          // Tap on right-side golden wind-up key!
+          if (rx > 0.64 && ry > 0.66) {
+            toggleMusicUI();
+          } else {
+            triggerSnowstorm(0.85);
+          }
+        }
+      });
+
+      // =========================================================================
+      // 6. UI WIRING, NIGHT LAMP TOGGLE & 9:16 POSTER EXPORT
+      // =========================================================================
+      function toggleNightLamp() {
+        nightMode = !nightMode;
+        shellEl.classList.toggle('night-mode', nightMode);
+        const btnLamp = document.getElementById('btnLamp');
+        btnLamp.textContent = nightMode ? '☀️' : '🌙';
+        btnLamp.classList.toggle('is-lamp', nightMode);
+        document.getElementById('btnLampInline').textContent = nightMode ? '☀️ 화이트 스튜디오' : '🌙 무드등 켜기';
+        audio.playCelesta(theme.waltz[nightMode ? 3 : 0], 0.22, 1.2);
+      }
+      document.getElementById('btnLamp').addEventListener('click', toggleNightLamp);
+      document.getElementById('btnLampInline').addEventListener('click', toggleNightLamp);
+
+      function toggleMusicUI() {
+        const next = !audio.playing;
+        audio.toggleWaltz(next);
+        document.getElementById('btnWind').classList.toggle('is-playing', next);
+        document.getElementById('windLabel').textContent = next ? '왈츠 연주 중 ■' : '태엽 감기';
+      }
+      document.getElementById('btnWind').addEventListener('click', toggleMusicUI);
+      document.getElementById('btnShake').addEventListener('click', () => { audio.ensure(); triggerSnowstorm(1.1); });
+
+      document.getElementById('btnSound').addEventListener('click', e => {
+        audio.on = !audio.on;
+        e.currentTarget.classList.toggle('is-active', audio.on);
+        if (audio.on) audio.playCelesta(theme.waltz[2], 0.2, 0.9);
+      });
+
+      function loadProfile(nick, birth, hour, forceEl = null) {
+        const saju = computeSaju(birth, hour);
+        const rxEl = forceEl || saju.lacking;
+        profile = { nick: nick || '몰라', birth, hour, ...saju, rxEl };
+        theme = THEMES[rxEl];
+        audio.waltz = theme.waltz;
+
+        document.getElementById('specDot').style.background = theme.accent;
+        document.getElementById('specDot').style.color = theme.accent;
+        document.getElementById('specCode').textContent = theme.code;
+        document.getElementById('specName').textContent = theme.name;
+        document.getElementById('specPillars').textContent = `${saju.pillarsText} · ${saju.sunSign}`;
+
+        document.getElementById('cardSerial').textContent = `FOR ${profile.nick} · ${saju.todayPillar}일 WINTER EDITION`;
+        document.getElementById('cardMelodyTag').textContent = theme.melodyTag;
+        document.getElementById('cardTitle').textContent = `“${theme.omen}”`;
+        document.getElementById('cardDesc').textContent = theme.sub;
+
+        const elGrid = document.getElementById('elementGrid');
+        elGrid.innerHTML = '';
+        ELEMENTS.forEach(el => {
+          const isRx = el === rxEl;
+          const wrap = document.createElement('div');
+          wrap.className = 'space-y-1';
+          wrap.innerHTML = `
+            <div class="flex items-center justify-between text-[10.5px]">
+              <span class="${isRx ? 'font-extrabold' : 'opacity-65'}">${el}${isRx ? '★' : ''}</span>
+              <span class="mono text-[10px] opacity-60">${saju.pct[el]}%</span>
+            </div>
+            <div class="el-bar-track">
+              <div class="el-bar-fill" style="width:${Math.max(8, saju.pct[el] * 2.1)}%; background:${THEMES[el].accent}; opacity:${isRx ? 1 : 0.65};"></div>
+            </div>
+          `;
+          elGrid.appendChild(wrap);
+        });
+        // Gentle ambient snowfall stir without obstructing the moon on initial view
+        shakeSwirl = 0.55;
+        globeRockVel = 0.035;
+      }
+
+      const presetStrip = document.getElementById('presetStrip');
+      function renderPresets() {
+        presetStrip.innerHTML = '';
+        PRESETS.forEach(p => {
+          const btn = document.createElement('button');
+          btn.className = 'preset-chip' + (p.id === activePresetId ? ' active' : '');
+          btn.textContent = THEMES[p.el].label;
+          btn.addEventListener('click', () => {
+            activePresetId = p.id;
+            renderPresets();
+            audio.ensure();
+            loadProfile(p.nick, p.birth, p.hour, p.el);
+          });
+          presetStrip.appendChild(btn);
+        });
+      }
+
+      // Custom Birthday Modal
+      const customModal = document.getElementById('customModal');
+      document.getElementById('btnOpenCustom').addEventListener('click', () => customModal.classList.add('open'));
+      document.getElementById('closeCustomModal').addEventListener('click', () => customModal.classList.remove('open'));
+      document.getElementById('confirmForge').addEventListener('click', () => {
+        const nick = document.getElementById('inpNick').value.trim() || '몰라';
+        const birth = document.getElementById('inpBirth').value || '1997-08-19';
+        const hour = Number(document.getElementById('inpHour').value);
+        activePresetId = null; renderPresets();
+        customModal.classList.remove('open');
+        audio.ensure();
+        loadProfile(nick, birth, hour, null);
+      });
+
+      // High-Res 9:16 Poster PNG Export (honors BOTH Daytime Studio & Glowing Night Lamp mode!)
+      const posterModal = document.getElementById('posterModal');
+      let lastPosterUrl = '';
+      document.getElementById('btnSavePoster').addEventListener('click', () => {
+        const pw = 1080, ph = 1920;
+        const pc = document.createElement('canvas'); pc.width = pw; pc.height = ph;
+        const g = pc.getContext('2d');
+        const prevOmen = omenAlpha; omenAlpha = 0;
+
+        const bg = g.createRadialGradient(pw * 0.5, ph * 0.38, 60, pw * 0.5, ph * 0.45, ph * 0.72);
+        if (nightMode) {
+          bg.addColorStop(0, '#283052'); bg.addColorStop(0.58, '#14182B'); bg.addColorStop(1, '#0B0D18');
+        } else {
+          bg.addColorStop(0, '#FFFFFF'); bg.addColorStop(0.58, '#F6F3FC'); bg.addColorStop(1, '#E8E2F4');
+        }
+        g.fillStyle = bg; g.fillRect(0, 0, pw, ph);
+
+        g.strokeStyle = nightMode ? 'rgba(255, 232, 194, 0.18)' : 'rgba(29, 26, 40, 0.08)';
+        g.lineWidth = 2; g.strokeRect(56, 56, pw - 112, ph - 112);
+
+        g.fillStyle = nightMode ? '#FFF7EB' : '#1D1A28';
+        g.font = '700 28px ui-monospace, monospace';
+        g.textAlign = 'left'; g.fillText('MOLLA. WINTER  /  SNOWGLOBE', 100, 146);
+
+        g.fillStyle = nightMode ? 'rgba(255,240,210,0.65)' : '#6C6580';
+        g.font = '600 24px ui-monospace, monospace';
+        g.textAlign = 'right'; g.fillText(theme.code, pw - 100, 146);
+
+        g.fillStyle = theme.accent; g.beginPath(); g.arc(110, 198, 9, 0, Math.PI * 2); g.fill();
+        g.fillStyle = nightMode ? 'rgba(255,245,230,0.82)' : '#4D4660';
+        g.font = '600 25px -apple-system, "Apple SD Gothic Neo", sans-serif';
+        g.textAlign = 'left'; g.fillText(`${theme.name} · ${profile.sunSign}`, 132, 207);
+
+        renderSnowglobe(g, pw / 2, ph * 0.47, 3.05, performance.now(), nightMode);
+        omenAlpha = prevOmen;
+
+        g.strokeStyle = nightMode ? 'rgba(255, 232, 194, 0.16)' : 'rgba(29, 26, 40, 0.12)';
+        g.beginPath(); g.moveTo(100, 1430); g.lineTo(pw - 100, 1430); g.stroke();
+
+        g.fillStyle = nightMode ? 'rgba(255,240,210,0.72)' : '#6E6782';
+        g.font = '600 24px ui-monospace, monospace';
+        g.textAlign = 'center';
+        g.fillText(`FOR ${profile.nick.toUpperCase()}  ·  ${profile.pillarsText}  ·  ${profile.todayPillar}일`, pw / 2, 1492);
+
+        g.fillStyle = nightMode ? '#FFF8EE' : '#1D1A28';
+        g.font = '800 50px -apple-system, "Apple SD Gothic Neo", sans-serif';
+        g.fillText(`“${theme.omen}”`, pw / 2, 1584);
+
+        g.fillStyle = nightMode ? 'rgba(255,240,215,0.72)' : '#524B66';
+        g.font = '500 28px -apple-system, "Apple SD Gothic Neo", sans-serif';
+        g.fillText(`${theme.name} · ${theme.melodyTag}`, pw / 2, 1656);
+
+        g.fillStyle = nightMode ? '#FFF3D6' : '#1D1A28';
+        let bx = 330;
+        for (let i = 0; i < 48; i++) {
+          const w = ((profile.seed >> (i % 16)) & 1) ? 5 : 2.5;
+          g.fillRect(bx, 1732, w, 52);
+          bx += w + (((i * 7) % 3) + 3);
+          if (bx > pw - 330) break;
+        }
+        g.fillStyle = nightMode ? 'rgba(255,240,210,0.6)' : '#7D7692';
+        g.font = '600 20px ui-monospace, monospace';
+        g.fillText('MINI MOLLA · WINTER SNOWGLOBE MUSIC BOX', pw / 2, 1824);
+
+        lastPosterUrl = pc.toDataURL('image/png');
+        document.getElementById('posterImg').src = lastPosterUrl;
+        posterModal.classList.add('open');
+      });
+
+      document.getElementById('closePosterModal').addEventListener('click', () => posterModal.classList.remove('open'));
+      document.getElementById('closePosterModal2').addEventListener('click', () => posterModal.classList.remove('open'));
+      document.getElementById('btnDownloadPoster').addEventListener('click', () => {
+        const a = document.createElement('a'); a.href = lastPosterUrl;
+        a.download = `molla-snowglobe-${profile.nick}-${nightMode ? 'night' : 'day'}.png`; a.click();
+      });
+      [customModal, posterModal].forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
+
+      window.addEventListener('resize', resize);
+      resize();
+      renderPresets();
+      loadProfile(PRESETS[0].nick, PRESETS[0].birth, PRESETS[0].hour, PRESETS[0].el);
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
